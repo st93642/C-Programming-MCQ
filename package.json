@@ -1,0 +1,17 @@
+{
+  "name": "c-cpp-study-compendium",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static study hub for C/C++, computer systems structure, exam review, SOC analyst guide, and interactive labs.",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node scripts/validate.mjs",
+    "lint": "node scripts/validate.mjs",
+    "test": "node --test scripts/server.test.mjs"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

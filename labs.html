@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Labs</title>
+  <meta name="description" content="Offline interactive C, C++, and computer systems labs: pointer and memory visualizer, 8-bit bitwise and two's complement simulator, logic gates and NAND circuits, and expression trace with STL complexity visualizer.">
+  <link rel="canonical" href="labs.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta property="og:title" content="Interactive Labs">
+  <meta property="og:description" content="Explore pointers, stack and heap memory, bitwise arithmetic, two's complement negation, logic gates, NAND builds, expression evaluation order, and STL container layouts completely offline.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="assets/labs.css">
+  <script src="assets/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header no-print">
+    <div class="site-header-inner">
+      <a class="brand" href="index.html">C &amp; C++ Study Compendium</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="cpp-questions.html">C/C++ Quiz</a>
+        <a href="computer-systems-structure-quiz.html">Computer Systems</a>
+        <a href="exam_answers_all_questions.html">Exam Review</a>
+        <a href="soc_analyst_guide.html">SOC Guide</a>
+        <a href="labs.html" aria-current="page">Interactive Labs</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Theme: System (switch to Light)" title="Theme: System">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="card labs-hero">
+      <span class="kicker">Offline Practice Tools</span>
+      <h1>Interactive Labs</h1>
+      <p class="labs-lead">
+        Step through stack and heap pointer diagrams, toggle 8-bit registers for bitwise and
+        two's complement math, simulate logic gates and NAND-only circuits with synchronized truth
+        tables, and inspect expression evaluation order alongside STL container layouts and Big-O
+        complexities. Runs completely offline with zero external dependencies.
+      </p>
+
+      <div class="lab-tablist" role="tablist" aria-label="Interactive C and C++ labs">
+        <button
+          type="button"
+          class="lab-tab"
+          role="tab"
+          id="tab-pointers"
+          data-lab="pointers"
+          aria-selected="true"
+          aria-controls="panel-pointers"
+          tabindex="0"
+        >
+          <span class="lab-tab-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="13" width="7" height="7" rx="1"></rect>
+              <path d="M10 7.5h4a2 2 0 0 1 2 2V13"></path>
+              <polyline points="13 10 16 13 19 10"></polyline>
+            </svg>
+          </span>
+          <span class="lab-tab-text">
+            <span class="lab-tab-title">Pointers &amp; Memory</span>
+            <span class="lab-tab-sub">Stack, heap, arithmetic &amp; UB</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="lab-tab"
+          role="tab"
+          id="tab-bits"
+          data-lab="bits"
+          aria-selected="false"
+          aria-controls="panel-bits"
+          tabindex="-1"
+        >
+          <span class="lab-tab-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="4" width="5" height="7" rx="1"></rect>
+              <path d="M14 4h2v7"></path>
+              <path d="M14 11h4"></path>
+              <path d="M5 14h2v6"></path>
+              <rect x="13" y="14" width="5" height="6" rx="1"></rect>
+            </svg>
+          </span>
+          <span class="lab-tab-text">
+            <span class="lab-tab-title">Bitwise &amp; Two's Complement</span>
+            <span class="lab-tab-sub">8-bit cells, shifts &amp; carry</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="lab-tab"
+          role="tab"
+          id="tab-gates"
+          data-lab="gates"
+          aria-selected="false"
+          aria-controls="panel-gates"
+          tabindex="-1"
+        >
+          <span class="lab-tab-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 8h5"></path>
+              <path d="M2 16h5"></path>
+              <path d="M7 5h5a7 7 0 0 1 0 14H7Z"></path>
+              <path d="M19 12h3"></path>
+            </svg>
+          </span>
+          <span class="lab-tab-text">
+            <span class="lab-tab-title">Logic Gates &amp; Circuits</span>
+            <span class="lab-tab-sub">7 gates, half-adder &amp; NAND</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="lab-tab"
+          role="tab"
+          id="tab-trace"
+          data-lab="trace"
+          aria-selected="false"
+          aria-controls="panel-trace"
+          tabindex="-1"
+        >
+          <span class="lab-tab-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 17 10 11 4 5"></polyline>
+              <line x1="12" y1="19" x2="20" y2="19"></line>
+            </svg>
+          </span>
+          <span class="lab-tab-text">
+            <span class="lab-tab-title">Expression Trace &amp; STL</span>
+            <span class="lab-tab-sub">Order, loops &amp; complexity</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <section
+      class="card lab-panel panel-enter"
+      role="tabpanel"
+      id="panel-pointers"
+      aria-labelledby="tab-pointers"
+    ></section>
+
+    <section
+      class="card lab-panel panel-enter"
+      role="tabpanel"
+      id="panel-bits"
+      aria-labelledby="tab-bits"
+      hidden
+    ></section>
+
+    <section
+      class="card lab-panel panel-enter"
+      role="tabpanel"
+      id="panel-gates"
+      aria-labelledby="tab-gates"
+      hidden
+    ></section>
+
+    <section
+      class="card lab-panel panel-enter"
+      role="tabpanel"
+      id="panel-trace"
+      aria-labelledby="tab-trace"
+      hidden
+    ></section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <span>Offline static study pages. Theme preference is saved locally in your browser.</span>
+    <a href="LICENSE">Public Domain (Unlicense)</a>
+  </footer>
+
+  <script src="assets/labs.js"></script>
+  <script src="assets/lab-pointers.js"></script>
+  <script src="assets/lab-bits.js"></script>
+  <script src="assets/lab-gates.js"></script>
+  <script src="assets/lab-trace.js"></script>
+</body>
+</html>

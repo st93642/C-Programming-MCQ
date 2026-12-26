@@ -1,0 +1,788 @@
+/* ==========================================================================
+   Interactive Labs - Component Styles (matches DM study app look)
+   Uses tokens from assets/theme.css. Zero external dependencies.
+   ========================================================================== */
+
+.labs-hero {
+  margin-bottom: 1.25rem;
+}
+
+.labs-hero h1 {
+  font-size: 2rem;
+  margin-bottom: 0.45rem;
+}
+
+.labs-lead {
+  font-size: 0.96rem;
+  color: var(--text-muted);
+  max-width: 78ch;
+  margin-bottom: 1.15rem;
+}
+
+/* Tabbed lab picker (4 cards in a row on wide screens, 2 on tablet, 1 on phone) */
+.lab-tablist {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+@media (max-width: 980px) {
+  .lab-tablist {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .lab-tablist {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.lab-tab {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  width: 100%;
+  min-height: 4.1rem;
+  padding: 0.72rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-input);
+  background-color: var(--surface);
+  color: var(--text);
+  text-align: left;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.lab-tab:hover {
+  border-color: var(--accent-border);
+  background-color: var(--surface-subtle);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-hover);
+}
+
+.lab-tab[aria-selected="true"] {
+  border-color: var(--accent);
+  background-color: var(--accent-bg);
+  color: var(--text);
+}
+
+.lab-tab-icon {
+  flex-shrink: 0;
+  margin-top: 0.12rem;
+  color: var(--text-muted);
+  display: inline-flex;
+}
+
+.lab-tab[aria-selected="true"] .lab-tab-icon {
+  color: var(--accent-text);
+}
+
+.lab-tab-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+  min-width: 0;
+}
+
+.lab-tab-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.lab-tab[aria-selected="true"] .lab-tab-title {
+  color: var(--accent-text);
+}
+
+.lab-tab-sub {
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-tab:hover {
+    transform: none;
+  }
+}
+
+/* Lab panels & instruction strip */
+.lab-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  min-width: 0;
+}
+
+.lab-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.45rem 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.lab-panel-head h2 {
+  margin: 0;
+  font-size: 1.45rem;
+}
+
+.lab-guide {
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--surface-subtle);
+  padding: 0.8rem 1rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.lab-guide strong {
+  color: var(--text);
+}
+
+/* Control bars & preset chips */
+.lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.lab-controls .field {
+  min-width: 11rem;
+  flex: 1 1 14rem;
+}
+
+.lab-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.lab-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: var(--tap-min);
+  padding: 0.4rem 0.82rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-input);
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.lab-chip:hover {
+  background-color: var(--surface-subtle);
+  border-color: var(--accent-border);
+}
+
+.lab-chip[aria-pressed="true"],
+.lab-chip.is-active {
+  background-color: var(--accent-bg);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.lab-step-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lab-step-counter {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text);
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-control);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  min-height: var(--tap-min);
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Focusable scroll wrapper for wide SVGs / bit grids / memory layouts */
+.lab-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--canvas-bg);
+}
+
+.lab-scroll:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.lab-scroll-pad {
+  padding: 0.85rem;
+}
+
+.lab-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lab-svg-ptr {
+  min-width: 600px;
+}
+
+.lab-svg-gate {
+  min-width: 520px;
+}
+
+.lab-svg-stl {
+  min-width: 560px;
+}
+
+/* Responsive two-column split for code + diagram */
+.lab-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .lab-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.lab-subcard {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background-color: var(--surface);
+  padding: 0.95rem 1rem;
+  min-width: 0;
+}
+
+.lab-subcard-title {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 0.65rem;
+}
+
+/* Code listing with line highlight */
+.code-trace {
+  margin: 0;
+  padding: 0.5rem 0;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--code-border);
+  background-color: var(--code-bg);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.55;
+  overflow-x: auto;
+}
+
+.code-line {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.14rem 0.75rem;
+  border-left: 3px solid transparent;
+  white-space: pre;
+  color: var(--code-text);
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.code-line.is-active {
+  background-color: var(--accent-bg);
+  border-left-color: var(--accent);
+}
+
+.code-line.is-ub {
+  background-color: var(--error-bg);
+  border-left-color: var(--error-solid);
+}
+
+.code-ln {
+  user-select: none;
+  color: var(--code-cmt);
+  min-width: 1.5rem;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.code-txt {
+  flex: 1 1 auto;
+}
+
+/* Narration / aria-live box */
+.lab-status {
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--surface-subtle);
+  padding: 0.8rem 1rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.lab-status.is-ub {
+  border-color: var(--error-border);
+  background-color: var(--error-bg);
+  color: var(--text);
+}
+
+.lab-status.is-ub strong {
+  color: var(--error-text);
+}
+
+.lab-status.is-ok {
+  border-color: var(--success-border);
+  background-color: var(--success-bg);
+  color: var(--text);
+}
+
+.lab-status.is-ok strong {
+  color: var(--success-text);
+}
+
+.lab-status.is-note {
+  border-color: var(--note-border);
+  background-color: var(--note-bg);
+  color: var(--text);
+}
+
+.lab-status.is-note strong {
+  color: var(--note-text);
+}
+
+/* Clickable trace table rows */
+.trace-table tbody tr {
+  cursor: pointer;
+}
+
+.trace-table tbody tr.is-active td {
+  background-color: var(--accent-bg);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.trace-table tbody tr.is-ub-row td {
+  background-color: var(--error-bg);
+  color: var(--error-text);
+  font-weight: 600;
+}
+
+.trace-table tbody tr.is-active-row-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.trace-jump-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-min);
+  min-width: var(--tap-min);
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-input);
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.trace-jump-btn[aria-current="step"],
+.trace-jump-btn.is-active {
+  background-color: var(--primary-bg);
+  border-color: var(--primary-bg);
+  color: var(--primary-text);
+}
+
+/* ==========================================================================
+   Lab B: Bitwise & Two's Complement
+   ========================================================================== */
+
+.bit-operand-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.bit-operand-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.bit-operand-title {
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--text);
+}
+
+.bit-readouts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.bit-row-scroll {
+  overflow-x: auto;
+  padding: 0.25rem 0.1rem;
+}
+
+.bit-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(2.85rem, 1fr));
+  gap: 0.4rem;
+  min-width: 25.6rem;
+}
+
+.bit-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.22rem;
+}
+
+.bit-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.1;
+}
+
+.bit-btn {
+  width: 100%;
+  min-width: var(--tap-min);
+  min-height: 3.1rem;
+  border-radius: 8px;
+  border: 2px solid var(--border-input);
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.15s ease, box-shadow 0.16s ease;
+}
+
+.bit-btn:hover {
+  border-color: var(--accent);
+}
+
+.bit-btn[aria-pressed="true"] {
+  background-color: var(--primary-bg);
+  border-color: var(--primary-bg);
+  color: var(--primary-text);
+  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.25);
+}
+
+.bit-cell-static {
+  width: 100%;
+  min-width: var(--tap-min);
+  min-height: 2.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: var(--surface-subtle);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.bit-cell-static.is-one {
+  background-color: var(--signal-on-bg);
+  border-color: var(--signal-on-border);
+  color: var(--signal-on-text);
+}
+
+.bit-cell-static.is-changed {
+  border-width: 2px;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-bg);
+}
+
+.bit-cell-static.is-carry {
+  min-height: 1.9rem;
+  font-size: 0.85rem;
+  background-color: var(--note-bg);
+  border-color: var(--note-border);
+  color: var(--note-text);
+}
+
+.bit-cell-static.is-carry-empty {
+  min-height: 1.9rem;
+  font-size: 0.85rem;
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--text-muted);
+}
+
+.bit-cell-static.is-dropped {
+  background-color: var(--error-bg);
+  border-color: var(--error-border);
+  color: var(--error-text);
+}
+
+.bit-op-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.bit-neg-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin: 0.45rem 0 0.25rem;
+}
+
+/* ==========================================================================
+   Lab C: Logic Gates & Combinational Circuits
+   ========================================================================== */
+
+.gate-input-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: var(--tap-min);
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-control);
+  border: 2px solid var(--border-input);
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gate-input-btn[aria-pressed="true"] {
+  background-color: var(--primary-bg);
+  border-color: var(--primary-bg);
+  color: var(--primary-text);
+}
+
+.svg-pin-btn {
+  cursor: pointer;
+}
+
+.truth-table tbody tr {
+  cursor: pointer;
+}
+
+.truth-table tbody tr.is-active td {
+  background-color: var(--signal-on-bg);
+  color: var(--signal-on-text);
+  font-weight: 700;
+}
+
+.truth-table td.cell-hi {
+  color: var(--signal-on-text);
+  font-weight: 700;
+}
+
+.truth-table td.cell-lo {
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Lab D: Expression Trace & STL Complexity
+   ========================================================================== */
+
+.expr-eval-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.15rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--canvas-bg);
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  min-height: 4.5rem;
+}
+
+.expr-token {
+  padding: 0.28rem 0.55rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+.expr-token.is-focus {
+  border-color: var(--accent);
+  background-color: var(--accent-bg);
+  color: var(--accent-text);
+  box-shadow: 0 0 0 2px var(--accent-bg);
+}
+
+.expr-token.is-result {
+  border-color: var(--signal-on-border);
+  background-color: var(--signal-on-bg);
+  color: var(--signal-on-text);
+}
+
+.expr-token.is-skip {
+  border-style: dashed;
+  border-color: var(--note-border);
+  background-color: var(--note-bg);
+  color: var(--note-text);
+  text-decoration: line-through;
+}
+
+.var-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.var-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: var(--surface-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+}
+
+.var-pill.is-changed {
+  border-color: var(--accent);
+  background-color: var(--accent-bg);
+  color: var(--accent-text);
+}
+
+.complexity-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+@media (max-width: 720px) {
+  .complexity-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.complexity-tile {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background-color: var(--surface);
+  padding: 0.75rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.complexity-tile-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.complexity-tile-val {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.complexity-tile-note {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.stl-meta-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Lab footer legend */
+.lab-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.lab-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legend-swatch {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 3px;
+  border: 1.5px solid var(--border-input);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.legend-swatch-stack {
+  background-color: var(--mem-stack-bg);
+  border-color: var(--mem-stack-border);
+}
+
+.legend-swatch-heap {
+  background-color: var(--mem-heap-bg);
+  border-color: var(--mem-heap-border);
+}
+
+.legend-swatch-freed {
+  background-color: var(--mem-freed-bg);
+  border-color: var(--mem-freed-border);
+}
+
+.legend-swatch-on {
+  background-color: var(--signal-on-bg);
+  border-color: var(--signal-on-border);
+}
+
+.legend-swatch-off {
+  background-color: var(--surface-subtle);
+  border-color: var(--signal-off);
+}

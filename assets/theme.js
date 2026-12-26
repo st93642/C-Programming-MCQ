@@ -1,0 +1,153 @@
+/* C & C++ Study Compendium - Theme controller (classic script, no modules).
+   Load in <head> so the saved theme is applied before first paint.
+   localStorage key: "mcq-theme" with values "system" | "light" | "dark". */
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'mcq-theme';
+  var VALID = ['system', 'light', 'dark'];
+  var mql =
+    typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-color-scheme: dark)')
+      : null;
+
+  var ICONS = {
+    system:
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>' +
+      '<line x1="8" y1="21" x2="16" y2="21"></line>' +
+      '<line x1="12" y1="17" x2="12" y2="21"></line>' +
+      '</svg>',
+    light:
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<circle cx="12" cy="12" r="4"></circle>' +
+      '<line x1="12" y1="2" x2="12" y2="4"></line>' +
+      '<line x1="12" y1="20" x2="12" y2="22"></line>' +
+      '<line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>' +
+      '<line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>' +
+      '<line x1="2" y1="12" x2="4" y2="12"></line>' +
+      '<line x1="20" y1="12" x2="22" y2="12"></line>' +
+      '<line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>' +
+      '<line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>' +
+      '</svg>',
+    dark:
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>' +
+      '</svg>'
+  };
+
+  var LABELS = {
+    system: 'System',
+    light: 'Light',
+    dark: 'Dark'
+  };
+
+  function readPref() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (VALID.indexOf(raw) !== -1) {
+        return raw;
+      }
+    } catch (e) {}
+    return 'system';
+  }
+
+  function writePref(mode) {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, mode);
+    } catch (e) {}
+  }
+
+  function nextMode(mode) {
+    var idx = VALID.indexOf(mode);
+    return VALID[(idx + 1) % VALID.length];
+  }
+
+  function isDarkResolved(mode) {
+    if (mode === 'dark') return true;
+    if (mode === 'light') return false;
+    return Boolean(mql && mql.matches);
+  }
+
+  function updateToggles(mode) {
+    var buttons = document.querySelectorAll('[data-theme-toggle]');
+    var next = nextMode(mode);
+    var label = 'Theme: ' + LABELS[mode] + ' (switch to ' + LABELS[next] + ')';
+    for (var i = 0; i < buttons.length; i++) {
+      var btn = buttons[i];
+      btn.innerHTML = ICONS[mode];
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', 'Theme: ' + LABELS[mode]);
+      btn.setAttribute('data-theme-state', mode);
+    }
+  }
+
+  function applyTheme(mode) {
+    var resolved = VALID.indexOf(mode) !== -1 ? mode : 'system';
+    var root = document.documentElement;
+    if (isDarkResolved(resolved)) {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    root.setAttribute('data-theme', resolved);
+    updateToggles(resolved);
+  }
+
+  function setTheme(mode) {
+    var resolved = VALID.indexOf(mode) !== -1 ? mode : 'system';
+    writePref(resolved);
+    applyTheme(resolved);
+  }
+
+  function cycleTheme() {
+    setTheme(nextMode(readPref()));
+  }
+
+  // Apply before paint
+  applyTheme(readPref());
+
+  // Follow OS theme changes when in "system" mode
+  if (mql) {
+    var onSystemChange = function () {
+      if (readPref() === 'system') {
+        applyTheme('system');
+      }
+    };
+    if (typeof mql.addEventListener === 'function') {
+      mql.addEventListener('change', onSystemChange);
+    } else if (typeof mql.addListener === 'function') {
+      mql.addListener(onSystemChange);
+    }
+  }
+
+  // Sync toggle buttons once DOM is parsed
+  function initButtons() {
+    updateToggles(readPref());
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initButtons);
+  } else {
+    initButtons();
+  }
+
+  // Event delegation handles existing and dynamically inserted toggles
+  document.addEventListener('click', function (event) {
+    var target = event.target;
+    if (!target || typeof target.closest !== 'function') return;
+    if (target.closest('[data-theme-toggle]')) {
+      cycleTheme();
+    }
+  });
+
+  // Expose minimal API for page scripts
+  window.mcqTheme = {
+    get: readPref,
+    set: setTheme,
+    cycle: cycleTheme,
+    apply: function () {
+      applyTheme(readPref());
+    }
+  };
+})();

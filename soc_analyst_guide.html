@@ -1,349 +1,352 @@
-<!-- ********************************************************************** -->
-<!--                                                                        -->
-<!--  soc_analyst_guide.html                            TTTTTTTT SSSSSSS II -->
-<!--                                                       TT    SS      II -->
-<!--  By: 170453049+st93642@users.noreply.github.com                          TT    SSSSSSS II -->
-<!--                                                       TT         SS II -->
-<!--  Created: Jan 26 2026 21:06 redacted                   TT    SSSSSSS II -->
-<!--  Updated: Jan 29 2026 11:03 redacted                                    -->
-<!--                                                                        -->
-<!--   Transport and Telecommunication Institute - Riga, Latvia             -->
-<!--                       https://tsi.lv                                   -->
-<!-- ********************************************************************** -->
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SOC Analyst Guide - SIEM and Log Analysis Cheatsheet</title>
-    <style>
-        :root {
-            --primary-color: #3498db;
-            --secondary-color: #2980b9;
-            --success-color: #2ecc71;
-            --danger-color: #e74c3c;
-            --warning-color: #f39c12;
-            --light-color: #ecf0f1;
-            --dark-color: #2c3e50;
-            --text-color: #333;
-            --text-light: #fff;
-            --code-bg: #282c34;
-            --code-text: #abb2bf;
-        }
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOC Analyst Guide - SIEM and Log Analysis Cheatsheet</title>
+  <meta name="description" content="Comprehensive SOC analyst guide and SIEM cheatsheet covering career paths, Splunk SPL, Elastic KQL, Microsoft Sentinel, cloud security, SOAR automation, Linux log analysis, detection engineering, incident response, and threat hunting.">
+  <link rel="canonical" href="soc_analyst_guide.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta property="og:title" content="SOC Analyst Guide - SIEM and Log Analysis Cheatsheet">
+  <meta property="og:description" content="SIEM query cheatsheets and log analysis reference covering Splunk, Elastic, Microsoft Sentinel, Linux forensics, detection engineering, incident response, and threat hunting.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="assets/theme.css">
+  <script src="assets/theme.js"></script>
+  <style>
+    .soc-hero {
+      margin-bottom: 1.25rem;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+    .soc-hero h1 {
+      margin-bottom: 0.45rem;
+    }
 
-        html {
-            scroll-behavior: smooth;
-        }
+    .soc-hero p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      margin-bottom: 0;
+    }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: var(--text-color);
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
-        }
+    .sidebar-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 0.85rem;
+      box-shadow: var(--shadow-xs);
+    }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background-color: white;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            overflow: visible;
-        }
+    .sidebar-section-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.5rem 0.55rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0.5rem;
+    }
 
-        .header {
-            background: linear-gradient(135deg, var(--dark-color) 0%, var(--secondary-color) 100%);
-            color: var(--text-light);
-            padding: 40px;
-            text-align: center;
-        }
+    .navigation {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
 
-        .header h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-        }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      min-height: var(--tap-min);
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-control);
+      border: 1px solid transparent;
+      background-color: transparent;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.3;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
 
-        .header p {
-            font-size: 1.2em;
-            opacity: 0.9;
-        }
+    .nav-btn:hover {
+      background-color: var(--surface-subtle);
+      color: var(--text);
+    }
 
-        .layout {
-            display: flex;
-            min-height: 100%;
-        }
+    .nav-btn.active,
+    .nav-btn[aria-current="location"] {
+      background-color: var(--accent-bg);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+    }
 
-        .sidebar-toggle {
-            display: none;
-            background: var(--primary-color);
-            color: var(--text-light);
-            border: none;
-            padding: 12px 16px;
-            margin: 0;
-            width: 100%;
-            font-size: 16px;
-            cursor: pointer;
-        }
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      min-width: 0;
+    }
 
-        .sidebar {
-            width: 240px;
-            flex-shrink: 0;
-            background-color: var(--light-color);
-            padding: 20px;
-            border-right: 3px solid var(--primary-color);
-            position: sticky;
-            top: 20px;
-            align-self: flex-start;
-            max-height: calc(100vh - 40px);
-            overflow-y: auto;
-            z-index: 100;
-        }
+    .section {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 1.5rem 1.75rem;
+      box-shadow: var(--shadow-xs);
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: break-word;
+      scroll-margin-top: calc(var(--header-height) + 1.25rem);
+    }
 
-        .navigation {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
+    @media (max-width: 640px) {
+      .section {
+        padding: 1.15rem 1.05rem;
+      }
+    }
 
-        .nav-btn {
-            padding: 10px 16px;
-            background-color: var(--primary-color);
-            color: var(--text-light);
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 15px;
-            transition: all 0.3s;
-            text-decoration: none;
-            display: block;
-            text-align: left;
-            position: relative;
-        }
+    .section > h2 {
+      padding-bottom: 0.7rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
 
-        .nav-btn:hover {
-            background-color: var(--secondary-color);
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
+    .section h3 {
+      margin-top: 1.4rem;
+      margin-bottom: 0.65rem;
+      color: var(--text);
+    }
 
-        .nav-btn.active {
-            background-color: var(--success-color);
-            font-weight: bold;
-            box-shadow: 0 3px 10px rgba(46, 204, 113, 0.4);
-        }
+    .section h4 {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-top: 1.15rem;
+      margin-bottom: 0.45rem;
+      color: var(--text);
+    }
 
-        .nav-btn.active::before {
-            content: '▶';
-            position: absolute;
-            left: 5px;
-            animation: pulse 2s ease-in-out infinite;
-        }
+    .section h5 {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-top: 0.9rem;
+      margin-bottom: 0.35rem;
+      color: var(--accent-text);
+    }
 
-        @keyframes pulse {
-            0%, 100% {
-                opacity: 1;
-            }
-            50% {
-                opacity: 0.5;
-            }
-        }
+    .section ul,
+    .section ol {
+      margin: 0.4rem 0 0.95rem 1.35rem;
+      padding: 0;
+    }
 
-        .content {
-            padding: 40px;
-            flex: 1;
-            min-width: 0;
-        }
+    .section li {
+      margin-bottom: 0.35rem;
+      line-height: 1.55;
+    }
 
-        .section {
-            margin-bottom: 50px;
-            padding: 30px;
-            background-color: #f8f9fa;
-            border-radius: 10px;
-            border-left: 5px solid var(--primary-color);
-        }
+    .description,
+    .tip,
+    .important {
+      padding: 0.9rem 1.1rem;
+      margin: 0.9rem 0;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--border);
+      color: var(--text);
+      min-width: 0;
+    }
 
-        .section h2 {
-            color: var(--dark-color);
-            margin-bottom: 20px;
-            font-size: 2em;
-            border-bottom: 2px solid var(--primary-color);
-            padding-bottom: 10px;
-        }
+    .description {
+      background-color: var(--accent-bg);
+      border-color: var(--accent-border);
+      border-left: 4px solid var(--accent-text);
+    }
 
-        .section h3 {
-            color: var(--secondary-color);
-            margin-top: 25px;
-            margin-bottom: 15px;
-            font-size: 1.5em;
-        }
+    .description strong {
+      color: var(--accent-text);
+    }
 
-        .section h4 {
-            color: var(--text-color);
-            margin-top: 20px;
-            margin-bottom: 10px;
-            font-size: 1.2em;
-        }
+    .tip {
+      background-color: var(--note-bg);
+      border-color: var(--note-border);
+      border-left: 4px solid var(--note-text);
+    }
 
-        .section p {
-            margin-bottom: 15px;
-            line-height: 1.8;
-        }
+    .tip strong {
+      color: var(--note-text);
+    }
 
-        .query-box {
-            background-color: var(--code-bg);
-            color: var(--code-text);
-            padding: 15px;
-            border-radius: 5px;
-            margin: 15px 0;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 14px;
-            overflow-x: auto;
-            border-left: 4px solid var(--success-color);
-        }
+    .important {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      border-left: 4px solid var(--error-text);
+    }
 
-        .query-box code {
-            color: var(--code-text);
-            display: block;
-            white-space: pre-wrap;
-        }
+    .important strong {
+      color: var(--error-text);
+    }
 
-        .description {
-            background-color: #e8f4f8;
-            padding: 10px 15px;
-            border-radius: 5px;
-            margin-bottom: 10px;
-            border-left: 3px solid var(--primary-color);
-        }
+    .example-block {
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-control);
+      padding: 1rem 1.1rem;
+      margin: 0.95rem 0;
+      min-width: 0;
+    }
 
-        .tip {
-            background-color: #fff3cd;
-            padding: 15px;
-            border-radius: 5px;
-            margin: 15px 0;
-            border-left: 4px solid var(--warning-color);
-        }
+    .example-block h4,
+    .example-block h5 {
+      margin-top: 0;
+    }
 
-        .tip strong {
-            color: var(--warning-color);
-        }
+    .query-box {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      line-height: 1.55;
+      background-color: var(--code-bg);
+      color: var(--code-text);
+      border: 1px solid var(--code-border);
+      border-left: 4px solid var(--teal-text);
+      border-radius: var(--radius-control);
+      padding: 0.9rem 1rem;
+      margin: 0.85rem 0;
+      overflow-x: auto;
+      max-width: 100%;
+      min-width: 0;
+      white-space: pre;
+    }
 
-        .important {
-            background-color: #f8d7da;
-            padding: 15px;
-            border-radius: 5px;
-            margin: 15px 0;
-            border-left: 4px solid var(--danger-color);
-        }
+    .query-box code {
+      display: block;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
 
-        .important strong {
-            color: var(--danger-color);
-        }
+    .code-block {
+      white-space: pre;
+      overflow-x: auto;
+      max-width: 100%;
+      min-width: 0;
+      border-left: 4px solid var(--accent-text);
+    }
 
-        ul, ol {
-            margin-left: 30px;
-            margin-bottom: 15px;
-        }
+    .code-block > code,
+    .code-block > pre {
+      display: block;
+      white-space: pre;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font-size: inherit;
+      line-height: inherit;
+    }
 
-        li {
-            margin-bottom: 8px;
-            line-height: 1.6;
-        }
+    .table-container {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      margin: 1rem 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-control);
+      background-color: var(--surface);
+    }
 
-        .table-container {
-            overflow-x: auto;
-            margin: 20px 0;
-        }
+    .table-container table {
+      min-width: 28rem;
+      background-color: var(--surface);
+    }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            background-color: white;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        }
+    .table-container thead th {
+      background-color: var(--surface-subtle);
+      color: var(--text);
+      font-weight: 700;
+    }
 
-        th {
-            background-color: var(--primary-color);
-            color: var(--text-light);
-            padding: 12px;
-            text-align: left;
-            font-weight: bold;
-        }
+    .table-container td {
+      color: var(--text);
+    }
 
-        td {
-            padding: 12px;
-            border-bottom: 1px solid #ddd;
-        }
+    @media print {
+      .section {
+        break-inside: avoid-page;
+        page-break-inside: avoid;
+      }
 
-        tr:hover {
-            background-color: #f5f5f5;
-        }
-
-        .footer {
-            background-color: var(--dark-color);
-            color: var(--text-light);
-            padding: 20px;
-            text-align: center;
-        }
-
-        @media (max-width: 768px) {
-            .header h1 {
-                font-size: 1.8em;
-            }
-
-            .content {
-                padding: 20px;
-            }
-
-            .section {
-                padding: 20px;
-            }
-
-            .layout {
-                flex-direction: column;
-            }
-
-            .sidebar {
-                width: 100%;
-                display: none;
-                border-right: none;
-                border-bottom: 3px solid var(--primary-color);
-                position: static;
-                max-height: none;
-            }
-
-            .sidebar.open {
-                display: block;
-            }
-
-            .sidebar-toggle {
-                display: block;
-            }
-        }
-    </style>
+      .query-box,
+      .code-block {
+        white-space: pre-wrap !important;
+        word-break: break-word !important;
+      }
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>🛡️ SOC Analyst Guide</h1>
-            <p>SIEM Query Cheatsheets & Log Analysis Guide</p>
-        </div>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header no-print">
+    <div class="site-header-inner">
+      <button type="button" class="icon-btn sidebar-toggle" data-sidebar-toggle aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation sidebar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a class="brand" href="index.html">C &amp; C++ Study Compendium</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="cpp-questions.html">C/C++ Quiz</a>
+        <a href="computer-systems-structure-quiz.html">Computer Systems</a>
+        <a href="exam_answers_all_questions.html">Exam Review</a>
+        <a href="soc_analyst_guide.html" aria-current="page">SOC Guide</a>
+        <a href="labs.html">Interactive Labs</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Theme: System (switch to Light)" title="Theme: System">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-        <div class="layout">
-            <button class="sidebar-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰ Menu</button>
-            <div class="sidebar">
-                <div class="navigation">
-                    <a href="#intro" class="nav-btn">Introduction</a>
+  <div class="sidebar-backdrop no-print" data-sidebar-backdrop></div>
+
+  <main id="main" class="container">
+    <section class="card soc-hero">
+      <span class="kicker">Module 04</span>
+      <h1>SOC Analyst Guide</h1>
+      <p>SIEM Query Cheatsheets &amp; Log Analysis Guide</p>
+    </section>
+
+    <div class="layout">
+      <aside id="sidebar" class="sidebar no-print" aria-label="Guide sections">
+        <div class="sidebar-header">
+          <span class="sidebar-title">Sections</span>
+          <button type="button" class="icon-btn" data-sidebar-close aria-label="Close navigation sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="sidebar-card">
+          <span class="sidebar-section-label">Contents</span>
+          <nav class="navigation" aria-label="Sections">
+            <a href="#intro" class="nav-btn">Introduction</a>
                     <a href="#career-path" class="nav-btn">SOC Career Path</a>
                     <a href="#job-hunting" class="nav-btn">Job Hunting & Interviews</a>
                     <a href="#soc-roles" class="nav-btn">SOC Roles Deep Dive</a>
@@ -361,11 +364,12 @@
                     <a href="#tools-techniques" class="nav-btn">Tools & Techniques</a>
                     <a href="#career-development" class="nav-btn">Career Development</a>
                     <a href="#best-practices" class="nav-btn">Best Practices</a>
-                </div>
-            </div>
+          </nav>
+        </div>
+      </aside>
 
-            <div class="content">
-            <!-- Introduction Section -->
+      <div class="content">
+        <!-- Introduction Section -->
             <div id="intro" class="section">
                 <h2>📖 Introduction</h2>
                 
@@ -466,7 +470,7 @@
                 </ul>
                 
                 <h4>Advanced Specializations</h4>
-                <div class="table-container">
+                <div class="table-container" tabindex="0" role="region" aria-label="Reference table 1">
                     <table>
                         <thead>
                             <tr>
@@ -591,7 +595,7 @@
                 </ul>
                 
                 <div class="important">
-                    <strong>⚠️ Reality Check:</strong> Breaking into SOC analysis is competitive but achievable. Most entry-level positions require 0-2 years of experience and 1-2 certifications (Security+, CySA+). Focus on demonstrable skills through labs, CTFs, and projects rather than collecting certifications without practical application. Persistence is key—expect to apply to 50-100+ positions.
+                    <strong>⚠️ Reality Check:</strong> Breaking into SOC analysis is competitive but achievable. Most entry-level positions require 0-2 years of experience and 1-2 certifications (Security+, CySA+). Focus on demonstrable skills through labs, CTFs, and projects rather than collecting certifications without practical application. Persistence is key: expect to apply to 50-100+ positions.
                 </div>
                 
                 <div class="tip">
@@ -643,7 +647,7 @@
                 </ul>
                 
                 <h3>Job Search Resources</h3>
-                <div class="table-container">
+                <div class="table-container" tabindex="0" role="region" aria-label="Reference table 2">
                     <table>
                         <thead>
                             <tr>
@@ -727,7 +731,7 @@
                 </div>
                 
                 <h3>Application Volume and Persistence</h3>
-                <p>Breaking into cybersecurity requires persistence. Expect to apply to 50-100+ positions. Don't be discouraged by rejections—they're part of the process. Focus on:</p>
+                <p>Breaking into cybersecurity requires persistence. Expect to apply to 50-100+ positions. Don't be discouraged by rejections: they're part of the process. Focus on:</p>
                 <ul>
                     <li><strong>Quality Applications:</strong> Tailor each application rather than mass-applying.</li>
                     <li><strong>Follow-up:</strong> Send thank-you emails after interviews and politely follow up on application status.</li>
@@ -928,7 +932,7 @@
                 
                 <h3>Search Processing Language (SPL) Fundamentals</h3>
                 <p>SPL follows a pipeline model where each command transforms the result set before passing it to the next command:</p>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 1">
                     <code>index=main sourcetype=access_combined error
 | stats count by src_ip 
 | where count > 10
@@ -972,7 +976,7 @@
                 <div class="description">
                     <strong>Detection Logic:</strong> Aggregate Windows Security Event ID 4625 (failed logon) by source IP and username, filtering for accounts exceeding a threshold.
                 </div>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 2">
                     <code>index=security sourcetype=WinEventLog:Security EventCode=4625
 | stats count by src_ip, user
 | where count > 5
@@ -992,7 +996,7 @@
                 <div class="description">
                     <strong>Detection Logic:</strong> Use transaction command to correlate temporally related authentication events for the same user within a 30-minute window.
                 </div>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 3">
                     <code>index=security (EventCode=4625 OR EventCode=4624)
 | transaction user maxspan=30m
 | search EventCode=4625 EventCode=4624
@@ -1012,7 +1016,7 @@
                 <div class="description">
                     <strong>Detection Logic:</strong> Monitor privilege assignment events, focusing on unusual frequency or logon types (especially Type 3: Network, Type 10: RemoteInteractive).
                 </div>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 4">
                     <code>index=security EventCode=4672
 | stats count by user, Logon_Type
 | where count > 10</code>
@@ -1031,7 +1035,7 @@
                 <div class="description">
                     <strong>Detection Logic:</strong> Analyze firewall or proxy logs for high-volume outbound connections to non-RFC1918 addresses, aggregating by source, destination, and user.
                 </div>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 5">
                     <code>index=network sourcetype=firewall action=allowed
 | eval bytes_mb=bytes/1024/1024
 | where bytes_mb > 100 AND NOT (dest_ip="10.*" OR dest_ip="192.168.*")
@@ -1058,7 +1062,7 @@
                 <div class="description">
                     <strong>Detection Logic:</strong> Search for encoded PowerShell commands, web download functions, or execution operators that suggest malicious script execution.
                 </div>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 6">
                     <code>index=windows EventCode=4688
 | search (process_name="*powershell.exe*" OR process_name="*cmd.exe*")
 | search command_line="*-enc*" OR command_line="*downloadstring*" OR command_line="*invoke-expression*"
@@ -1085,7 +1089,7 @@
                 <div class="description">
                     <strong>Detection Logic:</strong> Use distinct count (dc) to find sources contacting an unusually high number of unique destination ports.
                 </div>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 7">
                     <code>index=network
 | stats dc(dest_port) as unique_ports, values(dest_port) as ports by src_ip
 | where unique_ports > 100
@@ -1110,7 +1114,7 @@
                 <div class="description">
                     <strong>Detection Logic:</strong> Pattern match URI parameters for common SQLi and XSS syntax, correlating with HTTP response codes.
                 </div>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 8">
                     <code>index=web sourcetype=access_combined
 | search (uri="*union*select*" OR uri="*script*" OR uri="*exec*" OR uri="*drop*table*")
 | stats count by src_ip, uri, status
@@ -1138,7 +1142,7 @@
                 <div class="description">
                     <strong>Detection Logic:</strong> Create time-series visualization of failed login attempts, segmented by user.
                 </div>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 9">
                     <code>index=security EventCode=4625
 | timechart span=1h count by user</code>
                 </div>
@@ -1162,7 +1166,7 @@
                 <div class="description">
                     <strong>Detection Logic:</strong> Identify users authenticating from an anomalous number of distinct source IPs within the analysis timeframe.
                 </div>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 10">
                     <code>index=security EventCode=4624
 | stats count, dc(src_ip) as unique_ips, values(src_ip) as ips by user
 | where unique_ips > 5
@@ -1175,7 +1179,7 @@
                     <li><strong>Threshold of 5:</strong> Depends on user role (executives travel, remote workers VPN); tune per user/department</li>
                 </ul>
                 <p><strong>Enhanced Detection with Geolocation:</strong></p>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 11">
                     <code>index=security EventCode=4624
 | iplocation src_ip
 | stats dc(Country) as countries, values(Country) as country_list by user
@@ -1189,7 +1193,7 @@
                 <div class="description">
                     <strong>Detection Logic:</strong> Use Splunk lookups to match network destinations against threat intelligence databases, filtering for confirmed threats.
                 </div>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 12">
                     <code>index=network
 | lookup threat_intel_ips ip as dest_ip OUTPUT threat_level, category
 | where isnotnull(threat_level)
@@ -1257,7 +1261,7 @@
                 
                 <h4>Kibana Query Language (KQL)</h4>
                 <p>KQL is a simplified query syntax for Kibana's Discover and Dashboard interfaces:</p>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 13">
                     <code>event.action: "login" AND user.name: "admin" AND NOT event.outcome: "success"</code>
                 </div>
                 <p><strong>KQL Features:</strong></p>
@@ -1298,7 +1302,7 @@
                 <div class="description">
                     <strong>Detection Logic:</strong> Query authentication failure events from the last hour, aggregating by username to identify targeted accounts.
                 </div>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 14">
                     <code>GET /logs-*/_search
 {
   "query": {
@@ -1333,7 +1337,7 @@
                 <div class="description">
                     <strong>Detection Logic:</strong> Aggregate authentication failures by source IP with nested aggregation counting attempts, revealing attack sources.
                 </div>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 15">
                     <code>GET /logs-*/_search
 {
   "query": {
@@ -1370,7 +1374,7 @@
                 <div class="description">
                     <strong>Detection Logic:</strong> Filter network flows excluding RFC1918 private addresses, aggregating external destinations.
                 </div>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 16">
                     <code>GET /network-*/_search
 {
   "query": {
@@ -1406,7 +1410,7 @@
                 <div class="description">
                     <strong>Detection Logic:</strong> Use wildcard matching on process command lines to identify encoded commands and web-based payload delivery.
                 </div>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 17">
                     <code>GET /endpoint-*/_search
 {
   "query": {
@@ -1438,7 +1442,7 @@
                 <div class="description">
                     <strong>Detection Logic:</strong> Monitor file modification events on critical system paths across Windows and Linux systems.
                 </div>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 18">
                     <code>GET /endpoint-*/_search
 {
   "query": {
@@ -1471,7 +1475,7 @@
                 <div class="description">
                     <strong>Detection Logic:</strong> Use regular expressions to pattern-match common SQLi and XSS payloads in URLs.
                 </div>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 19">
                     <code>GET /web-*/_search
 {
   "query": {
@@ -1511,7 +1515,7 @@
                 <div class="description">
                     <strong>Detection Logic:</strong> Analyze DNS query patterns using aggregations to identify domains with suspicious characteristics (high query volume, many unique subdomains).
                 </div>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 20">
                     <code>GET /dns-*/_search
 {
   "query": {
@@ -1554,7 +1558,7 @@
 
                 <h4>8. Time-Series Anomaly Detection</h4>
                 <p><strong>Threat Context:</strong> Temporal analysis reveals attack patterns, identifies peak activity periods, and establishes behavioral baselines.</p>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 21">
                     <code>GET /logs-*/_search
 {
   "query": {
@@ -1631,7 +1635,7 @@
                 <p>KQL is a read-only query language designed for fast data exploration across massive datasets. Unlike SQL, KQL is optimized for time-series data and follows a tabular data model where each table represents a specific log source.</p>
                 
                 <h4>KQL Syntax Structure</h4>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 22">
                     <code>// Basic KQL query structure
 TableName                           // Start with a table
 | where TimeGenerated > ago(1h)    // Filter rows (WHERE clause)
@@ -1690,7 +1694,7 @@ TableName                           // Start with a table
                 </ul>
                 
                 <h4>Common Data Tables and Their Sources</h4>
-                <div class="table-container">
+                <div class="table-container" tabindex="0" role="region" aria-label="Reference table 3">
                     <table>
                         <thead>
                             <tr>
@@ -1804,7 +1808,7 @@ TableName                           // Start with a table
                 <div class="description">
                     <strong>Detection Logic:</strong> Query the Heartbeat table to identify agents that haven't reported recently. Healthy agents send heartbeats every 30 seconds; anything older than 1 hour indicates potential issues.
                 </div>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 23">
 <code>// Identify agents with missing heartbeats (potential coverage gaps)
 Heartbeat
 | summarize LastHeartbeat = max(TimeGenerated) by Computer, OSType, Category
@@ -1834,7 +1838,7 @@ Heartbeat
                 <div class="description">
                     <strong>Detection Logic:</strong> Use time-windowed aggregation to identify IPs or users with multiple failures followed by a successful login within a short timeframe (15 minutes).
                 </div>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 24">
 <code>// Detect successful logins after multiple failures (brute force indicators)
 let threshold = 5;             // Minimum failed attempts
 let timeWindow = 15m;          // Time window for correlation
@@ -1881,7 +1885,7 @@ SigninLogs
                 <div class="description">
                     <strong>Detection Logic:</strong> Search process creation events for PowerShell with suspicious command-line arguments commonly used in attacks.
                 </div>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 25">
 <code>// Detect malicious PowerShell patterns (encoding, web downloads, reflective loading)
 DeviceProcessEvents
 | where TimeGenerated > ago(1d)
@@ -1929,7 +1933,7 @@ DeviceProcessEvents
                 <div class="description">
                     <strong>Detection Logic:</strong> Aggregate firewall/proxy logs to identify sources generating unusually large outbound traffic volumes to external destinations.
                 </div>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 26">
 <code>// Identify potential data exfiltration based on high-volume outbound transfers
 let threshold = 500;  // MB threshold
 CommonSecurityLog
@@ -1979,7 +1983,7 @@ CommonSecurityLog
                 <div class="description">
                     <strong>Detection Logic:</strong> Compare historical login locations (7-day baseline) against recent activity (last 24 hours) to identify new geographical sources.
                 </div>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 27">
 <code>// Detect logins from rare or new geographic locations
 let baseline_period = 7d;
 let detection_period = 1d;
@@ -2025,7 +2029,7 @@ SigninLogs
 
                 <h4>6. Privilege Escalation Detection (Windows Security Events)</h4>
                 <p><strong>Threat Context:</strong> Attackers elevate privileges to gain administrative control. Monitoring sensitive Windows Event IDs reveals privilege changes, security group modifications, and credential theft attempts.</p>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 28">
 <code>// Monitor privilege escalation activities
 SecurityEvent
 | where TimeGenerated > ago(24h)
@@ -2200,7 +2204,7 @@ SecurityEvent
                 </div>
                 
                 <h3>Cloud Service Models</h3>
-                <div class="table-container">
+                <div class="table-container" tabindex="0" role="region" aria-label="Reference table 4">
                     <table>
                         <thead>
                             <tr>
@@ -2313,27 +2317,15 @@ SecurityEvent
                 <h4>Cloud Investigation Query Examples</h4>
                 
                 <h5>AWS CloudTrail - Detect Unauthorized Access Key Usage</h5>
-                <div class="code-block">
-                    <code>
-aws cloudtrail lookup-events --lookup-attributes AttributeKey=Username,AttributeValue=SUSPICIOUS_USER --start-time 2024-01-01 --end-time 2024-01-31
-                    </code>
-                </div>
+                <div class="code-block" tabindex="0" role="region" aria-label="Code block 1"><code>aws cloudtrail lookup-events --lookup-attributes AttributeKey=Username,AttributeValue=SUSPICIOUS_USER --start-time 2024-01-01 --end-time 2024-01-31</code></div>
                 
                 <h5>Azure - List All Role Assignments for a User</h5>
-                <div class="code-block">
-                    <code>
-az role assignment list --assignee user@domain.com --all
-                    </code>
-                </div>
+                <div class="code-block" tabindex="0" role="region" aria-label="Code block 2"><code>az role assignment list --assignee user@domain.com --all</code></div>
                 
                 <h5>GCP - Query Cloud Logging for Failed Authentication</h5>
-                <div class="code-block">
-                    <code>
-resource.type="gce_instance"
+                <div class="code-block" tabindex="0" role="region" aria-label="Code block 3"><code>resource.type="gce_instance"
 protoPayload.methodName="compute.instances.insert"
-protoPayload.authenticationInfo.principalEmail="suspicious@example.com"
-                    </code>
-                </div>
+protoPayload.authenticationInfo.principalEmail="suspicious@example.com"</code></div>
                 
                 <h3>Cloud Security Certifications</h3>
                 <ul>
@@ -2415,7 +2407,7 @@ protoPayload.authenticationInfo.principalEmail="suspicious@example.com"
                 </ul>
                 
                 <h4>Popular SOAR Platforms</h4>
-                <div class="table-container">
+                <div class="table-container" tabindex="0" role="region" aria-label="Reference table 5">
                     <table>
                         <thead>
                             <tr>
@@ -2510,7 +2502,7 @@ protoPayload.authenticationInfo.principalEmail="suspicious@example.com"
                 <h3>SOC Maturity and Automation</h3>
                 
                 <h4>SOC Maturity Levels</h4>
-                <div class="table-container">
+                <div class="table-container" tabindex="0" role="region" aria-label="Reference table 6">
                     <table>
                         <thead>
                             <tr>
@@ -2564,9 +2556,7 @@ protoPayload.authenticationInfo.principalEmail="suspicious@example.com"
                 </ul>
                 
                 <h4>Example: Basic Alert Enrichment Playbook</h4>
-                <div class="code-block">
-                    <pre>
-TRIGGER: New SIEM alert created
+                <pre class="code-block" tabindex="0" role="region" aria-label="Code block 4">TRIGGER: New SIEM alert created
 
 ACTIONS:
 1. Extract IOCs (IP addresses, domains, file hashes)
@@ -2585,9 +2575,7 @@ ACTIONS:
 8. If high risk: escalate to Tier 2
    If low risk: auto-close with documentation
 
-END
-                    </pre>
-                </div>
+END</pre>
                 
                 <h3>Automation Pitfalls to Avoid</h3>
                 <ul>
@@ -2637,11 +2625,7 @@ END
                 <div class="example-block">
                     <h5>Example: PowerShell Analysis</h5>
                     <p><strong>Prompt:</strong> "What does the following PowerShell code do? Is it potentially malicious?"</p>
-                    <div class="code-block">
-                        <code>
-powershell -nop -w hidden -encodedcommand JABzAD0ATgBlAHcALQBPAGIAagBlAGMAdAAgAEkATwAuAE0AZQBtAG8AcgB5AFMAdAByAGUAYQBtACgALABbAEMAbwBuAHYAZQByAHQAXQA6ADoARgByAG8AbQBCAGEAcwBlADYANABTAHQAcgBpAG4AZwAoACIASAA0AHMASQBBAEEAQQBBAEEAQQBBAEEAQQBBAC8A
-                        </code>
-                    </div>
+                    <div class="code-block" tabindex="0" role="region" aria-label="Code block 5"><code>powershell -nop -w hidden -encodedcommand JABzAD0ATgBlAHcALQBPAGIAagBlAGMAdAAgAEkATwAuAE0AZQBtAG8AcgB5AFMAdAByAGUAYQBtACgALABbAEMAbwBuAHYAZQByAHQAXQA6ADoARgByAG8AbQBCAGEAcwBlADYANABTAHQAcgBpAG4AZwAoACIASAA0AHMASQBBAEEAQQBBAEEAQQBBAEEAQQBBAC8A</code></div>
                     <p><strong>ChatGPT Response:</strong> "This is base64-encoded PowerShell designed to evade detection. It creates a memory stream, likely to download and execute a payload. The -hidden and -nop flags are commonly used by malware to avoid user detection."</p>
                 </div>
                 
@@ -2683,16 +2667,12 @@ powershell -nop -w hidden -encodedcommand JABzAD0ATgBlAHcALQBPAGIAagBlAGMAdAAgAE
                     <h5>Example: KQL Query Generation</h5>
                     <p><strong>Prompt:</strong> "Write a Microsoft Sentinel KQL query to find all successful logins from outside the United States in the last 24 hours"</p>
                     <p><strong>ChatGPT Response:</strong></p>
-                    <div class="code-block">
-                        <code>
-SigninLogs
+                    <div class="code-block" tabindex="0" role="region" aria-label="Code block 6"><code>SigninLogs
 | where TimeGenerated > ago(24h)
 | where ResultType == 0  // Successful login
 | where Location !in ("US", "United States")
 | project TimeGenerated, UserPrincipalName, Location, IPAddress, AppDisplayName
-| order by TimeGenerated desc
-                        </code>
-                    </div>
+| order by TimeGenerated desc</code></div>
                     <p><strong>Next Step:</strong> Test this query in your Sentinel environment and adjust field names as needed.</p>
                 </div>
                 
@@ -2707,7 +2687,7 @@ SigninLogs
                 
                 <h3>Alternative AI Tools for SOC Analysts</h3>
                 
-                <div class="table-container">
+                <div class="table-container" tabindex="0" role="region" aria-label="Reference table 7">
                     <table>
                         <thead>
                             <tr>
@@ -2760,7 +2740,7 @@ SigninLogs
                 <h3>Practical Exercise: Using ChatGPT Safely</h3>
                 
                 <div class="example-block">
-                    <h5>Safe Learning Exercise</h5>
+                    <h4>Safe Learning Exercise</h4>
                     <p>Try these prompts with ChatGPT to enhance your SOC skills:</p>
                     <ol>
                         <li>"Explain the difference between symmetric and asymmetric encryption with examples"</li>
@@ -2831,7 +2811,7 @@ SigninLogs
 
                 <h3>Critical Log File Locations and Purposes</h3>
                 <p>Linux distributions vary in log file organization, but standard locations remain consistent. Knowing where to look is the first step in log analysis.</p>
-                <div class="table-container">
+                <div class="table-container" tabindex="0" role="region" aria-label="Reference table 8">
                     <table>
                         <thead>
                             <tr>
@@ -2951,7 +2931,7 @@ SigninLogs
                 <div class="description">
                     <strong>Use Cases:</strong> Monitoring active intrusions (tail -f), examining recent activity (tail -n), or browsing entire log files (less).
                 </div>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 29">
                     <code># View last 100 lines of auth.log (recent authentication events)
 tail -n 100 /var/log/auth.log
 
@@ -2989,7 +2969,7 @@ zcat /var/log/auth.log.{3,2,1}.gz | cat - /var/log/auth.log | less</code>
                 <div class="description">
                     <strong>Detection Logic:</strong> Use grep with regular expressions and flags to rapidly locate security events across massive log files.
                 </div>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 30">
                     <code># Search for failed SSH logins (brute force detection)
 grep "Failed password" /var/log/auth.log
 
@@ -3046,7 +3026,7 @@ grep -E "192\.168\.[0-9]{1,3}\.[0-9]{1,3}" /var/log/auth.log  # Match IP address
                 <div class="description">
                     <strong>Detection Logic:</strong> Extract failed login entries, parse source IPs, aggregate by frequency, and sort to identify top attackers.
                 </div>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 31">
                     <code># Count failed SSH login attempts by source IP (identifies attackers)
 grep "Failed password" /var/log/auth.log | awk '{print $(NF-3)}' | sort | uniq -c | sort -rn | head -20
 
@@ -3085,7 +3065,7 @@ awk '/Failed password/ {failed[$13]++} /Accepted password/ {success[$13]++} END 
                 <div class="description">
                     <strong>Investigation Purpose:</strong> Identify who accessed the system, when, from where, and what commands they executed.
                 </div>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 32">
                     <code># Show current logged-in users with terminal and login time
 who
 
@@ -3129,7 +3109,7 @@ cat /root/.ssh/authorized_keys</code>
 
                 <h4>5. Network Connection Analysis</h4>
                 <p><strong>Context:</strong> Active network connections reveal C2 channels, lateral movement, and data exfiltration in progress.</p>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 33">
                     <code># Show established connections with process/PID (identifies malware C2)
 netstat -tupn | grep ESTABLISHED
 ss -tupn | grep ESTAB  # Modern alternative (faster)
@@ -3165,7 +3145,7 @@ lsof -i -n -P | awk '{print $1}' | sort | uniq -c | sort -rn</code>
 
                 <h4>6. Process Monitoring and Analysis</h4>
                 <p><strong>Context:</strong> Running processes reveal active malware, privilege escalation, and persistence mechanisms.</p>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 34">
                     <code># Show all processes with full command line
 ps auxww
 
@@ -3211,7 +3191,7 @@ watch -n 1 'ps aux | grep [p]rocess_name'</code>
 
                 <h4>7. Web Server Log Analysis</h4>
                 <p><strong>Context:</strong> Apache/Nginx logs expose web application attacks, including SQL injection, XSS, directory traversal, and shell uploads.</p>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 35">
                     <code># Top 10 IP addresses accessing site (identify scanners, botnets)
 awk '{print $1}' /var/log/apache2/access.log | sort | uniq -c | sort -rn | head -10
 
@@ -3228,7 +3208,7 @@ awk -F'"' '{print $6}' /var/log/apache2/access.log | sort | uniq -c | sort -rn |
 grep -E "(union.*select|drop.*table|exec.*\(|select.*from|insert.*into)" -i /var/log/apache2/access.log
 
 # Find XSS attempts (including encoded variants)
-grep -E "(<script|javascript:|onerror=|onload=|%3Cscript|%3D|&#|\\x3c)" -i /var/log/apache2/access.log
+grep -E "(&lt;script|javascript:|onerror=|onload=|%3Cscript|%3D|&amp;#|\\x3c)" -i /var/log/apache2/access.log
 
 # Find directory traversal attempts
 grep -E "(\.\.\/|\.\.\\\\)" /var/log/apache2/access.log
@@ -3268,7 +3248,7 @@ awk '{print $1" "$9}' /var/log/apache2/access.log | sort | uniq -c | sort -rn | 
 
                 <h4>8. System Resource and Performance Analysis</h4>
                 <p><strong>Context:</strong> Resource exhaustion (CPU, memory, disk) can indicate crypto miners, DoS attacks, or system compromise.</p>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 36">
                     <code># Check disk space (log overflow detection)
 df -h
 
@@ -3294,7 +3274,7 @@ uptime</code>
 
                 <h4>9. Time-Based Log Analysis</h4>
                 <p><strong>Context:</strong> Filter logs to specific time ranges to correlate with alerts or incident timelines.</p>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 37">
                     <code># Show logs from specific date
 grep "Jan 26" /var/log/syslog
 
@@ -3313,7 +3293,7 @@ grep "Jan 26 14:" /var/log/auth.log | grep -E "14:(3[0-9]|4[0-5])"  # 14:30-14:4
 
                 <h4>10. Advanced Log Analysis with awk</h4>
                 <p><strong>Context:</strong> awk is a powerful text processing language ideal for extracting fields, calculating statistics, and complex filtering.</p>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 38">
                     <code># Extract specific fields from logs
 awk '/Failed password/ {print $1, $2, $3, $11}' /var/log/auth.log
 
@@ -3331,7 +3311,7 @@ awk '{count[$1]++} END {for (ip in count) print ip, count[ip]}' /var/log/apache2
                 </div>
 
                 <h4>11. Log Rotation and Management</h4>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 39">
                     <code># View logrotate configuration
 cat /etc/logrotate.conf
 
@@ -3355,7 +3335,7 @@ truncate -s 0 /var/log/application.log
 
                 <h4>12. systemd Journal Analysis (journalctl)</h4>
                 <p><strong>Context:</strong> systemd-based distributions use journald for centralized binary logging with rich metadata and filtering capabilities.</p>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 40">
                     <code># View all system logs (paged output)
 journalctl
 
@@ -3472,7 +3452,7 @@ journalctl | grep "Failed password"</code>
                 
                 <h4>Signature-Based Detection</h4>
                 <p>Compares network traffic or system activity against a database of known attack signatures:</p>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 41">
                     <code># Example Snort Rule - Detecting SQL Injection
 alert tcp any any -> $HOME_NET 80 (msg:"SQL Injection Attempt"; \
   content:"union"; nocase; content:"select"; nocase; \
@@ -3541,7 +3521,7 @@ alert tcp any any -> $HOME_NET 80 (msg:"SQL Injection Attempt"; \
                     <li><strong>Timeline Analysis:</strong> Map out sequence of events leading to detection</li>
                 </ul>
                 
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 42">
                     <code># Wireshark/tshark Commands for IDS Alert Investigation
 # Extract specific conversation
 tshark -r capture.pcap -q -z conv,ip
@@ -3564,7 +3544,7 @@ tshark -r capture.pcap --export-objects http,./extracted_files/</code>
                     <li><strong>User Activity:</strong> Review login history, privilege escalations, account creation</li>
                 </ul>
                 
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 43">
                     <code># Linux Host Investigation Commands
 # Check for suspicious processes
 ps auxf | grep -v "\[" | awk '{if($3>50.0) print}'
@@ -3591,7 +3571,7 @@ find / -perm -4000 -type f 2>/dev/null</code>
                     <li><strong>MITRE ATT&CK Mapping:</strong> Identify which tactics and techniques were used</li>
                 </ul>
                 
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 44">
                     <code># Threat Intelligence Commands
 # Calculate file hash
 sha256sum suspicious_file.exe
@@ -3640,7 +3620,7 @@ dig malicious-domain.com ANY +noall +answer</code>
                 <h3>Common IDS Evasion Techniques</h3>
                 <p>Attackers employ various techniques to bypass IDS detection. Understanding these helps in improving detection capabilities:</p>
                 
-                <div class="table-container">
+                <div class="table-container" tabindex="0" role="region" aria-label="Reference table 9">
                     <table>
                         <thead>
                             <tr>
@@ -3709,7 +3689,7 @@ dig malicious-domain.com ANY +noall +answer</code>
                 <h3>MITRE ATT&CK Framework in IDS Context</h3>
                 <p>Map IDS detections to MITRE ATT&CK tactics and techniques for better threat understanding:</p>
                 
-                <div class="table-container">
+                <div class="table-container" tabindex="0" role="region" aria-label="Reference table 10">
                     <table>
                         <thead>
                             <tr>
@@ -3804,7 +3784,7 @@ dig malicious-domain.com ANY +noall +answer</code>
                 
                 <h4>Phase 2: Detection Logic Development</h4>
                 <p>Develop detection query that identifies the adversary behavior while accounting for legitimate use cases:</p>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 45">
                     <code># Example: Detecting Mimikatz Credential Dumping
 # Splunk SPL
 index=windows EventCode=10 
@@ -3829,7 +3809,7 @@ TargetImage="*\\lsass.exe"
                 </ul>
                 
                 <h4>Phase 4: Tuning & Optimization</h4>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 46">
                     <code># Refined Detection with Exclusions
 index=windows EventCode=10 
 TargetImage="*\\lsass.exe" 
@@ -3864,7 +3844,7 @@ TargetImage="*\\lsass.exe"
                 
                 <h4>Threshold-Based Detection</h4>
                 <p>Triggers when activity exceeds normal baseline:</p>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 47">
                     <code># Failed Login Threshold (Brute Force)
 index=security EventCode=4625
 | stats count by src_ip, user
@@ -3875,7 +3855,7 @@ index=security EventCode=4625
                 
                 <h4>Sequence-Based Detection</h4>
                 <p>Detects specific sequence of events indicating attack chain:</p>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 48">
                     <code># Successful Login After Multiple Failures
 index=security (EventCode=4625 OR EventCode=4624)
 | transaction user maxspan=30m
@@ -3886,7 +3866,7 @@ index=security (EventCode=4625 OR EventCode=4624)
                 
                 <h4>Anomaly-Based Detection</h4>
                 <p>Identifies deviations from established baseline:</p>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 49">
                     <code># Unusual Login Location (Impossible Travel)
 index=security EventCode=4624
 | iplocation src_ip
@@ -3898,7 +3878,7 @@ index=security EventCode=4624
                 
                 <h4>Correlation-Based Detection</h4>
                 <p>Combines multiple data sources to detect complex attacks:</p>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 50">
                     <code># Lateral Movement Detection
 index=windows EventCode=4624 LogonType=3
 | join user [search index=network action=allowed dest_port=445]
@@ -3933,7 +3913,7 @@ index=windows EventCode=4624 LogonType=3
                 </ul>
                 
                 <h4>Common Detection Pitfalls</h4>
-                <div class="table-container">
+                <div class="table-container" tabindex="0" role="region" aria-label="Reference table 11">
                     <table>
                         <thead>
                             <tr>
@@ -3987,7 +3967,7 @@ index=windows EventCode=4624 LogonType=3
                     <li><strong>Sigma Rules:</strong> Write detections in platform-agnostic Sigma format; convert to Splunk/Elastic/Sentinel</li>
                 </ul>
                 
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 51">
                     <code># Example Sigma Rule
 title: Mimikatz Use
 id: 0f06a3a5-6a09-413f-8743-e6cf35561297
@@ -4070,7 +4050,7 @@ tags:
                 </ol>
                 
                 <h4>Incident Severity Matrix</h4>
-                <div class="table-container">
+                <div class="table-container" tabindex="0" role="region" aria-label="Reference table 12">
                     <table>
                         <thead>
                             <tr>
@@ -4256,7 +4236,7 @@ tags:
                 
                 <h4>1. Intelligence-Driven Hunting</h4>
                 <p>Start with specific IOC or TTP from threat intelligence:</p>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 52">
                     <code># Example: Hunt for specific malware hash reported in threat intel
 index=edr EventType=FileCreation
 | search MD5="a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6"
@@ -4271,11 +4251,11 @@ index=edr EventType=FileCreation
                 
                 <h4>2. Hypothesis-Driven Hunting</h4>
                 <p>Develop theory based on attacker behavior or emerging threats:</p>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 53">
                     <code># Hypothesis: Attackers using Living-off-the-Land Binaries (LOLBins) for persistence
 # Hunt for unusual scheduled tasks created by suspicious processes
 index=windows EventCode=4698  # Task created
-| rex field=Task_Name "(?<task_name>.*)"
+| rex field=Task_Name "(?&lt;task_name&gt;.*)"
 | search Command IN ("*powershell*", "*cmd.exe*", "*wscript*", "*cscript*", "*regsvr32*")
 | eval suspicious_score=0
 | eval suspicious_score=if(like(Command,"%bypass%"),suspicious_score+2,suspicious_score)
@@ -4289,7 +4269,7 @@ index=windows EventCode=4698  # Task created
                 
                 <h4>3. Situational Awareness Hunting (Baseline Deviation)</h4>
                 <p>Establish normal behavior baseline; hunt for anomalies:</p>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 54">
                     <code># Hunt for users logging in from unusual locations
 index=security EventCode=4624
 | iplocation src_ip
@@ -4304,7 +4284,7 @@ index=security EventCode=4624
                 
                 <h3>Threat Hunting Maturity Model</h3>
                 
-                <div class="table-container">
+                <div class="table-container" tabindex="0" role="region" aria-label="Reference table 13">
                     <table>
                         <thead>
                             <tr>
@@ -4372,7 +4352,7 @@ index=security EventCode=4624
                 
                 <h4>Hunt 1: Credential Dumping Activity</h4>
                 <p><strong>Hypothesis:</strong> Attackers are using Mimikatz or similar tools to dump credentials</p>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 55">
                     <code># Hunt for LSASS access patterns
 index=windows EventCode=10 TargetImage="*\\lsass.exe"
 | stats count, values(SourceImage) as processes by ComputerName
@@ -4383,7 +4363,7 @@ index=windows EventCode=10 TargetImage="*\\lsass.exe"
                 
                 <h4>Hunt 2: Command and Control Communication</h4>
                 <p><strong>Hypothesis:</strong> Malware is beaconing to C2 infrastructure</p>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 56">
                     <code># Hunt for beaconing behavior (regular time intervals)
 index=proxy
 | bin _time span=1m
@@ -4397,7 +4377,7 @@ index=proxy
                 
                 <h4>Hunt 3: Lateral Movement</h4>
                 <p><strong>Hypothesis:</strong> Compromised account being used for lateral movement</p>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 57">
                     <code># Hunt for rapid authentication across multiple systems
 index=security EventCode=4624 LogonType=3
 | bucket _time span=5m
@@ -4523,7 +4503,7 @@ index=security EventCode=4624 LogonType=3
                 </ul>
                 
                 <h4>Lab Network Architecture</h4>
-                <div class="query-box">
+                <div class="query-box" tabindex="0" role="region" aria-label="Query example 58">
                     <code># Recommended Network Segmentation
 Management Network: 192.168.1.0/24
   - Your host machine
@@ -4566,7 +4546,7 @@ Attacker Network: 192.168.100.0/24
                 <h3>Continuous Learning and Skill Development</h3>
                 
                 <h4>Technical Skills Prioritization</h4>
-                <div class="table-container">
+                <div class="table-container" tabindex="0" role="region" aria-label="Reference table 14">
                     <table>
                         <thead>
                             <tr>
@@ -4924,7 +4904,7 @@ Attacker Network: 192.168.100.0/24
                 </ul>
                 
                 <h4>Common Compliance Pitfalls</h4>
-                <div class="table-container">
+                <div class="table-container" tabindex="0" role="region" aria-label="Reference table 15">
                     <table>
                         <thead>
                             <tr>
@@ -5164,7 +5144,7 @@ Attacker Network: 192.168.100.0/24
                 </ol>
                 
                 <h4>Alert Severity Classification</h4>
-                <div class="table-container">
+                <div class="table-container" tabindex="0" role="region" aria-label="Reference table 16">
                     <table>
                         <thead>
                             <tr>
@@ -5296,7 +5276,7 @@ Attacker Network: 192.168.100.0/24
                 </ul>
 
                 <h3>Essential Tools and Resources</h3>
-                <div class="table-container">
+                <div class="table-container" tabindex="0" role="region" aria-label="Reference table 17">
                     <table>
                         <thead>
                             <tr>
@@ -5351,135 +5331,182 @@ Attacker Network: 192.168.100.0/24
                     regularly used commands. This will significantly speed up your investigation process.
                 </div>
             </div>
-            </div>
-        </div>
-
-        <div class="footer">
-            <p>&copy; 2026 SOC Analyst Guide | Transport and Telecommunication Institute - Riga, Latvia</p>
-            <p>Created by: 170453049+st93642@users.noreply.github.com | <a href="https://tsi.lv" style="color: #3498db;">https://tsi.lv</a></p>
-        </div>
+      </div>
     </div>
+  </main>
 
-    <script>
-        // Constants
-        const SCROLL_OFFSET = 100; // Offset to trigger section highlighting before exact top
-        const BOTTOM_THRESHOLD = 10; // Pixels from bottom to consider "at bottom"
-        const MOBILE_BREAKPOINT = 768; // Matches CSS @media breakpoint
-        
-        // Cache DOM elements for better performance
-        const state = {
-            navLinks: null,
-            sections: null,
-            sidebar: null
-        };
+  <footer class="site-footer no-print">
+    <span>Offline static study pages. Theme preference is saved locally in your browser.</span>
+    <a href="LICENSE">Public Domain (Unlicense)</a>
+  </footer>
 
-        // Scroll Spy - Highlight active section in navigation
-        function updateActiveNavigation() {
-            let currentSection = '';
-            const scrollPosition = window.scrollY + SCROLL_OFFSET;
-            const documentHeight = document.documentElement.scrollHeight;
-            const windowHeight = window.innerHeight;
-            
-            // Check if at bottom of page
-            if (window.scrollY + windowHeight >= documentHeight - BOTTOM_THRESHOLD) {
-                currentSection = state.sections[state.sections.length - 1].getAttribute('id');
-            }
-            // Check if at top of page
-            else if (window.scrollY < SCROLL_OFFSET) {
-                currentSection = state.sections[0].getAttribute('id');
-            }
-            // Find current section based on scroll position
-            else {
-                state.sections.forEach(section => {
-                    const sectionTop = section.offsetTop;
-                    const sectionHeight = section.offsetHeight;
-                    
-                    if (scrollPosition >= sectionTop && scrollPosition <= sectionTop + sectionHeight) {
-                        currentSection = section.getAttribute('id');
-                    }
-                });
-                
-                // Fallback: if no section matched, find the closest section above
-                if (!currentSection) {
-                    let closestSection = state.sections[0];
-                    let closestDistance = Math.abs(scrollPosition - closestSection.offsetTop);
-                    
-                    state.sections.forEach(section => {
-                        const distance = Math.abs(scrollPosition - section.offsetTop);
-                        if (distance < closestDistance && section.offsetTop <= scrollPosition) {
-                            closestSection = section;
-                            closestDistance = distance;
-                        }
-                    });
-                    currentSection = closestSection.getAttribute('id');
-                }
-            }
-            
-            // Update active states and ARIA attributes
-            state.navLinks.forEach(link => {
-                link.classList.remove('active');
-                link.removeAttribute('aria-current');
-                if (link.getAttribute('href') === '#' + currentSection) {
-                    link.classList.add('active');
-                    link.setAttribute('aria-current', 'location');
-                }
-            });
-        }
+  <script>
+    // Constants
+    const SCROLL_OFFSET = 120; // Offset to trigger section highlighting below sticky header
+    const BOTTOM_THRESHOLD = 10; // Pixels from bottom to consider "at bottom"
+    const MOBILE_BREAKPOINT = 960; // Matches assets/theme.css drawer breakpoint
 
-        // Mobile menu auto-close on link click
-        function setupMobileMenuClose() {
-            state.navLinks.forEach(link => {
-                link.addEventListener('click', () => {
-                    // On mobile, close the menu after clicking a link
-                    if (window.innerWidth <= MOBILE_BREAKPOINT) {
-                        state.sidebar.classList.remove('open');
-                    }
-                });
-            });
-        }
+    // Cache DOM elements for better performance
+    const state = {
+      navLinks: null,
+      sections: null,
+      sidebar: null,
+      sidebarToggle: null,
+      sidebarBackdrop: null,
+      sidebarClose: null
+    };
 
-        // Update URL hash (smooth scrolling handled by CSS)
-        function setupNavigationClick() {
-            state.navLinks.forEach(link => {
-                link.addEventListener('click', function(e) {
-                    const targetId = this.getAttribute('href');
-                    if (targetId && targetId.startsWith('#')) {
-                        // Update URL hash (CSS smooth-scroll handles the scrolling)
-                        e.preventDefault();
-                        const targetSection = document.querySelector(targetId);
-                        if (targetSection) {
-                            targetSection.scrollIntoView({ behavior: 'smooth' });
-                            history.pushState(null, null, targetId);
-                        }
-                    }
-                });
-            });
-        }
+    function setSidebarOpen(isOpen) {
+      if (!state.sidebar) return;
+      state.sidebar.classList.toggle('is-open', isOpen);
+      state.sidebar.classList.toggle('open', isOpen);
+      if (state.sidebarBackdrop) {
+        state.sidebarBackdrop.classList.toggle('is-open', isOpen);
+      }
+      if (state.sidebarToggle) {
+        state.sidebarToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      }
+    }
 
-        // Initialize all functionality
-        document.addEventListener('DOMContentLoaded', function() {
-            // Cache DOM elements
-            state.navLinks = document.querySelectorAll('.nav-btn');
-            state.sections = document.querySelectorAll('.section[id]');
-            state.sidebar = document.querySelector('.sidebar');
-            
-            // Setup functionality
-            updateActiveNavigation();
-            setupMobileMenuClose();
-            setupNavigationClick();
-            
-            // Update active navigation on scroll with throttling
-            let isScrolling = false;
-            window.addEventListener('scroll', function() {
-                if (!isScrolling) {
-                    window.requestAnimationFrame(function() {
-                        updateActiveNavigation();
-                        isScrolling = false;
-                    });
-                    isScrolling = true;
-                }
-            });
+    // Scroll Spy - Highlight active section in navigation
+    function updateActiveNavigation() {
+      if (!state.sections || !state.sections.length || !state.navLinks) return;
+      let currentSection = '';
+      const scrollPosition = window.scrollY + SCROLL_OFFSET;
+      const documentHeight = document.documentElement.scrollHeight;
+      const windowHeight = window.innerHeight;
+
+      // Check if at bottom of page
+      if (window.scrollY + windowHeight >= documentHeight - BOTTOM_THRESHOLD) {
+        currentSection = state.sections[state.sections.length - 1].getAttribute('id');
+      }
+      // Check if at top of page
+      else if (window.scrollY < SCROLL_OFFSET) {
+        currentSection = state.sections[0].getAttribute('id');
+      }
+      // Find current section based on scroll position
+      else {
+        state.sections.forEach(function (section) {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.offsetHeight;
+
+          if (scrollPosition >= sectionTop && scrollPosition <= sectionTop + sectionHeight) {
+            currentSection = section.getAttribute('id');
+          }
         });
-    </script>
+
+        // Fallback: if no section matched, find the closest section above
+        if (!currentSection) {
+          let closestSection = state.sections[0];
+          let closestDistance = Math.abs(scrollPosition - closestSection.offsetTop);
+
+          state.sections.forEach(function (section) {
+            const distance = Math.abs(scrollPosition - section.offsetTop);
+            if (distance < closestDistance && section.offsetTop <= scrollPosition) {
+              closestSection = section;
+              closestDistance = distance;
+            }
+          });
+          currentSection = closestSection.getAttribute('id');
+        }
+      }
+
+      // Update active states and ARIA attributes
+      state.navLinks.forEach(function (link) {
+        link.classList.remove('active');
+        link.removeAttribute('aria-current');
+        if (link.getAttribute('href') === '#' + currentSection) {
+          link.classList.add('active');
+          link.setAttribute('aria-current', 'location');
+        }
+      });
+    }
+
+    // Mobile menu auto-close on link click
+    function setupMobileMenuClose() {
+      state.navLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (window.innerWidth <= MOBILE_BREAKPOINT) {
+            setSidebarOpen(false);
+          }
+        });
+      });
+    }
+
+    // Update URL hash and smooth scroll to section
+    function setupNavigationClick() {
+      state.navLinks.forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          const targetId = this.getAttribute('href');
+          if (targetId && targetId.startsWith('#')) {
+            e.preventDefault();
+            const targetSection = document.querySelector(targetId);
+            if (targetSection) {
+              targetSection.scrollIntoView({ behavior: 'smooth' });
+              history.pushState(null, null, targetId);
+            }
+          }
+        });
+      });
+    }
+
+    function setupSidebarDrawer() {
+      if (state.sidebarToggle) {
+        state.sidebarToggle.addEventListener('click', function () {
+          const isOpen = state.sidebar && state.sidebar.classList.contains('is-open');
+          setSidebarOpen(!isOpen);
+        });
+      }
+      if (state.sidebarClose) {
+        state.sidebarClose.addEventListener('click', function () {
+          setSidebarOpen(false);
+          if (state.sidebarToggle) state.sidebarToggle.focus();
+        });
+      }
+      if (state.sidebarBackdrop) {
+        state.sidebarBackdrop.addEventListener('click', function () {
+          setSidebarOpen(false);
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && state.sidebar && state.sidebar.classList.contains('is-open')) {
+          setSidebarOpen(false);
+          if (state.sidebarToggle) state.sidebarToggle.focus();
+        }
+      });
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > MOBILE_BREAKPOINT) {
+          setSidebarOpen(false);
+        }
+      });
+    }
+
+    // Initialize all functionality
+    document.addEventListener('DOMContentLoaded', function () {
+      state.navLinks = document.querySelectorAll('.nav-btn');
+      state.sections = document.querySelectorAll('.section[id]');
+      state.sidebar = document.querySelector('.sidebar');
+      state.sidebarToggle = document.querySelector('[data-sidebar-toggle]');
+      state.sidebarBackdrop = document.querySelector('[data-sidebar-backdrop]');
+      state.sidebarClose = document.querySelector('[data-sidebar-close]');
+
+      updateActiveNavigation();
+      setupMobileMenuClose();
+      setupNavigationClick();
+      setupSidebarDrawer();
+
+      // Update active navigation on scroll with throttling
+      let isScrolling = false;
+      window.addEventListener('scroll', function () {
+        if (!isScrolling) {
+          window.requestAnimationFrame(function () {
+            updateActiveNavigation();
+            isScrolling = false;
+          });
+          isScrolling = true;
+        }
+      });
+    });
+  </script>
 </body>
 </html>

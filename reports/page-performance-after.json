@@ -1,0 +1,1188 @@
+{
+  "environment": {
+    "browser": "159.0.8154.6",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "viewport": "1280x900",
+    "network": "localhost, unthrottled, fresh context per run",
+    "webgl": "disabled",
+    "runs": 3
+  },
+  "pages": {
+    "index.html": {
+      "median": {
+        "domMs": 109,
+        "loadMs": 115,
+        "documentBytes": 17254,
+        "resourceBytes": 104805,
+        "transferBytes": 125359,
+        "longTaskMs": 0
+      },
+      "interactions": {},
+      "largest": [
+        {
+          "name": "/assets/theme.css",
+          "bytes": 38456,
+          "transfer": 38756,
+          "durationMs": 7
+        },
+        {
+          "name": "/assets/quiz-common.js",
+          "bytes": 28213,
+          "transfer": 28513,
+          "durationMs": 2
+        },
+        {
+          "name": "/assets/study-hub.js",
+          "bytes": 11070,
+          "transfer": 11370,
+          "durationMs": 3
+        },
+        {
+          "name": "/assets/study-backup.js",
+          "bytes": 6080,
+          "transfer": 6380,
+          "durationMs": 2
+        },
+        {
+          "name": "/assets/quiz-progress.js",
+          "bytes": 5970,
+          "transfer": 6270,
+          "durationMs": 2
+        }
+      ],
+      "samples": [
+        {
+          "domMs": 109,
+          "loadMs": 115,
+          "documentBytes": 17254,
+          "resourceBytes": 104805,
+          "transferBytes": 125359,
+          "largest": [
+            {
+              "name": "/assets/theme.css",
+              "bytes": 38456,
+              "transfer": 38756,
+              "durationMs": 8
+            },
+            {
+              "name": "/assets/quiz-common.js",
+              "bytes": 28213,
+              "transfer": 28513,
+              "durationMs": 3
+            },
+            {
+              "name": "/assets/study-hub.js",
+              "bytes": 11070,
+              "transfer": 11370,
+              "durationMs": 3
+            },
+            {
+              "name": "/assets/study-backup.js",
+              "bytes": 6080,
+              "transfer": 6380,
+              "durationMs": 2
+            },
+            {
+              "name": "/assets/quiz-progress.js",
+              "bytes": 5970,
+              "transfer": 6270,
+              "durationMs": 2
+            }
+          ],
+          "interactions": {},
+          "longTaskMs": 0
+        },
+        {
+          "domMs": 111,
+          "loadMs": 116,
+          "documentBytes": 17254,
+          "resourceBytes": 104805,
+          "transferBytes": 125359,
+          "largest": [
+            {
+              "name": "/assets/theme.css",
+              "bytes": 38456,
+              "transfer": 38756,
+              "durationMs": 7
+            },
+            {
+              "name": "/assets/quiz-common.js",
+              "bytes": 28213,
+              "transfer": 28513,
+              "durationMs": 2
+            },
+            {
+              "name": "/assets/study-hub.js",
+              "bytes": 11070,
+              "transfer": 11370,
+              "durationMs": 3
+            },
+            {
+              "name": "/assets/study-backup.js",
+              "bytes": 6080,
+              "transfer": 6380,
+              "durationMs": 3
+            },
+            {
+              "name": "/assets/quiz-progress.js",
+              "bytes": 5970,
+              "transfer": 6270,
+              "durationMs": 2
+            }
+          ],
+          "interactions": {},
+          "longTaskMs": 0
+        },
+        {
+          "domMs": 109,
+          "loadMs": 114,
+          "documentBytes": 17254,
+          "resourceBytes": 104805,
+          "transferBytes": 125359,
+          "largest": [
+            {
+              "name": "/assets/theme.css",
+              "bytes": 38456,
+              "transfer": 38756,
+              "durationMs": 7
+            },
+            {
+              "name": "/assets/quiz-common.js",
+              "bytes": 28213,
+              "transfer": 28513,
+              "durationMs": 2
+            },
+            {
+              "name": "/assets/study-hub.js",
+              "bytes": 11070,
+              "transfer": 11370,
+              "durationMs": 3
+            },
+            {
+              "name": "/assets/study-backup.js",
+              "bytes": 6080,
+              "transfer": 6380,
+              "durationMs": 2
+            },
+            {
+              "name": "/assets/quiz-progress.js",
+              "bytes": 5970,
+              "transfer": 6270,
+              "durationMs": 2
+            }
+          ],
+          "interactions": {},
+          "longTaskMs": 0
+        }
+      ]
+    },
+    "cpp-questions.html": {
+      "median": {
+        "domMs": 158,
+        "loadMs": 158,
+        "documentBytes": 95825,
+        "resourceBytes": 716662,
+        "transferBytes": 818487,
+        "longTaskMs": 0
+      },
+      "interactions": {
+        "categoryChangeMs": 65
+      },
+      "largest": [
+        {
+          "name": "/assets/cpp-quiz-data.js",
+          "bytes": 543889,
+          "transfer": 544189,
+          "durationMs": 3
+        },
+        {
+          "name": "/assets/cpp-quiz.js",
+          "bytes": 43434,
+          "transfer": 43734,
+          "durationMs": 2
+        },
+        {
+          "name": "/assets/theme.css",
+          "bytes": 38456,
+          "transfer": 38756,
+          "durationMs": 6
+        },
+        {
+          "name": "/assets/quiz-common.js",
+          "bytes": 28213,
+          "transfer": 28513,
+          "durationMs": 3
+        },
+        {
+          "name": "/assets/cpp-quiz.css",
+          "bytes": 14156,
+          "transfer": 14456,
+          "durationMs": 8
+        }
+      ],
+      "samples": [
+        {
+          "domMs": 158,
+          "loadMs": 158,
+          "documentBytes": 95825,
+          "resourceBytes": 716662,
+          "transferBytes": 818487,
+          "largest": [
+            {
+              "name": "/assets/cpp-quiz-data.js",
+              "bytes": 543889,
+              "transfer": 544189,
+              "durationMs": 3
+            },
+            {
+              "name": "/assets/cpp-quiz.js",
+              "bytes": 43434,
+              "transfer": 43734,
+              "durationMs": 2
+            },
+            {
+              "name": "/assets/theme.css",
+              "bytes": 38456,
+              "transfer": 38756,
+              "durationMs": 7
+            },
+            {
+              "name": "/assets/quiz-common.js",
+              "bytes": 28213,
+              "transfer": 28513,
+              "durationMs": 3
+            },
+            {
+              "name": "/assets/cpp-quiz.css",
+              "bytes": 14156,
+              "transfer": 14456,
+              "durationMs": 8
+            }
+          ],
+          "interactions": {
+            "categoryChangeMs": 65
+          },
+          "longTaskMs": 0
+        },
+        {
+          "domMs": 165,
+          "loadMs": 165,
+          "documentBytes": 95825,
+          "resourceBytes": 716662,
+          "transferBytes": 818487,
+          "largest": [
+            {
+              "name": "/assets/cpp-quiz-data.js",
+              "bytes": 543889,
+              "transfer": 544189,
+              "durationMs": 5
+            },
+            {
+              "name": "/assets/cpp-quiz.js",
+              "bytes": 43434,
+              "transfer": 43734,
+              "durationMs": 2
+            },
+            {
+              "name": "/assets/theme.css",
+              "bytes": 38456,
+              "transfer": 38756,
+              "durationMs": 7
+            },
+            {
+              "name": "/assets/quiz-common.js",
+              "bytes": 28213,
+              "transfer": 28513,
+              "durationMs": 3
+            },
+            {
+              "name": "/assets/cpp-quiz.css",
+              "bytes": 14156,
+              "transfer": 14456,
+              "durationMs": 10
+            }
+          ],
+          "interactions": {
+            "categoryChangeMs": 54
+          },
+          "longTaskMs": 0
+        },
+        {
+          "domMs": 158,
+          "loadMs": 158,
+          "documentBytes": 95825,
+          "resourceBytes": 716662,
+          "transferBytes": 818487,
+          "largest": [
+            {
+              "name": "/assets/cpp-quiz-data.js",
+              "bytes": 543889,
+              "transfer": 544189,
+              "durationMs": 3
+            },
+            {
+              "name": "/assets/cpp-quiz.js",
+              "bytes": 43434,
+              "transfer": 43734,
+              "durationMs": 2
+            },
+            {
+              "name": "/assets/theme.css",
+              "bytes": 38456,
+              "transfer": 38756,
+              "durationMs": 6
+            },
+            {
+              "name": "/assets/quiz-common.js",
+              "bytes": 28213,
+              "transfer": 28513,
+              "durationMs": 3
+            },
+            {
+              "name": "/assets/cpp-quiz.css",
+              "bytes": 14156,
+              "transfer": 14456,
+              "durationMs": 8
+            }
+          ],
+          "interactions": {
+            "categoryChangeMs": 67
+          },
+          "longTaskMs": 0
+        }
+      ]
+    },
+    "computer-systems-structure-quiz.html": {
+      "median": {
+        "domMs": 125,
+        "loadMs": 135,
+        "documentBytes": 31264,
+        "resourceBytes": 301389,
+        "transferBytes": 336853,
+        "longTaskMs": 0
+      },
+      "interactions": {},
+      "largest": [
+        {
+          "name": "/assets/css-quiz-data.js",
+          "bytes": 145464,
+          "transfer": 145764,
+          "durationMs": 3
+        },
+        {
+          "name": "/assets/css-quiz.js",
+          "bytes": 45086,
+          "transfer": 45386,
+          "durationMs": 3
+        },
+        {
+          "name": "/assets/theme.css",
+          "bytes": 38456,
+          "transfer": 38756,
+          "durationMs": 6
+        },
+        {
+          "name": "/assets/quiz-common.js",
+          "bytes": 28213,
+          "transfer": 28513,
+          "durationMs": 3
+        },
+        {
+          "name": "/assets/css-quiz.css",
+          "bytes": 8901,
+          "transfer": 9201,
+          "durationMs": 2
+        }
+      ],
+      "samples": [
+        {
+          "domMs": 125,
+          "loadMs": 135,
+          "documentBytes": 31264,
+          "resourceBytes": 301389,
+          "transferBytes": 336853,
+          "largest": [
+            {
+              "name": "/assets/css-quiz-data.js",
+              "bytes": 145464,
+              "transfer": 145764,
+              "durationMs": 3
+            },
+            {
+              "name": "/assets/css-quiz.js",
+              "bytes": 45086,
+              "transfer": 45386,
+              "durationMs": 2
+            },
+            {
+              "name": "/assets/theme.css",
+              "bytes": 38456,
+              "transfer": 38756,
+              "durationMs": 8
+            },
+            {
+              "name": "/assets/quiz-common.js",
+              "bytes": 28213,
+              "transfer": 28513,
+              "durationMs": 3
+            },
+            {
+              "name": "/assets/css-quiz.css",
+              "bytes": 8901,
+              "transfer": 9201,
+              "durationMs": 2
+            }
+          ],
+          "interactions": {},
+          "longTaskMs": 0
+        },
+        {
+          "domMs": 118,
+          "loadMs": 127,
+          "documentBytes": 31264,
+          "resourceBytes": 301389,
+          "transferBytes": 336853,
+          "largest": [
+            {
+              "name": "/assets/css-quiz-data.js",
+              "bytes": 145464,
+              "transfer": 145764,
+              "durationMs": 3
+            },
+            {
+              "name": "/assets/css-quiz.js",
+              "bytes": 45086,
+              "transfer": 45386,
+              "durationMs": 2
+            },
+            {
+              "name": "/assets/theme.css",
+              "bytes": 38456,
+              "transfer": 38756,
+              "durationMs": 7
+            },
+            {
+              "name": "/assets/quiz-common.js",
+              "bytes": 28213,
+              "transfer": 28513,
+              "durationMs": 2
+            },
+            {
+              "name": "/assets/css-quiz.css",
+              "bytes": 8901,
+              "transfer": 9201,
+              "durationMs": 2
+            }
+          ],
+          "interactions": {},
+          "longTaskMs": 0
+        },
+        {
+          "domMs": 135,
+          "loadMs": 135,
+          "documentBytes": 31264,
+          "resourceBytes": 301389,
+          "transferBytes": 336853,
+          "largest": [
+            {
+              "name": "/assets/css-quiz-data.js",
+              "bytes": 145464,
+              "transfer": 145764,
+              "durationMs": 3
+            },
+            {
+              "name": "/assets/css-quiz.js",
+              "bytes": 45086,
+              "transfer": 45386,
+              "durationMs": 3
+            },
+            {
+              "name": "/assets/theme.css",
+              "bytes": 38456,
+              "transfer": 38756,
+              "durationMs": 6
+            },
+            {
+              "name": "/assets/quiz-common.js",
+              "bytes": 28213,
+              "transfer": 28513,
+              "durationMs": 3
+            },
+            {
+              "name": "/assets/css-quiz.css",
+              "bytes": 8901,
+              "transfer": 9201,
+              "durationMs": 2
+            }
+          ],
+          "interactions": {},
+          "longTaskMs": 0
+        }
+      ]
+    },
+    "exam_answers_all_questions.html": {
+      "median": {
+        "domMs": 127,
+        "loadMs": 127,
+        "documentBytes": 71398,
+        "resourceBytes": 56344,
+        "transferBytes": 129242,
+        "longTaskMs": 0
+      },
+      "interactions": {},
+      "largest": [
+        {
+          "name": "/assets/theme.css",
+          "bytes": 38456,
+          "transfer": 38756,
+          "durationMs": 7
+        },
+        {
+          "name": "/assets/exam-review.css",
+          "bytes": 7571,
+          "transfer": 7871,
+          "durationMs": 2
+        },
+        {
+          "name": "/assets/theme.js",
+          "bytes": 5616,
+          "transfer": 5916,
+          "durationMs": 7
+        },
+        {
+          "name": "/assets/exam-review.js",
+          "bytes": 4701,
+          "transfer": 5001,
+          "durationMs": 2
+        }
+      ],
+      "samples": [
+        {
+          "domMs": 151,
+          "loadMs": 151,
+          "documentBytes": 71398,
+          "resourceBytes": 56344,
+          "transferBytes": 129242,
+          "largest": [
+            {
+              "name": "/assets/theme.css",
+              "bytes": 38456,
+              "transfer": 38756,
+              "durationMs": 8
+            },
+            {
+              "name": "/assets/exam-review.css",
+              "bytes": 7571,
+              "transfer": 7871,
+              "durationMs": 2
+            },
+            {
+              "name": "/assets/theme.js",
+              "bytes": 5616,
+              "transfer": 5916,
+              "durationMs": 8
+            },
+            {
+              "name": "/assets/exam-review.js",
+              "bytes": 4701,
+              "transfer": 5001,
+              "durationMs": 2
+            }
+          ],
+          "interactions": {},
+          "longTaskMs": 0
+        },
+        {
+          "domMs": 127,
+          "loadMs": 127,
+          "documentBytes": 71398,
+          "resourceBytes": 56344,
+          "transferBytes": 129242,
+          "largest": [
+            {
+              "name": "/assets/theme.css",
+              "bytes": 38456,
+              "transfer": 38756,
+              "durationMs": 7
+            },
+            {
+              "name": "/assets/exam-review.css",
+              "bytes": 7571,
+              "transfer": 7871,
+              "durationMs": 2
+            },
+            {
+              "name": "/assets/theme.js",
+              "bytes": 5616,
+              "transfer": 5916,
+              "durationMs": 7
+            },
+            {
+              "name": "/assets/exam-review.js",
+              "bytes": 4701,
+              "transfer": 5001,
+              "durationMs": 2
+            }
+          ],
+          "interactions": {},
+          "longTaskMs": 0
+        },
+        {
+          "domMs": 26,
+          "loadMs": 35,
+          "documentBytes": 71398,
+          "resourceBytes": 56344,
+          "transferBytes": 129242,
+          "largest": [
+            {
+              "name": "/assets/theme.css",
+              "bytes": 38456,
+              "transfer": 38756,
+              "durationMs": 7
+            },
+            {
+              "name": "/assets/exam-review.css",
+              "bytes": 7571,
+              "transfer": 7871,
+              "durationMs": 2
+            },
+            {
+              "name": "/assets/theme.js",
+              "bytes": 5616,
+              "transfer": 5916,
+              "durationMs": 7
+            },
+            {
+              "name": "/assets/exam-review.js",
+              "bytes": 4701,
+              "transfer": 5001,
+              "durationMs": 2
+            }
+          ],
+          "interactions": {},
+          "longTaskMs": 99
+        }
+      ]
+    },
+    "soc_analyst_guide.html": {
+      "median": {
+        "domMs": 117,
+        "loadMs": 117,
+        "documentBytes": 368805,
+        "resourceBytes": 93384,
+        "transferBytes": 464589,
+        "longTaskMs": 0
+      },
+      "interactions": {
+        "searchMs": 56
+      },
+      "largest": [
+        {
+          "name": "/assets/theme.css",
+          "bytes": 38456,
+          "transfer": 38756,
+          "durationMs": 6
+        },
+        {
+          "name": "/assets/soc-triage.js",
+          "bytes": 19466,
+          "transfer": 19766,
+          "durationMs": 3
+        },
+        {
+          "name": "/assets/soc-guide.css",
+          "bytes": 13195,
+          "transfer": 13495,
+          "durationMs": 2
+        },
+        {
+          "name": "/assets/soc-guide.js",
+          "bytes": 6119,
+          "transfer": 6419,
+          "durationMs": 2
+        },
+        {
+          "name": "/assets/theme.js",
+          "bytes": 5616,
+          "transfer": 5916,
+          "durationMs": 7
+        }
+      ],
+      "samples": [
+        {
+          "domMs": 129,
+          "loadMs": 129,
+          "documentBytes": 368805,
+          "resourceBytes": 93384,
+          "transferBytes": 464589,
+          "largest": [
+            {
+              "name": "/assets/theme.css",
+              "bytes": 38456,
+              "transfer": 38756,
+              "durationMs": 7
+            },
+            {
+              "name": "/assets/soc-triage.js",
+              "bytes": 19466,
+              "transfer": 19766,
+              "durationMs": 4
+            },
+            {
+              "name": "/assets/soc-guide.css",
+              "bytes": 13195,
+              "transfer": 13495,
+              "durationMs": 2
+            },
+            {
+              "name": "/assets/soc-guide.js",
+              "bytes": 6119,
+              "transfer": 6419,
+              "durationMs": 2
+            },
+            {
+              "name": "/assets/theme.js",
+              "bytes": 5616,
+              "transfer": 5916,
+              "durationMs": 8
+            }
+          ],
+          "interactions": {
+            "searchMs": 69
+          },
+          "longTaskMs": 0
+        },
+        {
+          "domMs": 79,
+          "loadMs": 79,
+          "documentBytes": 368805,
+          "resourceBytes": 93384,
+          "transferBytes": 464589,
+          "largest": [
+            {
+              "name": "/assets/theme.css",
+              "bytes": 38456,
+              "transfer": 38756,
+              "durationMs": 7
+            },
+            {
+              "name": "/assets/soc-triage.js",
+              "bytes": 19466,
+              "transfer": 19766,
+              "durationMs": 2
+            },
+            {
+              "name": "/assets/soc-guide.css",
+              "bytes": 13195,
+              "transfer": 13495,
+              "durationMs": 3
+            },
+            {
+              "name": "/assets/soc-guide.js",
+              "bytes": 6119,
+              "transfer": 6419,
+              "durationMs": 2
+            },
+            {
+              "name": "/assets/theme.js",
+              "bytes": 5616,
+              "transfer": 5916,
+              "durationMs": 8
+            }
+          ],
+          "interactions": {
+            "searchMs": 54
+          },
+          "longTaskMs": 0
+        },
+        {
+          "domMs": 117,
+          "loadMs": 117,
+          "documentBytes": 368805,
+          "resourceBytes": 93384,
+          "transferBytes": 464589,
+          "largest": [
+            {
+              "name": "/assets/theme.css",
+              "bytes": 38456,
+              "transfer": 38756,
+              "durationMs": 6
+            },
+            {
+              "name": "/assets/soc-triage.js",
+              "bytes": 19466,
+              "transfer": 19766,
+              "durationMs": 3
+            },
+            {
+              "name": "/assets/soc-guide.css",
+              "bytes": 13195,
+              "transfer": 13495,
+              "durationMs": 2
+            },
+            {
+              "name": "/assets/soc-guide.js",
+              "bytes": 6119,
+              "transfer": 6419,
+              "durationMs": 2
+            },
+            {
+              "name": "/assets/theme.js",
+              "bytes": 5616,
+              "transfer": 5916,
+              "durationMs": 7
+            }
+          ],
+          "interactions": {
+            "searchMs": 56
+          },
+          "longTaskMs": 0
+        }
+      ]
+    },
+    "dsa.html": {
+      "median": {
+        "domMs": 119,
+        "loadMs": 125,
+        "documentBytes": 14642,
+        "resourceBytes": 369734,
+        "transferBytes": 388276,
+        "longTaskMs": 93
+      },
+      "interactions": {
+        "firstLabMs": 208
+      },
+      "largest": [
+        {
+          "name": "/assets/dsa-studio.mjs",
+          "bytes": 115077,
+          "transfer": 115377,
+          "durationMs": 3
+        },
+        {
+          "name": "/assets/dsa-quiz-data.mjs",
+          "bytes": 68151,
+          "transfer": 68451,
+          "durationMs": 4
+        },
+        {
+          "name": "/assets/labs3d/expansion-logic.mjs",
+          "bytes": 59237,
+          "transfer": 59537,
+          "durationMs": 6
+        },
+        {
+          "name": "/assets/labs.css",
+          "bytes": 41897,
+          "transfer": 42197,
+          "durationMs": 9
+        },
+        {
+          "name": "/assets/theme.css",
+          "bytes": 38456,
+          "transfer": 38756,
+          "durationMs": 7
+        }
+      ],
+      "samples": [
+        {
+          "domMs": 119,
+          "loadMs": 125,
+          "documentBytes": 14642,
+          "resourceBytes": 369734,
+          "transferBytes": 388276,
+          "largest": [
+            {
+              "name": "/assets/dsa-studio.mjs",
+              "bytes": 115077,
+              "transfer": 115377,
+              "durationMs": 3
+            },
+            {
+              "name": "/assets/dsa-quiz-data.mjs",
+              "bytes": 68151,
+              "transfer": 68451,
+              "durationMs": 3
+            },
+            {
+              "name": "/assets/labs3d/expansion-logic.mjs",
+              "bytes": 59237,
+              "transfer": 59537,
+              "durationMs": 4
+            },
+            {
+              "name": "/assets/labs.css",
+              "bytes": 41897,
+              "transfer": 42197,
+              "durationMs": 10
+            },
+            {
+              "name": "/assets/theme.css",
+              "bytes": 38456,
+              "transfer": 38756,
+              "durationMs": 8
+            }
+          ],
+          "interactions": {
+            "firstLabMs": 214
+          },
+          "longTaskMs": 93
+        },
+        {
+          "domMs": 126,
+          "loadMs": 131,
+          "documentBytes": 14642,
+          "resourceBytes": 369734,
+          "transferBytes": 388276,
+          "largest": [
+            {
+              "name": "/assets/dsa-studio.mjs",
+              "bytes": 115077,
+              "transfer": 115377,
+              "durationMs": 3
+            },
+            {
+              "name": "/assets/dsa-quiz-data.mjs",
+              "bytes": 68151,
+              "transfer": 68451,
+              "durationMs": 3
+            },
+            {
+              "name": "/assets/labs3d/expansion-logic.mjs",
+              "bytes": 59237,
+              "transfer": 59537,
+              "durationMs": 5
+            },
+            {
+              "name": "/assets/labs.css",
+              "bytes": 41897,
+              "transfer": 42197,
+              "durationMs": 12
+            },
+            {
+              "name": "/assets/theme.css",
+              "bytes": 38456,
+              "transfer": 38756,
+              "durationMs": 9
+            }
+          ],
+          "interactions": {
+            "firstLabMs": 200
+          },
+          "longTaskMs": 87
+        },
+        {
+          "domMs": 113,
+          "loadMs": 118,
+          "documentBytes": 14642,
+          "resourceBytes": 369734,
+          "transferBytes": 388276,
+          "largest": [
+            {
+              "name": "/assets/dsa-studio.mjs",
+              "bytes": 115077,
+              "transfer": 115377,
+              "durationMs": 3
+            },
+            {
+              "name": "/assets/dsa-quiz-data.mjs",
+              "bytes": 68151,
+              "transfer": 68451,
+              "durationMs": 4
+            },
+            {
+              "name": "/assets/labs3d/expansion-logic.mjs",
+              "bytes": 59237,
+              "transfer": 59537,
+              "durationMs": 6
+            },
+            {
+              "name": "/assets/labs.css",
+              "bytes": 41897,
+              "transfer": 42197,
+              "durationMs": 9
+            },
+            {
+              "name": "/assets/theme.css",
+              "bytes": 38456,
+              "transfer": 38756,
+              "durationMs": 7
+            }
+          ],
+          "interactions": {
+            "firstLabMs": 208
+          },
+          "longTaskMs": 93
+        }
+      ]
+    },
+    "labs.html": {
+      "median": {
+        "domMs": 236,
+        "loadMs": 238,
+        "documentBytes": 83580,
+        "resourceBytes": 3245383,
+        "transferBytes": 3345763,
+        "longTaskMs": 0
+      },
+      "interactions": {},
+      "largest": [
+        {
+          "name": "/vendor/three/build/three.core.js",
+          "bytes": 1500994,
+          "transfer": 1501294,
+          "durationMs": 12
+        },
+        {
+          "name": "/vendor/three/build/three.module.js",
+          "bytes": 675006,
+          "transfer": 675306,
+          "durationMs": 11
+        },
+        {
+          "name": "/assets/labs3d/expansion-logic.mjs",
+          "bytes": 59237,
+          "transfer": 59537,
+          "durationMs": 5
+        },
+        {
+          "name": "/assets/labs.css",
+          "bytes": 41897,
+          "transfer": 42197,
+          "durationMs": 12
+        },
+        {
+          "name": "/assets/lab-trace.js",
+          "bytes": 41619,
+          "transfer": 41919,
+          "durationMs": 2
+        }
+      ],
+      "samples": [
+        {
+          "domMs": 231,
+          "loadMs": 233,
+          "documentBytes": 83580,
+          "resourceBytes": 3245383,
+          "transferBytes": 3345763,
+          "largest": [
+            {
+              "name": "/vendor/three/build/three.core.js",
+              "bytes": 1500994,
+              "transfer": 1501294,
+              "durationMs": 7
+            },
+            {
+              "name": "/vendor/three/build/three.module.js",
+              "bytes": 675006,
+              "transfer": 675306,
+              "durationMs": 27
+            },
+            {
+              "name": "/assets/labs3d/expansion-logic.mjs",
+              "bytes": 59237,
+              "transfer": 59537,
+              "durationMs": 6
+            },
+            {
+              "name": "/assets/labs.css",
+              "bytes": 41897,
+              "transfer": 42197,
+              "durationMs": 8
+            },
+            {
+              "name": "/assets/lab-trace.js",
+              "bytes": 41619,
+              "transfer": 41919,
+              "durationMs": 2
+            }
+          ],
+          "interactions": {},
+          "longTaskMs": 0
+        },
+        {
+          "domMs": 236,
+          "loadMs": 238,
+          "documentBytes": 83580,
+          "resourceBytes": 3245383,
+          "transferBytes": 3345763,
+          "largest": [
+            {
+              "name": "/vendor/three/build/three.core.js",
+              "bytes": 1500994,
+              "transfer": 1501294,
+              "durationMs": 19
+            },
+            {
+              "name": "/vendor/three/build/three.module.js",
+              "bytes": 675006,
+              "transfer": 675306,
+              "durationMs": 9
+            },
+            {
+              "name": "/assets/labs3d/expansion-logic.mjs",
+              "bytes": 59237,
+              "transfer": 59537,
+              "durationMs": 5
+            },
+            {
+              "name": "/assets/labs.css",
+              "bytes": 41897,
+              "transfer": 42197,
+              "durationMs": 8
+            },
+            {
+              "name": "/assets/lab-trace.js",
+              "bytes": 41619,
+              "transfer": 41919,
+              "durationMs": 3
+            }
+          ],
+          "interactions": {},
+          "longTaskMs": 0
+        },
+        {
+          "domMs": 239,
+          "loadMs": 242,
+          "documentBytes": 83580,
+          "resourceBytes": 3245383,
+          "transferBytes": 3345763,
+          "largest": [
+            {
+              "name": "/vendor/three/build/three.core.js",
+              "bytes": 1500994,
+              "transfer": 1501294,
+              "durationMs": 12
+            },
+            {
+              "name": "/vendor/three/build/three.module.js",
+              "bytes": 675006,
+              "transfer": 675306,
+              "durationMs": 11
+            },
+            {
+              "name": "/assets/labs3d/expansion-logic.mjs",
+              "bytes": 59237,
+              "transfer": 59537,
+              "durationMs": 5
+            },
+            {
+              "name": "/assets/labs.css",
+              "bytes": 41897,
+              "transfer": 42197,
+              "durationMs": 12
+            },
+            {
+              "name": "/assets/lab-trace.js",
+              "bytes": 41619,
+              "transfer": 41919,
+              "durationMs": 2
+            }
+          ],
+          "interactions": {},
+          "longTaskMs": 0
+        }
+      ]
+    }
+  }
+}

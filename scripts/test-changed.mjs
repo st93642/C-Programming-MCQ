@@ -105,7 +105,7 @@ const SUITES = {
     'assets/labs3d',
     'assets/dsa-quiz-data.mjs',
     'assets/dsa-studio.mjs',
-    'assets/soc-triage.mjs',
+    'assets/soc-triage.mjs', 'assets/soc-triage.js',
   ],
 };
 

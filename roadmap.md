@@ -138,6 +138,8 @@ The [expanded audit](docs/example-audit.md) records 251 syntax passes, four matc
 
 **Acceptance** - Measurements demonstrate the effect of each major change, supported entry points still load, and the full test and browser suites pass.
 
+**Progress** - The [page performance report](docs/page-performance.md) records local measurements for all seven pages. DSA now loads embedded lab modules on demand, reducing initial resource bytes by about 88% in the sample. Opening the first lab took longer in the sample. The SOC search and drills now work directly from disk. Standalone lab loading and further C/C++ and SOC profiling remain follow-up work.
+
 ## Delivery and review cadence
 
 For each milestone, open a small tracked work item, record its dependencies and acceptance evidence, implement it in reviewable increments, then run `node scripts/validate.mjs`, `npm run test:all` and the relevant browser or compiler checks. Update this roadmap when a milestone is completed or the evidence changes. Treat the unavailable course materials as an external dependency, and continue the independent technical review while they are unavailable.

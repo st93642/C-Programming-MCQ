@@ -30,11 +30,6 @@ import {
   fenwickAddSteps,
   fenwickPrefixSumSteps
 } from './labs3d/expansion-logic.mjs';
-import { initDs3dLab } from './labs3d/lab-ds3d.mjs';
-import { initGraph3dLab } from './labs3d/lab-graph3d.mjs';
-import { initDp3dLab } from './labs3d/lab-dp3d.mjs';
-import { initPat3dLab } from './labs3d/lab-pat3d.mjs';
-import { initAdvDsa3dLab } from './labs3d/lab-advdsa3d.mjs';
 
 const QUIZ_STORAGE_KEY = 'dsa-quiz-progress-v1';
 const LAB_MASTERY_KEY = 'mcq-labs-mastery-v1';
@@ -818,11 +813,11 @@ const DSA_CHAPTERS = [
 ];
 
 const EMBED_LAB_META = [
-  { id: 'ds3d', title: 'AVL, Heap & Sorting', init: initDs3dLab },
-  { id: 'graph3d', title: 'Graph Algorithms', init: initGraph3dLab },
-  { id: 'dp3d', title: 'Dynamic Programming', init: initDp3dLab },
-  { id: 'pat3d', title: 'Trie, SegTree & Search', init: initPat3dLab },
-  { id: 'advdsa3d', title: 'DSU, Bellman-Ford & Flow', init: initAdvDsa3dLab }
+  { id: 'ds3d', load: () => import('./labs3d/lab-ds3d.mjs').then(m => m.initDs3dLab) },
+  { id: 'graph3d', load: () => import('./labs3d/lab-graph3d.mjs').then(m => m.initGraph3dLab) },
+  { id: 'dp3d', load: () => import('./labs3d/lab-dp3d.mjs').then(m => m.initDp3dLab) },
+  { id: 'pat3d', load: () => import('./labs3d/lab-pat3d.mjs').then(m => m.initPat3dLab) },
+  { id: 'advdsa3d', load: () => import('./labs3d/lab-advdsa3d.mjs').then(m => m.initAdvDsa3dLab) }
 ];
 
 /* --------------------------------------------------------------------------
@@ -908,6 +903,7 @@ function initDsaStudio() {
   let activeAnim = 'bigo';
   let activeEmbedLab = 'ds3d';
   const embedControllers = {};
+  const pendingEmbedLabs = new Set();
   const animTimers = new Set();
 
   // Quiz state
@@ -964,11 +960,33 @@ function initDsaStudio() {
       panel.hidden = meta.id !== labId;
     }
 
-    if (activeView === 'labs' && !embedControllers[labId]) {
+    if (activeView === 'labs' && !embedControllers[labId] && !pendingEmbedLabs.has(labId)) {
       const meta = EMBED_LAB_META.find((m) => m.id === labId);
       const panel = document.getElementById(`dsa-embed-${labId}`);
       if (meta && panel) {
-        embedControllers[labId] = meta.init(panel, { renderConceptCheck });
+        pendingEmbedLabs.add(labId);
+        panel.textContent = 'Loading lab...';
+        panel.setAttribute('aria-busy', 'true');
+        meta.load().then((init) => {
+          // A learner may have changed views while the module was loading.
+          if (activeView !== 'labs' || activeEmbedLab !== labId) return;
+          panel.replaceChildren();
+          embedControllers[labId] = init(panel, { renderConceptCheck });
+          syncEmbedLabVisibility();
+        }).catch(() => {
+          panel.replaceChildren();
+          const message = document.createElement('p');
+          message.textContent = 'The lab could not be loaded.';
+          const retry = document.createElement('button');
+          retry.type = 'button';
+          retry.className = 'btn btn-secondary';
+          retry.textContent = 'Reload page';
+          retry.addEventListener('click', () => window.location.reload());
+          panel.append(message, retry);
+        }).finally(() => {
+          pendingEmbedLabs.delete(labId);
+          panel.removeAttribute('aria-busy');
+        });
       }
     }
     syncEmbedLabVisibility();

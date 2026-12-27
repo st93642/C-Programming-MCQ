@@ -487,6 +487,7 @@ int main() {
               <p class="module-feedback" role="status"></p>
             </fieldset>
             <h2>Continue studying</h2>
+            <p><a href="#module-algorithms">Continue to standard algorithms</a></p>
             <p><a href="cpp-questions.html?category=Templates#main" data-template-link>Template practice</a> · <a href="labs.html#panel-templ3d" data-template-link>Templates and move lab</a> · <a href="#module-const">Const correctness</a></p>
             <h2>References</h2>
             <ul>
@@ -497,6 +498,159 @@ int main() {
               <li><a href="https://timsong-cpp.github.io/cppwp/n4659/temp.deduct.guide">C++17 working draft · Deduction guides</a></li>
               <li><a href="https://timsong-cpp.github.io/cppwp/n4659/over.match.best">C++17 working draft · Best viable function</a></li>
               <li><a href="https://timsong-cpp.github.io/cppwp/n4659/forward">C++17 working draft · Forwarding</a></li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="card cpp-module" id="module-algorithms">
+          <summary>Study module · C++ standard library algorithms</summary>
+          <div class="cpp-module-body">
+            <p><strong>C++17 · Suggested time 35–50 minutes.</strong> Familiarity with containers, iterators and predicates helps.</p>
+            <h2>Learning objectives</h2>
+            <ul>
+              <li>Choose an algorithm whose iterator and ordering requirements match the range.</li>
+              <li>Trace sorting, binary search and the erase-remove idiom.</li>
+              <li>Recognize when a container operation invalidates saved iterators.</li>
+            </ul>
+            <h2>Ranges and iterator requirements</h2>
+            <p>Most algorithms in <code>&lt;algorithm&gt;</code> use a half-open range <code>[first, last)</code>. The end iterator is excluded and must not be dereferenced. An empty range has equal endpoints. Both endpoints must describe a valid range in the same sequence.</p>
+            <p><code>std::find</code> can use input iterators. <code>std::lower_bound</code> requires forward iterators and a range partitioned for the search value. <code>std::sort</code> requires random-access iterators and writable, movable elements. A list has bidirectional iterators and provides its own <code>sort</code> member.</p>
+            <p>On a forward range, <code>lower_bound</code> uses logarithmically many comparisons but can take linear iterator increments. For ordered associative containers, prefer their member <code>lower_bound</code>.</p>
+            <p>For an unsorted range, <code>find</code> scans for an equal value and <code>find_if</code> scans for a value satisfying a predicate. Both return the end iterator if no match exists. For a partitioned range, <code>lower_bound</code> can reduce the number of comparisons.</p>
+            <h2>Sorting and predicates</h2>
+            <p>A sorting comparator must impose a strict weak ordering. Use <code>a &lt; b</code>, not <code>a &lt;= b</code>. Equivalent elements compare false in both directions. <code>stable_sort</code> preserves their relative order. The order of equivalent elements after <code>sort</code> is unspecified.</p>
+            <pre data-algorithm-example="stable-sort"><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+struct Item { int score; char name; };
+
+int main() {
+    std::vector&lt;Item&gt; items{{2, 'A'}, {1, 'B'}, {2, 'C'}};
+    std::stable_sort(items.begin(), items.end(),
+        [](const Item&amp; a, const Item&amp; b) { return a.score &lt; b.score; });
+    for (const auto&amp; item : items) std::cout &lt;&lt; item.name;
+    std::cout &lt;&lt; '\n';
+}</code></pre>
+            <p>The output is <code>BAC</code>. A and C have equal scores, so their original order is preserved.</p>
+            <h2>Binary search</h2>
+            <p><code>lower_bound</code> finds the first position where the element is not less than the target. A sorted range satisfies its partition requirement. The returned iterator may equal <code>end()</code>, or point to a greater value. Check both before treating it as a match.</p>
+            <pre data-algorithm-example="lower-bound"><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+int main() {
+    std::vector&lt;int&gt; values{1, 3, 3, 6, 9};
+    for (int target : {3, 4, 12}) {
+        auto it = std::lower_bound(values.begin(), values.end(), target);
+        bool found = it != values.end() &amp;&amp; *it == target;
+        std::cout &lt;&lt; target &lt;&lt; ':' &lt;&lt; (found ? "found" : "missing") &lt;&lt; '\n';
+    }
+}</code></pre>
+            <p>The output is <code>3:found</code>, <code>4:missing</code> and <code>12:missing</code>, each on its own line. A candidate position alone does not establish equality.</p>
+            <h2>Explore the algorithms</h2>
+            <p>Step through a small example or play the trace. The sorting trace uses insertion sort to illustrate ordering. The standard does not prescribe that implementation for <code>std::sort</code>.</p>
+            <div class="algorithm-lab" id="algorithm-lab">
+              <label for="algorithm-case">Trace</label>
+              <select id="algorithm-case">
+                <option value="sort">Sorting with adjacent moves</option>
+                <option value="search">Lower bound for 3</option>
+                <option value="remove">Remove even values</option>
+              </select>
+              <div id="algorithm-cells" class="algorithm-cells" aria-label="Sequence values"></div>
+              <p id="algorithm-status" role="status" aria-live="polite"></p>
+              <label for="algorithm-step">Trace position</label>
+              <input id="algorithm-step" type="range" min="0" max="1" value="0">
+              <div class="deduction-controls">
+                <button type="button" class="btn btn-secondary" id="algorithm-prev">Previous step</button>
+                <button type="button" class="btn btn-secondary" id="algorithm-next">Next step</button>
+                <button type="button" class="btn btn-secondary" id="algorithm-play">Play trace</button>
+                <button type="button" class="btn btn-secondary" id="algorithm-reset">Reset trace</button>
+              </div>
+            </div>
+            <h2>Removing elements</h2>
+            <p><code>remove_if</code> moves retained values to the beginning in their original relative order and returns the new logical end. The container size is unchanged. Elements in the remaining tail have valid but unspecified states. Erase the tail to reduce the vector size.</p>
+            <pre data-algorithm-example="erase-remove"><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+int main() {
+    std::vector&lt;int&gt; values{4, 1, 2, 3, 6};
+    auto end = std::remove_if(values.begin(), values.end(),
+                              [](int n) { return n % 2 == 0; });
+    std::cout &lt;&lt; values.size() &lt;&lt; ' ';
+    values.erase(end, values.end());
+    std::cout &lt;&lt; values.size() &lt;&lt; ':';
+    for (int n : values) std::cout &lt;&lt; ' ' &lt;&lt; n;
+    std::cout &lt;&lt; '\n';
+}</code></pre>
+            <p>The output is <code>5 2: 1 3</code>. The first size is measured before erasing the tail.</p>
+            <h2>Iterator invalidation</h2>
+            <p>Vector insertion can reallocate storage and invalidate all iterators, pointers and references. Without reallocation, insertion invalidates iterators at or after the insertion point, including the old end. Erasing invalidates iterators and references at or after the erased position. Use the iterator returned by <code>erase</code> to continue.</p>
+            <pre data-algorithm-example="invalidation"><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+int main() {
+    std::vector&lt;int&gt; values{1, 2, 3, 4};
+    for (auto it = values.begin(); it != values.end();) {
+        if (*it % 2 == 0) it = values.erase(it);
+        else ++it;
+    }
+    for (int n : values) std::cout &lt;&lt; n &lt;&lt; ' ';
+    std::cout &lt;&lt; '\n';
+}</code></pre>
+            <p>The output is <code>1 3</code> followed by a space and a newline. Each erase returns a valid iterator to the next element or the new end. Repeated vector erasure can be costly because later elements shift.</p>
+            <h2>Practice the decisions</h2>
+            <fieldset class="module-exercise" data-algorithm-exercise="iterator">
+              <legend>1. Which container supports <code>std::sort</code> with its ordinary iterators?</legend>
+              <label><input type="radio" name="algorithm-1" value="0"> std::list</label>
+              <label><input type="radio" name="algorithm-1" value="1"> std::vector</label>
+              <label><input type="radio" name="algorithm-1" value="2"> std::forward_list</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <fieldset class="module-exercise" data-algorithm-exercise="compare">
+              <legend>2. Which comparator is suitable for ascending integers?</legend>
+              <label><input type="radio" name="algorithm-2" value="0"> a &lt; b</label>
+              <label><input type="radio" name="algorithm-2" value="1"> a &lt;= b</label>
+              <label><input type="radio" name="algorithm-2" value="2"> a != b</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <fieldset class="module-exercise" data-algorithm-exercise="search">
+              <legend>3. What must be checked before dereferencing a <code>lower_bound</code> result?</legend>
+              <label><input type="radio" name="algorithm-3" value="0"> That the result differs from end.</label>
+              <label><input type="radio" name="algorithm-3" value="1"> That the range has an even size.</label>
+              <label><input type="radio" name="algorithm-3" value="2"> Nothing, it always points to an element.</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <fieldset class="module-exercise" data-algorithm-exercise="remove">
+              <legend>4. What does <code>remove_if</code> change in a vector?</legend>
+              <label><input type="radio" name="algorithm-4" value="0"> Its size immediately.</label>
+              <label><input type="radio" name="algorithm-4" value="1"> The retained sequence and its logical end.</label>
+              <label><input type="radio" name="algorithm-4" value="2"> Its capacity only.</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <fieldset class="module-exercise" data-algorithm-exercise="erase">
+              <legend>5. After <code>it = values.erase(it)</code>, what does it contain?</legend>
+              <label><input type="radio" name="algorithm-5" value="0"> The old iterator, still valid.</label>
+              <label><input type="radio" name="algorithm-5" value="1"> Always begin.</label>
+              <label><input type="radio" name="algorithm-5" value="2"> An iterator to the next element or end.</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <h2>Continue studying</h2>
+            <p><a href="cpp-questions.html?category=STL%20%26%20Standard%20Library#main" data-algorithm-link>Standard library practice</a> · <a href="labs.html#panel-stl3d" data-algorithm-link>Container lab</a> · <a href="dsa.html#dsa-view-tutorial" data-algorithm-link>DSA tutorial</a> · <a href="#module-templates">Templates module</a></p>
+            <h2>References</h2>
+            <ul>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/iterator.requirements">C++17 working draft · Iterator requirements</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/alg.sorting">C++17 working draft · Ordering requirements</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/alg.sort">C++17 working draft · Sorting</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/lower.bound">C++17 working draft · Lower bound</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/alg.remove">C++17 working draft · Remove</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/vector.modifiers">C++17 working draft · Vector modifiers</a></li>
             </ul>
           </div>
         </details>
@@ -677,6 +831,8 @@ int main() {
   <script src="assets/cpp-ownership.js"></script>
   <script src="assets/cpp-const.js"></script>
   <script src="assets/cpp-templates.js"></script>
+  <script src="assets/cpp-algorithm-traces.js"></script>
+  <script src="assets/cpp-algorithms.js"></script>
   <script src="assets/cpp-quiz.js"></script>
 </body>
 </html>

@@ -526,3 +526,33 @@
       .deduction-stages > .is-current { animation: none; }
     }
     .module-feedback { min-height: 1.4em; color: var(--text); }
+
+    .algorithm-lab {
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-control);
+    }
+    .algorithm-lab select { display: block; max-width: 100%; margin: 0.5rem 0; }
+    .algorithm-lab input[type="range"] { display: block; width: 100%; }
+    .algorithm-cells { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+    .algorithm-cell {
+      display: grid;
+      justify-items: center;
+      gap: 0.4rem;
+      min-width: 4.5rem;
+      padding: 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-control);
+    }
+    .algorithm-cell span { font-size: 0.75rem; }
+    .algorithm-cell strong { font-size: 1.4rem; }
+    .algorithm-cell.is-active, .algorithm-cell.is-result { border: 2px solid currentColor; }
+    .algorithm-cell.is-active { animation: algorithm-highlight 250ms ease-out; }
+    .algorithm-cell.is-outside, .algorithm-cell.is-unknown { border-style: dashed; }
+    @keyframes algorithm-highlight {
+      from { transform: translateY(0.3rem); }
+      to { transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .algorithm-cell.is-active { animation: none; }
+    }

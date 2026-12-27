@@ -19,7 +19,7 @@ window.studyPaths = {
       { title: 'Compare trees and hash tables', links: [['Hash tables', 'dsa.html#ch-hashing'], ['Trees and heaps', 'dsa.html#ch-trees'], ['Data structures lab', 'labs.html#ds3d']] },
       { title: 'Trace graph algorithms', links: [['Graph tutorial', 'dsa.html#ch-graphs'], ['Graph lab', 'labs.html#graph3d'], ['Graph practice', 'dsa.html?topic=graphs#quizzes']] },
       { title: 'Build dynamic programming states', links: [['DP tutorial', 'dsa.html#ch-dp'], ['DP lab', 'labs.html#dp3d'], ['DP practice', 'dsa.html?topic=dp#quizzes']] },
-      { title: 'Examine C++ object lifetime', links: [['Ownership module', 'cpp-questions.html#module-ownership'], ['Const correctness', 'cpp-questions.html#module-const'], ['Templates and deduction', 'cpp-questions.html#module-templates'], ['Object model lab', 'labs.html#oop3d'], ['Memory lab', 'labs.html#memory3d'], ['C/C++ practice', 'cpp-questions.html?category=Memory%20Management']] }
+      { title: 'Examine C++ object lifetime', links: [['Ownership module', 'cpp-questions.html#module-ownership'], ['Const correctness', 'cpp-questions.html#module-const'], ['Templates and deduction', 'cpp-questions.html#module-templates'], ['Standard algorithms', 'cpp-questions.html#module-algorithms'], ['Object model lab', 'labs.html#oop3d'], ['Memory lab', 'labs.html#memory3d'], ['C/C++ practice', 'cpp-questions.html?category=Memory%20Management']] }
     ]
   },
   exam: {

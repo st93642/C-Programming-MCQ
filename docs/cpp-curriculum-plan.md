@@ -11,7 +11,7 @@ A search for RAII, unique_ptr, shared_ptr, weak_ptr or lifetime in question prom
 | 1 | Object lifetime and ownership | Memory and OOP labs, memory and pointer questions | Pilot module delivered in [the C/C++ quiz](../cpp-questions.html#module-ownership) |
 | 2 | Const correctness | Pointer, OOP and template questions | Module delivered in [the C/C++ quiz](../cpp-questions.html#module-const) |
 | 3 | Templates and deduction | Template questions and template lab | Module delivered in [the C/C++ quiz](../cpp-questions.html#module-templates) |
-| 4 | Standard algorithms | STL questions and DSA sorting chapters | Compare iterator requirements, predicates and invalidation through container exercises |
+| 4 | Standard algorithms | STL questions and DSA sorting chapters | Module delivered in [the C/C++ quiz](../cpp-questions.html#module-algorithms) |
 | 5 | Error handling | Exception questions and the ownership module | Cover error propagation, invariants, exception guarantees and C error returns |
 | 6 | Concurrency | Multithreading questions and concurrency lab | Cover data races, mutex ownership and thread lifetime with deterministic examples |
 | 7 | Language versions | Modern C++ questions and C++20/23 lab | Separate C++17, C++20 and C++23 features and record compiler support |
@@ -43,3 +43,11 @@ The C++17 lesson covers function and class templates, explicit arguments, value 
 The explanations reference the N4659 working draft sections on [call deduction](https://timsong-cpp.github.io/cppwp/n4659/temp.deduct.call), [explicit arguments](https://timsong-cpp.github.io/cppwp/n4659/temp.arg.explicit), [placeholder types](https://timsong-cpp.github.io/cppwp/n4659/dcl.spec.auto), [decltype](https://timsong-cpp.github.io/cppwp/n4659/dcl.type.simple), [deduction guides](https://timsong-cpp.github.io/cppwp/n4659/temp.deduct.guide), [overload selection](https://timsong-cpp.github.io/cppwp/n4659/over.match.best) and [forwarding](https://timsong-cpp.github.io/cppwp/n4659/forward).
 
 Run `npm run audit:cpp-templates` to compile and run the displayed programs and check three expected compilation failures. The [template audit report](../reports/cpp-templates-audit.json) records the results and source fingerprints. The visualization presents four curated deduction cases and does not compile arbitrary input.
+
+## Standard algorithms module
+
+The C++17 lesson covers half-open ranges, iterator requirements, strict weak ordering, stable sorting, binary search, erase-remove and vector iterator invalidation. Four programs and five exercises accompany three visual traces. The sorting trace demonstrates adjacent swaps and makes no claim about the implementation of `std::sort`. The removal trace marks the unspecified tail before erasure.
+
+The lesson references the N4659 working draft sections on [iterators](https://timsong-cpp.github.io/cppwp/n4659/iterator.requirements), [ordering](https://timsong-cpp.github.io/cppwp/n4659/alg.sorting), [sort](https://timsong-cpp.github.io/cppwp/n4659/alg.sort), [lower bound](https://timsong-cpp.github.io/cppwp/n4659/lower.bound), [remove](https://timsong-cpp.github.io/cppwp/n4659/alg.remove) and [vector modifiers](https://timsong-cpp.github.io/cppwp/n4659/vector.modifiers).
+
+Run `npm run audit:cpp-algorithms` to compile and run the examples and check two expected compilation failures. The [algorithm audit report](../reports/cpp-algorithms-audit.json) records compiler results and source fingerprints. Node tests check the report and trace results.

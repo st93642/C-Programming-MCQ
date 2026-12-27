@@ -175,3 +175,9 @@ Course-specific claims and diagram questions still depend on the original course
 - Clarified compilation in question 23 and the behavior of square root for negative inputs in question 32. Added a version-aware qualification for identifier characters in question 33.
 - Added four exam-content regression tests and included them in both test runners. The HTML validator and all 40 automated tests passed.
 - The review covers the available exam text. Course-specific answers have not been independently checked against the unavailable original course materials.
+
+## Step 14 – Exam interaction smoke coverage
+
+- Added browser checks for exam topic filters, search empty states, self-test mode and answer reveal.
+- Updated the README to list the exam regression suite and describe the scope of compiler checks more accurately.
+- Chromium smoke tests passed on all seven pages at mobile width.

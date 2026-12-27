@@ -6,7 +6,7 @@ A study site with five static pages that work directly over `file://` and two in
 
 - **C/C++ Quiz** (`cpp-questions.html`): Interactive multiple-choice quiz with 1,095 questions covering C and C++ fundamentals, pointers, memory management, data structures, preprocessor directives, standard library usage and C vs C++ differences.
 - **Computer Systems** (`computer-systems-structure-quiz.html`): Interactive multiple-choice quiz with 210 questions on computer systems structure.
-- **Exam Review** (`exam_answers_all_questions.html`): Annotated reference of 40 foundational C++ examination questions with verified correct answers, compiler-tested explanations, topic filters, keyword search and an interactive Self-Test mode.
+- **Exam Review** (`exam_answers_all_questions.html`): Annotated reference of 40 foundational C++ examination questions with annotated answers, explanations, topic filters, keyword search and an interactive Self-Test mode.
 - **SOC Guide** (`soc_analyst_guide.html`): SIEM and log analysis reference covering SOC roles and career preparation, Splunk, Elastic, Microsoft Sentinel, cloud security, SOAR automation, AI workflows, Linux log forensics, intrusion detection, detection engineering, incident response and threat hunting.
 - **DSA Tutorial** (`dsa.html`): Twelve-chapter tutorial with eight animations (including Union-Find DSU and Fenwick Tree BIT), five embedded 3D labs and an 80-question quiz across ten topics.
 - **Interactive Labs** (`labs.html`): Twenty-three interactive labs and twenty-two guided tutorial tracks covering C++ memory and RAII, OOP vtables, STL container internals, templates and move semantics, Modern C++20/23 (concepts, ranges, coroutines, span, expected), compilation and linking, multithreading, CPU pipelines, operating systems, virtual memory, Linux kernel internals (fork COW, pipes, epoll, namespaces), TCP/IP and TLS, CIDR routing and DNS, Graph Algorithms, Dynamic Programming, Trie & Segment Tree, Advanced DSA (DSU, Bellman-Ford, Floyd-Warshall, Max-Flow), SOC defense, pointer arithmetic, bitwise operations, logic gates and expression tracing.
@@ -53,7 +53,7 @@ Run only the tests affected by your changes with:
 npm test
 ```
 
-`npm test` runs `scripts/test-changed.mjs`. Each suite (`scripts/server.test.mjs`, `scripts/labs3d.test.mjs`, `scripts/quiz-common.test.mjs`, `scripts/question-audit.test.mjs`, `scripts/dsa-content.test.mjs`) is frozen once it passes: a hash of the files it depends on is stored in `.test-baseline.json`, and a suite is skipped until one of those files changes. Use `npm run test:all` (`bun run test:all` also works) (or `node scripts/test-changed.mjs --force`) to run every suite regardless. The validator is fast and should run on every change. The static site has no compilation step. For an optional browser smoke test, install Python Playwright and its Chromium browser, then run
+`npm test` runs `scripts/test-changed.mjs`. Each suite (`scripts/server.test.mjs`, `scripts/labs3d.test.mjs`, `scripts/quiz-common.test.mjs`, `scripts/question-audit.test.mjs`, `scripts/dsa-content.test.mjs`, `scripts/exam-content.test.mjs`) is frozen once it passes: a hash of the files it depends on is stored in `.test-baseline.json`, and a suite is skipped until one of those files changes. Use `npm run test:all` (`bun run test:all` also works) (or `node scripts/test-changed.mjs --force`) to run every suite regardless. The validator is fast and should run on every change. The static site has no compilation step. For an optional browser smoke test, install Python Playwright and its Chromium browser, then run
 
 ```sh
 python -m pip install playwright
@@ -61,7 +61,7 @@ python -m playwright install chromium
 python scripts/browser-smoke.py
 ```
 
-Set `CHROMIUM_EXECUTABLE` to use an existing compatible Chromium executable. The smoke test checks mobile-width rendering, quiz persistence, SOC search, lab initialization, and the local-file warning. There is no CI service; run `npm test` and `node scripts/validate.mjs` locally before committing.
+Set `CHROMIUM_EXECUTABLE` to use an existing compatible Chromium executable. The smoke test checks mobile-width rendering, quiz persistence, exam filtering and self-test, SOC search, lab initialization, and the local-file warning. There is no CI service; run `npm test` and `node scripts/validate.mjs` locally before committing.
 ## License
 
 Released into the public domain under the Unlicense. See [LICENSE](LICENSE).

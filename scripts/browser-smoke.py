@@ -44,6 +44,24 @@ try:
                 page.locator("#options-mount input").first.check()
                 page.reload(wait_until="networkidle")
                 assert page.locator("#options-mount input:checked").count() == 1
+            if name == "exam_answers_all_questions.html":
+                cards = page.locator(".question-card")
+                assert cards.count() == 40
+                page.locator('[data-topic-filter="pointers"]').click()
+                assert page.locator('[data-topic-filter="pointers"]').get_attribute("aria-pressed") == "true"
+                assert page.locator(".question-card:visible").count() > 0
+                page.locator("#exam-search").fill("no-matching-exam-question-xyz")
+                assert page.locator("#exam-empty-state").is_visible()
+                assert page.locator(".question-card:visible").count() == 0
+                page.locator("#exam-search").fill("")
+                page.locator('[data-topic-filter="all"]').click()
+                page.locator("#study-mode-btn").click()
+                first = cards.first
+                assert not first.locator(".explanation").is_visible()
+                first.locator(".reveal-btn").click()
+                assert first.locator(".explanation").is_visible()
+                page.locator("#study-mode-btn").click()
+                assert first.locator(".explanation").is_visible()
             if name == "soc_analyst_guide.html":
                 page.locator("#soc-guide-search").fill("4625")
                 assert "Showing all 19" not in page.locator("#soc-search-status").inner_text()

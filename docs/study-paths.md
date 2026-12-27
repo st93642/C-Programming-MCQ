@@ -23,7 +23,7 @@ The DSA tutorial also provides practice and lab links at the end of each chapter
 | [DSU and range queries](../dsa.html#ch-dsu-range) | Trees and logarithms | DSU and range | [Advanced DSA](../labs.html#advdsa3d) |
 | [Flow and paths](../dsa.html#ch-flow-paths) | Graph traversal and edge weights | Flow and paths | [Advanced DSA](../labs.html#advdsa3d) |
 
-Use the [exam reference](../exam_answers_all_questions.html) for worked explanations and the [C/C++ quiz](../cpp-questions.html) for practice. The [systems quiz](../computer-systems-structure-quiz.html) connects with the [CPU pipeline](../labs.html#cpu3d) and [logic gates](../labs.html#gates) labs. The [SOC guide](../soc_analyst_guide.html#triage-drills) includes separate triage drills.
+Use the [exam reference](../exam_answers_all_questions.html) for worked explanations and the [C/C++ quiz](../cpp-questions.html) for practice. The [pipeline hazard lesson](../computer-systems-structure-quiz.html#module-pipeline) connects the systems quiz with the [CPU pipeline](../labs.html#cpu3d) and [logic gates](../labs.html#gates) labs. The [SOC guide](../soc_analyst_guide.html#triage-drills) includes separate triage drills.
 
 ## Review and backups
 

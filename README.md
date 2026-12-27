@@ -19,6 +19,8 @@ The C/C++ quiz includes C++17 modules on [object lifetime and ownership](cpp-que
 
 Shared styling, theme switching and the favicon live in `assets/theme.css`, `assets/theme.js` and `assets/favicon.svg`. Lab styles and scripts live in `assets/labs.css`, `assets/labs.js`, `assets/lab-*.js` and `assets/labs3d/*.mjs`. DSA modules include `assets/dsa-studio.mjs`, `assets/dsa-quiz-data.mjs` and `assets/dsa-page.css`. Home progress and SOC triage behavior live in `assets/home-progress.js` and `assets/soc-triage.mjs`.
 
+The [CPU pipeline hazard lesson](computer-systems-structure-quiz.html#module-pipeline) adds a cycle-by-cycle model, guided checks and links to the existing CPU lab. See the [systems curriculum plan](docs/systems-curriculum-plan.md) for assumptions and sources.
+
 ## Open or Serve Locally
 
 Open any of the five static pages directly in a modern browser using `file://`, or serve them with any static HTTP server. Both `labs.html` and `dsa.html` need the Express server so the local `/vendor/three/` modules can load. Neither interactive page works over `file://`.

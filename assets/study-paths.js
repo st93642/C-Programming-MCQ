@@ -29,7 +29,7 @@ window.studyPaths = {
     steps: [
       { title: 'Work through the annotated exam', links: [['Exam review', 'exam_answers_all_questions.html'], ['C/C++ practice', 'cpp-questions.html']] },
       { title: 'Review pointers and memory', links: [['Pointer lab', 'labs.html#pointers'], ['Memory lab', 'labs.html#memory3d'], ['C/C++ practice', 'cpp-questions.html?category=Pointers%20%26%20References']] },
-      { title: 'Practice computer systems', links: [['Systems quiz', 'computer-systems-structure-quiz.html'], ['CPU pipeline lab', 'labs.html#cpu3d']] },
+      { title: 'Practice computer systems', links: [['Systems quiz', 'computer-systems-structure-quiz.html'], ['Pipeline hazards', 'computer-systems-structure-quiz.html#module-pipeline'], ['CPU pipeline lab', 'labs.html#cpu3d']] },
       { title: 'Revisit missed and flagged questions', links: [['Local review queue', 'index.html#study-review'], ['DSA practice', 'dsa.html#quizzes']] }
     ]
   }

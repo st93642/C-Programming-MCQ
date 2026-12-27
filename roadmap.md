@@ -107,6 +107,8 @@ The [expanded audit](docs/example-audit.md) records 251 syntax passes, four matc
 3. Expand SOC practice with defensive, fictional scenarios and reproducible sample data. Include investigation context, observations, expected reasoning and limitations, and date or version references for vendor-specific material.
 4. Add one module at a time and validate its facts, links, exercises and accessibility before increasing content volume.
 
+**Progress** - The [CPU pipeline hazard lesson](computer-systems-structure-quiz.html#module-pipeline) starts the systems expansion with a tested five-stage model, four guided checks and source references. The [systems plan](docs/systems-curriculum-plan.md) records assumptions and follow-up work. DSA and defensive SOC modules remain to be developed.
+
 **Acceptance** - New lessons have explicit objectives, traceable sources, worked solutions and checks appropriate to the example. Learners can distinguish a simulation from actual system behavior.
 
 ### 9. Add interactive labs with rich visuals and animations

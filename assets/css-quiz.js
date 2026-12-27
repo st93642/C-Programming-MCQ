@@ -925,17 +925,23 @@
       }
 
       // ---------- Timer ----------
+      const studyModule = document.getElementById('module-pipeline');
+      let studyOpen = Boolean(studyModule && studyModule.open);
+      if (studyModule) studyModule.addEventListener('toggle', () => {
+        studyOpen = studyModule.open;
+        updateTimerUI();
+      });
       function updateTimerUI() {
         timerEl.textContent = formatTime(state.timeElapsed);
-        toggleTimerBtn.textContent = state.isTimerRunning ? 'Pause' : 'Resume';
-        toggleTimerBtn.setAttribute('aria-pressed', state.isTimerRunning ? 'false' : 'true');
-        toggleTimerBtn.disabled = state.submitted;
+        toggleTimerBtn.textContent = studyOpen ? 'Paused for study' : state.isTimerRunning ? 'Pause' : 'Resume';
+        toggleTimerBtn.setAttribute('aria-pressed', studyOpen || !state.isTimerRunning ? 'true' : 'false');
+        toggleTimerBtn.disabled = state.submitted || studyOpen;
       }
 
       function startTimerLoop() {
         if (timerInterval) clearInterval(timerInterval);
         timerInterval = setInterval(() => {
-          if (state.isTimerRunning && !state.submitted) {
+          if (state.isTimerRunning && !state.submitted && !studyOpen) {
             state.timeElapsed += 1;
             timerEl.textContent = formatTime(state.timeElapsed);
             if (state.timeElapsed % 5 === 0) {

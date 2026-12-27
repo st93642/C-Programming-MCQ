@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="assets/theme.css">
   <script src="assets/theme.js"></script>
   <link rel="stylesheet" href="assets/css-quiz.css">
+  <link rel="stylesheet" href="assets/systems-pipeline.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -135,6 +136,105 @@
             <button type="button" class="btn btn-secondary" id="toggle-timer">Pause</button>
           </div>
         </section>
+
+        <details class="card systems-study" id="module-pipeline">
+          <summary>Study module · Five-stage pipeline data hazards</summary>
+          <div class="systems-study-body">
+            <p><strong>Suggested time 25–40 minutes.</strong> This supplemental lesson uses a simplified in-order RISC-V pipeline.</p>
+            <h2>Learning objectives</h2>
+            <ul>
+              <li>Identify a read-after-write dependency between instructions.</li>
+              <li>Trace forwarding and load-use stalls across five stages.</li>
+              <li>Compare total cycles under the same assumptions.</li>
+            </ul>
+            <h2>Stages and assumptions</h2>
+            <p>The stages are instruction fetch (IF), decode and register read (ID), execute (EX), memory access (MEM), and writeback (WB). Different instructions can occupy different stages in the same cycle.</p>
+            <p>This model issues at most one instruction per cycle, writes the register file before a same-cycle ID read, and assumes one-cycle stages with separate instruction and data access. It excludes branch, structural and cache-miss stalls. Real processors can use different pipelines.</p>
+            <h2>Read-after-write dependencies</h2>
+            <p>A later instruction has a read-after-write dependency when it needs a register value produced by an earlier instruction. With forwarding, an ALU result can reach the next instruction’s EX stage from the intervening pipeline register. A load value becomes available after MEM, so an immediately dependent EX stage waits one cycle in this model.</p>
+            <p>Without forwarding, ID must wait for the producer’s WB. A stall holds the front of the pipeline and inserts a bubble into EX. The held instruction can read the register file in the cycle the producer writes it.</p>
+            <h2>Explore the cycle schedule</h2>
+            <p>Choose an instruction sequence, then compare forwarding on and off. Step through the schedule or play it. An asterisk marks a held fetch or decode stage.</p>
+            <div class="pipeline-lab" id="pipeline-lab">
+              <div class="pipeline-options">
+                <div>
+                  <label for="pipeline-case">Instruction sequence</label>
+                  <select id="pipeline-case">
+                    <option value="alu">Dependent ALU operations</option>
+                    <option value="load">Immediate load-use</option>
+                    <option value="separated">Load with independent instruction</option>
+                  </select>
+                </div>
+                <label class="pipeline-check"><input type="checkbox" id="pipeline-forward" checked> Enable forwarding</label>
+              </div>
+              <p id="pipeline-metrics"></p>
+              <div class="pipeline-table-wrap" tabindex="0" role="region" aria-label="Pipeline cycle schedule">
+                <table id="pipeline-table"></table>
+              </div>
+              <label for="pipeline-step">Current cycle</label>
+              <input type="range" id="pipeline-step" min="1" max="1" value="1">
+              <div class="pipeline-controls">
+                <button type="button" class="btn btn-secondary" id="pipeline-prev">Previous cycle</button>
+                <button type="button" class="btn btn-secondary" id="pipeline-next">Next cycle</button>
+                <button type="button" class="btn btn-secondary" id="pipeline-play">Play</button>
+                <button type="button" class="btn btn-secondary" id="pipeline-reset">Reset</button>
+                <label for="pipeline-speed">Speed</label>
+                <select id="pipeline-speed">
+                  <option value="1400">Slow</option>
+                  <option value="800" selected>Normal</option>
+                  <option value="400">Fast</option>
+                </select>
+              </div>
+              <p id="pipeline-status" role="status" aria-live="polite"></p>
+            </div>
+            <h2>Worked load-use example</h2>
+            <p>With forwarding enabled, the load enters EX in cycle 3 and completes MEM in cycle 4. Its consumer holds in ID for one extra cycle, then enters EX in cycle 5. The final ALU instruction enters EX in cycle 6. The three instructions finish in cycle 8, including pipeline fill and drain.</p>
+            <p>Place the independent instruction between the load and its consumer in the third sequence. The load then finishes MEM before the consumer needs its EX input, so the model needs no stall with forwarding.</p>
+            <h2>Guided checks</h2>
+            <p>Use the model settings named in each question. These checks do not change the quiz score.</p>
+            <fieldset class="pipeline-exercise" data-pipeline-exercise="alu">
+              <legend>1. With forwarding on, how many stall cycles does the dependent ALU sequence need?</legend>
+              <label><input type="radio" name="pipeline-1" value="0"> Zero</label>
+              <label><input type="radio" name="pipeline-1" value="1"> One</label>
+              <label><input type="radio" name="pipeline-1" value="2"> Two</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p role="status" class="pipeline-feedback"></p>
+            </fieldset>
+            <fieldset class="pipeline-exercise" data-pipeline-exercise="load">
+              <legend>2. With forwarding on, how many stall cycles does the immediate load-use sequence need?</legend>
+              <label><input type="radio" name="pipeline-2" value="0"> Zero</label>
+              <label><input type="radio" name="pipeline-2" value="1"> One</label>
+              <label><input type="radio" name="pipeline-2" value="2"> Two</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p role="status" class="pipeline-feedback"></p>
+            </fieldset>
+            <fieldset class="pipeline-exercise" data-pipeline-exercise="off">
+              <legend>3. With forwarding off, when can a consumer read the producer’s register?</legend>
+              <label><input type="radio" name="pipeline-3" value="0"> In the producer’s EX cycle</label>
+              <label><input type="radio" name="pipeline-3" value="1"> In the producer’s WB cycle</label>
+              <label><input type="radio" name="pipeline-3" value="2"> Before the producer is fetched</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p role="status" class="pipeline-feedback"></p>
+            </fieldset>
+            <fieldset class="pipeline-exercise" data-pipeline-exercise="separated">
+              <legend>4. Why does the separated load sequence need no stall with forwarding?</legend>
+              <label><input type="radio" name="pipeline-4" value="0"> Loads never create dependencies.</label>
+              <label><input type="radio" name="pipeline-4" value="1"> The independent instruction gives the load time to finish MEM.</label>
+              <label><input type="radio" name="pipeline-4" value="2"> The consumer reads the old value.</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p role="status" class="pipeline-feedback"></p>
+            </fieldset>
+            <h2>Continue studying</h2>
+            <p><a href="labs.html#panel-cpu3d">Explore the CPU pipeline lab</a> · <a href="#quiz-card">Return to quiz</a></p>
+            <h2>References</h2>
+            <ul>
+              <li><a href="https://notes.cs61c.org/content/pipeline/five-stage-pipeline/">UC Berkeley CS 61C · Five-stage pipeline</a></li>
+              <li><a href="https://notes.cs61c.org/content/pipeline-hazards/data-hazards/">UC Berkeley CS 61C · Data hazards</a></li>
+              <li><a href="https://docs.riscv.org/reference/isa/unpriv/rv32.html">RISC-V RV32I · Instruction semantics</a></li>
+            </ul>
+            <p>These are supplemental architecture examples. Course-specific quiz claims still require their original course sources.</p>
+          </div>
+        </details>
 
         <section class="card" id="quiz-card" aria-label="Active question">
           <div class="card-header">
@@ -279,6 +379,8 @@
   <script src="assets/quiz-progress.js"></script>
   <script src="assets/quiz-common.js"></script>
   <script src="assets/study-flags.js"></script>
+  <script src="assets/systems-pipeline-model.js"></script>
+  <script src="assets/systems-pipeline.js"></script>
   <script src="assets/css-quiz.js"></script>
 </body>
 </html>

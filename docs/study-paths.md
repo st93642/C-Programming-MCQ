@@ -16,7 +16,7 @@ The DSA tutorial also provides practice and lab links at the end of each chapter
 | [Hash tables](../dsa.html#ch-hashing) | Arrays and modular arithmetic | Linear | [STL containers](../labs.html#stl3d) |
 | [Trees](../dsa.html#ch-trees) | Recursion and linked nodes | Trees | [AVL, heap and sorting](../labs.html#ds3d), [trie and segment tree](../labs.html#pat3d) |
 | [Sorting and search](../dsa.html#ch-sorting) | Loop bounds and complexity | Sorting | [AVL, heap and sorting](../labs.html#ds3d) |
-| [Graphs](../dsa.html#ch-graphs) | Lists and queues | Graphs | [Graph algorithms](../labs.html#graph3d) |
+| [Graphs](../dsa.html#ch-graphs) | Lists and queues | Graphs | [Graph algorithms](../labs.html#graph3d), [A* pathfinding](../labs.html#astar) |
 | [Dynamic programming](../dsa.html#ch-dp) | Recursion and arrays | DP | [Dynamic programming](../labs.html#dp3d) |
 | [Strings](../dsa.html#ch-strings) | Arrays and string indexing | Strings, [guided KMP exercise](../dsa.html#kmp-practice) | [Trie and search](../labs.html#pat3d) |
 | [Bit manipulation](../dsa.html#ch-bits) | Binary representation | Bits | [Bit operations](../labs.html#bits) |

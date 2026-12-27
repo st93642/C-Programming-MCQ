@@ -12,6 +12,10 @@ const BASELINE = path.join(ROOT, '.test-baseline.json');
 
 // suite -> files/dirs whose content it depends on
 const SUITES = {
+  'scripts/astar.test.mjs': [
+    'scripts/astar.test.mjs', 'assets/labs3d/sim-astar.mjs', 'assets/labs3d/lab-astar.mjs',
+    'assets/labs3d/boot3d.mjs', 'assets/labs.js', 'assets/labs.css', 'labs.html',
+  ],
   'scripts/soc-investigation.test.mjs': [
     'scripts/soc-investigation.test.mjs', 'assets/soc-investigation-model.js',
     'assets/soc-investigation.js', 'assets/soc-guide.css', 'soc_analyst_guide.html',

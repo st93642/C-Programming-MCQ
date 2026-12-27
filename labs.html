@@ -5,11 +5,11 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Interactive Labs</title>
-  <meta name="description" content="Offline interactive C, C++20/23, DSA, OOP, STL containers, templates, Linux kernel internals, networking, routing, DNS, and SOC labs with twenty-three hands-on simulations and twenty-two guided tutorial tracks.">
+  <meta name="description" content="Offline interactive C, C++20/23, DSA, OOP, STL containers, templates, Linux kernel internals, networking, routing, DNS, and SOC labs with twenty-four hands-on simulations and twenty-three guided tutorial tracks.">
   <link rel="canonical" href="labs.html">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <meta property="og:title" content="Interactive Labs">
-  <meta property="og:description" content="Explore 23 interactive C/C++20/23, DSA (DSU, Bellman-Ford, Floyd-Warshall, Max-Flow, graphs, DP, tries, segment trees, AVL), Linux kernel, routing/DNS, systems, and SOC labs plus 22 guided tutorial tracks.">
+  <meta property="og:description" content="Explore 24 interactive C/C++20/23, DSA (DSU, Bellman-Ford, Floyd-Warshall, Max-Flow, graphs, DP, tries, segment trees, AVL), Linux kernel, routing/DNS, systems, and SOC labs plus 23 guided tutorial tracks.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="assets/theme.css">
   <link rel="stylesheet" href="assets/labs.css">
@@ -60,7 +60,7 @@
         <div class="labs-mastery" aria-label="Concept check mastery progress">
           <div class="labs-mastery-row">
             <strong>Mastery Progress</strong>
-            <span id="labs-mastery-stat">0 / 23 labs verified (0%)</span>
+            <span id="labs-mastery-stat">0 / 24 labs verified (0%)</span>
           </div>
           <div class="labs-mastery-track" role="presentation">
             <div class="labs-mastery-fill" id="labs-mastery-fill"></div>
@@ -69,7 +69,7 @@
       </div>
 
       <p class="labs-lead">
-        Twenty-three interactive simulations covering C++ memory, OOP vtables, STL containers,
+        Twenty-four interactive simulations covering C++ memory, OOP vtables, STL containers,
         templates, Modern C++20/23 (concepts, ranges, coroutines, span, expected), compilation,
         concurrency, Linux kernel internals (fork COW, pipes, epoll, namespaces), Data Structures
         &amp; Algorithms (AVL, heaps, Dijkstra, BFS/DFS, Kruskal MST, topological sort, DSU,
@@ -79,8 +79,8 @@
 
       <div class="labs-filter-bar">
         <div class="labs-filter-group" role="group" aria-label="Filter labs by subject">
-          <button type="button" class="lab-chip" data-lab-filter="all" aria-pressed="true">All Labs (23)</button>
-          <button type="button" class="lab-chip" data-lab-filter="dsa" aria-pressed="false">DSA &amp; Algorithms (5)</button>
+          <button type="button" class="lab-chip" data-lab-filter="all" aria-pressed="true">All Labs (24)</button>
+          <button type="button" class="lab-chip" data-lab-filter="dsa" aria-pressed="false">DSA &amp; Algorithms (6)</button>
           <button type="button" class="lab-chip" data-lab-filter="cpp" aria-pressed="false">C++ &amp; OOP (8)</button>
           <button type="button" class="lab-chip" data-lab-filter="systems" aria-pressed="false">Systems &amp; OS (7)</button>
           <button type="button" class="lab-chip" data-lab-filter="net-soc" aria-pressed="false">Net &amp; SOC (3)</button>
@@ -463,6 +463,15 @@
           </span>
         </button>
 
+        <button type="button" class="lab-tab" role="tab" id="tab-astar"
+          data-lab="astar" data-category="dsa" aria-selected="false" aria-controls="panel-astar" tabindex="-1">
+          <span class="lab-tab-icon" aria-hidden="true">A*</span>
+          <span class="lab-tab-text">
+            <span class="lab-tab-title">A* Pathfinding</span>
+            <span class="lab-tab-sub">Editable grid and heuristics</span>
+          </span>
+        </button>
+
         <button
           type="button"
           class="lab-tab"
@@ -785,6 +794,8 @@
       hidden
     ></section>
 
+    <section class="card lab-panel panel-enter" role="tabpanel" id="panel-astar" aria-labelledby="tab-astar" hidden></section>
+
     <section
       class="card lab-panel panel-enter"
       role="tabpanel"
@@ -855,13 +866,13 @@
           <span class="kicker">Structured Learning Paths &amp; Deep-Dive Notes</span>
           <h2>Guided Tutorial Tracks</h2>
         </div>
-        <span class="lab-meta-inline">22 structured tracks &middot; Expandable C/C++, Linux, Networking &amp; DSA lessons &amp; exam traps</span>
+        <span class="lab-meta-inline">23 structured tracks &middot; Expandable C/C++, Linux, Networking &amp; DSA lessons &amp; exam traps</span>
       </div>
 
       <div class="labs-filter-bar" style="margin-bottom:0.85rem">
         <div class="labs-filter-group" role="group" aria-label="Filter tutorial tracks by topic">
-          <button type="button" class="lab-chip" data-track-filter="all" aria-pressed="true">All Tracks (22)</button>
-          <button type="button" class="lab-chip" data-track-filter="dsa" aria-pressed="false">DSA &amp; Algorithms (6)</button>
+          <button type="button" class="lab-chip" data-track-filter="all" aria-pressed="true">All Tracks (23)</button>
+          <button type="button" class="lab-chip" data-track-filter="dsa" aria-pressed="false">DSA &amp; Algorithms (7)</button>
           <button type="button" class="lab-chip" data-track-filter="cpp" aria-pressed="false">C++ &amp; OOP (7)</button>
           <button type="button" class="lab-chip" data-track-filter="systems" aria-pressed="false">Systems &amp; OS (6)</button>
           <button type="button" class="lab-chip" data-track-filter="net-soc" aria-pressed="false">Net &amp; SOC (3)</button>
@@ -1556,6 +1567,25 @@ for (int k = 0; k &lt; n; ++k)
               <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="advdsa3d" data-jump-scenario="max_flow">Max-Flow</button>
             </div>
             <a class="tutorial-card-link" href="dsa.html">DSA Section &rarr;</a>
+          </div>
+        </article>
+        <article class="tutorial-card" data-track-lab="astar" data-track-cat="dsa">
+          <div class="tutorial-card-meta">
+            <span>Track 23 &middot; A* Pathfinding</span>
+            <span class="tutorial-card-status">Interactive Lab</span>
+          </div>
+          <h3>A* Search on a Grid</h3>
+          <p>Compare the cost already traveled with an estimate of the remaining distance. Edit walls and endpoints to see how the search changes.</p>
+          <details class="tutorial-deep">
+            <summary>Read Mini-Tutorial &amp; Exam Trap</summary>
+            <div class="tutorial-deep-body">
+              <p>A* selects the open cell with the smallest <code>f = g + h</code>. Here each move costs one and Manhattan distance ignores walls. Setting <code>h = 0</code> gives Dijkstra ordering.</p>
+              <p class="tutorial-trap"><strong>Exam Trap:</strong> Manhattan distance is a lower bound for four-direction unit moves. Changing the movement rules can invalidate that bound.</p>
+            </div>
+          </details>
+          <div class="tutorial-card-actions">
+            <button type="button" class="btn btn-secondary lab3d-btn-sm" data-jump-lab="astar">Open A* Lab</button>
+            <a class="tutorial-card-link" href="dsa.html">DSA Tutorial &rarr;</a>
           </div>
         </article>
       </div>

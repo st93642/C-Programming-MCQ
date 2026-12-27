@@ -64,6 +64,138 @@
           </div>
         </div>
 
+        <details class="card cpp-module" id="module-ownership">
+          <summary>Study module · C++ object lifetime and ownership</summary>
+          <div class="cpp-module-body">
+            <p><strong>C++17 · Suggested time 25–40 minutes.</strong> Familiarity with functions, classes and pointers will help.</p>
+            <h2>Learning objectives</h2>
+            <ul>
+              <li>Distinguish an object’s lifetime from the storage that contains it.</li>
+              <li>Use scope and destructors to manage resources during normal execution and exception unwinding.</li>
+              <li>Choose exclusive ownership, shared ownership or a non-owning reference for a concrete task.</li>
+            </ul>
+
+            <h2>Lifetime and scope</h2>
+            <p>An object’s lifetime begins when the required storage and initialization conditions are met. Storage can remain after an object’s lifetime ends. A pointer or reference does not keep its referent alive. Accessing an object through a dangling pointer or reference can cause undefined behavior.</p>
+            <p>For an ordinary local object with automatic storage duration, leaving its block destroys it. A reference returned to a local <code>std::string</code> would dangle after the function returns. Returning a string by value gives the caller its own value.</p>
+            <pre data-cpp-example="value-lifetime"><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;string_view&gt;
+
+std::string make_name() {
+    std::string name = "Ada";
+    return name;
+}
+
+void print_name(std::string_view name) {
+    std::cout &lt;&lt; name &lt;&lt; '\n';
+}
+
+int main() {
+    const std::string name = make_name();
+    print_name(name);
+}</code></pre>
+            <p>The output is <code>Ada</code>. The view passed to <code>print_name</code> refers to the caller’s string during the call. A view retained after its backing string is destroyed would dangle.</p>
+
+            <h2>RAII and cleanup</h2>
+            <p>Resource acquisition is initialization (RAII) ties a resource to an owning object. Its destructor releases the resource when the object is destroyed. During exception unwinding, fully constructed automatic objects are destroyed as their scopes are exited. Prefer existing owners such as <code>std::vector</code>, file streams and smart pointers where they fit.</p>
+            <pre data-cpp-example="exception-cleanup"><code>#include &lt;iostream&gt;
+#include &lt;stdexcept&gt;
+
+class Lease {
+    int&amp; active;
+public:
+    explicit Lease(int&amp; count) : active(count) { ++active; }
+    Lease(const Lease&amp;) = delete;
+    Lease&amp; operator=(const Lease&amp;) = delete;
+    ~Lease() { --active; }
+};
+
+int main() {
+    int active = 0;
+    try {
+        Lease lease(active);
+        std::cout &lt;&lt; "inside " &lt;&lt; active &lt;&lt; '\n';
+        throw std::runtime_error("work failed");
+    } catch (const std::runtime_error&amp;) {
+        std::cout &lt;&lt; "after " &lt;&lt; active &lt;&lt; '\n';
+    }
+}</code></pre>
+            <p>The output is <code>inside 1</code> followed by <code>after 0</code>. The counter stands in for a resource. It outlives the lease, and copying the lease is disabled to avoid duplicate cleanup.</p>
+
+            <h2>Exclusive and shared ownership</h2>
+            <p><code>std::unique_ptr</code> owns an object exclusively. Moving a nonempty unique pointer into another transfers ownership and leaves the source empty. <code>std::move</code> enables a move operation by casting; the receiving operation performs the transfer.</p>
+            <pre data-cpp-example="unique-transfer"><code>#include &lt;iostream&gt;
+#include &lt;memory&gt;
+#include &lt;utility&gt;
+
+struct Resource {
+    int value = 7;
+    ~Resource() { std::cout &lt;&lt; "released\n"; }
+};
+
+int main() {
+    auto first = std::make_unique&lt;Resource&gt;();
+    {
+        auto second = std::move(first);
+        std::cout &lt;&lt; (first ? "source owns\n" : "source empty\n");
+        std::cout &lt;&lt; "value " &lt;&lt; second-&gt;value &lt;&lt; '\n';
+    }
+}</code></pre>
+            <p>The output is <code>source empty</code>, <code>value 7</code>, then <code>released</code>. The inner scope destroys the second owner. Copying a <code>unique_ptr</code> is prohibited.</p>
+            <p>Use <code>std::shared_ptr</code> when multiple owners genuinely share responsibility for an object. The last owning pointer releases the managed resource. A <code>std::weak_ptr</code> observes a shared object without extending its lifetime. Use <code>lock()</code> to obtain a temporary shared owner if the object is still alive. Strong ownership cycles can keep objects alive; a weak back-reference can break the cycle.</p>
+            <p>For C code, resource cleanup is commonly explicit, such as pairing <code>malloc</code> with <code>free</code>. The C++ destructors and smart pointers shown here require C++.</p>
+
+            <h2>Practice the decisions</h2>
+            <p>Choose an answer and check it to see the reasoning. You can try each question again.</p>
+            <fieldset class="module-exercise" data-exercise="lifetime">
+              <legend>1. A function returns a reference to an automatic local string. What happens after it returns?</legend>
+              <label><input type="radio" name="ownership-1" value="0"> The reference keeps the string alive.</label>
+              <label><input type="radio" name="ownership-1" value="1"> The reference dangles.</label>
+              <label><input type="radio" name="ownership-1" value="2"> The string is automatically moved into the caller.</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <fieldset class="module-exercise" data-exercise="cleanup">
+              <legend>2. An exception leaves a scope containing a fully constructed local RAII owner. What happens?</legend>
+              <label><input type="radio" name="ownership-2" value="0"> Its destructor runs during unwinding.</label>
+              <label><input type="radio" name="ownership-2" value="1"> Cleanup waits for a garbage collector.</label>
+              <label><input type="radio" name="ownership-2" value="2"> Its destructor runs only on a normal return.</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <fieldset class="module-exercise" data-exercise="move">
+              <legend>3. After moving a nonempty unique_ptr into another unique_ptr, which statement is correct?</legend>
+              <label><input type="radio" name="ownership-3" value="0"> Both pointers own the object.</label>
+              <label><input type="radio" name="ownership-3" value="1"> The source still owns the object.</label>
+              <label><input type="radio" name="ownership-3" value="2"> The destination owns it and the source is empty.</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <fieldset class="module-exercise" data-exercise="weak">
+              <legend>4. A child needs to observe a shared parent without keeping it alive. Which type fits?</legend>
+              <label><input type="radio" name="ownership-4" value="0"> A shared_ptr to the parent.</label>
+              <label><input type="radio" name="ownership-4" value="1"> A weak_ptr to the parent.</label>
+              <label><input type="radio" name="ownership-4" value="2"> A unique_ptr copied from the parent.</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+
+            <h2>Continue studying</h2>
+            <p><a href="labs.html#panel-memory3d" data-module-link>Explore the memory and RAII lab</a> · <a href="labs.html#panel-oop3d" data-module-link>Explore the object model lab</a> · <a href="cpp-questions.html?category=Memory%20Management#main" data-module-link>Practice memory questions</a></p>
+            <h2>References</h2>
+            <ul>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/basic.life">C++17 working draft · Object lifetime</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/class.dtor">C++17 working draft · Destructors</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/except.ctor">C++17 working draft · Exception unwinding</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/unique.ptr">C++17 working draft · Unique ownership</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/util.smartptr.shared">C++17 working draft · Shared ownership</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/util.smartptr.weak">C++17 working draft · Weak pointers</a></li>
+              <li><a href="https://en.cppreference.com/c/memory/free">C reference · Freeing allocated memory</a></li>
+            </ul>
+          </div>
+        </details>
+
         <div id="filter-notice" class="callout callout-note filter-notice no-print" hidden>
           <span id="filter-notice-text"></span>
           <button type="button" class="btn btn-secondary" id="clear-filters-btn">Show all questions</button>
@@ -237,6 +369,7 @@
   <script src="assets/quiz-common.js"></script>
   <script src="assets/quiz-progress.js"></script>
   <script src="assets/study-flags.js"></script>
+  <script src="assets/cpp-ownership.js"></script>
   <script src="assets/cpp-quiz.js"></script>
 </body>
 </html>

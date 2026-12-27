@@ -472,3 +472,29 @@
       gap: 0.6rem;
       margin-top: 0.5rem;
     }
+    .cpp-module { margin-bottom: 1rem; }
+    .cpp-module summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--accent-text);
+      padding: 0.4rem 0;
+    }
+    .cpp-module-body { padding-top: 0.5rem; }
+    .cpp-module-body pre {
+      overflow-x: auto;
+      padding: 1rem;
+      background: var(--code-bg);
+      color: var(--code-text);
+      border: 1px solid var(--code-border);
+      border-radius: var(--radius-control);
+    }
+    .module-exercise {
+      min-width: 0;
+      margin: 1rem 0;
+      padding: 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-control);
+    }
+    .module-exercise legend { font-weight: 600; }
+    .module-exercise label { display: block; padding: 0.35rem 0; }
+    .module-feedback { min-height: 1.4em; color: var(--text); }

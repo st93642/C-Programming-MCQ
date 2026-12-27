@@ -1,0 +1,29 @@
+# C and C++ curriculum expansion
+
+## Coverage and priorities
+
+The C/C++ bank contains 1,095 questions. Its category labels include 84 OOP, 20 Memory Management, 25 Pointers & References, 81 Templates, 137 STL & Standard Library, 38 Exception Handling, 33 Multithreading and 187 Modern C++ questions. These are category counts, not counts of independently verified claims.
+
+A search for RAII, unique_ptr, shared_ptr, weak_ptr or lifetime in question prompts finds 13 items. This narrow search misses questions that teach the same concepts using other wording. The existing memory, OOP and template labs provide useful visual examples. The first module adds a connected explanation and worked programs alongside them.
+
+| Priority | Topic | Existing material | Proposed next work |
+| --- | --- | --- | --- |
+| 1 | Object lifetime and ownership | Memory and OOP labs, memory and pointer questions | Pilot module delivered in [the C/C++ quiz](../cpp-questions.html#module-ownership) |
+| 2 | Const correctness | Pointer, OOP and template questions | Cover const objects, references, pointer qualification and const member functions with a small API exercise |
+| 3 | Templates and deduction | Template questions and template lab | Trace deduction, overload selection and forwarding with C++17 examples |
+| 4 | Standard algorithms | STL questions and DSA sorting chapters | Compare iterator requirements, predicates and invalidation through container exercises |
+| 5 | Error handling | Exception questions and the ownership module | Cover error propagation, invariants, exception guarantees and C error returns |
+| 6 | Concurrency | Multithreading questions and concurrency lab | Cover data races, mutex ownership and thread lifetime with deterministic examples |
+| 7 | Language versions | Modern C++ questions and C++20/23 lab | Separate C++17, C++20 and C++23 features and record compiler support |
+
+Review the bank and existing labs again before each module. Priorities reflect the value of connecting concepts across modules and the availability of examples for practice.
+
+## Ownership pilot
+
+The C++17 module covers object lifetime, RAII during exception unwinding, exclusive and shared ownership, and non-owning views. Four exercises give feedback for each choice. The three complete programs demonstrate return by value, cleanup during unwinding and transfer of a unique pointer. The module links to the memory and object model labs and to memory practice.
+
+The explanations reference the N4659 C++17 working draft sections on [object lifetime](https://timsong-cpp.github.io/cppwp/n4659/basic.life), [destructors](https://timsong-cpp.github.io/cppwp/n4659/class.dtor), [exception unwinding](https://timsong-cpp.github.io/cppwp/n4659/except.ctor), [unique pointers](https://timsong-cpp.github.io/cppwp/n4659/unique.ptr), [shared pointers](https://timsong-cpp.github.io/cppwp/n4659/util.smartptr.shared) and [weak pointers](https://timsong-cpp.github.io/cppwp/n4659/util.smartptr.weak). The C allocation note uses the [C free reference](https://en.cppreference.com/c/memory/free).
+
+Run `npm run audit:cpp-module` with GCC or Clang available as `g++` or the executable specified by `CXX`. The audit compiles and runs the displayed programs in C++17 mode, checks their output and checks that copying a unique pointer fails to compile. It records source fingerprints and results in [cpp-ownership-audit.json](../reports/cpp-ownership-audit.json). The Node test suite checks those fingerprints without requiring a compiler.
+
+Module exercises are separate from the 1,095-question bank and do not affect quiz scores. Their answers are kept only while the page is open. The existing question provenance inventory remains unchanged.

@@ -1,0 +1,25 @@
+{
+  "standard": "c++17",
+  "compiler": "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r1) 16.2.0",
+  "examples": [
+    {
+      "id": "value-lifetime",
+      "sha256": "46d2de16cf1171ba9a89654233935ac5128391610395178c061a7f52a1a7ff30",
+      "status": "passed",
+      "output": "Ada\n"
+    },
+    {
+      "id": "exception-cleanup",
+      "sha256": "19d806a8ef991676210a0a1776f97734745e28181f6aa5175318931fcf3861bf",
+      "status": "passed",
+      "output": "inside 1\nafter 0\n"
+    },
+    {
+      "id": "unique-transfer",
+      "sha256": "ddfb1302088a3903c1bf8300f6f2befc6c13c0b077c6f35d278252ceb2038f33",
+      "status": "passed",
+      "output": "source empty\nvalue 7\nreleased\n"
+    }
+  ],
+  "copyRejected": true
+}

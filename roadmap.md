@@ -98,6 +98,8 @@ The [expanded audit](docs/example-audit.md) records 251 syntax passes, four matc
 
 **Acceptance** - Each new module has sourced explanations, reproducible example checks, meaningful practice and a clear connection to the rest of the site.
 
+**Progress** - The [curriculum plan](docs/cpp-curriculum-plan.md) records the coverage comparison and priorities. The C++17 ownership pilot adds three complete programs, four feedback-based exercises and links to the memory and object model labs. The [compiler report](reports/cpp-ownership-audit.json) records output checks and a rejected unique-pointer copy. Const correctness is next.
+
 ### 8. Expand systems, DSA and SOC material
 
 1. After the provenance inventory, select systems topics that can be supported by available sources. Keep course-specific questions linked to their source status.

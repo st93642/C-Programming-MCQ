@@ -136,6 +136,7 @@
       }
       var shuffleCache = {};
       var isTimerRunning = state.isTimerRunning && !state.submitted;
+      var modulePausedTimer = false;
       var timerInterval = null;
       var resultFilter = 'all';
       var resultsShownCount = RESULTS_PAGE_SIZE;
@@ -825,6 +826,8 @@
           shuffleCache = {};
           isTimerRunning = true;
           state.isTimerRunning = true;
+          modulePausedTimer = false;
+          if (ownershipModule) syncModuleTimer();
           resultFilter = 'all';
           resultsShownCount = RESULTS_PAGE_SIZE;
           categorySelect.value = 'all';
@@ -1006,6 +1009,7 @@
         }
 
         toggleTimerBtn.addEventListener('click', function () {
+          modulePausedTimer = false;
           isTimerRunning = !isTimerRunning;
           state.isTimerRunning = isTimerRunning;
           updateTimerButton();
@@ -1020,6 +1024,21 @@
         updateTimerDisplay();
         updateTimerButton();
         startTimer();
+        var ownershipModule = document.getElementById('module-ownership');
+        function syncModuleTimer() {
+          if (ownershipModule.open && isTimerRunning) {
+            modulePausedTimer = true;
+            isTimerRunning = false;
+          } else if (!ownershipModule.open && modulePausedTimer) {
+            modulePausedTimer = false;
+            isTimerRunning = !state.submitted && state.isTimerRunning;
+          }
+          updateTimerButton();
+        }
+        if (ownershipModule) {
+          ownershipModule.addEventListener('toggle', syncModuleTimer);
+          syncModuleTimer();
+        }
         if (state.submitted) {
           updateProgressUI();
           updateAllNavStates();

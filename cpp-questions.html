@@ -307,6 +307,7 @@ int main() {
               <p class="module-feedback" role="status"></p>
             </fieldset>
             <h2>Continue studying</h2>
+            <p><a href="#module-templates">Continue to templates and deduction</a></p>
             <p><a href="cpp-questions.html?category=Pointers%20%26%20References#main" data-const-link>Pointer and reference practice</a> · <a href="labs.html#panel-oop3d" data-const-link>Object model lab</a> · <a href="#module-ownership">Ownership module</a></p>
             <h2>References</h2>
             <ul>
@@ -316,6 +317,186 @@ int main() {
               <li><a href="https://timsong-cpp.github.io/cppwp/n4659/class.this">C++17 working draft · Const member functions</a></li>
               <li><a href="https://timsong-cpp.github.io/cppwp/n4659/dcl.constexpr">C++17 working draft · Constexpr</a></li>
               <li><a href="https://en.cppreference.com/c/language/const">C reference · Const qualification</a></li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="card cpp-module" id="module-templates">
+          <summary>Study module · C++ templates and type deduction</summary>
+          <div class="cpp-module-body">
+            <p><strong>C++17 · Suggested time 35–50 minutes.</strong> Familiarity with functions, references and classes helps.</p>
+            <h2>Learning objectives</h2>
+            <ul>
+              <li>Trace function template deduction and identify conflicting arguments.</li>
+              <li>Distinguish value deduction from reference deduction and inspect types with decltype.</li>
+              <li>Instantiate class templates and use C++17 class template argument deduction.</li>
+            </ul>
+            <p>C has no C++-style templates. C11 _Generic can select an expression by type, but it does not instantiate function or class templates.</p>
+            <h2>Function templates</h2>
+            <p>A function template describes a family of functions. In a call, the compiler deduces template arguments from the argument types and parameter patterns. A parameter used twice must have a consistent deduction. Ordinary implicit conversions do not reconcile conflicting deductions for the same parameter.</p>
+            <pre data-template-example="function"><code>#include &lt;iostream&gt;
+
+template&lt;class T&gt;
+T larger(T a, T b) {
+    return a &lt; b ? b : a;
+}
+
+int main() {
+    std::cout &lt;&lt; larger(3, 8) &lt;&lt; '\n';
+    std::cout &lt;&lt; larger&lt;double&gt;(3, 4.5) &lt;&lt; '\n';
+}</code></pre>
+            <p>The output is <code>8</code> then <code>4.5</code>. The first call deduces <code>T</code> as <code>int</code>. The second explicitly specifies <code>double</code>, allowing the first argument to convert. <code>larger(3, 4.5)</code> fails deduction.</p>
+            <h2>Values, references and auto</h2>
+            <p>For a by-value parameter, deduction drops top-level const and volatile and adjusts arrays and functions to pointers. A reference parameter can preserve the referred-to type, including const. Plain <code>auto</code> variables follow similar deduction rules, while <code>decltype</code> has its own rules.</p>
+            <pre data-template-example="deduction"><code>#include &lt;iostream&gt;
+#include &lt;type_traits&gt;
+
+template&lt;class T&gt;
+void by_value(T) {
+    static_assert(std::is_same_v&lt;T, int&gt;);
+}
+template&lt;class T&gt;
+void by_reference(T&amp;) {
+    static_assert(std::is_same_v&lt;T, const int&gt;);
+}
+
+int main() {
+    const int n = 6;
+    by_value(n);
+    by_reference(n);
+    auto copy = n;
+    auto&amp; alias = n;
+    static_assert(std::is_same_v&lt;decltype(copy), int&gt;);
+    static_assert(std::is_same_v&lt;decltype(alias), const int&amp;&gt;);
+    static_assert(std::is_same_v&lt;decltype((copy)), int&amp;&gt;);
+    std::cout &lt;&lt; copy &lt;&lt; ' ' &lt;&lt; alias &lt;&lt; '\n';
+}</code></pre>
+            <p>The output is <code>6 6</code>. The assertions check the types at compile time. For an unparenthesized variable name, <code>decltype</code> yields the declared type. For the lvalue expression <code>(copy)</code>, it yields <code>int&amp;</code>.</p>
+            <h2>Explore type deduction</h2>
+            <p>Choose an example and step through the parameter pattern, deduction and result. This guided visualization models the cases shown here.</p>
+            <div class="deduction-lab" id="deduction-lab">
+              <label for="deduction-case">Example</label>
+              <select id="deduction-case">
+                <option value="value">By value with a const int</option>
+                <option value="reference">By reference with a const int</option>
+                <option value="conflict">Conflicting function arguments</option>
+                <option value="explicit">Explicit double argument</option>
+              </select>
+              <div class="deduction-stages" aria-label="Deduction stages">
+                <div data-deduction-stage="0"><strong>1. Match</strong><p></p></div>
+                <div data-deduction-stage="1"><strong>2. Deduce</strong><p></p></div>
+                <div data-deduction-stage="2"><strong>3. Result</strong><p></p></div>
+              </div>
+              <div class="deduction-controls">
+                <button type="button" class="btn btn-secondary" id="deduction-prev">Previous step</button>
+                <button type="button" class="btn btn-secondary" id="deduction-next">Next step</button>
+                <button type="button" class="btn btn-secondary" id="deduction-replay">Replay</button>
+              </div>
+              <p id="deduction-status" role="status" aria-live="polite"></p>
+            </div>
+            <h2>Class templates and deduction guides</h2>
+            <p>A class template can take type and value parameters. In C++17, constructors can provide implicit deduction guides. An explicit guide can specify how an argument maps to a specialization.</p>
+            <pre data-template-example="class"><code>#include &lt;array&gt;
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+template&lt;class T, std::size_t N&gt;
+struct Batch {
+    std::array&lt;T, N&gt; values;
+};
+
+template&lt;class T&gt;
+struct Box {
+    T value;
+    explicit Box(T v) : value(v) {}
+};
+
+template&lt;class T&gt;
+struct Label { T text; };
+Label(const char*) -&gt; Label&lt;std::string&gt;;
+
+int main() {
+    Batch&lt;int, 2&gt; batch{{4, 7}};
+    Box box(3.5);
+    Label label{"hello"};
+    std::cout &lt;&lt; batch.values[1] &lt;&lt; ' ' &lt;&lt; box.value &lt;&lt; ' ' &lt;&lt; label.text &lt;&lt; '\n';
+}</code></pre>
+            <p>The output is <code>7 3.5 hello</code>. <code>Batch&lt;int, 2&gt;</code> supplies a type and a size explicitly. The constructor of <code>Box</code> enables deduction of <code>Box&lt;double&gt;</code>. The guide for <code>Label</code> maps a string literal to <code>Label&lt;std::string&gt;</code>. Its aggregate is then initialized with the literal. Deduction guides affect deduction and are not constructors.</p>
+            <p>A forwarding reference has the form <code>T&amp;&amp;</code> with a deduced, cv-unqualified template parameter <code>T</code>. When an lvalue is passed, <code>T</code> can deduce to an lvalue reference. Reference collapsing and <code>std::forward&lt;T&gt;</code> preserve the argument’s value category in a forwarding wrapper. A plain <code>int&amp;&amp;</code> is an rvalue reference.</p>
+            <h2>Overloads and forwarding</h2>
+            <p>When a non-template function and a function template specialization are equally good matches, the non-template function is preferred. A forwarding wrapper can preserve whether its argument was an lvalue or rvalue.</p>
+            <pre data-template-example="forwarding"><code>#include &lt;iostream&gt;
+#include &lt;utility&gt;
+
+const char* choose(int) { return "int"; }
+template&lt;class T&gt;
+const char* choose(T) { return "template"; }
+
+const char* category(int&amp;) { return "L"; }
+const char* category(int&amp;&amp;) { return "R"; }
+template&lt;class T&gt;
+const char* relay(T&amp;&amp; x) {
+    return category(std::forward&lt;T&gt;(x));
+}
+
+int main() {
+    int n = 2;
+    std::cout &lt;&lt; choose(2) &lt;&lt; ' ' &lt;&lt; choose(2.5) &lt;&lt; '\n';
+    std::cout &lt;&lt; relay(n) &lt;&lt; ' ' &lt;&lt; relay(3) &lt;&lt; '\n';
+}</code></pre>
+            <p>The output is <code>int template</code> then <code>L R</code>. The int overload wins the tie for <code>choose(2)</code>. The template is a better match for the double. In <code>relay</code>, the named parameter is an lvalue expression, and <code>std::forward</code> restores the original value category.</p>
+            <h2>Practice the decisions</h2>
+            <fieldset class="module-exercise" data-template-exercise="conflict">
+              <legend>1. What happens when <code>larger(3, 4.5)</code> uses the two-parameter template above?</legend>
+              <label><input type="radio" name="template-1" value="0"> T is always double.</label>
+              <label><input type="radio" name="template-1" value="1"> Deduction fails because the types conflict.</label>
+              <label><input type="radio" name="template-1" value="2"> T is int and the second argument is truncated.</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <fieldset class="module-exercise" data-template-exercise="value">
+              <legend>2. Given <code>const int n = 6; auto x = n;</code>, what is the type of x?</legend>
+              <label><input type="radio" name="template-2" value="0"> const int</label>
+              <label><input type="radio" name="template-2" value="1"> const int&amp;</label>
+              <label><input type="radio" name="template-2" value="2"> int</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <fieldset class="module-exercise" data-template-exercise="reference">
+              <legend>3. In <code>template&lt;class T&gt; void f(T&amp;);</code>, what is T when passed a const int lvalue?</legend>
+              <label><input type="radio" name="template-3" value="0"> const int</label>
+              <label><input type="radio" name="template-3" value="1"> int</label>
+              <label><input type="radio" name="template-3" value="2"> const int&amp;</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <fieldset class="module-exercise" data-template-exercise="class">
+              <legend>4. With the Box constructor above, what type is deduced for <code>Box box(3.5);</code>?</legend>
+              <label><input type="radio" name="template-4" value="0"> Box&lt;int&gt;</label>
+              <label><input type="radio" name="template-4" value="1"> Box&lt;double&gt;</label>
+              <label><input type="radio" name="template-4" value="2"> No type can be deduced.</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <fieldset class="module-exercise" data-template-exercise="decltype">
+              <legend>5. For <code>int x = 1;</code>, what is <code>decltype((x))</code>?</legend>
+              <label><input type="radio" name="template-5" value="0"> int</label>
+              <label><input type="radio" name="template-5" value="1"> int&amp;</label>
+              <label><input type="radio" name="template-5" value="2"> int&amp;&amp;</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <h2>Continue studying</h2>
+            <p><a href="cpp-questions.html?category=Templates#main" data-template-link>Template practice</a> · <a href="labs.html#panel-templ3d" data-template-link>Templates and move lab</a> · <a href="#module-const">Const correctness</a></p>
+            <h2>References</h2>
+            <ul>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/temp.deduct.call">C++17 working draft · Function call deduction</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/temp.arg.explicit">C++17 working draft · Explicit template arguments</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/dcl.spec.auto">C++17 working draft · Auto deduction</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/dcl.type.simple">C++17 working draft · Decltype</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/temp.deduct.guide">C++17 working draft · Deduction guides</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/over.match.best">C++17 working draft · Best viable function</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/forward">C++17 working draft · Forwarding</a></li>
             </ul>
           </div>
         </details>
@@ -495,6 +676,7 @@ int main() {
   <script src="assets/study-flags.js"></script>
   <script src="assets/cpp-ownership.js"></script>
   <script src="assets/cpp-const.js"></script>
+  <script src="assets/cpp-templates.js"></script>
   <script src="assets/cpp-quiz.js"></script>
 </body>
 </html>

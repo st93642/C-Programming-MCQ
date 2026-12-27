@@ -10,7 +10,7 @@ A search for RAII, unique_ptr, shared_ptr, weak_ptr or lifetime in question prom
 | --- | --- | --- | --- |
 | 1 | Object lifetime and ownership | Memory and OOP labs, memory and pointer questions | Pilot module delivered in [the C/C++ quiz](../cpp-questions.html#module-ownership) |
 | 2 | Const correctness | Pointer, OOP and template questions | Module delivered in [the C/C++ quiz](../cpp-questions.html#module-const) |
-| 3 | Templates and deduction | Template questions and template lab | Trace deduction, overload selection and forwarding with C++17 examples |
+| 3 | Templates and deduction | Template questions and template lab | Module delivered in [the C/C++ quiz](../cpp-questions.html#module-templates) |
 | 4 | Standard algorithms | STL questions and DSA sorting chapters | Compare iterator requirements, predicates and invalidation through container exercises |
 | 5 | Error handling | Exception questions and the ownership module | Cover error propagation, invariants, exception guarantees and C error returns |
 | 6 | Concurrency | Multithreading questions and concurrency lab | Cover data races, mutex ownership and thread lifetime with deterministic examples |
@@ -35,3 +35,11 @@ The C++17 lesson covers const access paths, pointer qualification, const member 
 The lesson links to the N4659 working draft sections on [CV qualifiers](https://timsong-cpp.github.io/cppwp/n4659/dcl.type.cv), [pointers](https://timsong-cpp.github.io/cppwp/n4659/dcl.ptr), [references](https://timsong-cpp.github.io/cppwp/n4659/dcl.ref), [the this pointer](https://timsong-cpp.github.io/cppwp/n4659/class.this) and [constexpr](https://timsong-cpp.github.io/cppwp/n4659/dcl.constexpr). The [C const reference](https://en.cppreference.com/c/language/const) documents the language comparison.
 
 Run `npm run audit:cpp-const` to compile and run the displayed examples and check four expected compilation failures. The [const audit report](../reports/cpp-const-audit.json) records the compiler and source fingerprints. The Node test suite checks the report without requiring a compiler.
+
+## Templates and deduction module
+
+The C++17 lesson covers function and class templates, explicit arguments, value and reference deduction, `auto`, `decltype`, deduction guides, overload selection and forwarding. Four programs, five feedback-based exercises and a step-by-step deduction visualization connect to the existing template lab and question bank.
+
+The explanations reference the N4659 working draft sections on [call deduction](https://timsong-cpp.github.io/cppwp/n4659/temp.deduct.call), [explicit arguments](https://timsong-cpp.github.io/cppwp/n4659/temp.arg.explicit), [placeholder types](https://timsong-cpp.github.io/cppwp/n4659/dcl.spec.auto), [decltype](https://timsong-cpp.github.io/cppwp/n4659/dcl.type.simple), [deduction guides](https://timsong-cpp.github.io/cppwp/n4659/temp.deduct.guide), [overload selection](https://timsong-cpp.github.io/cppwp/n4659/over.match.best) and [forwarding](https://timsong-cpp.github.io/cppwp/n4659/forward).
+
+Run `npm run audit:cpp-templates` to compile and run the displayed programs and check three expected compilation failures. The [template audit report](../reports/cpp-templates-audit.json) records the results and source fingerprints. The visualization presents four curated deduction cases and does not compile arbitrary input.

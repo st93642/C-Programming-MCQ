@@ -1,0 +1,47 @@
+{
+  "standard": "c++17",
+  "compiler": "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r1) 16.2.0",
+  "examples": [
+    {
+      "id": "function",
+      "sha256": "10a67eda9f12d93ced2d91009d3f1e5b77c69363c44bf5a35c945060a6273194",
+      "status": "passed",
+      "output": "8\n4.5\n"
+    },
+    {
+      "id": "deduction",
+      "sha256": "11186d35757b492f97b59a6d0ae20618cedbf3c398d47ee9f305086afeca7410",
+      "status": "passed",
+      "output": "6 6\n"
+    },
+    {
+      "id": "class",
+      "sha256": "7ae73a8ce754e83548a7d443695afd3e74a21e783a90d27cd2ed24ec6a6c9ce7",
+      "status": "passed",
+      "output": "7 3.5 hello\n"
+    },
+    {
+      "id": "forwarding",
+      "sha256": "67217c69b2c4c286c71f4971b0c3efbaba19d7d5b2ce6b794df16b5114680dc0",
+      "status": "passed",
+      "output": "int template\nL R\n"
+    }
+  ],
+  "rejections": [
+    {
+      "id": "conflicting-types",
+      "sha256": "68c57df7f71ab7caa03cac6f4d5e4061bf30bdb0a1ec5f9618f99706b9ae8743",
+      "rejected": true
+    },
+    {
+      "id": "reference-to-temporary",
+      "sha256": "1a4795ae6b0c02c9e4a1a681095779ca6f85fa39c8ef356cfcaf13a7f98e1ae3",
+      "rejected": true
+    },
+    {
+      "id": "inconsistent-auto",
+      "sha256": "2d0dd5def8edbbe5123288a1f75d8b1c22dae566ab74ae80ddad819b4f051989",
+      "rejected": true
+    }
+  ]
+}

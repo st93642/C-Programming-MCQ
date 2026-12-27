@@ -5,102 +5,109 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>C++ Programming Exam Review - C &amp; C++ Study Compendium</title>
-  <meta name="description" content="Complete annotated review of a 40-question C++ programming examination (34.33 / 50.00, 68.67%) with verified compiler outputs, explanations, and study recommendations.">
+  <meta name="description" content="Annotated C++ programming exam study reference covering 40 questions with verified correct answers, compiler-tested explanations, topic filters, and interactive self-test mode.">
   <link rel="canonical" href="exam_answers_all_questions.html">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <meta property="og:title" content="C++ Programming Exam Review - C &amp; C++ Study Compendium">
-  <meta property="og:description" content="All 40 C++ exam questions reviewed with compiler-verified explanations, score breakdown, and study priorities.">
+  <meta property="og:description" content="All 40 C++ exam reference questions with verified correct answers, step-by-step explanations, topic filtering, and self-test mode.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="assets/theme.css">
   <script src="assets/theme.js"></script>
   <style>
     .exam-hero {
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
     }
 
     .exam-subtitle {
       color: var(--text-muted);
-      font-size: 1.02rem;
-      margin-bottom: 0.35rem;
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+      max-width: 72ch;
     }
 
-    .score-summary {
-      margin-top: 1.25rem;
-      padding-top: 1.25rem;
+    .exam-meta-line {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .exam-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding-top: 1rem;
       border-top: 1px solid var(--border);
     }
 
-    .score-summary h2 {
-      font-size: 1.2rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .score-stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
-      gap: 0.75rem;
-    }
-
-    .stat-item {
-      padding: 0.85rem 0.9rem;
-      border-radius: var(--radius-control);
-      border: 1px solid var(--border);
-      background-color: var(--surface-subtle);
-      text-align: center;
+    .exam-controls-row {
       display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
     }
 
-    .stat-value {
-      font-family: var(--font-mono);
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--accent-text);
-      line-height: 1.2;
-      font-variant-numeric: tabular-nums;
+    .exam-search-wrap {
+      flex: 1 1 16rem;
+      min-width: 12rem;
+      position: relative;
     }
 
-    .stat-label {
-      font-size: 0.84rem;
+    .exam-topic-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .topic-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.35rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--border-input);
+      background-color: var(--surface);
       color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
       font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .topic-btn:hover {
+      background-color: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    .topic-btn[aria-pressed="true"] {
+      background-color: var(--accent-bg);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .exam-filter-status {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 0;
     }
 
     .questions-list {
       display: flex;
       flex-direction: column;
-      gap: 1.25rem;
-    }
-
-    .question-card {
-      border-left: 4px solid var(--accent);
-    }
-
-    .question-card.correct {
-      border-left-color: var(--success-solid);
-    }
-
-    .question-card.partial {
-      border-left-color: var(--note-text);
-    }
-
-    .question-card.incorrect {
-      border-left-color: var(--error-solid);
-    }
-
-    .question-card.unanswered {
-      border-left-color: var(--text-muted);
+      gap: 1.15rem;
     }
 
     .question-header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: baseline;
       flex-wrap: wrap;
-      gap: 0.5rem 0.75rem;
-      padding-bottom: 0.85rem;
-      margin-bottom: 1rem;
+      gap: 0.4rem 0.75rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.9rem;
       border-bottom: 1px solid var(--border);
     }
 
@@ -112,11 +119,18 @@
       margin: 0;
     }
 
+    .question-topic {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
     .question-text {
-      font-size: 1rem;
+      font-size: 0.98rem;
       line-height: 1.6;
-      padding: 0.9rem 1rem;
-      margin-bottom: 1rem;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.95rem;
       border-radius: var(--radius-control);
       border: 1px solid var(--border);
       background-color: var(--surface-subtle);
@@ -131,8 +145,8 @@
       flex-wrap: wrap;
       align-items: flex-start;
       gap: 0.45rem 0.65rem;
-      padding: 0.75rem 0.95rem;
-      margin: 0.55rem 0;
+      padding: 0.7rem 0.95rem;
+      margin: 0.5rem 0;
       border-radius: var(--radius-control);
       background-color: var(--surface);
       border: 1px solid var(--border-input);
@@ -142,7 +156,7 @@
     }
 
     .answer-option::before {
-      content: "○";
+      content: "\25CB";
       flex-shrink: 0;
       color: var(--text-muted);
       font-size: 1rem;
@@ -161,24 +175,20 @@
       font-size: 0.85rem;
     }
 
-    .answer-option.user-selected {
-      background-color: var(--accent-bg);
-      border-color: var(--accent-border);
-    }
-
-    .answer-option.user-selected::before {
-      content: "●";
-      color: var(--accent-text);
-    }
-
     .answer-option.is-correct {
       background-color: var(--success-bg);
       border-color: var(--success-border);
       font-weight: 500;
     }
 
+    .answer-option.is-correct::before {
+      content: "\2713";
+      color: var(--success-text);
+      font-weight: 700;
+    }
+
     .answer-option.is-correct::after {
-      content: "✓ Correct Answer";
+      content: "Correct Answer";
       margin-left: auto;
       font-family: var(--font-mono);
       font-size: 0.78rem;
@@ -187,66 +197,28 @@
       white-space: nowrap;
     }
 
-    .answer-option.user-selected.is-correct::after {
-      content: "✓ Your Correct Answer";
-    }
-
-    .answer-option.user-selected.is-incorrect {
-      background-color: var(--error-bg);
-      border-color: var(--error-border);
-    }
-
-    .answer-option.user-selected.is-incorrect::after {
-      content: "✗ Your Wrong Answer";
-      margin-left: auto;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--error-text);
-      white-space: nowrap;
-    }
-
-    .answer-option.missed-correct {
-      background-color: var(--note-bg);
-      border-color: var(--note-border);
-      font-weight: 500;
-    }
-
-    .answer-option.missed-correct::after {
-      content: "⚠ Missed Correct";
-      margin-left: auto;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--note-text);
-      white-space: nowrap;
-    }
-
     @media (max-width: 640px) {
-      .answer-option.is-correct::after,
-      .answer-option.user-selected.is-incorrect::after,
-      .answer-option.missed-correct::after {
+      .answer-option.is-correct::after {
         flex-basis: 100%;
         margin-left: 1.4rem;
       }
     }
 
     .explanation {
-      background-color: var(--note-bg);
-      border: 1px solid var(--note-border);
-      border-left: 4px solid var(--note-text);
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
       border-radius: var(--radius-control);
-      padding: 1rem 1.15rem;
-      margin-top: 1.1rem;
+      padding: 0.95rem 1.1rem;
+      margin-top: 1rem;
       color: var(--text);
       min-width: 0;
     }
 
     .explanation h3 {
       font-family: var(--font-serif);
-      font-size: 1.05rem;
-      color: var(--note-text);
-      margin: 0 0 0.65rem;
+      font-size: 1rem;
+      color: var(--accent-text);
+      margin: 0 0 0.55rem;
     }
 
     .explanation p:last-child,
@@ -257,30 +229,20 @@
 
     .explanation ul,
     .explanation ol {
-      margin: 0.45rem 0 0.75rem 1.3rem;
+      margin: 0.45rem 0 0.7rem 1.3rem;
       padding: 0;
     }
 
     .explanation li {
-      margin-bottom: 0.3rem;
-    }
-
-    .match-table tr.correct td {
-      background-color: var(--success-bg);
-      color: var(--text);
-    }
-
-    .match-table tr.incorrect td {
-      background-color: var(--error-bg);
-      color: var(--text);
+      margin-bottom: 0.28rem;
     }
 
     .numerical-answer {
-      padding: 0.85rem 1rem;
+      padding: 0.8rem 1rem;
       border-radius: var(--radius-control);
-      border: 1px solid var(--border);
-      background-color: var(--surface-subtle);
-      margin: 0.75rem 0;
+      border: 1px solid var(--success-border);
+      background-color: var(--success-bg);
+      margin: 0.7rem 0;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -289,13 +251,54 @@
 
     .numerical-answer .value {
       font-family: var(--font-mono);
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 700;
-      padding: 0.2rem 0.65rem;
+      padding: 0.15rem 0.6rem;
       border-radius: var(--radius-control);
-      background-color: var(--success-bg);
+      background-color: var(--surface);
       border: 1px solid var(--success-border);
       color: var(--success-text);
+    }
+
+    /* Self-test Study Mode: hides answers until learner clicks Reveal */
+    .reveal-row {
+      display: none;
+      margin-top: 0.85rem;
+    }
+
+    body.study-mode .question-card:not(.is-revealed) .reveal-row {
+      display: flex;
+    }
+
+    body.study-mode .question-card:not(.is-revealed) .answer-option.is-correct {
+      background-color: var(--surface);
+      border-color: var(--border-input);
+      font-weight: 400;
+    }
+
+    body.study-mode .question-card:not(.is-revealed) .answer-option.is-correct::before {
+      content: "\25CB";
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    body.study-mode .question-card:not(.is-revealed) .answer-option.is-correct::after {
+      content: none;
+    }
+
+    body.study-mode .question-card:not(.is-revealed) .explanation,
+    body.study-mode .question-card:not(.is-revealed) .numerical-answer {
+      display: none;
+    }
+
+    body.study-mode .question-card:not(.is-revealed) .match-table td:last-child {
+      color: transparent;
+      user-select: none;
+      background-color: var(--surface-subtle);
+    }
+
+    body.study-mode .question-card:not(.is-revealed) .match-table td:last-child * {
+      visibility: hidden;
     }
 
     .summary-card {
@@ -308,13 +311,12 @@
 
     .summary-card h3 {
       color: var(--accent-text);
-      margin-top: 1.1rem;
-      margin-bottom: 0.5rem;
+      margin-top: 1.05rem;
+      margin-bottom: 0.45rem;
     }
 
-    .summary-card ul,
-    .summary-card ol {
-      margin: 0.4rem 0 0.85rem 1.3rem;
+    .summary-card ul {
+      margin: 0.4rem 0 0.8rem 1.3rem;
       padding: 0;
     }
 
@@ -322,23 +324,18 @@
       margin-bottom: 0.35rem;
     }
 
-    .final-grade {
-      margin-top: 1.25rem;
+    .lab-jump-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.9rem;
+      margin-top: 0.85rem;
+      font-size: 0.92rem;
     }
 
-    .final-grade strong {
-      font-size: 1.1rem;
-      color: var(--teal-text);
-    }
-
-    .final-grade p {
-      margin: 0.4rem 0 0;
-    }
-
-    .summary-meta {
-      margin: 1rem 0 0;
-      font-size: 0.88rem;
+    .empty-state {
+      text-align: center;
       color: var(--text-muted);
+      padding: 2rem 1rem;
     }
 
     @media print {
@@ -376,609 +373,446 @@
   <main id="main" class="container">
     <section class="card exam-hero">
       <span class="kicker">Module 03</span>
-      <h1>C++ Programming Examination</h1>
-      <p class="exam-subtitle">Complete Review - Autumn Semester 2025/2026</p>
-      <p class="exam-subtitle">All 40 questions with verified explanations and correct answers.</p>
+      <h1>C++ Programming Exam Review</h1>
+      <p class="exam-subtitle">
+        Reference solutions for 40 foundational C++ examination questions covering compilation, types, arrays,
+        control flow, loops, scope, pointers, and references. Every answer is verified against standard C++ behavior
+        with step-by-step explanations.
+      </p>
+      <p class="exam-meta-line">40 reference questions &middot; 5 topic areas &middot; Compiler-verified answers</p>
 
-      <div class="score-summary">
-        <h2>Exam Results</h2>
-        <div class="score-stats">
-          <div class="stat-item">
-            <span class="stat-value">34.33 / 50.00</span>
-            <span class="stat-label">Score</span>
+      <div class="exam-toolbar no-print">
+        <div class="exam-controls-row">
+          <div class="exam-search-wrap">
+            <label class="sr-only" for="exam-search">Filter exam questions</label>
+            <input type="search" id="exam-search" placeholder="Search questions, code, or concepts (e.g. pointer, switch, const, printf)...">
           </div>
-          <div class="stat-item">
-            <span class="stat-value">68.67%</span>
-            <span class="stat-label">Percentage</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-value">22</span>
-            <span class="stat-label">Correct</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-value">7</span>
-            <span class="stat-label">Partial</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-value">9</span>
-            <span class="stat-label">Incorrect</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-value">2</span>
-            <span class="stat-label">Unanswered</span>
-          </div>
+          <button type="button" class="btn btn-secondary" id="study-mode-btn" aria-pressed="false">
+            Self-Test Mode: Off
+          </button>
         </div>
+        <div class="exam-topic-row" role="group" aria-label="Filter by topic">
+          <button type="button" class="topic-btn" data-topic-filter="all" aria-pressed="true">All (40)</button>
+          <button type="button" class="topic-btn" data-topic-filter="syntax" aria-pressed="false">Syntax &amp; Compilation (8)</button>
+          <button type="button" class="topic-btn" data-topic-filter="types" aria-pressed="false">Types &amp; I/O (6)</button>
+          <button type="button" class="topic-btn" data-topic-filter="control" aria-pressed="false">Control Flow &amp; Loops (12)</button>
+          <button type="button" class="topic-btn" data-topic-filter="arrays" aria-pressed="false">Arrays &amp; Scope (7)</button>
+          <button type="button" class="topic-btn" data-topic-filter="pointers" aria-pressed="false">Pointers &amp; References (7)</button>
+        </div>
+        <p class="exam-filter-status" id="exam-filter-status" aria-live="polite">Showing 40 of 40 questions</p>
       </div>
     </section>
 
-    <section class="questions-list" aria-label="Exam questions">
-<!-- Question 1 -->
-            <article class="card question-card correct">
-                <div class="question-header">
-                    <h2 class="question-number">Question 1</h2>
-                    <span class="badge badge-success status-badge status-correct">Correct - 1.00/1.00</span>
-                </div>
-                <div class="question-text">Match terms and definitions.</div>
-                
-                <div class="table-wrap" tabindex="0" role="region" aria-label="Question 1 matching table"><table class="match-table"><thead><tr><th scope="col">Term</th><th scope="col">Definition</th><th scope="col">Result</th></tr></thead><tbody>
-                    <tr class="correct">
-                        <td><strong>Compiler</strong></td>
-                        <td>Special program that translates program written in a high-level language to equivalent program in a machine language</td>
-                        <td>✓</td>
-                    </tr>
-                    <tr class="correct">
-                        <td><strong>Interpreter</strong></td>
-                        <td>A program that directly executes the instructions in a high-level language, without converting it into machine code</td>
-                        <td>✓</td>
-                    </tr>
-                </tbody></table></div>
-                
-                <div class="explanation">
-                    <h3>✓ Perfect Match!</h3>
-                    <p>You correctly identified both definitions.</p>
-                </div>
-            </article>
+    <section class="questions-list" id="exam-questions-list" aria-label="Exam questions">
+      <!-- Question 1 -->
+      <article class="card question-card" data-topic="syntax">
+        <div class="question-header">
+          <h2 class="question-number">Question 1</h2>
+          <span class="question-topic">Syntax &amp; Compilation &middot; Matching</span>
+        </div>
+        <div class="question-text">Match terms and definitions.</div>
 
-            <!-- Question 2 -->
-            <article class="card question-card partial">
-                <div class="question-header">
-                    <h2 class="question-number">Question 2</h2>
-                    <span class="badge badge-note status-badge status-partial">Partially Correct - 0.17/1.00</span>
-                </div>
-                <div class="question-text">Which of the following statements about the printf function are correct?</div>
-                
-                <div class="answer-option">
-                    printf can be used without including the header #include &lt;cstdio&gt; (or #include &lt;stdio.h&gt;).
-                </div>
-                
-                <div class="answer-option user-selected is-incorrect">
-                    If %f appears in the format string, a variable of type float must be passed.
-                </div>
-                
-                <div class="answer-option missed-correct">
-                    printf uses a format string to determine how the data will be printed.
-                </div>
-                
-                <div class="answer-option user-selected is-correct">
-                    %i specifier is used to output integer (int) values.
-                </div>
-                
-                <div class="answer-option">
-                    printf automatically moves output to a new line after each call.
-                </div>
-                
-                <div class="explanation">
-                    <h3>Explanation</h3>
-                    <p><strong>What you got right:</strong></p>
-                    <ul>
-                        <li>✓ "%i specifier is used for int values" - Correct!</li>
-                    </ul>
-                    
-                    <p><strong>What you got wrong:</strong></p>
-                    <ul>
-                        <li>✗ "If %f appears, a float must be passed" - INCORRECT! Both float AND double work with %f. When you pass a float to printf via variadic arguments, it gets promoted to double automatically.</li>
-                    </ul>
-                    
-                    <p><strong>⚠ What you MISSED:</strong></p>
-                    <ul>
-                        <li><strong>"printf uses a format string to determine how data will be printed"</strong> - This is a CORRECT statement you didn't select! The format string is fundamental to printf's operation.</li>
-                    </ul>
-                    
-                    <p><strong>Score Impact:</strong> You selected 1 correct and 1 incorrect = 0.17/1.00 (should have been 2 correct for 0.67/1.00)</p>
-                </div>
-            </article>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Question 1 matching table"><table class="match-table"><thead><tr><th scope="col">Term</th><th scope="col">Definition</th></tr></thead><tbody>
+          <tr>
+            <td><strong>Compiler</strong></td>
+            <td>Special program that translates a program written in a high-level language to an equivalent program in machine language.</td>
+          </tr>
+          <tr>
+            <td><strong>Interpreter</strong></td>
+            <td>A program that directly executes instructions in a high-level language without converting them ahead of time into standalone machine code.</td>
+          </tr>
+        </tbody></table></div>
 
-            <!-- Question 3 -->
-            <article class="card question-card partial">
-                <div class="question-header">
-                    <h2 class="question-number">Question 3</h2>
-                    <span class="badge badge-note status-badge status-partial">Partially Correct - 0.67/1.00</span>
-                </div>
-                <div class="question-text">What can be different for two variables of different types?</div>
-                
-                <div class="answer-option">
-                    Variable naming rules.
-                </div>
-                
-                <div class="answer-option user-selected is-correct">
-                    The set of operations that can be performed on the variable.
-                </div>
-                
-                <div class="answer-option user-selected is-correct">
-                    Number of bytes to store the variable.
-                </div>
-                
-                <div class="answer-option missed-correct">
-                    The set of values that the variable can take.
-                </div>
-                
-                <div class="answer-option">
-                    Range of memory addresses in which the variable may be allocated.
-                </div>
-                
-                <div class="explanation">
-                    <h3>Explanation</h3>
-                    <p><strong>What you got right (2/3):</strong></p>
-                    <ul>
-                        <li>✓ "The set of operations" - Correct! E.g., you can use % on int but not on double.</li>
-                        <li>✓ "Number of bytes" - Correct! int is 4 bytes, char is 1 byte, double is 8 bytes, etc.</li>
-                    </ul>
-                    
-                    <p><strong>⚠ What you MISSED:</strong></p>
-                    <ul>
-                        <li><strong>"The set of values that the variable can take"</strong> - This is CORRECT and you didn't select it!
-                            <ul>
-                                <li>int can hold -2,147,483,648 to 2,147,483,647</li>
-                                <li>unsigned char can hold 0 to 255</li>
-                                <li>bool can only hold true or false</li>
-                                <li>Different types = different value ranges!</li>
-                            </ul>
-                        </li>
-                    </ul>
-                    
-                    <p><strong>Why the others are wrong:</strong></p>
-                    <ul>
-                        <li>Naming rules are the same for all types</li>
-                        <li>Memory addresses depend on where the variable is allocated, not its type</li>
-                    </ul>
-                </div>
-            </article>
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p>A compiler translates the entire source program into machine code (object files and executables) before execution, whereas an interpreter evaluates source instructions directly at runtime.</p>
+        </div>
+      </article>
 
-            <!-- Question 4 -->
-            <article class="card question-card incorrect">
-                <div class="question-header">
-                    <h2 class="question-number">Question 4</h2>
-                    <span class="badge badge-error status-badge status-incorrect">Incorrect - 0.00/1.00</span>
-                </div>
-                <div class="question-text">How to declare a static array of real numbers correctly?</div>
-                
-                <div class="answer-option user-selected is-correct">
-                    float arr[10];
-                </div>
-                
-                <div class="answer-option user-selected is-incorrect">
-                    const double n=10; double arr[n];
-                </div>
-                
-                <div class="answer-option user-selected is-incorrect">
-                    int n=10; float arr[n]
-                </div>
-                
-                <div class="answer-option user-selected is-correct">
-                    const int n=10; double arr[n];
-                </div>
-                
-                <div class="explanation">
-                    <h3>Explanation</h3>
-                    <p><strong>What you got right (2/4 selections):</strong></p>
-                    <ul>
-                        <li>✓ <code>float arr[10];</code> - Correct! Uses integer literal for size.</li>
-                        <li>✓ <code>const int n=10; double arr[n];</code> - Correct! const int is acceptable.</li>
-                    </ul>
-                    
-                    <p><strong>What you got wrong (2/4 selections):</strong></p>
-                    <ul>
-                        <li>✗ <code>const double n=10; double arr[n];</code> - WRONG! Array size MUST be an integer constant expression. const double is NOT valid for array size.</li>
-                        <li>✗ <code>int n=10; float arr[n]</code> - WRONG for two reasons:
-                            <ul>
-                                <li>Non-const variable n is not a constant expression (VLA not standard C++)</li>
-                                <li>Missing semicolon at the end</li>
-                            </ul>
-                        </li>
-                    </ul>
-                    
-                    <p><strong>Key Rule:</strong> Static array sizes in C++ must be compile-time <em>integer</em> constant expressions: literals or const int.</p>
-                    
-                    <p><strong>Score Impact:</strong> Selected 2 correct + 2 incorrect = penalty applied = 0.00/1.00</p>
-                </div>
-            </article>
+      <!-- Question 2 -->
+      <article class="card question-card" data-topic="types">
+        <div class="question-header">
+          <h2 class="question-number">Question 2</h2>
+          <span class="question-topic">Types &amp; I/O &middot; Multi-select</span>
+        </div>
+        <div class="question-text">Which of the following statements about the printf function are correct?</div>
 
-            <!-- Question 5 -->
-            <article class="card question-card correct">
-                <div class="question-header">
-                    <h2 class="question-number">Question 5</h2>
-                    <span class="badge badge-success status-badge status-correct">Correct - 1.00/1.00</span>
-                </div>
-                <div class="question-text">int arr[5]={100, 99, -5, 1, 10};
+        <div class="answer-option">printf can be used without including the header #include &lt;cstdio&gt; (or #include &lt;stdio.h&gt;).</div>
+        <div class="answer-option">If %f appears in the format string, a variable of type float must be passed.</div>
+        <div class="answer-option is-correct">printf uses a format string to determine how the data will be printed.</div>
+        <div class="answer-option is-correct">%i specifier is used to output integer (int) values.</div>
+        <div class="answer-option">printf automatically moves output to a new line after each call.</div>
+
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <ul>
+            <li><strong>Format string:</strong> <code>printf</code> parses its first argument (the format string) to format and output subsequent arguments.</li>
+            <li><strong><code>%i</code> specifier:</strong> Both <code>%d</code> and <code>%i</code> print signed decimal <code>int</code> values.</li>
+            <li><strong>Why <code>%f</code> does not require <code>float</code>:</strong> In variadic functions like <code>printf</code>, <code>float</code> arguments undergo default argument promotion to <code>double</code>, so <code>%f</code> accepts both <code>float</code> and <code>double</code>.</li>
+            <li><strong>Header &amp; newline:</strong> <code>printf</code> requires <code>&lt;cstdio&gt;</code> (or <code>&lt;stdio.h&gt;</code>) and does not append a newline unless <code>\n</code> is explicitly written.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Question 3 -->
+      <article class="card question-card" data-topic="types">
+        <div class="question-header">
+          <h2 class="question-number">Question 3</h2>
+          <span class="question-topic">Types &amp; I/O &middot; Multi-select</span>
+        </div>
+        <div class="question-text">What can be different for two variables of different types?</div>
+
+        <div class="answer-option">Variable naming rules.</div>
+        <div class="answer-option is-correct">The set of operations that can be performed on the variable.</div>
+        <div class="answer-option is-correct">Number of bytes to store the variable.</div>
+        <div class="answer-option is-correct">The set of values that the variable can take.</div>
+        <div class="answer-option">Range of memory addresses in which the variable may be allocated.</div>
+
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p>A data type defines three core properties:</p>
+          <ul>
+            <li><strong>Allowed operations:</strong> For example, <code>%</code> (modulo) and bitwise shifts work on integral types such as <code>int</code>, not on <code>double</code>.</li>
+            <li><strong>Storage size:</strong> Types occupy different numbers of bytes (for example, <code>char</code> is 1 byte, <code>int</code> is typically 4 bytes, <code>double</code> is 8 bytes).</li>
+            <li><strong>Value domain:</strong> Each type represents a distinct range of values (for example, <code>bool</code> holds <code>true</code>/<code>false</code>, <code>unsigned char</code> holds 0 to 255, and 32-bit signed <code>int</code> holds -2,147,483,648 to 2,147,483,647).</li>
+          </ul>
+          <p>Identifier naming rules are identical across all types, and memory address regions depend on storage duration (stack, heap, static), not the variable's type.</p>
+        </div>
+      </article>
+
+      <!-- Question 4 -->
+      <article class="card question-card" data-topic="arrays">
+        <div class="question-header">
+          <h2 class="question-number">Question 4</h2>
+          <span class="question-topic">Arrays &amp; Scope &middot; Multi-select</span>
+        </div>
+        <div class="question-text">How to declare a static array of real numbers correctly?</div>
+
+        <div class="answer-option is-correct">float arr[10];</div>
+        <div class="answer-option">const double n=10; double arr[n];</div>
+        <div class="answer-option">int n=10; float arr[n]</div>
+        <div class="answer-option is-correct">const int n=10; double arr[n];</div>
+
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p>Static (fixed-size) array dimensions in standard C++ must be compile-time <strong>integer</strong> constant expressions:</p>
+          <ul>
+            <li><code>float arr[10];</code> uses a positive integer literal.</li>
+            <li><code>const int n=10; double arr[n];</code> uses an integral constant expression.</li>
+            <li><code>const double n=10; double arr[n];</code> fails because a floating-point constant is not an integral constant expression.</li>
+            <li><code>int n=10; float arr[n]</code> fails because non-const runtime variables are not allowed in standard C++ array bounds (variable-length arrays are not standard C++), and the statement is also missing a trailing semicolon.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Question 5 -->
+      <article class="card question-card" data-topic="arrays">
+        <div class="question-header">
+          <h2 class="question-number">Question 5</h2>
+          <span class="question-topic">Arrays &amp; Scope &middot; Numerical</span>
+        </div>
+        <div class="question-text">int arr[5]={100, 99, -5, 1, 10};
 What is the value of arr[4]?</div>
-                
-                <div class="numerical-answer">
-                    <strong>Your Answer:</strong> <span class="value">10</span> ✓ Correct!
-                </div>
-                
-                <div class="explanation">
-                    <h3>✓ Correct!</h3>
-                    <p>Arrays in C++ are zero-indexed: arr[0]=100, arr[1]=99, arr[2]=-5, arr[3]=1, arr[4]=10</p>
-                </div>
-            </article>
 
-            <!-- Question 6 -->
-            <article class="card question-card partial">
-                <div class="question-header">
-                    <h2 class="question-number">Question 6</h2>
-                    <span class="badge badge-note status-badge status-partial">Partially Correct - 0.67/1.00</span>
-                </div>
-                <div class="question-text">What could be the type of expression in switch statement?</div>
-                
-                <div class="answer-option">
-                    std::string
-                </div>
-                
-                <div class="answer-option missed-correct">
-                    bool
-                </div>
-                
-                <div class="answer-option user-selected is-correct">
-                    char
-                </div>
-                
-                <div class="answer-option">
-                    double
-                </div>
-                
-                <div class="answer-option user-selected is-correct">
-                    int
-                </div>
-                
-                <div class="explanation">
-                    <h3>Explanation</h3>
-                    <p><strong>What you got right (2/3):</strong></p>
-                    <ul>
-                        <li>✓ char - Correct!</li>
-                        <li>✓ int - Correct!</li>
-                    </ul>
-                    
-                    <p><strong>⚠ What you MISSED:</strong></p>
-                    <ul>
-                        <li><strong>bool</strong> - This is CORRECT! bool is an integral type (true=1, false=0) and CAN be used in switch statements, though it's uncommon since there are only 2 values.</li>
-                    </ul>
-                    
-                    <p><strong>Rule:</strong> Switch works with integral types: int, char, short, long, bool, enums, and their unsigned variants. NOT std::string or floating-point types.</p>
-                </div>
-            </article>
+        <div class="numerical-answer">
+          <strong>Correct Answer:</strong> <span class="value">10</span>
+        </div>
 
-            <!-- Question 7 -->
-            <article class="card question-card incorrect">
-                <div class="question-header">
-                    <h2 class="question-number">Question 7</h2>
-                    <span class="badge badge-error status-badge status-incorrect">Incorrect - 0.00/1.00</span>
-                </div>
-                <div class="question-text">What is the value of the variable a after the following fragment?
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p>C++ arrays are zero-indexed: <code>arr[0] = 100</code>, <code>arr[1] = 99</code>, <code>arr[2] = -5</code>, <code>arr[3] = 1</code>, and <code>arr[4] = 10</code>.</p>
+        </div>
+      </article>
+
+      <!-- Question 6 -->
+      <article class="card question-card" data-topic="control">
+        <div class="question-header">
+          <h2 class="question-number">Question 6</h2>
+          <span class="question-topic">Control Flow &amp; Loops &middot; Multi-select</span>
+        </div>
+        <div class="question-text">What could be the type of expression in switch statement?</div>
+
+        <div class="answer-option">std::string</div>
+        <div class="answer-option is-correct">bool</div>
+        <div class="answer-option is-correct">char</div>
+        <div class="answer-option">double</div>
+        <div class="answer-option is-correct">int</div>
+
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p>A <code>switch</code> condition must have an integral or enumeration type (or a class type implicitly convertible to one). Valid types include <code>int</code>, <code>char</code>, <code>short</code>, <code>long</code>, <code>bool</code> (an integral type with values 0 and 1), and <code>enum</code> types. Floating-point types (<code>double</code>) and <code>std::string</code> are rejected by the compiler.</p>
+        </div>
+      </article>
+
+      <!-- Question 7 -->
+      <article class="card question-card" data-topic="control">
+        <div class="question-header">
+          <h2 class="question-number">Question 7</h2>
+          <span class="question-topic">Control Flow &amp; Loops &middot; Single choice</span>
+        </div>
+        <div class="question-text">What is the value of the variable a after the following fragment?
     int a = 12, b = a / 5;
     if (a &lt; 0)
         b += 1;
         a = b;</div>
-                
-                <div class="answer-option">
-                    2.4
-                </div>
-                
-                <div class="answer-option">
-                    3.4
-                </div>
-                
-                <div class="answer-option user-selected is-incorrect">
-                    12
-                </div>
-                
-                <div class="answer-option is-correct">
-                    2
-                </div>
-                
-                <div class="explanation">
-                    <h3>Explanation - INDENTATION TRAP!</h3>
-                    <p><strong>Correct answer: 2</strong></p>
-                    
-                    <p><strong>Step-by-step execution:</strong></p>
-                    <pre tabindex="0" role="region" aria-label="Code example 1"><code>int a = 12, b = a / 5;  // a=12, b=12/5=2 (integer division)
-if (a &lt; 0)              // 12 &lt; 0 is FALSE
-    b += 1;             // NOT executed (inside if)
-    a = b;              // ALWAYS executed (NOT inside if!)
-                        // Result: a = b = 2</code></pre>
-                    
-                    <p><strong>The trap:</strong> The line <code>a = b;</code> looks like it's inside the if block due to indentation, but <strong>there are no braces!</strong> Without braces, only the FIRST statement after if is controlled by the condition.</p>
-                    
-                    <p><strong>What actually happens:</strong></p>
-                    <pre tabindex="0" role="region" aria-label="Code example 2"><code>if (a &lt; 0) {
-    b += 1;    // Only this is conditional
-}
-a = b;         // This ALWAYS runs!</code></pre>
-                    
-                    <p><strong>Why you got it wrong:</strong> You likely thought a stayed 12, but a=b always executes, setting a to 2.</p>
-                </div>
-            </article>
 
-            <!-- Question 8 -->
-            <article class="card question-card correct">
-                <div class="question-header">
-                    <h2 class="question-number">Question 8</h2>
-                    <span class="badge badge-success status-badge status-correct">Correct - 1.00/1.00</span>
-                </div>
-                <div class="question-text">Match terms with definitions.</div>
-                
-                <div class="table-wrap" tabindex="0" role="region" aria-label="Question 8 matching table"><table class="match-table"><thead><tr><th scope="col">Term</th><th scope="col">Definition</th><th scope="col">Result</th></tr></thead><tbody>
-                    <tr class="correct"><td>Identifier</td><td>A name of a variable, function, etc.</td><td>✓</td></tr>
-                    <tr class="correct"><td>Comment</td><td>A non-compiled set of symbols used for annotation.</td><td>✓</td></tr>
-                    <tr class="correct"><td>Variable</td><td>An object referred to by its name.</td><td>✓</td></tr>
-                    <tr class="correct"><td>Keyword</td><td>A reserved predefined name.</td><td>✓</td></tr>
-                    <tr class="correct"><td>Literal</td><td>A fixed value the program cannot alter.</td><td>✓</td></tr>
-                    <tr class="correct"><td>Operator</td><td>An entity that operates on data returning new data.</td><td>✓</td></tr>
-                </tbody></table></div>
-                
-                <div class="explanation">
-                    <h3>✓ Perfect!</h3>
-                    <p>All 6 matches correct!</p>
-                </div>
-            </article>
+        <div class="answer-option">2.4</div>
+        <div class="answer-option">3.4</div>
+        <div class="answer-option">12</div>
+        <div class="answer-option is-correct">2</div>
 
-            <!-- Question 9 -->
-            <article class="card question-card correct">
-                <div class="question-header">
-                    <h2 class="question-number">Question 9</h2>
-                    <span class="badge badge-success status-badge status-correct">Correct - 1.00/1.00</span>
-                </div>
-                <div class="question-text">What will be printed on the screen?
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p><strong>Step-by-step execution:</strong></p>
+          <pre tabindex="0" role="region" aria-label="Question 7 trace"><code>int a = 12, b = a / 5;  // a = 12, b = 12 / 5 = 2 (integer division)
+if (a &lt; 0)              // 12 &lt; 0 is false
+    b += 1;             // skipped (only this statement belongs to if)
+a = b;                  // always executes -&gt; a becomes 2</code></pre>
+          <p>Indentation has no semantic meaning in C++. Without braces <code>{ }</code>, only the single statement immediately following <code>if (a &lt; 0)</code> is conditional, so <code>a = b;</code> always executes and sets <code>a</code> to <code>2</code>.</p>
+        </div>
+      </article>
+
+      <!-- Question 8 -->
+      <article class="card question-card" data-topic="syntax">
+        <div class="question-header">
+          <h2 class="question-number">Question 8</h2>
+          <span class="question-topic">Syntax &amp; Compilation &middot; Matching</span>
+        </div>
+        <div class="question-text">Match terms with definitions.</div>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Question 8 matching table"><table class="match-table"><thead><tr><th scope="col">Term</th><th scope="col">Definition</th></tr></thead><tbody>
+          <tr><td><strong>Identifier</strong></td><td>A name of a variable, function, etc.</td></tr>
+          <tr><td><strong>Comment</strong></td><td>A non-compiled set of symbols used for annotation.</td></tr>
+          <tr><td><strong>Variable</strong></td><td>An object referred to by its name.</td></tr>
+          <tr><td><strong>Keyword</strong></td><td>A reserved predefined name.</td></tr>
+          <tr><td><strong>Literal</strong></td><td>A fixed value the program cannot alter.</td></tr>
+          <tr><td><strong>Operator</strong></td><td>An entity that operates on data returning new data.</td></tr>
+        </tbody></table></div>
+
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p>These six lexical categories distinguish programmer-defined names (identifiers), reserved language tokens (keywords), inline constants (literals), named storage objects (variables), computation symbols (operators), and ignored source annotations (comments).</p>
+        </div>
+      </article>
+
+      <!-- Question 9 -->
+      <article class="card question-card" data-topic="arrays">
+        <div class="question-header">
+          <h2 class="question-number">Question 9</h2>
+          <span class="question-topic">Arrays &amp; Scope &middot; Single choice</span>
+        </div>
+        <div class="question-text">What will be printed on the screen?
 int a[3][3] = {{1,2,3},{4,5,6},{7,8,9}};
 int sum = 0;
 for(int i = 0; i &lt; 3; i++)
   for(int j = 0; j &lt;= i; j++)
     sum += a[i][j];
 cout &lt;&lt; sum;</div>
-                
-                <div class="answer-option">19</div>
-                <div class="answer-option">45</div>
-                <div class="answer-option">21</div>
-                <div class="answer-option user-selected is-correct">34</div>
-                
-                <div class="explanation">
-                    <h3>✓ Correct!</h3>
-                    <p>This sums the lower triangle: (1) + (4+5) + (7+8+9) = 1+9+24 = 34</p>
-                </div>
-            </article>
 
-            <!-- Question 10 -->
-            <article class="card question-card correct">
-                <div class="question-header">
-                    <h2 class="question-number">Question 10</h2>
-                    <span class="badge badge-success status-badge status-correct">Correct - 2.00/2.00</span>
-                </div>
-                <div class="question-text">What is the correct syntax of an if statement?
+        <div class="answer-option">19</div>
+        <div class="answer-option">45</div>
+        <div class="answer-option">21</div>
+        <div class="answer-option is-correct">34</div>
+
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p>The inner loop runs for <code>j = 0 .. i</code>, summing the lower triangle (including the main diagonal) of the 3x3 matrix:</p>
+          <ul>
+            <li>Row 0 (<code>j &lt;= 0</code>): <code>1</code></li>
+            <li>Row 1 (<code>j &lt;= 1</code>): <code>4 + 5 = 9</code></li>
+            <li>Row 2 (<code>j &lt;= 2</code>): <code>7 + 8 + 9 = 24</code></li>
+          </ul>
+          <p>Total: <code>1 + 9 + 24 = 34</code>.</p>
+        </div>
+      </article>
+
+      <!-- Question 10 -->
+      <article class="card question-card" data-topic="control">
+        <div class="question-header">
+          <h2 class="question-number">Question 10</h2>
+          <span class="question-topic">Control Flow &amp; Loops &middot; Single choice</span>
+        </div>
+        <div class="question-text">What is the correct syntax of an if statement?
 (Note: Square brackets delimit optional parts.)</div>
-                
-                <div class="answer-option">if expression: statement_1 [else statement_2]</div>
-                <div class="answer-option">if (expression) statement_1 else statement_2</div>
-                <div class="answer-option user-selected is-correct">if (expression) statement_1 [else statement_2]</div>
-                <div class="answer-option">if (statement) expression_1 [else expression_2]</div>
-                
-                <div class="explanation">
-                    <h3>✓ Correct!</h3>
-                    <p>The else clause is optional, expression must be in parentheses.</p>
-                </div>
-            </article>
 
-            <!-- Question 11 -->
-            <article class="card question-card partial">
-                <div class="question-header">
-                    <h2 class="question-number">Question 11</h2>
-                    <span class="badge badge-note status-badge status-partial">Partially Correct - 1.33/2.00</span>
-                </div>
-                <div class="question-text">What are the types of the following variables? (Shown initialized so the snippet compiles in C++.)
+        <div class="answer-option">if expression: statement_1 [else statement_2]</div>
+        <div class="answer-option">if (expression) statement_1 else statement_2</div>
+        <div class="answer-option is-correct">if (expression) statement_1 [else statement_2]</div>
+        <div class="answer-option">if (statement) expression_1 [else expression_2]</div>
+
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p>In C++, the condition expression must be enclosed in parentheses <code>(expression)</code>, followed by a statement (or compound block), with an optional <code>else statement_2</code> branch.</p>
+        </div>
+      </article>
+
+      <!-- Question 11 -->
+      <article class="card question-card" data-topic="pointers">
+        <div class="question-header">
+          <h2 class="question-number">Question 11</h2>
+          <span class="question-topic">Pointers &amp; References &middot; Matching</span>
+        </div>
+        <div class="question-text">What are the types of the following variables? (Shown initialized so the snippet compiles in C++.)
     int a = 0;
     const int b = 0;
     int* c = &amp;a;
     const int *d = &amp;b;
     int * const e = &amp;a;
     const int *const f = &amp;b;</div>
-                
-                <div class="table-wrap" tabindex="0" role="region" aria-label="Question 11 pointer and const matching table"><table class="match-table"><thead><tr><th scope="col">Variable</th><th scope="col">Type</th><th scope="col">Result</th></tr></thead><tbody>
-                    <tr class="correct"><td><code>a</code></td><td>int variable</td><td>✓ Your answer</td></tr>
-                    <tr class="correct"><td><code>b</code></td><td>int constant</td><td>✓ Your answer</td></tr>
-                    <tr class="correct"><td><code>c</code></td><td>pointer to int</td><td>✓ Your answer</td></tr>
-                    <tr class="incorrect"><td><code>d</code></td><td>CORRECT: <strong>pointer to int constant</strong></td><td>✗ You said: constant pointer to int variable</td></tr>
-                    <tr class="incorrect"><td><code>e</code></td><td>CORRECT: <strong>constant pointer to int variable</strong></td><td>✗ You said: pointer to int constant</td></tr>
-                    <tr class="correct"><td><code>f</code></td><td>constant pointer to int constant</td><td>✓ Your answer</td></tr>
-                </tbody></table></div>
-                
-                <div class="explanation">
-                    <h3>Explanation - Read Right-to-Left!</h3>
-                    <p><strong>You got 4/6 correct.</strong></p>
-                    
-                    <p><strong>What you got wrong:</strong></p>
-                    <ul>
-                        <li><code>const int *d</code> → <strong>pointer to int constant</strong> (not constant pointer!)
-                            <ul><li>Read right-to-left: "d is a pointer to int const"</li>
-                            <li>The pointer CAN change, the data CANNOT</li></ul>
-                        </li>
-                        <li><code>int * const e</code> → <strong>constant pointer to int variable</strong>
-                            <ul><li>Read: "e is a const pointer to int"</li>
-                            <li>The pointer CANNOT change, the data CAN</li></ul>
-                        </li>
-                    </ul>
-                    
-                    <p><strong>C++ compilation note:</strong> The original exam prompt omitted initializers (<code>const int b;</code>, <code>int * const e;</code>, <code>const int *const f;</code>). Uninitialized <code>const</code> declarations compile in C (with indeterminate values), but fail to compile in C++ (<code>error: uninitialized 'const ...'</code>). Initializers are added above so the snippet is valid C++.</p>
 
-                    <p><strong>Rule: const applies to what's on its LEFT (or right if nothing on left)</strong></p>
-                    <ul>
-                        <li><code>const int *d</code> = <code>int const *d</code> → const applies to int</li>
-                        <li><code>int * const e</code> → const applies to pointer</li>
-                    </ul>
-                </div>
-            </article>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Question 11 pointer and const matching table"><table class="match-table"><thead><tr><th scope="col">Variable</th><th scope="col">Correct Type</th></tr></thead><tbody>
+          <tr><td><code>a</code></td><td>int variable</td></tr>
+          <tr><td><code>b</code></td><td>int constant</td></tr>
+          <tr><td><code>c</code></td><td>pointer to int</td></tr>
+          <tr><td><code>d</code></td><td><strong>pointer to int constant</strong></td></tr>
+          <tr><td><code>e</code></td><td><strong>constant pointer to int variable</strong></td></tr>
+          <tr><td><code>f</code></td><td>constant pointer to int constant</td></tr>
+        </tbody></table></div>
 
-            <!-- Question 12 -->
-            <article class="card question-card correct">
-                <div class="question-header">
-                    <h2 class="question-number">Question 12</h2>
-                    <span class="badge badge-success status-badge status-correct">Correct - 1.00/1.00</span>
-                </div>
-                <div class="question-text">How array elements are indexed?</div>
-                
-                <div class="answer-option">Starting from any number.</div>
-                <div class="answer-option user-selected is-correct">Starting from 0.</div>
-                <div class="answer-option">Starting from 1.</div>
-                <div class="answer-option">Indexing pattern is specified when declaring an array.</div>
-                
-                <div class="explanation">
-                    <h3>✓ Correct!</h3>
-                    <p>C++ arrays are zero-indexed. For array of size n, indices are 0 to n-1.</p>
-                </div>
-            </article>
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p>Read C++ pointer declarations from <strong>right to left</strong>; <code>const</code> qualifies whatever sits immediately to its left (or to its right if nothing is on its left):</p>
+          <ul>
+            <li><code>const int *d</code> (same as <code>int const *d</code>): pointer to <code>const int</code>. The pointer can be reassigned, but <code>*d</code> cannot be modified.</li>
+            <li><code>int * const e</code>: <code>const</code> pointer to mutable <code>int</code>. The address stored in <code>e</code> cannot change, but <code>*e</code> can be modified.</li>
+            <li><code>const int * const f</code>: <code>const</code> pointer to <code>const int</code>. Neither the pointer nor the pointed-to value can be modified.</li>
+          </ul>
+          <p><strong>C++ compilation note:</strong> Uninitialized <code>const</code> objects (<code>const int b;</code>, <code>int * const e;</code>, <code>const int *const f;</code>) fail to compile in C++; initializers are included above so the snippet is valid C++.</p>
+        </div>
+      </article>
 
-            <!-- Question 13 -->
-            <article class="card question-card incorrect">
-                <div class="question-header">
-                    <h2 class="question-number">Question 13</h2>
-                    <span class="badge badge-error status-badge status-incorrect">Incorrect - 0.00/1.00</span>
-                </div>
-                <div class="question-text">Which lines in the following fragment will produce compile-time errors?
+      <!-- Question 12 -->
+      <article class="card question-card" data-topic="arrays">
+        <div class="question-header">
+          <h2 class="question-number">Question 12</h2>
+          <span class="question-topic">Arrays &amp; Scope &middot; Single choice</span>
+        </div>
+        <div class="question-text">How array elements are indexed?</div>
+
+        <div class="answer-option">Starting from any number.</div>
+        <div class="answer-option is-correct">Starting from 0.</div>
+        <div class="answer-option">Starting from 1.</div>
+        <div class="answer-option">Indexing pattern is specified when declaring an array.</div>
+
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p>C++ arrays are always zero-indexed. An array of length <code>n</code> has valid indices from <code>0</code> through <code>n - 1</code> because <code>arr[i]</code> is defined as <code>*(arr + i)</code>.</p>
+        </div>
+      </article>
+
+      <!-- Question 13 -->
+      <article class="card question-card" data-topic="syntax">
+        <div class="question-header">
+          <h2 class="question-number">Question 13</h2>
+          <span class="question-topic">Syntax &amp; Compilation &middot; Single choice</span>
+        </div>
+        <div class="question-text">Which lines in the following fragment will produce compile-time errors?
 1 | int a = 12, b = a / 5.5;
 2 | if (a * b == b % a);
 3 |     a;
 4 |     b = 4
 5 | int c = ++b+a++;</div>
-                
-                <div class="answer-option user-selected is-incorrect">1</div>
-                <div class="answer-option">2</div>
-                <div class="answer-option">3</div>
-                <div class="answer-option missed-correct">4</div>
-                <div class="answer-option">5</div>
-                
-                <div class="explanation">
-                    <h3>Explanation - VERIFIED BY COMPILATION</h3>
-                    <p><strong>CORRECT ANSWER: ONLY Line 4</strong></p>
-                    
-                    <p><strong>⚠ TESTED WITH g++ COMPILER - Here are the ACTUAL results:</strong></p>
-                    
-                    <p><strong>Line 1:</strong> <code>int a = 12, b = a / 5.5;</code> ✓ VALID (you were WRONG!)</p>
-                    <ul>
-                        <li>a = 12 (int)</li>
-                        <li>b is declared as int, receives value 2 (12/5.5=2.18 truncated)</li>
-                        <li><code>a / 5.5</code> evaluates as <code>double</code> (2.18...) and is implicitly converted (truncated) to <code>int</code> (2) to initialize <code>b</code>. That is allowed in C++ (unlike brace initialization <code>int b{a / 5.5};</code>).</li>
-                        <li>Compiles with warning, but NO ERROR</li>
-                    </ul>
-                    
-                    <p><strong>Line 2:</strong> <code>if (a * b == b % a);</code> ✓ VALID</p>
-                    <ul>
-                        <li>a=12 (int), b=2 (int) - <strong>BOTH ARE INTEGERS!</strong></li>
-                        <li>% operator requires integral types - THIS IS SATISFIED!</li>
-                        <li>b % a = 2 % 12 = 2 (perfectly valid)</li>
-                        <li>Semicolon after if creates empty statement (legal in C++)</li>
-                        <li>Compiles with warnings, but NO ERROR</li>
-                    </ul>
-                    
-                    <p><strong>Line 3:</strong> <code>    a;</code> ✓ VALID</p>
-                    <ul>
-                        <li>Expression statement that does nothing</li>
-                        <li>Compiles with warning, but NO ERROR</li>
-                    </ul>
-                    
-                    <p><strong>Line 4:</strong> <code>    b = 4</code> ✗ ERROR!!!</p>
-                    <ul>
-                        <li><strong>MISSING SEMICOLON!</strong></li>
-                        <li>Should be <code>b = 4;</code></li>
-                        <li><strong>error: expected ';' before 'int'</strong></li>
-                        <li>THIS IS THE ONLY LINE THAT CAUSES COMPILATION FAILURE!</li>
-                    </ul>
-                    
-                    <p><strong>Line 5:</strong> <code>int c = ++b+a++;</code> ✓ VALID</p>
-                    <ul>
-                        <li>Prefix ++b and postfix a++ are both legal</li>
-                        <li>Modifies two distinct variables (<code>b</code> and <code>a</code>), so there is no unsequenced-modification issue</li>
-                        <li>Compiles successfully, NO ERROR (with line 4 fixed: <code>a=13, b=5, c=17</code>)</li>
-                    </ul>
-                    
-                    <p><strong>Summary:</strong> You selected line 1 (which is valid!). The correct answer was ONLY line 4 (missing semicolon). Lines 1,2,3,5 all compile (with warnings but no errors).</p>
-                </div>
-            </article>
 
-            <!-- Question 14 -->
-            <article class="card question-card correct">
-                <div class="question-header">
-                    <h2 class="question-number">Question 14</h2>
-                    <span class="badge badge-success status-badge status-correct">Correct - 1.00/1.00</span>
-                </div>
-                <div class="question-text">What is the value of *pa after the following fragment?
+        <div class="answer-option">1</div>
+        <div class="answer-option">2</div>
+        <div class="answer-option">3</div>
+        <div class="answer-option is-correct">4</div>
+        <div class="answer-option">5</div>
+
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p><strong>Verified with <code>g++</code>: only Line 4 produces a compile-time error.</strong></p>
+          <ul>
+            <li><strong>Line 1 (<code>int a = 12, b = a / 5.5;</code>):</strong> Valid. <code>a / 5.5</code> evaluates as <code>double</code> (~2.18) and implicitly truncates to <code>int</code> (<code>2</code>) in copy-initialization (unlike brace-initialization <code>int b{a / 5.5};</code>, which forbids narrowing).</li>
+            <li><strong>Line 2 (<code>if (a * b == b % a);</code>):</strong> Valid. Both <code>a</code> and <code>b</code> have type <code>int</code>, so <code>b % a</code> is legal; the trailing semicolon forms an empty <code>if</code> body.</li>
+            <li><strong>Line 3 (<code>a;</code>):</strong> Valid expression statement (no effect, may emit a warning).</li>
+            <li><strong>Line 4 (<code>b = 4</code>):</strong> Compile-time error (<code>expected ';' before 'int'</code>) due to the missing semicolon.</li>
+            <li><strong>Line 5 (<code>int c = ++b+a++;</code>):</strong> Valid. It modifies two distinct variables (<code>b</code> and <code>a</code>), so there is no unsequenced-modification UB. With line 4 fixed, <code>b</code> becomes 5, <code>c</code> becomes <code>5 + 12 = 17</code>, and <code>a</code> becomes 13.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Question 14 -->
+      <article class="card question-card" data-topic="pointers">
+        <div class="question-header">
+          <h2 class="question-number">Question 14</h2>
+          <span class="question-topic">Pointers &amp; References &middot; Single choice</span>
+        </div>
+        <div class="question-text">What is the value of *pa after the following fragment?
     int *pa = new int(10);
     (*pa)++;</div>
-                
-                <div class="answer-option">This fragment would not compile.</div>
-                <div class="answer-option">Impossible to tell.</div>
-                <div class="answer-option user-selected is-correct">11</div>
-                <div class="answer-option">10</div>
-                
-                <div class="explanation">
-                    <h3>✓ Correct!</h3>
-                    <p>new int(10) allocates int with value 10. (*pa)++ increments it to 11.</p>
-                </div>
-            </article>
 
-            <!-- Question 15 -->
-            <article class="card question-card correct">
-                <div class="question-header">
-                    <h2 class="question-number">Question 15</h2>
-                    <span class="badge badge-success status-badge status-correct">Correct - 1.00/1.00</span>
-                </div>
-                <div class="question-text">What is the correct syntax of a do–while statement?</div>
-                
-                <div class="answer-option user-selected is-correct">do statement while (expression);</div>
-                <div class="answer-option">while (expression) do statement</div>
-                <div class="answer-option">do expression while (statement);</div>
-                <div class="answer-option">while expression do statement</div>
-                
-                <div class="explanation">
-                    <h3>✓ Correct!</h3>
-                    <p>do-while executes body first, then checks condition. Note the semicolon after while(expression);!</p>
-                </div>
-            </article>
+        <div class="answer-option">This fragment would not compile.</div>
+        <div class="answer-option">Impossible to tell.</div>
+        <div class="answer-option is-correct">11</div>
+        <div class="answer-option">10</div>
 
-            <!-- Question 16 -->
-            <article class="card question-card partial">
-                <div class="question-header">
-                    <h2 class="question-number">Question 16</h2>
-                    <span class="badge badge-note status-badge status-partial">Partially Correct - 1.00/2.00</span>
-                </div>
-                <div class="question-text">Which code fragment (or fragments) match given block-diagram?</div>
-                
-                <div class="answer-option user-selected is-correct code-option"><pre tabindex="0" role="region" aria-label="Answer code snippet 1"><code>for (int i = 1; i &lt;= 5; i++)
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p><code>new int(10)</code> dynamically allocates a single <code>int</code> initialized to <code>10</code>. Because parentheses bind <code>*pa</code> before <code>++</code>, <code>(*pa)++</code> increments the stored integer from <code>10</code> to <code>11</code> (whereas <code>*pa++</code> without parentheses would advance the pointer itself).</p>
+        </div>
+      </article>
+
+      <!-- Question 15 -->
+      <article class="card question-card" data-topic="control">
+        <div class="question-header">
+          <h2 class="question-number">Question 15</h2>
+          <span class="question-topic">Control Flow &amp; Loops &middot; Single choice</span>
+        </div>
+        <div class="question-text">What is the correct syntax of a do-while statement?</div>
+
+        <div class="answer-option is-correct">do statement while (expression);</div>
+        <div class="answer-option">while (expression) do statement</div>
+        <div class="answer-option">do expression while (statement);</div>
+        <div class="answer-option">while expression do statement</div>
+
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p>A <code>do-while</code> loop executes its body at least once before evaluating <code>(expression)</code>, and it requires a trailing semicolon after <code>while (expression);</code>.</p>
+        </div>
+      </article>
+
+      <!-- Question 16 -->
+      <article class="card question-card" data-topic="control">
+        <div class="question-header">
+          <h2 class="question-number">Question 16</h2>
+          <span class="question-topic">Control Flow &amp; Loops &middot; Multi-select</span>
+        </div>
+        <div class="question-text">Which code fragment (or fragments) match the given block-diagram (read 5 values, skip sqrt for negative inputs)?</div>
+
+        <div class="answer-option is-correct code-option"><pre tabindex="0" role="region" aria-label="Question 16 code option 1"><code>for (int i = 1; i &lt;= 5; i++)
 {
-    cin >> a;
+    cin &gt;&gt; a;
     if (a &lt; 0)
         continue;
     cout &lt;&lt; sqrt(a) &lt;&lt; endl;
-}
-                </code></pre></div>
-                
-                <div class="answer-option code-option"><pre tabindex="0" role="region" aria-label="Answer code snippet 2"><code>if (i &lt;= 5)
-    cin >> a;
+}</code></pre></div>
+
+        <div class="answer-option code-option"><pre tabindex="0" role="region" aria-label="Question 16 code option 2"><code>if (i &lt;= 5)
+    cin &gt;&gt; a;
 if (a &lt; 0)
     i++;
 else
-    cout &lt;&lt; sqrt(a);
-                </code></pre></div>
-                
-                <div class="answer-option missed-correct code-option"><pre tabindex="0" role="region" aria-label="Answer code snippet 3"><code>for (int i = 1; i &lt;= 5;)
+    cout &lt;&lt; sqrt(a);</code></pre></div>
+
+        <div class="answer-option is-correct code-option"><pre tabindex="0" role="region" aria-label="Question 16 code option 3"><code>for (int i = 1; i &lt;= 5;)
 {
-    cin >> a;
+    cin &gt;&gt; a;
     if (a &lt; 0)
         i++;
     else
@@ -986,588 +820,524 @@ else
         cout &lt;&lt; sqrt(a) &lt;&lt; endl;
         i++;
     }
-}
-                </code></pre></div>
-                
-                <div class="explanation">
-                    <h3>Explanation</h3>
-                    <p><strong>What you got right:</strong></p>
-                    <p>✓ First fragment using continue - Correct!</p>
-                    
-                    <p><strong>⚠ What you MISSED:</strong></p>
-                    <p>The third fragment is ALSO CORRECT! It manually increments i in both branches, achieving the same result as continue.</p>
-                    
-                    <p><strong>Both work identically:</strong> Loop 5 times, skip sqrt() for negative numbers.</p>
-                </div>
-            </article>
+}</code></pre></div>
 
-            <!-- Question 17 -->
-            <article class="card question-card correct">
-                <div class="question-header">
-                    <h2 class="question-number">Question 17</h2>
-                    <span class="badge badge-success status-badge status-correct">Correct - 1.00/1.00</span>
-                </div>
-                <div class="question-text">What will the value of the variable a be after the next fragment?
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p>Both the first and third fragments iterate 5 times, printing <code>sqrt(a)</code> only when <code>a &gt;= 0</code>:</p>
+          <ul>
+            <li><strong>First fragment:</strong> Uses <code>continue</code> to skip <code>sqrt(a)</code> and proceed to <code>i++</code> in the <code>for</code> header.</li>
+            <li><strong>Third fragment:</strong> Omits the increment expression from the <code>for</code> header and increments <code>i++</code> explicitly in both branches of <code>if / else</code>, producing identical behavior.</li>
+            <li><strong>Second fragment:</strong> Uses <code>if</code> instead of a loop, so it never repeats.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Question 17 -->
+      <article class="card question-card" data-topic="control">
+        <div class="question-header">
+          <h2 class="question-number">Question 17</h2>
+          <span class="question-topic">Control Flow &amp; Loops &middot; Numerical</span>
+        </div>
+        <div class="question-text">What will the value of the variable a be after the next fragment?
     int a = 16;
     while (a % 4 != 3) a += a % 5;</div>
-                
-                <div class="numerical-answer">
-                    <strong>Your Answer:</strong> <span class="value">19</span> ✓ Correct!
-                </div>
-                
-                <div class="explanation">
-                    <h3>✓ Correct!</h3>
-                    <p>a=16: 16%4=0≠3, a+=16%5=a+1=17<br>
-                    a=17: 17%4=1≠3, a+=17%5=a+2=19<br>
-                    a=19: 19%4=3, STOP → answer is 19</p>
-                </div>
-            </article>
 
-            <!-- Question 18 -->
-            <article class="card question-card correct">
-                <div class="question-header">
-                    <h2 class="question-number">Question 18</h2>
-                    <span class="badge badge-success status-badge status-correct">Correct - 2.00/2.00</span>
-                </div>
-                <div class="question-text">Which code fragment (or fragments) match given block-diagram?</div>
-                
-                <div class="answer-option user-selected is-correct code-option"><pre tabindex="0" role="region" aria-label="Answer code snippet 4"><code>for (int i = 1; i &lt;= 5; i++)
+        <div class="numerical-answer">
+          <strong>Correct Answer:</strong> <span class="value">19</span>
+        </div>
+
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <ul>
+            <li>Start: <code>a = 16</code>. <code>16 % 4 == 0</code> (not 3), so <code>a += 16 % 5</code> &rarr; <code>a = 16 + 1 = 17</code>.</li>
+            <li>Next: <code>a = 17</code>. <code>17 % 4 == 1</code> (not 3), so <code>a += 17 % 5</code> &rarr; <code>a = 17 + 2 = 19</code>.</li>
+            <li>Next: <code>a = 19</code>. <code>19 % 4 == 3</code>, loop terminates with <code>a = 19</code>.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Question 18 -->
+      <article class="card question-card" data-topic="control">
+        <div class="question-header">
+          <h2 class="question-number">Question 18</h2>
+          <span class="question-topic">Control Flow &amp; Loops &middot; Multi-select</span>
+        </div>
+        <div class="question-text">Which code fragment (or fragments) match the given block-diagram (read up to 5 inputs, stop early if a == 0)?</div>
+
+        <div class="answer-option is-correct code-option"><pre tabindex="0" role="region" aria-label="Question 18 code option 1"><code>for (int i = 1; i &lt;= 5; i++)
 {
-   cin >> a;
+   cin &gt;&gt; a;
    if (a == 0)
        break;
-}
-                </code></pre></div>
-                
-                <div class="answer-option user-selected is-correct code-option"><pre tabindex="0" role="region" aria-label="Answer code snippet 5"><code>int i = 1;
+}</code></pre></div>
+
+        <div class="answer-option is-correct code-option"><pre tabindex="0" role="region" aria-label="Question 18 code option 2"><code>int i = 1;
 while (i &lt;= 5)
 {
-   cin >> a;
+   cin &gt;&gt; a;
    if (a == 0)
       break;
    i++;
-}
-                </code></pre></div>
-                
-                <div class="answer-option">[Other incorrect options]</div>
-                
-                <div class="explanation">
-                    <h3>✓ Perfect!</h3>
-                    <p>Both fragments correctly use break to exit when a==0.</p>
-                </div>
-            </article>
+}</code></pre></div>
 
-            <!-- Question 19 -->
-            <article class="card question-card correct">
-                <div class="question-header">
-                    <h2 class="question-number">Question 19</h2>
-                    <span class="badge badge-success status-badge status-correct">Correct - 1.00/1.00</span>
-                </div>
-                <div class="question-text">What characters can be used in comments?</div>
-                
-                <div class="answer-option user-selected is-correct">Punctuation characters</div>
-                <div class="answer-option user-selected is-correct">Non-ASCII Unicode characters (those with codes greater than 127)</div>
-                <div class="answer-option user-selected is-correct">Latin alphabet letters</div>
-                
-                <div class="explanation">
-                    <h3>✓ Correct!</h3>
-                    <p>All characters can be used in comments - they're ignored by the compiler.</p>
-                </div>
-            </article>
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p>Both the <code>for</code> loop and the equivalent <code>while</code> loop iterate from <code>i = 1</code> to <code>5</code> and immediately exit via <code>break</code> whenever <code>a == 0</code>.</p>
+        </div>
+      </article>
 
-            <!-- Question 20 -->
-            <article class="card question-card incorrect">
-                <div class="question-header">
-                    <h2 class="question-number">Question 20</h2>
-                    <span class="badge badge-error status-badge status-incorrect">Incorrect - 0.00/2.00</span>
-                </div>
-                <div class="question-text">Which code fragment (or fragments) match given block-diagram?</div>
-                
-                <div class="answer-option user-selected is-incorrect code-option"><pre tabindex="0" role="region" aria-label="Answer code snippet 6"><code>Option 1:
+      <!-- Question 19 -->
+      <article class="card question-card" data-topic="syntax">
+        <div class="question-header">
+          <h2 class="question-number">Question 19</h2>
+          <span class="question-topic">Syntax &amp; Compilation &middot; Multi-select</span>
+        </div>
+        <div class="question-text">What characters can be used in comments?</div>
+
+        <div class="answer-option is-correct">Punctuation characters</div>
+        <div class="answer-option is-correct">Non-ASCII Unicode characters (those with codes greater than 127)</div>
+        <div class="answer-option is-correct">Latin alphabet letters</div>
+
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p>All three categories are valid inside C++ comments (<code>// ...</code> and <code>/* ... */</code>). Comments are replaced with a single whitespace character during translation phase 3 before tokenization.</p>
+        </div>
+      </article>
+
+      <!-- Question 20 -->
+      <article class="card question-card" data-topic="control">
+        <div class="question-header">
+          <h2 class="question-number">Question 20</h2>
+          <span class="question-topic">Control Flow &amp; Loops &middot; Single choice</span>
+        </div>
+        <div class="question-text">Which code fragment matches a 3-way sign classification (negative / positive / zero)?</div>
+
+        <div class="answer-option code-option"><pre tabindex="0" role="region" aria-label="Question 20 option 1"><code>Option 1:
 int a;
-cin >> a;
+cin &gt;&gt; a;
 if (a &lt; 0)
      cout &lt;&lt; "negative";
-if (a > 0)
+if (a &gt; 0)
      cout &lt;&lt; "positive";
 else
-     cout &lt;&lt; "zero";
-                </code></pre></div>
-                
-                <div class="answer-option code-option"><pre tabindex="0" role="region" aria-label="Answer code snippet 7"><code>Option 2:
+     cout &lt;&lt; "zero";</code></pre></div>
+
+        <div class="answer-option code-option"><pre tabindex="0" role="region" aria-label="Question 20 option 2"><code>Option 2:
 int a;
-cin >> a;
+cin &gt;&gt; a;
 if (a &lt; 0)
     cout &lt;&lt; "negative";
 else
-    if (a > 0)
+    if (a &gt; 0)
         cout &lt;&lt; "positive";
-    cout &lt;&lt; "zero";
-                </code></pre></div>
-                
-                <div class="answer-option user-selected is-incorrect code-option"><pre tabindex="0" role="region" aria-label="Answer code snippet 8"><code>Option 3:
+    cout &lt;&lt; "zero";</code></pre></div>
+
+        <div class="answer-option code-option"><pre tabindex="0" role="region" aria-label="Question 20 option 3"><code>Option 3:
 int a;
-cin >> a;
+cin &gt;&gt; a;
 if (a &lt; 0);
      cout &lt;&lt; "negative";
 else
-     if (a > 0)
+     if (a &gt; 0)
           cout &lt;&lt; "positive";
      else
-          cout &lt;&lt; "zero";
-                </code></pre></div>
-                
-                <div class="answer-option code-option"><pre tabindex="0" role="region" aria-label="Answer code snippet 9"><code>Option 4:
+          cout &lt;&lt; "zero";</code></pre></div>
+
+        <div class="answer-option is-correct code-option"><pre tabindex="0" role="region" aria-label="Question 20 option 4"><code>Option 4:
 int a;
-cin >> a;
+cin &gt;&gt; a;
 if (a &lt; 0)
     cout &lt;&lt; "negative";
 else
- if (a > 0)
+ if (a &gt; 0)
     cout &lt;&lt; "positive";
  else
-     cout &lt;&lt; "zero";
-                </code></pre></div>
-                
-                <div class="explanation">
-                    <h3>Verified by Compilation (Source Export Omitted Key)</h3>
-                    <p><strong>Note:</strong> The source exam export does not mark which option(s) were keyed as correct for this question. You selected options 1 and 3 (both marked wrong). Compiling all four options with <code>g++ -std=c++17</code> gives the exact behavior below:</p>
-                    
-                    <p><strong>Option 1 (You selected - WRONG):</strong></p>
-                    <ul>
-                        <li>Two separate <code>if</code> statements; the <code>else</code> attaches only to <code>if (a &gt; 0)</code>.</li>
-                        <li>Compiles, but when <code>a &lt; 0</code> it prints <strong><code>negativezero</code></strong> (not just <code>negative</code>). For <code>a == 0</code> it prints <code>zero</code>; for <code>a &gt; 0</code> it prints <code>positive</code>.</li>
-                        <li>Incorrect.</li>
-                    </ul>
-                    
-                    <p><strong>Option 2:</strong></p>
-                    <ul>
-                        <li>Has a nested <code>if</code> inside <code>else</code>, with no braces.</li>
-                        <li><code>cout &lt;&lt; "zero";</code> is <strong>outside the entire <code>if/else</code></strong>, so it executes for every input!</li>
-                        <li>Prints <code>negativezero</code> for <code>a &lt; 0</code>, <code>zero</code> for <code>a == 0</code>, and <code>positivezero</code> for <code>a &gt; 0</code>.</li>
-                        <li>Incorrect.</li>
-                    </ul>
-                    
-                    <p><strong>Option 3 (You selected - WRONG):</strong></p>
-                    <ul>
-                        <li>The semicolon ends <code>if (a &lt; 0);</code> as an empty statement.</li>
-                        <li><strong>Does NOT compile</strong> with <code>g++</code>: <code>error: 'else' without a previous 'if'</code>! Because <code>cout &lt;&lt; "negative";</code> sits between the empty <code>if</code> and <code>else</code> as a separate standalone statement, the <code>else</code> has no matching <code>if</code>.</li>
-                        <li>(By contrast, writing <code>if (a &lt; 0); else ...</code> with <em>no</em> statement between <code>;</code> and <code>else</code> does compile, because <code>else</code> attaches directly to the empty <code>if</code>.)</li>
-                        <li>Definitely incorrect.</li>
-                    </ul>
-                    
-                    <p><strong>Option 4 (Correct):</strong></p>
-                    <ul>
-                        <li>Proper <code>if / else if / else</code> chain with mutually exclusive branches.</li>
-                        <li>Compiles cleanly and prints exactly one message for every value of <code>a</code>.</li>
-                    </ul>
-                    
-                    <p><strong>Conclusion:</strong> Based on compilation and runtime testing, Option 4 is the only correct fragment (though the original exam export omitted the answer key).</p>
-                </div>
-            </article>
+     cout &lt;&lt; "zero";</code></pre></div>
 
-            <!-- Question 21 -->
-            <article class="card question-card correct">
-                <div class="question-header">
-                    <h2 class="question-number">Question 21</h2>
-                    <span class="badge badge-success status-badge status-correct">Correct - 1.00/1.00</span>
-                </div>
-                <div class="question-text">How many elements are in the array declared as int arr[5][6]?</div>
-                
-                <div class="answer-option">65</div>
-                <div class="answer-option">56</div>
-                <div class="answer-option user-selected is-correct">30</div>
-                <div class="answer-option">11</div>
-                
-                <div class="explanation">
-                    <h3>✓ Correct!</h3>
-                    <p>5 rows × 6 columns = 30 elements total.</p>
-                </div>
-            </article>
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p>Compiled and verified with <code>g++ -std=c++17</code>:</p>
+          <ul>
+            <li><strong>Option 1 (Incorrect):</strong> Uses two independent <code>if</code> statements; the <code>else</code> pairs only with <code>if (a &gt; 0)</code>, so negative inputs print <code>negativezero</code>.</li>
+            <li><strong>Option 2 (Incorrect):</strong> Because there are no braces, <code>cout &lt;&lt; "zero";</code> is outside the entire <code>if / else</code> chain and always executes (printing <code>negativezero</code> or <code>positivezero</code>).</li>
+            <li><strong>Option 3 (Compile error):</strong> The stray semicolon in <code>if (a &lt; 0);</code> terminates the <code>if</code> statement, leaving <code>cout &lt;&lt; "negative";</code> between the <code>if</code> and <code>else</code> (<code>error: 'else' without a previous 'if'</code>).</li>
+            <li><strong>Option 4 (Correct):</strong> Forms a proper mutually exclusive <code>if / else if / else</code> chain that prints exactly one label for any integer <code>a</code>.</li>
+          </ul>
+        </div>
+      </article>
 
-            <!-- Question 22 -->
-            <article class="card question-card correct">
-                <div class="question-header">
-                    <h2 class="question-number">Question 22</h2>
-                    <span class="badge badge-success status-badge status-correct">Correct - 1.00/1.00</span>
-                </div>
-                <div class="question-text">On a common PC/Mac box, how many bytes of memory are allocated for the following data types?</div>
-                
-                <div class="table-wrap" tabindex="0" role="region" aria-label="Question 22 data type sizes table"><table class="match-table"><thead><tr><th scope="col">Data Type</th><th scope="col">Bytes</th><th scope="col">Result</th></tr></thead><tbody>
-                    <tr class="correct"><td>double</td><td>8</td><td>✓</td></tr>
-                    <tr class="correct"><td>unsigned</td><td>4</td><td>✓</td></tr>
-                    <tr class="correct"><td>bool</td><td>1</td><td>✓</td></tr>
-                    <tr class="correct"><td>long int</td><td>8</td><td>✓</td></tr>
-                    <tr class="correct"><td>short</td><td>2</td><td>✓</td></tr>
-                    <tr class="correct"><td>int</td><td>4</td><td>✓</td></tr>
-                    <tr class="correct"><td>float</td><td>4</td><td>✓</td></tr>
-                    <tr class="correct"><td>char</td><td>1</td><td>✓</td></tr>
-                </tbody></table></div>
-                
-                <div class="explanation">
-                    <h3>✓ Perfect!</h3>
-                    <p>All 8 type sizes match the exam key (typical 64-bit Linux/macOS LP64 data model). Note: on 64-bit Windows (LLP64), <code>long int</code> is 4 bytes instead of 8.</p>
-                </div>
-            </article>
+      <!-- Question 21 -->
+      <article class="card question-card" data-topic="arrays">
+        <div class="question-header">
+          <h2 class="question-number">Question 21</h2>
+          <span class="question-topic">Arrays &amp; Scope &middot; Single choice</span>
+        </div>
+        <div class="question-text">How many elements are in the array declared as int arr[5][6]?</div>
 
-            <!-- Question 23 -->
-            <article class="card question-card correct">
-                <div class="question-header">
-                    <h2 class="question-number">Question 23</h2>
-                    <span class="badge badge-success status-badge status-correct">Correct - 2.00/2.00</span>
-                </div>
-                <div class="question-text">Which of the following statements about C++ program compilation are correct?</div>
-                
-                <div class="answer-option">Compilation errors are detected only during program execution</div>
-                <div class="answer-option user-selected is-correct">If there is a syntax error in the program, the executable file is not created</div>
-                <div class="answer-option">The compiler can create an executable file without linking</div>
-                <div class="answer-option user-selected is-correct">The compiler checks the program's syntax</div>
-                <div class="answer-option">Compilation also includes running the program</div>
-                <div class="answer-option user-selected is-correct">During compilation, the source code is converted into machine code.</div>
-                
-                <div class="explanation">
-                    <h3>✓ Perfect!</h3>
-                    <p>All 3 correct statements selected!</p>
-                </div>
-            </article>
+        <div class="answer-option">65</div>
+        <div class="answer-option">56</div>
+        <div class="answer-option is-correct">30</div>
+        <div class="answer-option">11</div>
 
-            <!-- Question 24 -->
-            <article class="card question-card correct">
-                <div class="question-header">
-                    <h2 class="question-number">Question 24</h2>
-                    <span class="badge badge-success status-badge status-correct">Correct - 1.00/1.00</span>
-                </div>
-                <div class="question-text">What will be printed on the screen?
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p>A 2D array with 5 rows and 6 columns contains <code>5 * 6 = 30</code> elements stored contiguously in row-major order.</p>
+        </div>
+      </article>
+
+      <!-- Question 22 -->
+      <article class="card question-card" data-topic="types">
+        <div class="question-header">
+          <h2 class="question-number">Question 22</h2>
+          <span class="question-topic">Types &amp; I/O &middot; Matching</span>
+        </div>
+        <div class="question-text">On a common 64-bit Linux/macOS (LP64) system, how many bytes of memory are allocated for the following data types?</div>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Question 22 data type sizes table"><table class="match-table"><thead><tr><th scope="col">Data Type</th><th scope="col">Size (Bytes)</th></tr></thead><tbody>
+          <tr><td><code>double</code></td><td>8</td></tr>
+          <tr><td><code>unsigned</code></td><td>4</td></tr>
+          <tr><td><code>bool</code></td><td>1</td></tr>
+          <tr><td><code>long int</code></td><td>8</td></tr>
+          <tr><td><code>short</code></td><td>2</td></tr>
+          <tr><td><code>int</code></td><td>4</td></tr>
+          <tr><td><code>float</code></td><td>4</td></tr>
+          <tr><td><code>char</code></td><td>1</td></tr>
+        </tbody></table></div>
+
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p>These sizes follow the standard 64-bit Linux/macOS LP64 data model. Note that on 64-bit Windows (LLP64), <code>long int</code> is 4 bytes while <code>long long</code> is 8 bytes; use <code>&lt;cstdint&gt;</code> fixed-width types (such as <code>int32_t</code>, <code>int64_t</code>) when exact byte widths are required.</p>
+        </div>
+      </article>
+
+      <!-- Question 23 -->
+      <article class="card question-card" data-topic="syntax">
+        <div class="question-header">
+          <h2 class="question-number">Question 23</h2>
+          <span class="question-topic">Syntax &amp; Compilation &middot; Multi-select</span>
+        </div>
+        <div class="question-text">Which of the following statements about C++ program compilation are correct?</div>
+
+        <div class="answer-option">Compilation errors are detected only during program execution</div>
+        <div class="answer-option is-correct">If there is a syntax error in the program, the executable file is not created</div>
+        <div class="answer-option">The compiler can create an executable file without linking</div>
+        <div class="answer-option is-correct">The compiler checks the program's syntax</div>
+        <div class="answer-option">Compilation also includes running the program</div>
+        <div class="answer-option is-correct">During compilation, the source code is converted into machine code.</div>
+
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p>Compilation checks syntax and types before execution, translates source code into machine code (object files), and aborts executable generation if syntax errors occur. Linking is still required to combine object files and libraries into a runnable executable, and compilation itself does not run the program.</p>
+        </div>
+      </article>
+
+      <!-- Question 24 -->
+      <article class="card question-card" data-topic="arrays">
+        <div class="question-header">
+          <h2 class="question-number">Question 24</h2>
+          <span class="question-topic">Arrays &amp; Scope &middot; Single choice</span>
+        </div>
+        <div class="question-text">What will be printed on the screen?
     int arr[2][3] = {{1,2,3},{4,5,6}};
     cout &lt;&lt; arr[1][2];</div>
-                
-                <div class="answer-option user-selected is-correct">6</div>
-                <div class="answer-option">5</div>
-                <div class="answer-option">2</div>
-                <div class="answer-option">3</div>
-                
-                <div class="explanation">
-                    <h3>✓ Correct!</h3>
-                    <p>arr[1][2] = second row, third column = 6</p>
-                </div>
-            </article>
 
-            <!-- Question 25 -->
-            <article class="card question-card correct">
-                <div class="question-header">
-                    <h2 class="question-number">Question 25</h2>
-                    <span class="badge badge-success status-badge status-correct">Correct - 1.00/1.00</span>
-                </div>
-                <div class="question-text">What can be size expression when declaring a static array?</div>
-                
-                <div class="answer-option user-selected is-correct">Positive integer constant</div>
-                <div class="answer-option">Integer constant</div>
-                <div class="answer-option">Any variable</div>
-                <div class="answer-option">Integer variable</div>
-                
-                <div class="explanation">
-                    <h3>✓ Correct!</h3>
-                    <p>Static arrays need positive integer constants (literals or const int).</p>
-                </div>
-            </article>
+        <div class="answer-option is-correct">6</div>
+        <div class="answer-option">5</div>
+        <div class="answer-option">2</div>
+        <div class="answer-option">3</div>
 
-            <!-- Question 26 -->
-            <article class="card question-card correct">
-                <div class="question-header">
-                    <h2 class="question-number">Question 26</h2>
-                    <span class="badge badge-success status-badge status-correct">Correct - 1.00/1.00</span>
-                </div>
-                <div class="question-text">Which variable names are acceptable?</div>
-                
-                <div class="answer-option user-selected is-correct">hello_world_42</div>
-                <div class="answer-option">a_20$_game</div>
-                <div class="answer-option user-selected is-correct">helloWorld</div>
-                <div class="answer-option">is even</div>
-                <div class="answer-option">20_bucks_game</div>
-                <div class="answer-option user-selected is-correct">cRaZy__NAme_</div>
-                
-                <div class="explanation">
-                    <h3>✓ Perfect!</h3>
-                    <p>All 3 valid names selected (letters, digits, underscores; can't start with digit).</p>
-                </div>
-            </article>
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p>With zero-based indexing, <code>arr[1]</code> selects the second row <code>{4, 5, 6}</code> and index <code>[2]</code> selects its third element, <code>6</code>.</p>
+        </div>
+      </article>
 
-            <!-- Question 27 -->
-            <article class="card question-card correct">
-                <div class="question-header">
-                    <h2 class="question-number">Question 27</h2>
-                    <span class="badge badge-success status-badge status-correct">Correct - 1.00/1.00</span>
-                </div>
-                <div class="question-text">Which of the following statements would allocate an array of 10 integers in dynamic memory?</div>
-                
-                <div class="answer-option">int arr = new int[10];</div>
-                <div class="answer-option user-selected is-correct">int* arr = new int[10];</div>
-                <div class="answer-option">int* arr = int(10);</div>
-                <div class="answer-option">int* arr = new int(10);</div>
-                
-                <div class="explanation">
-                    <h3>✓ Correct!</h3>
-                    <p>int* arr = new int[10]; allocates array of 10 ints, returns pointer.</p>
-                </div>
-            </article>
+      <!-- Question 25 -->
+      <article class="card question-card" data-topic="arrays">
+        <div class="question-header">
+          <h2 class="question-number">Question 25</h2>
+          <span class="question-topic">Arrays &amp; Scope &middot; Single choice</span>
+        </div>
+        <div class="question-text">What can be the size expression when declaring a static array?</div>
 
-            <!-- Question 28 -->
-            <article class="card question-card incorrect">
-                <div class="question-header">
-                    <h2 class="question-number">Question 28</h2>
-                    <span class="badge badge-error status-badge status-incorrect">Incorrect - 0.00/1.00</span>
-                </div>
-                <div class="question-text">Which of the following fragments would produce the sequence 2 7 12 17 22 27 for i values?</div>
-                
-                <div class="answer-option">i=2; do i=5; while i&lt;=27;</div>
-                <div class="answer-option">i=2; while (i&lt;27) do i:=i+5;</div>
-                <div class="answer-option user-selected is-incorrect">i==2; for (i=2; i&lt;27; i+=5);</div>
-                <div class="answer-option is-correct">no correct answer</div>
-                
-                <div class="explanation">
-                    <h3>Explanation</h3>
-                    <p><strong>CORRECT ANSWER: "no correct answer"</strong></p>
-                    
-                    <p><strong>Why your selection is wrong:</strong></p>
-                    <p><code>i==2; for (i=2; i&lt;27; i+=5);</code></p>
-                    <ul>
-                        <li><code>i==2;</code> is a comparison whose boolean result is discarded (no effect), not an assignment.</li>
-                        <li>The <code>for</code> loop has a trailing semicolon, so it is an empty loop that prints nothing.</li>
-                        <li>The condition is <code>i &lt; 27</code>, so the loop body does not execute for <code>27</code>.</li>
-                        <li>Assuming <code>i</code> is declared, it compiles with a <code>-Wunused-value</code> warning and leaves <code>i = 27</code>, without producing the sequence.</li>
-                    </ul>
-                    
-                    <p><strong>What would work (not in options):</strong></p>
-                    <pre tabindex="0" role="region" aria-label="Code example 3"><code>for (i=2; i&lt;=27; i+=5)  // Note: i&lt;=27 not i&lt;27
+        <div class="answer-option is-correct">Positive integer constant</div>
+        <div class="answer-option">Integer constant</div>
+        <div class="answer-option">Any variable</div>
+        <div class="answer-option">Integer variable</div>
+
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p>In standard C++, a fixed-size array bound must be a compile-time integral constant expression strictly greater than zero (zero or negative sizes and runtime variables are invalid in standard C++).</p>
+        </div>
+      </article>
+
+      <!-- Question 26 -->
+      <article class="card question-card" data-topic="syntax">
+        <div class="question-header">
+          <h2 class="question-number">Question 26</h2>
+          <span class="question-topic">Syntax &amp; Compilation &middot; Multi-select</span>
+        </div>
+        <div class="question-text">Which variable names are acceptable?</div>
+
+        <div class="answer-option is-correct">hello_world_42</div>
+        <div class="answer-option">a_20$_game</div>
+        <div class="answer-option is-correct">helloWorld</div>
+        <div class="answer-option">is even</div>
+        <div class="answer-option">20_bucks_game</div>
+        <div class="answer-option is-correct">cRaZy__NAme_</div>
+
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p>C++ identifiers may contain letters, digits, and underscores, and cannot start with a digit or contain spaces or punctuation like <code>$</code> (in portable standard C++). Therefore <code>hello_world_42</code>, <code>helloWorld</code>, and <code>cRaZy__NAme_</code> are valid.</p>
+        </div>
+      </article>
+
+      <!-- Question 27 -->
+      <article class="card question-card" data-topic="pointers">
+        <div class="question-header">
+          <h2 class="question-number">Question 27</h2>
+          <span class="question-topic">Pointers &amp; References &middot; Single choice</span>
+        </div>
+        <div class="question-text">Which of the following statements would allocate an array of 10 integers in dynamic memory?</div>
+
+        <div class="answer-option">int arr = new int[10];</div>
+        <div class="answer-option is-correct">int* arr = new int[10];</div>
+        <div class="answer-option">int* arr = int(10);</div>
+        <div class="answer-option">int* arr = new int(10);</div>
+
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p><code>new int[10]</code> allocates a heap array of 10 <code>int</code>s and returns an <code>int*</code> pointing to the first element (and must later be freed with <code>delete[] arr;</code>). By contrast, <code>new int(10)</code> allocates only a single <code>int</code> initialized to value 10.</p>
+        </div>
+      </article>
+
+      <!-- Question 28 -->
+      <article class="card question-card" data-topic="control">
+        <div class="question-header">
+          <h2 class="question-number">Question 28</h2>
+          <span class="question-topic">Control Flow &amp; Loops &middot; Single choice</span>
+        </div>
+        <div class="question-text">Which of the following fragments would produce the sequence 2 7 12 17 22 27 for i values?</div>
+
+        <div class="answer-option">i=2; do i=5; while i&lt;=27;</div>
+        <div class="answer-option">i=2; while (i&lt;27) do i:=i+5;</div>
+        <div class="answer-option">i==2; for (i=2; i&lt;27; i+=5);</div>
+        <div class="answer-option is-correct">no correct answer</div>
+
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p>None of the code options produce the target sequence:</p>
+          <ul>
+            <li>Option 1 is missing parentheses around the <code>while</code> condition and overwrites <code>i = 5</code> forever.</li>
+            <li>Option 2 uses invalid Pascal-like syntax (<code>do</code> after <code>while</code>, <code>:=</code>).</li>
+            <li>Option 3 has three issues: <code>i==2;</code> is a discarded comparison, the <code>for</code> loop uses strict <code>i &lt; 27</code> (omitting 27), and the trailing semicolon makes the loop body empty.</li>
+          </ul>
+          <p><strong>Working equivalent:</strong></p>
+          <pre tabindex="0" role="region" aria-label="Question 28 working loop"><code>for (int i = 2; i &lt;= 27; i += 5)
     cout &lt;&lt; i &lt;&lt; " ";</code></pre>
-                    
-                    <p><strong>The sequence 2,7,12,17,22,27 needs:</strong> start=2, end=27 (inclusive), step=5</p>
-                </div>
-            </article>
+        </div>
+      </article>
 
-            <!-- Question 29 -->
-            <article class="card question-card partial">
-                <div class="question-header">
-                    <h2 class="question-number">Question 29</h2>
-                    <span class="badge badge-note status-badge status-partial">Partially Correct - 0.50/1.00</span>
-                </div>
-                <div class="question-text">Which loops bodies will be executed exactly two times?</div>
-                
-                <div class="answer-option">int i = 100; while (i != 98) i++;</div>
-                <div class="answer-option user-selected is-correct">int i = 0; while (i &lt; 2) i++;</div>
-                <div class="answer-option missed-correct">int i = 2; while (i >= 1) --i;</div>
-                <div class="answer-option">int i = 0; while (i &lt; 2) i--;</div>
-                
-                <div class="explanation">
-                    <h3>Explanation</h3>
-                    <p><strong>What you got right:</strong></p>
-                    <ul>
-                        <li>✓ <code>int i = 0; while (i &lt; 2) i++;</code> - Executes for i=0 and i=1, stops at i=2. TWO iterations!</li>
-                    </ul>
-                    
-                    <p><strong>⚠ What you MISSED:</strong></p>
-                    <ul>
-                        <li><strong><code>int i = 2; while (i >= 1) --i;</code></strong> - ALSO executes exactly twice!
-                            <ul>
-                                <li>Iteration 1: i=2, check 2>=1 (true), --i makes i=1</li>
-                                <li>Iteration 2: i=1, check 1>=1 (true), --i makes i=0</li>
-                                <li>Check: 0>=1 (false), STOP</li>
-                                <li>Result: TWO iterations!</li>
-                            </ul>
-                        </li>
-                    </ul>
-                    
-                    <p><strong>Why the others are wrong:</strong></p>
-                    <ul>
-                        <li>i=100; while(i!=98) i++; → Never terminates (i goes to infinity!)</li>
-                        <li>i=0; while(i&lt;2) i--; → Never terminates (i goes to negative infinity!)</li>
-                    </ul>
-                </div>
-            </article>
+      <!-- Question 29 -->
+      <article class="card question-card" data-topic="control">
+        <div class="question-header">
+          <h2 class="question-number">Question 29</h2>
+          <span class="question-topic">Control Flow &amp; Loops &middot; Multi-select</span>
+        </div>
+        <div class="question-text">Which loop bodies will be executed exactly two times?</div>
 
-            <!-- Question 30 -->
-            <article class="card question-card correct">
-                <div class="question-header">
-                    <h2 class="question-number">Question 30</h2>
-                    <span class="badge badge-success status-badge status-correct">Correct - 1.00/1.00</span>
-                </div>
-                <div class="question-text">Which of the expressions results in the value pointed to by the pointer ptr?</div>
-                
-                <div class="answer-option">$ptr</div>
-                <div class="answer-option">#ptr</div>
-                <div class="answer-option">&amp;ptr</div>
-                <div class="answer-option user-selected is-correct">*ptr</div>
-                
-                <div class="explanation">
-                    <h3>✓ Correct!</h3>
-                    <p>*ptr dereferences the pointer to get the value it points to.</p>
-                </div>
-            </article>
+        <div class="answer-option">int i = 100; while (i != 98) i++;</div>
+        <div class="answer-option is-correct">int i = 0; while (i &lt; 2) i++;</div>
+        <div class="answer-option is-correct">int i = 2; while (i &gt;= 1) --i;</div>
+        <div class="answer-option">int i = 0; while (i &lt; 2) i--;</div>
 
-            <!-- Question 31 -->
-            <article class="card question-card correct">
-                <div class="question-header">
-                    <h2 class="question-number">Question 31</h2>
-                    <span class="badge badge-success status-badge status-correct">Correct - 1.00/1.00</span>
-                </div>
-                <div class="question-text">In which case(s) the body of the loop will never be executed?</div>
-                
-                <div class="answer-option user-selected is-correct">for (i = 0; i > 3; --i) {}</div>
-                <div class="answer-option">for (i = 3; i > 0; i--) {}</div>
-                <div class="answer-option">for (i = 1; i &lt; 3; ++i) {}</div>
-                <div class="answer-option user-selected is-correct">for (i = 3; i &lt; 0; i++) {}</div>
-                
-                <div class="explanation">
-                    <h3>✓ Perfect!</h3>
-                    <p>Both loops have false conditions from the start: 0>3 and 3&lt;0.</p>
-                </div>
-            </article>
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <ul>
+            <li><code>int i = 0; while (i &lt; 2) i++;</code> runs for <code>i = 0</code> and <code>i = 1</code>, then stops at <code>i = 2</code> (2 iterations).</li>
+            <li><code>int i = 2; while (i &gt;= 1) --i;</code> runs for <code>i = 2</code> (becomes 1) and <code>i = 1</code> (becomes 0), then stops because <code>0 &gt;= 1</code> is false (2 iterations).</li>
+            <li>The other two loops step away from their termination conditions (incrementing from 100 away from 98, or decrementing below 0 while checking <code>i &lt; 2</code>), causing infinite loops (or signed integer overflow UB).</li>
+          </ul>
+        </div>
+      </article>
 
-            <!-- Question 32 -->
-            <article class="card question-card correct">
-                <div class="question-header">
-                    <h2 class="question-number">Question 32</h2>
-                    <span class="badge badge-success status-badge status-correct">Correct - 1.00/1.00</span>
-                </div>
-                <div class="question-text">Which of the following statements about mathematical functions (&lt;cmath&gt;) in C++ are correct?</div>
-                
-                <div class="answer-option user-selected is-correct">To use mathematical functions, it is necessary to include #include &lt;cmath&gt;.</div>
-                <div class="answer-option">The function sin(x) takes its argument in degrees.</div>
-                <div class="answer-option">The function sqrt(x) can calculate the square root of a negative number and the result will be a real number.</div>
-                <div class="answer-option">Mathematical functions in C++ work only with variables of type float.</div>
-                <div class="answer-option user-selected is-correct">The function pow(a, b) calculates the power of a number a raised to b.</div>
-                <div class="answer-option user-selected is-correct">The function sqrt(x) calculates the square root of a number.</div>
-                
-                <div class="explanation">
-                    <h3>✓ Perfect!</h3>
-                    <p>All 3 correct statements selected!</p>
-                </div>
-            </article>
+      <!-- Question 30 -->
+      <article class="card question-card" data-topic="pointers">
+        <div class="question-header">
+          <h2 class="question-number">Question 30</h2>
+          <span class="question-topic">Pointers &amp; References &middot; Single choice</span>
+        </div>
+        <div class="question-text">Which of the expressions results in the value pointed to by the pointer ptr?</div>
 
-            <!-- Question 33 -->
-            <article class="card question-card correct">
-                <div class="question-header">
-                    <h2 class="question-number">Question 33</h2>
-                    <span class="badge badge-success status-badge status-correct">Correct - 1.00/1.00</span>
-                </div>
-                <div class="question-text">What characters can never be used in names of variables?</div>
-                
-                <div class="answer-option user-selected is-correct">! (exclamation point)</div>
-                <div class="answer-option user-selected is-correct">&amp; (ampersand)</div>
-                <div class="answer-option">_ (underscore)</div>
-                <div class="answer-option user-selected is-correct">% (per cent symbol)</div>
-                <div class="answer-option user-selected is-correct">. (full stop)</div>
-                <div class="answer-option user-selected is-correct">Whitespace</div>
-                <div class="answer-option">Digits</div>
-                <div class="answer-option">Letters</div>
-                
-                <div class="explanation">
-                    <h3>✓ Perfect!</h3>
-                    <p>Variable names: letters, digits, underscores only. Can't start with digit.</p>
-                </div>
-            </article>
+        <div class="answer-option">$ptr</div>
+        <div class="answer-option">#ptr</div>
+        <div class="answer-option">&amp;ptr</div>
+        <div class="answer-option is-correct">*ptr</div>
 
-            <!-- Question 34 -->
-            <article class="card question-card incorrect">
-                <div class="question-header">
-                    <h2 class="question-number">Question 34</h2>
-                    <span class="badge badge-error status-badge status-incorrect">Incorrect - 0.00/1.00</span>
-                </div>
-                <div class="question-text">Which of the statements is/are syntactically correct?</div>
-                
-                <div class="answer-option user-selected is-incorrect">if (b > a) { max = b else max = a};</div>
-                <div class="answer-option">if (b > a) max == b; else max == a;</div>
-                <div class="answer-option is-correct">if (b > a) max = b; else max = a;</div>
-                <div class="answer-option user-selected is-correct">max = (b > a) ? b : a;</div>
-                
-                <div class="explanation">
-                    <h3>Explanation</h3>
-                    <p><strong>CORRECT ANSWERS: Options 3 and 4</strong></p>
-                    
-                    <p><strong>What you got right:</strong></p>
-                    <ul>
-                        <li>✓ <code>max = (b > a) ? b : a;</code> - Correct ternary operator!</li>
-                    </ul>
-                    
-                    <p><strong>What you got wrong:</strong></p>
-                    <ul>
-                        <li>✗ <code>if (b > a) { max = b else max = a};</code> - WRONG!
-                            <ul>
-                                <li>Missing closing brace before else</li>
-                                <li>Missing semicolon after max = b</li>
-                                <li>Semicolon after closing brace (not necessarily wrong but unusual)</li>
-                            </ul>
-                        </li>
-                    </ul>
-                    
-                    <p><strong>⚠ What you MISSED:</strong></p>
-                    <ul>
-                        <li><strong><code>if (b > a) max = b; else max = a;</code></strong> - This is CORRECT!
-                            <ul>
-                                <li>Proper if-else syntax</li>
-                                <li>Assignment (=) not comparison (==)</li>
-                                <li>Semicolons in right places</li>
-                            </ul>
-                        </li>
-                    </ul>
-                    
-                    <p><strong>Why option 2 is wrong:</strong></p>
-                    <ul>
-                        <li><code>max == b</code> uses <code>==</code> (comparison), not <code>=</code> (assignment).</li>
-                        <li>It compiles (with <code>-Wunused-value</code> warnings), but it does not assign anything to <code>max</code>.</li>
-                    </ul>
-                </div>
-            </article>
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p>The unary dereference operator <code>*ptr</code> accesses the object located at the memory address stored in <code>ptr</code>. By contrast, <code>&amp;ptr</code> yields the address of the pointer variable itself.</p>
+        </div>
+      </article>
 
-            <!-- Question 35 -->
-            <article class="card question-card correct">
-                <div class="question-header">
-                    <h2 class="question-number">Question 35</h2>
-                    <span class="badge badge-success status-badge status-correct">Correct - 1.00/1.00</span>
-                </div>
-                <div class="question-text">How much memory does an array occupy if it is declared as follows:
+      <!-- Question 31 -->
+      <article class="card question-card" data-topic="control">
+        <div class="question-header">
+          <h2 class="question-number">Question 31</h2>
+          <span class="question-topic">Control Flow &amp; Loops &middot; Multi-select</span>
+        </div>
+        <div class="question-text">In which case(s) will the body of the loop never be executed?</div>
+
+        <div class="answer-option is-correct">for (i = 0; i &gt; 3; --i) {}</div>
+        <div class="answer-option">for (i = 3; i &gt; 0; i--) {}</div>
+        <div class="answer-option">for (i = 1; i &lt; 3; ++i) {}</div>
+        <div class="answer-option is-correct">for (i = 3; i &lt; 0; i++) {}</div>
+
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p>A <code>for</code> loop checks its condition before the first iteration. Both <code>0 &gt; 3</code> and <code>3 &lt; 0</code> evaluate to <code>false</code> immediately, so those two loop bodies execute zero times.</p>
+        </div>
+      </article>
+
+      <!-- Question 32 -->
+      <article class="card question-card" data-topic="types">
+        <div class="question-header">
+          <h2 class="question-number">Question 32</h2>
+          <span class="question-topic">Types &amp; I/O &middot; Multi-select</span>
+        </div>
+        <div class="question-text">Which of the following statements about mathematical functions (&lt;cmath&gt;) in C++ are correct?</div>
+
+        <div class="answer-option is-correct">To use mathematical functions, it is necessary to include #include &lt;cmath&gt;.</div>
+        <div class="answer-option">The function sin(x) takes its argument in degrees.</div>
+        <div class="answer-option">The function sqrt(x) can calculate the square root of a negative number and the result will be a real number.</div>
+        <div class="answer-option">Mathematical functions in C++ work only with variables of type float.</div>
+        <div class="answer-option is-correct">The function pow(a, b) calculates the power of a number a raised to b.</div>
+        <div class="answer-option is-correct">The function sqrt(x) calculates the square root of a number.</div>
+
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p>Standard math helpers such as <code>pow</code>, <code>sqrt</code>, and <code>sin</code> live in <code>&lt;cmath&gt;</code> and are overloaded for <code>float</code>, <code>double</code>, and <code>long double</code>. Trigonometric functions take arguments in <strong>radians</strong> (not degrees), and <code>sqrt</code> of a negative real input yields a domain error (<code>NaN</code>), not a real number.</p>
+        </div>
+      </article>
+
+      <!-- Question 33 -->
+      <article class="card question-card" data-topic="syntax">
+        <div class="question-header">
+          <h2 class="question-number">Question 33</h2>
+          <span class="question-topic">Syntax &amp; Compilation &middot; Multi-select</span>
+        </div>
+        <div class="question-text">What characters can never be used in names of variables?</div>
+
+        <div class="answer-option is-correct">! (exclamation point)</div>
+        <div class="answer-option is-correct">&amp; (ampersand)</div>
+        <div class="answer-option">_ (underscore)</div>
+        <div class="answer-option is-correct">% (percent symbol)</div>
+        <div class="answer-option is-correct">. (full stop)</div>
+        <div class="answer-option is-correct">Whitespace</div>
+        <div class="answer-option">Digits</div>
+        <div class="answer-option">Letters</div>
+
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p>C++ variable identifiers allow only letters, digits (after the first character), and underscores (<code>_</code>). Operator symbols (<code>!</code>, <code>&amp;</code>, <code>%</code>, <code>.</code>) and whitespace are forbidden.</p>
+        </div>
+      </article>
+
+      <!-- Question 34 -->
+      <article class="card question-card" data-topic="control">
+        <div class="question-header">
+          <h2 class="question-number">Question 34</h2>
+          <span class="question-topic">Control Flow &amp; Loops &middot; Multi-select</span>
+        </div>
+        <div class="question-text">Which of the statements is/are syntactically correct (and assign the maximum of a and b to max)?</div>
+
+        <div class="answer-option">if (b &gt; a) { max = b else max = a};</div>
+        <div class="answer-option">if (b &gt; a) max == b; else max == a;</div>
+        <div class="answer-option is-correct">if (b &gt; a) max = b; else max = a;</div>
+        <div class="answer-option is-correct">max = (b &gt; a) ? b : a;</div>
+
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <ul>
+            <li><code>if (b &gt; a) max = b; else max = a;</code> is valid <code>if / else</code> syntax using assignment (<code>=</code>) and proper semicolons.</li>
+            <li><code>max = (b &gt; a) ? b : a;</code> is valid conditional (ternary) operator syntax.</li>
+            <li><code>if (b &gt; a) { max = b else max = a};</code> fails to compile because the closing brace and semicolons are misplaced.</li>
+            <li><code>if (b &gt; a) max == b; else max == a;</code> uses equality comparison (<code>==</code>) instead of assignment (<code>=</code>), so it never updates <code>max</code>.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Question 35 -->
+      <article class="card question-card" data-topic="types">
+        <div class="question-header">
+          <h2 class="question-number">Question 35</h2>
+          <span class="question-topic">Types &amp; I/O &middot; Single choice</span>
+        </div>
+        <div class="question-text">How much memory does an array occupy if it is declared as follows:
     short int arr[2][3];</div>
-                
-                <div class="answer-option">4</div>
-                <div class="answer-option">6</div>
-                <div class="answer-option">10</div>
-                <div class="answer-option">24</div>
-                <div class="answer-option user-selected is-correct">12</div>
-                
-                <div class="explanation">
-                    <h3>✓ Correct!</h3>
-                    <p>short = 2 bytes, 2×3=6 elements, 6×2=12 bytes total.</p>
-                </div>
-            </article>
 
-            <!-- Question 36 -->
-            <article class="card question-card correct">
-                <div class="question-header">
-                    <h2 class="question-number">Question 36</h2>
-                    <span class="badge badge-success status-badge status-correct">Correct - 2.00/2.00</span>
-                </div>
-                <div class="question-text">Which of the following statements about references in C++ are correct?</div>
-                
-                <div class="answer-option">A reference occupies the same amount of memory as a pointer</div>
-                <div class="answer-option">A reference can be NULL</div>
-                <div class="answer-option user-selected is-correct">A reference is an alternative name for an already existing variable</div>
-                <div class="answer-option user-selected is-correct">Changing the referenced value also changes the value of the original variable</div>
-                <div class="answer-option">A reference can be initialized later, after its declaration.</div>
-                <div class="answer-option user-selected is-correct">After initialization, a reference always refers to the same variable.</div>
-                
-                <div class="explanation">
-                    <h3>✓ Perfect!</h3>
-                    <p>All 3 correct statements about references selected!</p>
-                </div>
-            </article>
+        <div class="answer-option">4</div>
+        <div class="answer-option">6</div>
+        <div class="answer-option">10</div>
+        <div class="answer-option">24</div>
+        <div class="answer-option is-correct">12</div>
 
-            <!-- Question 37 -->
-            <article class="card question-card partial">
-                <div class="question-header">
-                    <h2 class="question-number">Question 37</h2>
-                    <span class="badge badge-note status-badge status-partial">Partially Correct - 1.00/2.00</span>
-                </div>
-                <div class="question-text">Which of the cout statements in the following program will produce an error?
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p><code>sizeof(short int)</code> is 2 bytes on standard desktop architectures, and <code>arr[2][3]</code> contains <code>2 * 3 = 6</code> elements, so total size is <code>6 * 2 = 12</code> bytes.</p>
+        </div>
+      </article>
+
+      <!-- Question 36 -->
+      <article class="card question-card" data-topic="pointers">
+        <div class="question-header">
+          <h2 class="question-number">Question 36</h2>
+          <span class="question-topic">Pointers &amp; References &middot; Multi-select</span>
+        </div>
+        <div class="question-text">Which of the following statements about references in C++ are correct?</div>
+
+        <div class="answer-option">A reference occupies the same amount of memory as a pointer</div>
+        <div class="answer-option">A reference can be NULL</div>
+        <div class="answer-option is-correct">A reference is an alternative name for an already existing variable</div>
+        <div class="answer-option is-correct">Changing the referenced value also changes the value of the original variable</div>
+        <div class="answer-option">A reference can be initialized later, after its declaration.</div>
+        <div class="answer-option is-correct">After initialization, a reference always refers to the same variable.</div>
+
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p>A C++ lvalue reference is an alias for an existing object: it must be bound at initialization, cannot be reseated to another object, cannot be null in well-defined code, and does not guarantee pointer-sized storage (the compiler often eliminates storage entirely when optimizing).</p>
+        </div>
+      </article>
+
+      <!-- Question 37 -->
+      <article class="card question-card" data-topic="arrays">
+        <div class="question-header">
+          <h2 class="question-number">Question 37</h2>
+          <span class="question-topic">Arrays &amp; Scope &middot; Multi-select</span>
+        </div>
+        <div class="question-text">Which of the cout statements in the following program will produce an error?
    #include&lt;iostream&gt;
     using namespace std;
     int main() {
@@ -1580,168 +1350,129 @@ else
         }
     }
     cout &lt;&lt; i;             // Nr 4</div>
-                
-                <div class="answer-option missed-correct">4</div>
-                <div class="answer-option">2</div>
-                <div class="answer-option">3</div>
-                <div class="answer-option user-selected is-correct">1</div>
-                
-                <div class="explanation">
-                    <h3>Explanation</h3>
-                    <p><strong>CORRECT ANSWERS: 1 and 4</strong></p>
-                    
-                    <p><strong>What you got right:</strong></p>
-                    <ul>
-                        <li>✓ Statement 1 - Error! Variable i not declared yet.</li>
-                    </ul>
-                    
-                    <p><strong>⚠ What you MISSED:</strong></p>
-                    <ul>
-                        <li><strong>Statement 4</strong> - ALSO an ERROR!
-                            <ul>
-                                <li>Variable i is declared inside the for loop</li>
-                                <li>Its scope is only the for loop</li>
-                                <li>After the for loop ends, i doesn't exist anymore</li>
-                                <li>The closing brace } before "cout &lt;&lt; i; // Nr 4" ends main()</li>
-                                <li>Statement 4 is outside <code>main()</code>, where executable statements are illegal (<code>g++</code> reports <code>error: 'cout' does not name a type</code>).</li>
-                            </ul>
-                        </li>
-                    </ul>
-                    
-                    <p><strong>Why 2 and 3 are OK:</strong></p>
-                    <ul>
-                        <li>Statement 2: Inside nested block, i is still visible from for loop</li>
-                        <li>Statement 3: Inside for loop body, i is in scope</li>
-                    </ul>
-                    
-                    <p><strong>Scope rules:</strong> Variables are only visible within their declaration scope.</p>
-                </div>
-            </article>
 
-            <!-- Question 38 -->
-            <article class="card question-card correct">
-                <div class="question-header">
-                    <h2 class="question-number">Question 38</h2>
-                    <span class="badge badge-success status-badge status-correct">Correct - 1.00/1.00</span>
-                </div>
-                <div class="question-text">What is the purpose of this loop if the array arr has size [3][4]?
+        <div class="answer-option is-correct">4</div>
+        <div class="answer-option">2</div>
+        <div class="answer-option">3</div>
+        <div class="answer-option is-correct">1</div>
+
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <ul>
+            <li><strong>Statement 1 (Error):</strong> <code>i</code> has not been declared yet.</li>
+            <li><strong>Statements 2 &amp; 3 (Valid):</strong> Both lie inside the <code>for</code> loop where <code>int i</code> is in scope (including nested inner blocks).</li>
+            <li><strong>Statement 4 (Error):</strong> Sits outside both the <code>for</code> loop scope and <code>main()</code> itself, where executable statements are illegal (<code>g++</code> reports <code>error: 'cout' does not name a type</code>).</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Question 38 -->
+      <article class="card question-card" data-topic="control">
+        <div class="question-header">
+          <h2 class="question-number">Question 38</h2>
+          <span class="question-topic">Control Flow &amp; Loops &middot; Single choice</span>
+        </div>
+        <div class="question-text">What is the purpose of this loop if the array arr has size [3][4]?
     for(int i = 0; i &lt; 3; i++)
       for(int j = 0; j &lt; 4; j++)
         cout &lt;&lt; arr[i][j];</div>
-                
-                <div class="answer-option">It prints only the first column</div>
-                <div class="answer-option user-selected is-correct">It prints all elements of the array</div>
-                <div class="answer-option">It prints the diagonal of the array</div>
-                <div class="answer-option">It prints only the first row</div>
-                
-                <div class="explanation">
-                    <h3>✓ Correct!</h3>
-                    <p>Nested loops iterate through all rows and columns, printing all elements.</p>
-                </div>
-            </article>
 
-            <!-- Question 39 -->
-            <article class="card question-card unanswered">
-                <div class="question-header">
-                    <h2 class="question-number">Question 39</h2>
-                    <span class="badge status-badge status-unanswered">Not Answered - 0.00/2.00</span>
-                </div>
-                <div class="question-text">Match terms with definitions</div>
-                
-                <div class="table-wrap" tabindex="0" role="region" aria-label="Question 39 matching table"><table class="match-table"><thead><tr><th scope="col">Definition</th><th scope="col">Correct Term</th><th scope="col">Status</th></tr></thead><tbody>
-                    <tr><td>Define language elements meaning</td><td>CORRECT: <strong>Semantics</strong></td><td>Not answered</td></tr>
-                    <tr><td>A minimal meaningful unit of a language</td><td>CORRECT: <strong>Lexeme</strong></td><td>Not answered</td></tr>
-                    <tr><td>Language symbols</td><td>CORRECT: <strong>Alphabet</strong></td><td>Not answered</td></tr>
-                    <tr><td>Defines value calculation</td><td>CORRECT: <strong>Expression</strong></td><td>Not answered</td></tr>
-                    <tr><td>Defines action to be performed</td><td>CORRECT: <strong>Operator</strong></td><td>Not answered</td></tr>
-                    <tr><td>Rules that define the combinations of symbols that are considered to be correct</td><td>CORRECT: <strong>Syntax</strong></td><td>Not answered</td></tr>
-                </tbody></table></div>
-                
-                <div class="explanation">
-                    <h3>Not Answered</h3>
-                    <p><strong>Correct matches:</strong></p>
-                    <ul>
-                        <li>Semantics - Define language elements meaning</li>
-                        <li>Lexeme - A minimal meaningful unit</li>
-                        <li>Alphabet - Language symbols</li>
-                        <li>Expression - Defines value calculation</li>
-                        <li>Operator - Defines action to be performed</li>
-                        <li>Syntax - Rules for correct symbol combinations</li>
-                    </ul>
-                    <p><strong>Lost points: 2.00</strong></p>
-                </div>
-            </article>
+        <div class="answer-option">It prints only the first column</div>
+        <div class="answer-option is-correct">It prints all elements of the array</div>
+        <div class="answer-option">It prints the diagonal of the array</div>
+        <div class="answer-option">It prints only the first row</div>
 
-            <!-- Question 40 -->
-            <article class="card question-card unanswered">
-                <div class="question-header">
-                    <h2 class="question-number">Question 40</h2>
-                    <span class="badge status-badge status-unanswered">Not Answered - 0.00/2.00</span>
-                </div>
-                <div class="question-text">What will be the program output on the screen?
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p>The outer loop visits every row (<code>0..2</code>) and the inner loop visits every column (<code>0..3</code>), printing all 12 elements in row-major order.</p>
+        </div>
+      </article>
+
+      <!-- Question 39 -->
+      <article class="card question-card" data-topic="syntax">
+        <div class="question-header">
+          <h2 class="question-number">Question 39</h2>
+          <span class="question-topic">Syntax &amp; Compilation &middot; Matching</span>
+        </div>
+        <div class="question-text">Match terms with definitions.</div>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Question 39 matching table"><table class="match-table"><thead><tr><th scope="col">Definition</th><th scope="col">Correct Term</th></tr></thead><tbody>
+          <tr><td>Define language elements meaning</td><td><strong>Semantics</strong></td></tr>
+          <tr><td>A minimal meaningful unit of a language</td><td><strong>Lexeme</strong></td></tr>
+          <tr><td>Language symbols</td><td><strong>Alphabet</strong></td></tr>
+          <tr><td>Defines value calculation</td><td><strong>Expression</strong></td></tr>
+          <tr><td>Defines action to be performed</td><td><strong>Operator</strong></td></tr>
+          <tr><td>Rules that define the combinations of symbols that are considered to be correct</td><td><strong>Syntax</strong></td></tr>
+        </tbody></table></div>
+
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <p>Formal language specifications separate the character set (<strong>Alphabet</strong>), atomic tokens (<strong>Lexeme</strong>), structural grammar rules (<strong>Syntax</strong>), runtime meaning (<strong>Semantics</strong>), value-producing constructs (<strong>Expression</strong>), and action symbols (<strong>Operator</strong>).</p>
+        </div>
+      </article>
+
+      <!-- Question 40 -->
+      <article class="card question-card" data-topic="pointers">
+        <div class="question-header">
+          <h2 class="question-number">Question 40</h2>
+          <span class="question-topic">Pointers &amp; References &middot; Single choice</span>
+        </div>
+        <div class="question-text">What will be the program output on the screen?
     float x[] = { 1.5, 2.3, -5.6, 0.4 };
     float* ptr = &amp;x[2];
     printf("%.0f", *(ptr + 1));</div>
-                
-                <div class="answer-option">2</div>
-                <div class="answer-option is-correct">0</div>
-                <div class="answer-option">2.3</div>
-                <div class="answer-option">-5.6</div>
-                <div class="answer-option">0.4</div>
-                
-                <div class="explanation">
-                    <h3>Not Answered</h3>
-                    <p><strong>CORRECT ANSWER: 0</strong> (single choice question)</p>
-                    
-                    <p><strong>Step-by-step execution:</strong></p>
-                    <ul>
-                        <li>Array: x[] = {1.5, 2.3, -5.6, 0.4}</li>
-                        <li>Indices: x[0]=1.5, x[1]=2.3, x[2]=-5.6, x[3]=0.4</li>
-                        <li>ptr = &amp;x[2] → ptr points to x[2] = -5.6</li>
-                        <li>ptr + 1 → points to x[3] = 0.4</li>
-                        <li>*(ptr + 1) → dereferences to get value = 0.4</li>
-                        <li>printf("%.0f", 0.4) → formats with 0 decimal places</li>
-                    </ul>
-                    
-                    <p><strong>Formatting result:</strong></p>
-                    <ul>
-                        <li>%.0f rounds to nearest integer</li>
-                        <li>0.4 rounded to 0 decimal places = 0</li>
-                        <li>Output: <strong>0</strong></li>
-                    </ul>
-                    
-                    <p><strong>Lost points: 2.00</strong> (question not answered)</p>
-                </div>
-            </article>
+
+        <div class="answer-option">2</div>
+        <div class="answer-option is-correct">0</div>
+        <div class="answer-option">2.3</div>
+        <div class="answer-option">-5.6</div>
+        <div class="answer-option">0.4</div>
+
+        <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
+        <div class="explanation">
+          <h3>Explanation</h3>
+          <ul>
+            <li><code>ptr = &amp;x[2]</code> points to <code>-5.6</code>.</li>
+            <li><code>ptr + 1</code> advances by <code>1 * sizeof(float)</code> to point to <code>x[3]</code> (<code>0.4</code>).</li>
+            <li><code>*(ptr + 1)</code> dereferences <code>x[3]</code> to obtain <code>0.4f</code> (promoted to <code>double</code> in <code>printf</code>).</li>
+            <li><code>printf("%.0f", 0.4)</code> rounds to 0 decimal places, printing <strong><code>0</code></strong>.</li>
+          </ul>
+        </div>
+      </article>
     </section>
 
+    <div class="card empty-state" id="exam-empty-state" hidden>
+      No exam questions match the current topic filter and search query.
+    </div>
+
     <section class="card summary-card" aria-labelledby="summary-heading">
-<h2 id="summary-heading">Summary &amp; Recommendations</h2>
-            
-            <div>
-                <h3>Key Takeaways:</h3>
-                <ul>
-                    <li><strong>Missed Correct Answers:</strong> You missed correct options in Q2, Q3, Q6, Q16, Q20, Q28, Q29, Q34, Q37</li>
-                    <li><strong>Indentation Traps:</strong> Q7 - Always use braces with if statements!</li>
-                    <li><strong>Pointer/Const Confusion:</strong> Q11 - Practice reading right-to-left</li>
-                    <li><strong>Unanswered Questions:</strong> Q39, Q40 - Time management cost you 4 points</li>
-                </ul>
-                
-                <h3>Study Priorities:</h3>
-                <ol>
-                    <li>Read ALL options carefully - don't stop when you find one correct answer</li>
-                    <li>Pointer and const declarations - master the right-to-left rule</li>
-                    <li>Control flow edge cases - always use braces</li>
-                    <li>Variable scope rules - understand block scope thoroughly</li>
-                    <li>Time management - practice completing exams within time limits</li>
-                </ol>
-                
-                <div class="callout callout-conclusion final-grade"><span class="callout-label">Summary</span><strong>Final Grade: 68.67% (3.43/5.00)</strong>
-                    <p>You have solid fundamentals! Focus on the missed correct answers and unanswered questions to reach 85%+.</p>
-                </div>
-            </div>
-            
-            <p class="summary-meta">All 40 Questions Reviewed</p>
+      <h2 id="summary-heading">Core C++ Exam Reference &amp; Common Pitfalls</h2>
+      <div>
+        <h3>High-Frequency Pitfalls to Watch For</h3>
+        <ul>
+          <li><strong>Missing Braces &amp; Stray Semicolons (Q7, Q13, Q20, Q28):</strong> Indentation does not create a block, and a semicolon right after <code>if (...)</code> or <code>for (...)</code> terminates the statement with an empty body.</li>
+          <li><strong><code>const</code> &amp; Pointers Right-to-Left Rule (Q11):</strong> <code>const int* p</code> is a mutable pointer to a constant <code>int</code>; <code>int* const p</code> is a constant pointer to a mutable <code>int</code>.</li>
+          <li><strong>Static Array Bounds &amp; Heap Arrays (Q4, Q25, Q27):</strong> Standard C++ static arrays require positive compile-time integral constant expressions; dynamic arrays require <code>new T[n]</code> paired with <code>delete[]</code>.</li>
+          <li><strong>Integral Types &amp; Conversions (Q2, Q6, Q13, Q35):</strong> <code>switch</code> accepts integral types including <code>bool</code> and <code>char</code>; variadic <code>printf</code> promotes <code>float</code> to <code>double</code> for <code>%f</code>.</li>
+          <li><strong>Block Scope Boundaries (Q37):</strong> Variables declared in a <code>for (...)</code> header exist only inside that loop, and executable statements cannot appear outside functions.</li>
+        </ul>
+
+        <h3>Practice These Concepts Interactively</h3>
+        <div class="lab-jump-list">
+          <a href="labs.html#panel-pointers">Pointers &amp; Memory Lab</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="labs.html#panel-memory3d">Stack, Heap &amp; RAII Lab</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="labs.html#panel-comp3d">C++ Compilation &amp; Linker Lab</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="labs.html#panel-trace">Expression Trace &amp; STL Lab</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="labs.html#panel-oop3d">C++ OOP &amp; Vtables Lab</a>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -1749,5 +1480,92 @@ else
     <span>Offline static study pages. Theme preference is saved locally in your browser.</span>
     <a href="LICENSE">Public Domain (Unlicense)</a>
   </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      var activeTopic = 'all';
+      var query = '';
+      var studyMode = false;
+
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.question-card'));
+      var topicBtns = Array.prototype.slice.call(document.querySelectorAll('[data-topic-filter]'));
+      var searchInput = document.getElementById('exam-search');
+      var studyBtn = document.getElementById('study-mode-btn');
+      var statusEl = document.getElementById('exam-filter-status');
+      var emptyEl = document.getElementById('exam-empty-state');
+
+      function applyFilters() {
+        var visible = 0;
+        var q = query.trim().toLowerCase();
+        for (var i = 0; i < cards.length; i++) {
+          var card = cards[i];
+          var topic = card.getAttribute('data-topic') || '';
+          var matchTopic = activeTopic === 'all' || topic === activeTopic;
+          var matchQuery = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+          var show = matchTopic && matchQuery;
+          card.hidden = !show;
+          if (show) visible++;
+        }
+        if (statusEl) {
+          statusEl.textContent = 'Showing ' + visible + ' of ' + cards.length + ' questions';
+        }
+        if (emptyEl) {
+          emptyEl.hidden = visible > 0;
+        }
+      }
+
+      for (var t = 0; t < topicBtns.length; t++) {
+        topicBtns[t].addEventListener('click', function () {
+          activeTopic = this.getAttribute('data-topic-filter') || 'all';
+          for (var k = 0; k < topicBtns.length; k++) {
+            topicBtns[k].setAttribute('aria-pressed', topicBtns[k] === this ? 'true' : 'false');
+          }
+          applyFilters();
+        });
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          query = this.value || '';
+          applyFilters();
+        });
+      }
+
+      if (studyBtn) {
+        studyBtn.addEventListener('click', function () {
+          studyMode = !studyMode;
+          document.body.classList.toggle('study-mode', studyMode);
+          studyBtn.setAttribute('aria-pressed', studyMode ? 'true' : 'false');
+          studyBtn.textContent = studyMode ? 'Self-Test Mode: On' : 'Self-Test Mode: Off';
+          for (var i = 0; i < cards.length; i++) {
+            cards[i].classList.remove('is-revealed');
+          }
+        });
+      }
+
+      for (var c = 0; c < cards.length; c++) {
+        (function (card) {
+          var btn = card.querySelector('.reveal-btn');
+          if (!btn) return;
+          btn.addEventListener('click', function () {
+            card.classList.add('is-revealed');
+          });
+        })(cards[c]);
+      }
+
+      // Compute exact topic counts dynamically so buttons always stay in sync
+      var counts = { all: cards.length };
+      for (var j = 0; j < cards.length; j++) {
+        var tp = cards[j].getAttribute('data-topic') || '';
+        counts[tp] = (counts[tp] || 0) + 1;
+      }
+      for (var b = 0; b < topicBtns.length; b++) {
+        var key = topicBtns[b].getAttribute('data-topic-filter');
+        var label = topicBtns[b].textContent.replace(/\s*\(\d+\)$/, '');
+        topicBtns[b].textContent = label + ' (' + (counts[key] || 0) + ')';
+      }
+    })();
+  </script>
 </body>
 </html>

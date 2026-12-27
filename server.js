@@ -39,6 +39,18 @@ export function isAllowedPath(reqPath) {
     return segments.length >= 2 && !segments.some((seg) => seg.startsWith('.'));
   }
 
+  if (
+    normalized.startsWith('/vendor/three/build/') ||
+    normalized.startsWith('/vendor/three/examples/jsm/')
+  ) {
+    const segments = normalized.split('/').filter(Boolean);
+    return (
+      segments.length >= 4 &&
+      normalized.endsWith('.js') &&
+      !segments.some((seg) => seg.startsWith('.'))
+    );
+  }
+
   return false;
 }
 
@@ -63,6 +75,22 @@ export function createApp() {
 
     next();
   });
+
+  app.use(
+    '/vendor/three/build',
+    express.static(path.join(ROOT_DIR, 'node_modules/three/build'), {
+      dotfiles: 'ignore',
+      fallthrough: true,
+    }),
+  );
+
+  app.use(
+    '/vendor/three/examples/jsm',
+    express.static(path.join(ROOT_DIR, 'node_modules/three/examples/jsm'), {
+      dotfiles: 'ignore',
+      fallthrough: true,
+    }),
+  );
 
   app.use(
     express.static(ROOT_DIR, {

@@ -5,15 +5,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Interactive Labs</title>
-  <meta name="description" content="Offline interactive C, C++, and computer systems labs: pointer and memory visualizer, 8-bit bitwise and two's complement simulator, logic gates and NAND circuits, and expression trace with STL complexity visualizer.">
+  <meta name="description" content="Offline interactive C, C++, OOP, STL containers, templates, compilation, concurrency, computer architecture, operating systems, networking, algorithms, and SOC labs with sixteen hands-on simulations and fourteen guided tutorial tracks.">
   <link rel="canonical" href="labs.html">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <meta property="og:title" content="Interactive Labs">
-  <meta property="og:description" content="Explore pointers, stack and heap memory, bitwise arithmetic, two's complement negation, logic gates, NAND builds, expression evaluation order, and STL container layouts completely offline.">
+  <meta property="og:description" content="Explore 16 interactive C/C++, OOP, STL, templates, build pipeline, concurrency, CPU pipeline, OS scheduler, virtual memory, TCP/IP, algorithm, and SOC labs plus 14 guided tutorial tracks.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="assets/theme.css">
   <link rel="stylesheet" href="assets/labs.css">
   <script src="assets/theme.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -41,28 +49,351 @@
 
   <main id="main" class="container">
     <section class="card labs-hero">
-      <span class="kicker">Offline Practice Tools</span>
-      <h1>Interactive Labs</h1>
+      <div class="labs-hero-top">
+        <div>
+          <span class="kicker">C/C++, Systems &amp; Security Practice Suite</span>
+          <h1>Interactive Labs &amp; Guided Tutorials</h1>
+        </div>
+        <div class="labs-mastery" aria-label="Concept check mastery progress">
+          <div class="labs-mastery-row">
+            <strong>Mastery Progress</strong>
+            <span id="labs-mastery-stat">0 / 16 labs verified (0%)</span>
+          </div>
+          <div class="labs-mastery-track" role="presentation">
+            <div class="labs-mastery-fill" id="labs-mastery-fill"></div>
+          </div>
+        </div>
+      </div>
+
       <p class="labs-lead">
-        Step through stack and heap pointer diagrams, toggle 8-bit registers for bitwise and
-        two's complement math, simulate logic gates and NAND-only circuits with synchronized truth
-        tables, and inspect expression evaluation order alongside STL container layouts and Big-O
-        complexities. Runs completely offline with zero external dependencies.
+        Sixteen interactive simulations covering C++ memory, OOP vtables, STL containers, templates
+        and move semantics, compilation and linking, concurrency, CPU pipelines, OS scheduling,
+        virtual memory, TCP/IP and TLS 1.3, algorithms, digital logic, and SOC defense with guided
+        lessons and concept checks.
       </p>
 
-      <div class="lab-tablist" role="tablist" aria-label="Interactive C and C++ labs">
+      <div class="labs-filter-bar">
+        <div class="labs-filter-group" role="group" aria-label="Filter labs by subject">
+          <button type="button" class="lab-chip" data-lab-filter="all" aria-pressed="true">All Labs (16)</button>
+          <button type="button" class="lab-chip" data-lab-filter="cpp" aria-pressed="false">C++ &amp; OOP (7)</button>
+          <button type="button" class="lab-chip" data-lab-filter="systems" aria-pressed="false">Systems &amp; OS (6)</button>
+          <button type="button" class="lab-chip" data-lab-filter="algo-soc" aria-pressed="false">Algorithms &amp; Net (3)</button>
+        </div>
+        <span class="labs-hotkey-hint">Drag to orbit &middot; Click any component to inspect &middot; Press <kbd>H</kbd> to toggle controls</span>
+      </div>
+
+      <div class="lab-tablist" role="tablist" aria-label="Interactive computer science labs">
+        <button
+          type="button"
+          class="lab-tab"
+          role="tab"
+          id="tab-memory3d"
+          data-lab="memory3d"
+          data-category="cpp"
+          aria-selected="true"
+          aria-controls="panel-memory3d"
+          tabindex="0"
+        >
+          <span class="lab-tab-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2 2 7l10 5 10-5-10-5Z"></path>
+              <path d="m2 12 10 5 10-5"></path>
+              <path d="m2 17 10 5 10-5"></path>
+            </svg>
+          </span>
+          <span class="lab-tab-text">
+            <span class="lab-tab-title">Memory &amp; Call Stack</span>
+            <span class="lab-tab-sub">Frames, heap &amp; RAII</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="lab-tab"
+          role="tab"
+          id="tab-oop3d"
+          data-lab="oop3d"
+          data-category="cpp"
+          aria-selected="false"
+          aria-controls="panel-oop3d"
+          tabindex="-1"
+        >
+          <span class="lab-tab-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="7" y="3" width="10" height="5" rx="1"></rect>
+              <rect x="2" y="16" width="8" height="5" rx="1"></rect>
+              <rect x="14" y="16" width="8" height="5" rx="1"></rect>
+              <path d="M12 8v4"></path>
+              <path d="M6 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"></path>
+            </svg>
+          </span>
+          <span class="lab-tab-text">
+            <span class="lab-tab-title">OOP &amp; Vtables</span>
+            <span class="lab-tab-sub">Dispatch, slicing &amp; virtual</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="lab-tab"
+          role="tab"
+          id="tab-stl3d"
+          data-lab="stl3d"
+          data-category="cpp"
+          aria-selected="false"
+          aria-controls="panel-stl3d"
+          tabindex="-1"
+        >
+          <span class="lab-tab-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="5" height="14" rx="1"></rect>
+              <rect x="10" y="5" width="5" height="14" rx="1"></rect>
+              <rect x="17" y="5" width="4" height="14" rx="1"></rect>
+            </svg>
+          </span>
+          <span class="lab-tab-text">
+            <span class="lab-tab-title">STL Containers</span>
+            <span class="lab-tab-sub">vector, deque, map &amp; list</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="lab-tab"
+          role="tab"
+          id="tab-templ3d"
+          data-lab="templ3d"
+          data-category="cpp"
+          aria-selected="false"
+          aria-controls="panel-templ3d"
+          tabindex="-1"
+        >
+          <span class="lab-tab-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </span>
+          <span class="lab-tab-text">
+            <span class="lab-tab-title">Templates &amp; Move</span>
+            <span class="lab-tab-sub">std::move, RVO &amp; constexpr</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="lab-tab"
+          role="tab"
+          id="tab-comp3d"
+          data-lab="comp3d"
+          data-category="cpp"
+          aria-selected="false"
+          aria-controls="panel-comp3d"
+          tabindex="-1"
+        >
+          <span class="lab-tab-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"></path>
+            </svg>
+          </span>
+          <span class="lab-tab-text">
+            <span class="lab-tab-title">Build &amp; Linker</span>
+            <span class="lab-tab-sub">Preprocess, .o, ODR &amp; ELF</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="lab-tab"
+          role="tab"
+          id="tab-conc3d"
+          data-lab="conc3d"
+          data-category="cpp"
+          aria-selected="false"
+          aria-controls="panel-conc3d"
+          tabindex="-1"
+        >
+          <span class="lab-tab-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6" cy="6" r="3"></circle>
+              <circle cx="18" cy="6" r="3"></circle>
+              <rect x="8" y="14" width="8" height="6" rx="1"></rect>
+              <path d="M6 9v2a3 3 0 0 0 3 3"></path>
+              <path d="M18 9v2a3 3 0 0 1-3 3"></path>
+            </svg>
+          </span>
+          <span class="lab-tab-text">
+            <span class="lab-tab-title">Multithreading</span>
+            <span class="lab-tab-sub">Mutex, atomic &amp; deadlock</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="lab-tab"
+          role="tab"
+          id="tab-cpu3d"
+          data-lab="cpu3d"
+          data-category="systems"
+          aria-selected="false"
+          aria-controls="panel-cpu3d"
+          tabindex="-1"
+        >
+          <span class="lab-tab-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+              <rect x="9" y="9" width="6" height="6"></rect>
+              <path d="M9 1v3"></path>
+              <path d="M15 1v3"></path>
+              <path d="M9 20v3"></path>
+              <path d="M15 20v3"></path>
+              <path d="M20 9h3"></path>
+              <path d="M20 14h3"></path>
+              <path d="M1 9h3"></path>
+              <path d="M1 14h3"></path>
+            </svg>
+          </span>
+          <span class="lab-tab-text">
+            <span class="lab-tab-title">CPU Pipeline</span>
+            <span class="lab-tab-sub">Hazards, forwarding &amp; cache</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="lab-tab"
+          role="tab"
+          id="tab-sched3d"
+          data-lab="sched3d"
+          data-category="systems"
+          aria-selected="false"
+          aria-controls="panel-sched3d"
+          tabindex="-1"
+        >
+          <span class="lab-tab-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15 15"></polyline>
+            </svg>
+          </span>
+          <span class="lab-tab-text">
+            <span class="lab-tab-title">CPU Scheduler</span>
+            <span class="lab-tab-sub">FCFS, SJF, RR &amp; priority</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="lab-tab"
+          role="tab"
+          id="tab-os3d"
+          data-lab="os3d"
+          data-category="systems"
+          aria-selected="false"
+          aria-controls="panel-os3d"
+          tabindex="-1"
+        >
+          <span class="lab-tab-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="6" rx="1"></rect>
+              <rect x="3" y="14" width="18" height="6" rx="1"></rect>
+              <path d="M7 7h.01"></path>
+              <path d="M7 17h.01"></path>
+            </svg>
+          </span>
+          <span class="lab-tab-text">
+            <span class="lab-tab-title">Virtual Memory</span>
+            <span class="lab-tab-sub">TLB, paging, LRU &amp; swap</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="lab-tab"
+          role="tab"
+          id="tab-net3d"
+          data-lab="net3d"
+          data-category="algo-soc"
+          aria-selected="false"
+          aria-controls="panel-net3d"
+          tabindex="-1"
+        >
+          <span class="lab-tab-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <path d="M12 3a14 14 0 0 1 0 18"></path>
+              <path d="M12 3a14 14 0 0 0 0 18"></path>
+            </svg>
+          </span>
+          <span class="lab-tab-text">
+            <span class="lab-tab-title">TCP/IP &amp; TLS 1.3</span>
+            <span class="lab-tab-sub">Handshake, L2-L7 &amp; AIMD</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="lab-tab"
+          role="tab"
+          id="tab-ds3d"
+          data-lab="ds3d"
+          data-category="algo-soc"
+          aria-selected="false"
+          aria-controls="panel-ds3d"
+          tabindex="-1"
+        >
+          <span class="lab-tab-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="5" r="3"></circle>
+              <circle cx="5" cy="19" r="3"></circle>
+              <circle cx="19" cy="19" r="3"></circle>
+              <path d="M10.5 7.5 6.5 16.5"></path>
+              <path d="m13.5 7.5 4 9"></path>
+            </svg>
+          </span>
+          <span class="lab-tab-text">
+            <span class="lab-tab-title">Algorithms &amp; Graphs</span>
+            <span class="lab-tab-sub">AVL, Heap, Dijkstra &amp; Sort</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="lab-tab"
+          role="tab"
+          id="tab-soc3d"
+          data-lab="soc3d"
+          data-category="algo-soc"
+          aria-selected="false"
+          aria-controls="panel-soc3d"
+          tabindex="-1"
+        >
+          <span class="lab-tab-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+          </span>
+          <span class="lab-tab-text">
+            <span class="lab-tab-title">Network &amp; SOC</span>
+            <span class="lab-tab-sub">Packets, WAF &amp; SIEM logs</span>
+          </span>
+        </button>
+
         <button
           type="button"
           class="lab-tab"
           role="tab"
           id="tab-pointers"
           data-lab="pointers"
-          aria-selected="true"
+          data-category="cpp"
+          aria-selected="false"
           aria-controls="panel-pointers"
-          tabindex="0"
+          tabindex="-1"
         >
           <span class="lab-tab-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="4" width="7" height="7" rx="1"></rect>
               <rect x="14" y="13" width="7" height="7" rx="1"></rect>
               <path d="M10 7.5h4a2 2 0 0 1 2 2V13"></path>
@@ -70,8 +401,8 @@
             </svg>
           </span>
           <span class="lab-tab-text">
-            <span class="lab-tab-title">Pointers &amp; Memory</span>
-            <span class="lab-tab-sub">Stack, heap, arithmetic &amp; UB</span>
+            <span class="lab-tab-title">Pointers &amp; Decay</span>
+            <span class="lab-tab-sub">Addresses, arrays &amp; UB</span>
           </span>
         </button>
 
@@ -81,12 +412,13 @@
           role="tab"
           id="tab-bits"
           data-lab="bits"
+          data-category="systems"
           aria-selected="false"
           aria-controls="panel-bits"
           tabindex="-1"
         >
           <span class="lab-tab-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="4" y="4" width="5" height="7" rx="1"></rect>
               <path d="M14 4h2v7"></path>
               <path d="M14 11h4"></path>
@@ -95,8 +427,8 @@
             </svg>
           </span>
           <span class="lab-tab-text">
-            <span class="lab-tab-title">Bitwise &amp; Two's Complement</span>
-            <span class="lab-tab-sub">8-bit cells, shifts &amp; carry</span>
+            <span class="lab-tab-title">Bitwise &amp; Binary</span>
+            <span class="lab-tab-sub">8-bit ops, shifts &amp; carry</span>
           </span>
         </button>
 
@@ -106,12 +438,13 @@
           role="tab"
           id="tab-gates"
           data-lab="gates"
+          data-category="systems"
           aria-selected="false"
           aria-controls="panel-gates"
           tabindex="-1"
         >
           <span class="lab-tab-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M2 8h5"></path>
               <path d="M2 16h5"></path>
               <path d="M7 5h5a7 7 0 0 1 0 14H7Z"></path>
@@ -119,7 +452,7 @@
             </svg>
           </span>
           <span class="lab-tab-text">
-            <span class="lab-tab-title">Logic Gates &amp; Circuits</span>
+            <span class="lab-tab-title">Logic Gates</span>
             <span class="lab-tab-sub">7 gates, half-adder &amp; NAND</span>
           </span>
         </button>
@@ -130,19 +463,20 @@
           role="tab"
           id="tab-trace"
           data-lab="trace"
+          data-category="systems"
           aria-selected="false"
           aria-controls="panel-trace"
           tabindex="-1"
         >
           <span class="lab-tab-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="4 17 10 11 4 5"></polyline>
               <line x1="12" y1="19" x2="20" y2="19"></line>
             </svg>
           </span>
           <span class="lab-tab-text">
-            <span class="lab-tab-title">Expression Trace &amp; STL</span>
-            <span class="lab-tab-sub">Order, loops &amp; complexity</span>
+            <span class="lab-tab-title">Expression &amp; Big-O</span>
+            <span class="lab-tab-sub">Precedence, loops &amp; STL</span>
           </span>
         </button>
       </div>
@@ -151,8 +485,104 @@
     <section
       class="card lab-panel panel-enter"
       role="tabpanel"
+      id="panel-memory3d"
+      aria-labelledby="tab-memory3d"
+    ></section>
+
+    <section
+      class="card lab-panel panel-enter"
+      role="tabpanel"
+      id="panel-oop3d"
+      aria-labelledby="tab-oop3d"
+      hidden
+    ></section>
+
+    <section
+      class="card lab-panel panel-enter"
+      role="tabpanel"
+      id="panel-stl3d"
+      aria-labelledby="tab-stl3d"
+      hidden
+    ></section>
+
+    <section
+      class="card lab-panel panel-enter"
+      role="tabpanel"
+      id="panel-templ3d"
+      aria-labelledby="tab-templ3d"
+      hidden
+    ></section>
+
+    <section
+      class="card lab-panel panel-enter"
+      role="tabpanel"
+      id="panel-comp3d"
+      aria-labelledby="tab-comp3d"
+      hidden
+    ></section>
+
+    <section
+      class="card lab-panel panel-enter"
+      role="tabpanel"
+      id="panel-conc3d"
+      aria-labelledby="tab-conc3d"
+      hidden
+    ></section>
+
+    <section
+      class="card lab-panel panel-enter"
+      role="tabpanel"
+      id="panel-cpu3d"
+      aria-labelledby="tab-cpu3d"
+      hidden
+    ></section>
+
+    <section
+      class="card lab-panel panel-enter"
+      role="tabpanel"
+      id="panel-sched3d"
+      aria-labelledby="tab-sched3d"
+      hidden
+    ></section>
+
+    <section
+      class="card lab-panel panel-enter"
+      role="tabpanel"
+      id="panel-os3d"
+      aria-labelledby="tab-os3d"
+      hidden
+    ></section>
+
+    <section
+      class="card lab-panel panel-enter"
+      role="tabpanel"
+      id="panel-net3d"
+      aria-labelledby="tab-net3d"
+      hidden
+    ></section>
+
+    <section
+      class="card lab-panel panel-enter"
+      role="tabpanel"
+      id="panel-ds3d"
+      aria-labelledby="tab-ds3d"
+      hidden
+    ></section>
+
+    <section
+      class="card lab-panel panel-enter"
+      role="tabpanel"
+      id="panel-soc3d"
+      aria-labelledby="tab-soc3d"
+      hidden
+    ></section>
+
+    <section
+      class="card lab-panel panel-enter"
+      role="tabpanel"
       id="panel-pointers"
       aria-labelledby="tab-pointers"
+      hidden
     ></section>
 
     <section
@@ -178,10 +608,446 @@
       aria-labelledby="tab-trace"
       hidden
     ></section>
+
+    <section class="card tutorial-section" aria-label="Guided Tutorial Curriculum">
+      <div class="tutorial-section-head">
+        <div>
+          <span class="kicker">Structured Learning Paths &amp; Deep-Dive Notes</span>
+          <h2>Guided Tutorial Tracks</h2>
+        </div>
+        <span class="lab-meta-inline">14 structured tracks &middot; Expandable C/C++ lessons &amp; exam traps</span>
+      </div>
+
+      <div class="tutorial-grid">
+        <article class="tutorial-card" data-track-lab="memory3d">
+          <div class="tutorial-card-meta">
+            <span>Track 01 &middot; Memory &amp; Smart Pointers</span>
+            <span class="tutorial-card-status">Interactive Lab</span>
+          </div>
+          <h3>Call Stacks, Heap Fragmentation, RAII &amp; shared_ptr</h3>
+          <p>
+            Trace x86-64 stack frame pushes, external heap fragmentation and boundary-tag coalescing,
+            <code>std::unique_ptr</code> move semantics, atomic <code>std::shared_ptr</code> control
+            blocks, and stack buffer overflows.
+          </p>
+          <details class="tutorial-deep">
+            <summary>Read Mini-Tutorial &amp; Exam Trap</summary>
+            <div class="tutorial-deep-body">
+              <pre>auto a = std::make_shared&lt;Texture&gt;(9); // 1 heap alloc (Control + Obj)
+auto b = a;      // strong_count: 1 -&gt; 2 (atomic inc)
+a.reset();       // strong_count: 2 -&gt; 1 (Texture stays alive!)
+b.reset();       // strong_count: 1 -&gt; 0 (~Texture + free)</pre>
+              <p class="tutorial-trap"><strong>Exam Trap:</strong> Two <code>std::shared_ptr</code> nodes pointing to each other create a reference cycle that never reaches 0. Break back-edges with <code>std::weak_ptr</code>.</p>
+            </div>
+          </details>
+          <div class="tutorial-card-actions">
+            <div class="tutorial-card-btns">
+              <button type="button" class="btn btn-secondary lab3d-btn-sm" data-jump-lab="memory3d" data-jump-scenario="shared_ptr">Try shared_ptr</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="memory3d" data-jump-scenario="overflow">Stack Overflow</button>
+            </div>
+            <a class="tutorial-card-link" href="cpp-questions.html">C/C++ Quiz &rarr;</a>
+          </div>
+        </article>
+
+        <article class="tutorial-card" data-track-lab="oop3d">
+          <div class="tutorial-card-meta">
+            <span>Track 02 &middot; C++ Object-Oriented Programming</span>
+            <span class="tutorial-card-status">Interactive Lab</span>
+          </div>
+          <h3>Vtables, Object Slicing, Diamond Inheritance &amp; Virtual Destructors</h3>
+          <p>
+            Inspect how polymorphic objects embed a hidden <code>vptr</code> pointing into
+            <code>.rodata</code> vtables, see why pass-by-value slices derived fields, resolve
+            diamond ambiguity with <code>virtual</code> bases, and prevent destructor leaks.
+          </p>
+          <details class="tutorial-deep">
+            <summary>Read Mini-Tutorial &amp; Exam Trap</summary>
+            <div class="tutorial-deep-body">
+              <pre>struct Base { virtual ~Base() = default; virtual void run() const; };
+struct Derived : Base {
+  int* buf = new int[256];
+  ~Derived() override { delete[] buf; }
+};
+void invoke(const Base&amp; b) { b.run(); } // Ref avoids slicing</pre>
+              <p class="tutorial-trap"><strong>Exam Trap:</strong> Deleting a <code>Derived</code> object through a <code>Base*</code> when <code>~Base()</code> is non-virtual is Undefined Behavior and skips <code>~Derived()</code>, leaking derived resources.</p>
+            </div>
+          </details>
+          <div class="tutorial-card-actions">
+            <div class="tutorial-card-btns">
+              <button type="button" class="btn btn-secondary lab3d-btn-sm" data-jump-lab="oop3d" data-jump-scenario="vtable">Vtable Dispatch</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="oop3d" data-jump-scenario="slicing">Object Slicing</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="oop3d" data-jump-scenario="vdtor">Virtual Dtor</button>
+            </div>
+            <a class="tutorial-card-link" href="exam_answers_all_questions.html">Exam Review &rarr;</a>
+          </div>
+        </article>
+
+        <article class="tutorial-card" data-track-lab="stl3d">
+          <div class="tutorial-card-meta">
+            <span>Track 03 &middot; C++ STL Containers</span>
+            <span class="tutorial-card-status">Interactive Lab</span>
+          </div>
+          <h3>std::vector Growth, std::deque Chunks, Hash Rehash &amp; std::list</h3>
+          <p>
+            Compare contiguous geometric capacity doubling and iterator invalidation in
+            <code>std::vector</code> against chunked <code>std::deque</code>, separate-chaining
+            <code>std::unordered_map</code> rehashing, and pointer-stable <code>std::list</code>.
+          </p>
+          <details class="tutorial-deep">
+            <summary>Read Mini-Tutorial &amp; Exam Trap</summary>
+            <div class="tutorial-deep-body">
+              <pre>std::vector&lt;int&gt; v;
+v.reserve(100);           // Pre-allocate once: prevents reallocations
+std::unordered_map&lt;std::string, int&gt; m;
+m.reserve(64);            // Pre-size buckets: avoids O(N) rehash pauses</pre>
+              <p class="tutorial-trap"><strong>Exam Trap:</strong> Saving <code>int* p = &amp;v[0];</code> before calling <code>v.push_back(x)</code> causes a dangling pointer if <code>size == capacity</code> triggers reallocation.</p>
+            </div>
+          </details>
+          <div class="tutorial-card-actions">
+            <div class="tutorial-card-btns">
+              <button type="button" class="btn btn-secondary lab3d-btn-sm" data-jump-lab="stl3d" data-jump-scenario="vector">std::vector</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="stl3d" data-jump-scenario="unordered_map">Hash Map</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="stl3d" data-jump-scenario="deque">std::deque</button>
+            </div>
+            <a class="tutorial-card-link" href="cpp-questions.html">C/C++ Quiz &rarr;</a>
+          </div>
+        </article>
+
+        <article class="tutorial-card" data-track-lab="conc3d">
+          <div class="tutorial-card-meta">
+            <span>Track 04 &middot; C++20 Concurrency</span>
+            <span class="tutorial-card-status">Interactive Lab</span>
+          </div>
+          <h3>Data Races, std::mutex, std::atomic &amp; Deadlock Avoidance</h3>
+          <p>
+            See why plain <code>count++</code> causes lost updates, trigger an AB-BA circular-wait
+            deadlock, resolve it with C++17 <code>std::scoped_lock</code>, and synchronize a
+            bounded Producer-Consumer queue.
+          </p>
+          <details class="tutorial-deep">
+            <summary>Read Mini-Tutorial &amp; Exam Trap</summary>
+            <div class="tutorial-deep-body">
+              <pre>// Deadlock-free multi-lock acquisition + RAII unlock (C++17)
+void transfer(Account&amp; a, Account&amp; b, int amt) {
+  std::scoped_lock lk(a.mtx, b.mtx);
+  a.balance -= amt; b.balance += amt;
+}</pre>
+              <p class="tutorial-trap"><strong>Exam Trap:</strong> Always pass a predicate lambda to <code>cv.wait(lk, [&amp;]{ return !q.empty(); })</code> to guard against OS spurious wakeups.</p>
+            </div>
+          </details>
+          <div class="tutorial-card-actions">
+            <div class="tutorial-card-btns">
+              <button type="button" class="btn btn-secondary lab3d-btn-sm" data-jump-lab="conc3d" data-jump-scenario="deadlock">AB-BA Deadlock</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="conc3d" data-jump-scenario="race">Data Race</button>
+            </div>
+            <a class="tutorial-card-link" href="cpp-questions.html">C/C++ Quiz &rarr;</a>
+          </div>
+        </article>
+
+        <article class="tutorial-card" data-track-lab="cpu3d">
+          <div class="tutorial-card-meta">
+            <span>Track 05 &middot; CPU Architecture</span>
+            <span class="tutorial-card-status">Interactive Lab</span>
+          </div>
+          <h3>5-Stage Pipelines, Forwarding &amp; L1/L2/DRAM Locality</h3>
+          <p>
+            Diagnose RAW data hazards and branch misprediction flushes across IF/ID/EX/MEM/WB, then
+            compare contiguous row-major L1 cache hits (4 cyc) against column-major DRAM stalls (100 cyc).
+          </p>
+          <details class="tutorial-deep">
+            <summary>Read Mini-Tutorial &amp; Exam Trap</summary>
+            <div class="tutorial-deep-body">
+              <pre>// Fast: Row-major matches C++ contiguous 64-byte L1 cache lines
+for (int r = 0; r &lt; N; ++r)
+  for (int c = 0; c &lt; N; ++c) sum += mat[r][c]; // ~4 cyc L1 hits</pre>
+              <p class="tutorial-trap"><strong>Exam Trap:</strong> EX-to-EX forwarding eliminates ALU-to-ALU RAW stalls (0 bubbles), but a Load-Use hazard (<code>LW</code> then <code>ADD</code>) still requires 1 stall cycle because data arrives after MEM.</p>
+            </div>
+          </details>
+          <div class="tutorial-card-actions">
+            <div class="tutorial-card-btns">
+              <button type="button" class="btn btn-secondary lab3d-btn-sm" data-jump-lab="cpu3d" data-jump-scenario="data-hazard">Forwarding</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="cpu3d" data-jump-scenario="cache-locality">Cache Deck</button>
+            </div>
+            <a class="tutorial-card-link" href="computer-systems-structure-quiz.html">Systems Quiz &rarr;</a>
+          </div>
+        </article>
+
+        <article class="tutorial-card" data-track-lab="os3d">
+          <div class="tutorial-card-meta">
+            <span>Track 06 &middot; Operating Systems</span>
+            <span class="tutorial-card-status">Interactive Lab</span>
+          </div>
+          <h3>Virtual Memory, TLB Translation, LRU &amp; Thrashing</h3>
+          <p>
+            Follow every C++ virtual pointer through the 1-cycle hardware TLB, 25-cycle Page Table,
+            Physical RAM frames, and 10,000-cycle NVMe swap disk. Compare LRU vs FIFO eviction live.
+          </p>
+          <details class="tutorial-deep">
+            <summary>Read Mini-Tutorial &amp; Exam Trap</summary>
+            <div class="tutorial-deep-body">
+              <pre>// 4 KB page =&gt; 12-bit offset (0x000..0xFFF) passes through unchanged
+Virtual Addr:  [ VPN = 0x2 | Offset = 0x124 ]
+TLB Lookup:    VPN 0x2 -&gt; Physical Frame 0x1  (1 cycle hit!)
+Physical Addr: [ PFN = 0x1 | Offset = 0x124 ]</pre>
+              <p class="tutorial-trap"><strong>Exam Trap:</strong> A TLB miss is NOT automatically a Page Fault! If the page is still resident in RAM, the MMU walks the Page Table (25 cyc) and refills the TLB without touching disk.</p>
+            </div>
+          </details>
+          <div class="tutorial-card-actions">
+            <div class="tutorial-card-btns">
+              <button type="button" class="btn btn-secondary lab3d-btn-sm" data-jump-lab="os3d" data-jump-scenario="locality">TLB &amp; LRU</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="os3d" data-jump-scenario="thrashing">Thrashing</button>
+            </div>
+            <a class="tutorial-card-link" href="computer-systems-structure-quiz.html">Systems Quiz &rarr;</a>
+          </div>
+        </article>
+
+        <article class="tutorial-card" data-track-lab="ds3d">
+          <div class="tutorial-card-meta">
+            <span>Track 07 &middot; Algorithms &amp; Graphs</span>
+            <span class="tutorial-card-status">Interactive Lab</span>
+          </div>
+          <h3>AVL Rotations, Binary Heaps, Dijkstra &amp; Sorting</h3>
+          <p>
+            Trigger live AVL balance-factor rotations, map Min-Heap trees onto flat
+            <code>std::vector</code> indices, inspect labeled edge weights in Dijkstra, and benchmark
+            Quicksort against Bubble Sort.
+          </p>
+          <details class="tutorial-deep">
+            <summary>Read Mini-Tutorial &amp; Exam Trap</summary>
+            <div class="tutorial-deep-body">
+              <pre>// Zero-pointer binary heap index formulas (0-based std::vector)
+parent(i) = (i - 1) / 2;
+left(i)   = 2 * i + 1;
+right(i)  = 2 * i + 2;</pre>
+              <p class="tutorial-trap"><strong>Exam Trap:</strong> Dijkstra guarantees shortest paths in O((V + E) log V) ONLY for non-negative edge weights; negative edges require Bellman-Ford.</p>
+            </div>
+          </details>
+          <div class="tutorial-card-actions">
+            <div class="tutorial-card-btns">
+              <button type="button" class="btn btn-secondary lab3d-btn-sm" data-jump-lab="ds3d" data-jump-scenario="dijkstra">Dijkstra Graph</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="ds3d" data-jump-scenario="avl">AVL Tree</button>
+            </div>
+            <a class="tutorial-card-link" href="exam_answers_all_questions.html">Exam Review &rarr;</a>
+          </div>
+        </article>
+
+        <article class="tutorial-card" data-track-lab="soc3d">
+          <div class="tutorial-card-meta">
+            <span>Track 08 &middot; SOC &amp; Detection Engineering</span>
+            <span class="tutorial-card-status">Interactive Lab</span>
+          </div>
+          <h3>Network Attacks, Perimeter WAF/EDR &amp; SIEM Queries</h3>
+          <p>
+            Observe SSH brute-force, SMB lateral movement, DNS tunneling exfiltration, and SQL
+            injection across an enterprise topology, toggle defenses live, and inspect Splunk SPL
+            and Sentinel/Elastic KQL rules.
+          </p>
+          <details class="tutorial-deep">
+            <summary>Read Mini-Tutorial &amp; Exam Trap</summary>
+            <div class="tutorial-deep-body">
+              <pre>SecurityEvent
+| where EventID in (4624, 4625) and LogonType == 3
+| summarize Failures=countif(EventID==4625) by IpAddress
+| where Failures &gt; 4</pre>
+              <p class="tutorial-trap"><strong>Exam Trap:</strong> In Windows Security Logs, LogonType 3 is a Network logon (SMB/PsExec lateral movement), whereas LogonType 2 is local keyboard login and LogonType 10 is RDP.</p>
+            </div>
+          </details>
+          <div class="tutorial-card-actions">
+            <div class="tutorial-card-btns">
+              <button type="button" class="btn btn-secondary lab3d-btn-sm" data-jump-lab="soc3d" data-jump-scenario="lateral_smb">SMB Lateral</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="soc3d" data-jump-scenario="dns_exfil">DNS Exfil</button>
+            </div>
+            <a class="tutorial-card-link" href="soc_analyst_guide.html">SOC Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="tutorial-card" data-track-lab="pointers">
+          <div class="tutorial-card-meta">
+            <span>Track 09 &middot; Core C/C++ Memory &amp; Bits</span>
+            <span class="tutorial-card-status">Interactive Lab</span>
+          </div>
+          <h3>Pointer Arithmetic, Array Decay &amp; Two's Complement</h3>
+          <p>
+            Step through exact byte-level pointer dereferencing, array-to-pointer decay, and
+            use-after-free hazards, then toggle 8-bit registers to watch two's complement carry
+            propagation and bitmask shifts.
+          </p>
+          <details class="tutorial-deep">
+            <summary>Read Mini-Tutorial &amp; Exam Trap</summary>
+            <div class="tutorial-deep-body">
+              <pre>int a[4] = {10, 20, 30, 40}; // sizeof(a) == 16 bytes
+int* p = a;                  // array decays to &amp;a[0]
+// p + 2 advances by 2 * sizeof(int) == +8 bytes, NOT +2 bytes!</pre>
+              <p class="tutorial-trap"><strong>Exam Trap:</strong> Negating 8-bit signed <code>-128</code> (<code>0b10000000</code>) via <code>~x + 1</code> overflows back to <code>-128</code> because <code>+128</code> does not fit in <code>int8_t</code>.</p>
+            </div>
+          </details>
+          <div class="tutorial-card-actions">
+            <div class="tutorial-card-btns">
+              <button type="button" class="btn btn-secondary lab3d-btn-sm" data-jump-lab="pointers">Pointers Lab</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="bits">Bitwise Lab</button>
+            </div>
+            <a class="tutorial-card-link" href="cpp-questions.html">C/C++ Quiz &rarr;</a>
+          </div>
+        </article>
+
+        <article class="tutorial-card" data-track-lab="gates">
+          <div class="tutorial-card-meta">
+            <span>Track 10 &middot; Digital Logic &amp; Evaluation Order</span>
+            <span class="tutorial-card-status">Interactive Lab</span>
+          </div>
+          <h3>Universal NAND Circuits, Half-Adders &amp; C++ Precedence</h3>
+          <p>
+            Wire all 7 logic gates, a binary Half-Adder, and NAND-only universal builds with live
+            truth tables, then trace C++ operator precedence, short-circuit evaluation, and Big-O
+            complexities.
+          </p>
+          <details class="tutorial-deep">
+            <summary>Read Mini-Tutorial &amp; Exam Trap</summary>
+            <div class="tutorial-deep-body">
+              <pre>// Half-Adder Boolean equations:
+Sum   = A ^ B;  // XOR produces the sum bit
+Carry = A &amp; B;  // AND produces the carry-out bit
+// C++ trap: (10 == 10 == 10) -&gt; ((10 == 10) == 10) -&gt; (1 == 10) -&gt; false!</pre>
+              <p class="tutorial-trap"><strong>Exam Trap:</strong> Relational operators like <code>==</code> and <code>&lt;</code> do NOT chain mathematically in C++; write <code>(a == 10 &amp;&amp; b == 10)</code> explicitly.</p>
+            </div>
+          </details>
+          <div class="tutorial-card-actions">
+            <div class="tutorial-card-btns">
+              <button type="button" class="btn btn-secondary lab3d-btn-sm" data-jump-lab="gates">Logic Gates</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="trace">Expression Trace</button>
+            </div>
+            <a class="tutorial-card-link" href="exam_answers_all_questions.html">Exam Review &rarr;</a>
+          </div>
+        </article>
+
+        <article class="tutorial-card" data-track-lab="templ3d">
+          <div class="tutorial-card-meta">
+            <span>Track 11 &middot; Modern C++ Value Categories</span>
+            <span class="tutorial-card-status">Interactive Lab</span>
+          </div>
+          <h3>Templates, std::move, Copy Elision (RVO) &amp; constexpr</h3>
+          <p>
+            Contrast O(N) deep heap copies against O(1) pointer stealing via <code>std::move</code>,
+            inspect C++17 guaranteed copy elision, trace forwarding references (<code>T&amp;&amp;</code>),
+            and fold recursion at compile time with <code>constexpr</code>.
+          </p>
+          <details class="tutorial-deep">
+            <summary>Read Mini-Tutorial &amp; Exam Trap</summary>
+            <div class="tutorial-deep-body">
+              <pre>Buffer(Buffer&amp;&amp; other) noexcept
+  : data_(other.data_), n_(other.n_) {
+  other.data_ = nullptr; other.n_ = 0;
+}</pre>
+              <p class="tutorial-trap"><strong>Exam Trap:</strong> Always mark move constructors <code>noexcept</code>, otherwise <code>std::vector</code> falls back to copying during reallocation to preserve the strong exception guarantee.</p>
+            </div>
+          </details>
+          <div class="tutorial-card-actions">
+            <div class="tutorial-card-btns">
+              <button type="button" class="btn btn-secondary lab3d-btn-sm" data-jump-lab="templ3d" data-jump-scenario="move">std::move</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="templ3d" data-jump-scenario="nrvo">Copy Elision</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="templ3d" data-jump-scenario="constexpr">constexpr</button>
+            </div>
+            <a class="tutorial-card-link" href="cpp-questions.html">C/C++ Quiz &rarr;</a>
+          </div>
+        </article>
+
+        <article class="tutorial-card" data-track-lab="comp3d">
+          <div class="tutorial-card-meta">
+            <span>Track 12 &middot; C++ Toolchain &amp; Linking</span>
+            <span class="tutorial-card-status">Interactive Lab</span>
+          </div>
+          <h3>Preprocessor, Object Files (.o), ODR &amp; Dynamic Linking</h3>
+          <p>
+            Follow C++ translation units through <code>-E</code>, <code>-S</code>, <code>-c</code>,
+            and ELF linking, diagnose undefined references and header ODR collisions, and compare
+            static archives (<code>.a</code>) against shared libraries (<code>.so</code>) via PLT/GOT.
+          </p>
+          <details class="tutorial-deep">
+            <summary>Read Mini-Tutorial &amp; Exam Trap</summary>
+            <div class="tutorial-deep-body">
+              <pre>// Header-defined functions shared by 2+ .cpp files:
+inline int helper() { return 5; } // Weak COMDAT symbol (ODR-safe)
+// C interoperability:
+extern "C" int legacy_sum(int a, int b); // Disables C++ mangling</pre>
+              <p class="tutorial-trap"><strong>Exam Trap:</strong> <code>#pragma once</code> stops double inclusion within ONE <code>.cpp</code> file, but does NOT prevent multiple-definition linker errors across two separate <code>.cpp</code> files.</p>
+            </div>
+          </details>
+          <div class="tutorial-card-actions">
+            <div class="tutorial-card-btns">
+              <button type="button" class="btn btn-secondary lab3d-btn-sm" data-jump-lab="comp3d" data-jump-scenario="preprocess">Build Stages</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="comp3d" data-jump-scenario="odr">ODR vs inline</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="comp3d" data-jump-scenario="dynlink">.a vs .so</button>
+            </div>
+            <a class="tutorial-card-link" href="exam_answers_all_questions.html">Exam Review &rarr;</a>
+          </div>
+        </article>
+
+        <article class="tutorial-card" data-track-lab="sched3d">
+          <div class="tutorial-card-meta">
+            <span>Track 13 &middot; Operating System Scheduling</span>
+            <span class="tutorial-card-status">Interactive Lab</span>
+          </div>
+          <h3>FCFS Convoy Effect, SJF, Round-Robin &amp; Priority Inheritance</h3>
+          <p>
+            Dispatch four competing processes across the Ready Queue and CPU Core, tune Round-Robin
+            time quantum <code>q</code> to balance wait time against context switches, and see how
+            Priority Inheritance prevents real-time lock starvation.
+          </p>
+          <details class="tutorial-deep">
+            <summary>Read Mini-Tutorial &amp; Exam Trap</summary>
+            <div class="tutorial-deep-body">
+              <pre>// Key OS Scheduling Formulas:
+Turnaround Time = FinishTime - ArrivalTime
+Waiting Time    = TurnaroundTime - BurstTime</pre>
+              <p class="tutorial-trap"><strong>Exam Trap:</strong> Setting Round-Robin quantum <code>q</code> larger than the longest process burst turns Round-Robin into plain non-preemptive FCFS.</p>
+            </div>
+          </details>
+          <div class="tutorial-card-actions">
+            <div class="tutorial-card-btns">
+              <button type="button" class="btn btn-secondary lab3d-btn-sm" data-jump-lab="sched3d" data-jump-scenario="fcfs">FCFS Convoy</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="sched3d" data-jump-scenario="rr">Round-Robin</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="sched3d" data-jump-scenario="priority">Priority</button>
+            </div>
+            <a class="tutorial-card-link" href="computer-systems-structure-quiz.html">Systems Quiz &rarr;</a>
+          </div>
+        </article>
+
+        <article class="tutorial-card" data-track-lab="net3d">
+          <div class="tutorial-card-meta">
+            <span>Track 14 &middot; Networking &amp; Security Protocols</span>
+            <span class="tutorial-card-status">Interactive Lab</span>
+          </div>
+          <h3>TCP 3-Way Handshake, L2-L7 Encapsulation, TLS 1.3 &amp; AIMD</h3>
+          <p>
+            Track TCP sequence/acknowledgement numbers, peel back Ethernet/IP/TCP/HTTP layers across
+            a router hop, inspect TLS 1.3 1-RTT ephemeral ECDHE key exchange, and watch TCP Reno
+            recover from packet loss via Fast Retransmit.
+          </p>
+          <details class="tutorial-deep">
+            <summary>Read Mini-Tutorial &amp; Exam Trap</summary>
+            <div class="tutorial-deep-body">
+              <pre>// TCP 3-Way Handshake Sequence Math:
+Client -&gt; Server: SYN     seq=100
+Server -&gt; Client: SYN-ACK seq=500, ack=101  // SYN consumes 1 seq!
+Client -&gt; Server: ACK     seq=101, ack=501  // ESTABLISHED</pre>
+              <p class="tutorial-trap"><strong>Exam Trap:</strong> Passing through an L3 router rewrites the L2 Source/Destination MAC addresses and decrements IPv4 TTL, while preserving end-to-end L3 IP addresses.</p>
+            </div>
+          </details>
+          <div class="tutorial-card-actions">
+            <div class="tutorial-card-btns">
+              <button type="button" class="btn btn-secondary lab3d-btn-sm" data-jump-lab="net3d" data-jump-scenario="tcp_handshake">TCP Handshake</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="net3d" data-jump-scenario="tls13">TLS 1.3</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="net3d" data-jump-scenario="congestion">Congestion</button>
+            </div>
+            <a class="tutorial-card-link" href="soc_analyst_guide.html">SOC Guide &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer no-print">
-    <span>Offline static study pages. Theme preference is saved locally in your browser.</span>
+    <span>Offline static study pages. Theme preference and lab mastery are saved locally in your browser.</span>
     <a href="LICENSE">Public Domain (Unlicense)</a>
   </footer>
 
@@ -190,5 +1056,6 @@
   <script src="assets/lab-bits.js"></script>
   <script src="assets/lab-gates.js"></script>
   <script src="assets/lab-trace.js"></script>
+  <script type="module" src="assets/labs3d/boot3d.mjs"></script>
 </body>
 </html>

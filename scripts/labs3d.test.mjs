@@ -1,0 +1,334 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  MEMORY_SCENARIOS,
+  summarizeMemoryStep,
+  computePipelineSchedule,
+  insertAvl,
+  layoutTreeNodes,
+  searchTreePath,
+  heapPush,
+  heapPopMin,
+  runDijkstraSteps,
+  generateSortSteps,
+  SOC_SCENARIOS,
+  PAGING_WORKLOADS,
+  simulatePagingWorkload,
+  CONCURRENCY_SCENARIOS,
+  getConcurrencyTrace,
+  OOP_SCENARIOS,
+  summarizeOopStep,
+  createVectorState,
+  vectorPushBack,
+  vectorPopBack,
+  vectorReserve,
+  createDequeState,
+  dequePushFront,
+  dequePushBack,
+  dequePopFront,
+  createHashMapState,
+  hashMapInsert,
+  hashMapFind,
+  createListState,
+  listPushFront,
+  listPushBack,
+  listInsertMid,
+  listEraseMid,
+  COMPILER_SCENARIOS,
+  summarizeCompilerStep,
+  TEMPLATE_SCENARIOS,
+  summarizeTemplateStep,
+  SCHEDULER_SCENARIOS,
+  runSchedulerSimulation,
+  NETWORK_SCENARIOS,
+  summarizeNetworkStep
+} from '../assets/labs3d/sim-logic.mjs';
+
+test('Memory 3D simulation tracks recursion depth, fragmentation, overflow hazards, and shared_ptr ref-counting', () => {
+  const peak = summarizeMemoryStep('recursion', 4);
+  assert.equal(peak.stackFrames, 5);
+  assert.equal(peak.stackBytes, 160);
+  assert.equal(peak.hasHazard, false);
+
+  const fragHole = summarizeMemoryStep('heapfrag', 3);
+  assert.equal(fragHole.heapFreeHoles, 1);
+  assert.equal(fragHole.hasHazard, true);
+
+  const overflow = summarizeMemoryStep('overflow', 2);
+  assert.equal(overflow.hasHazard, true);
+  assert.ok(MEMORY_SCENARIOS.raii.steps.length >= 4);
+
+  assert.ok(MEMORY_SCENARIOS.shared_ptr.steps.length === 4);
+  const sharedPeak = summarizeMemoryStep('shared_ptr', 1);
+  assert.equal(sharedPeak.stackFrames, 2);
+  assert.equal(sharedPeak.heapLiveBytes, 96);
+  const sharedEnd = summarizeMemoryStep('shared_ptr', 3);
+  assert.equal(sharedEnd.heapLiveBytes, 0);
+});
+
+test('CPU Pipeline & Cache simulation reflects forwarding speedup and row-major locality', () => {
+  const noFwd = computePipelineSchedule('data-hazard', { forwarding: false });
+  const withFwd = computePipelineSchedule('data-hazard', { forwarding: true });
+  assert.ok(withFwd.totalCycles < noFwd.totalCycles);
+  assert.equal(withFwd.stalls, 0);
+  assert.equal(noFwd.stalls, 2);
+
+  const predHit = computePipelineSchedule('control-hazard', { predictTaken: true });
+  const predMiss = computePipelineSchedule('control-hazard', { predictTaken: false });
+  assert.equal(predHit.flushes, 0);
+  assert.equal(predMiss.flushes, 2);
+
+  const rowMaj = computePipelineSchedule('cache-locality', { rowMajor: true });
+  const colMaj = computePipelineSchedule('cache-locality', { rowMajor: false });
+  assert.ok(rowMaj.l1HitRatePct > colMaj.l1HitRatePct);
+  assert.ok(rowMaj.totalLatency < colMaj.totalLatency);
+});
+
+test('AVL tree self-balances on ascending insertion and searches accurately', () => {
+  let root = null;
+  const log = [];
+  for (const val of [10, 20, 30, 40, 50, 25]) {
+    root = insertAvl(root, val, log);
+  }
+  assert.ok(log.length >= 2);
+  const layout = layoutTreeNodes(root);
+  assert.equal(layout.nodes.length, 6);
+  for (const node of layout.nodes) {
+    assert.ok(Math.abs(node.bf) <= 1, `Node ${node.val} balance factor ${node.bf} out of AVL range`);
+  }
+  const found = searchTreePath(root, 25);
+  assert.equal(found.found, true);
+  assert.equal(found.path[found.path.length - 1], 25);
+});
+
+test('Min-Heap preserves min-heap invariant on push and extract-min', () => {
+  let heap = [];
+  for (const v of [42, 18, 35, 7, 29, 11]) {
+    heap = heapPush(heap, v).heap;
+  }
+  assert.equal(heap[0], 7);
+  const popped = heapPopMin(heap);
+  assert.equal(popped.removed, 7);
+  assert.equal(popped.heap[0], 11);
+});
+
+test('Dijkstra shortest path and sorting generators converge accurately', () => {
+  const d = runDijkstraSteps('S', 'T');
+  assert.equal(d.shortestDistance, 8);
+  assert.equal(d.path[0], 'S');
+  assert.equal(d.path[d.path.length - 1], 'T');
+
+  const input = [42, 17, 89, 5, 63, 28, 12];
+  const qs = generateSortSteps(input, 'quicksort');
+  const bs = generateSortSteps(input, 'bubble');
+  assert.deepEqual(qs[qs.length - 1].array, [5, 12, 17, 28, 42, 63, 89]);
+  assert.deepEqual(bs[bs.length - 1].array, [5, 12, 17, 28, 42, 63, 89]);
+});
+
+test('SOC Network scenarios switch cleanly between compromised and blocked when defense toggles', () => {
+  for (const sc of Object.values(SOC_SCENARIOS)) {
+    const openEv = sc.buildEvent(false, 1);
+    const blockedEv = sc.buildEvent(true, 1);
+    assert.equal(openEv.status, 'compromised');
+    assert.equal(blockedEv.status, 'blocked');
+    assert.ok(blockedEv.log.length > 10);
+  }
+});
+
+test('Virtual Memory paging simulator distinguishes LRU vs FIFO and thrashing vs sequential TLB locality', () => {
+  assert.ok(Object.keys(PAGING_WORKLOADS).length >= 3);
+  const locLru = simulatePagingWorkload('locality', 'lru');
+  const locFifo = simulatePagingWorkload('locality', 'fifo');
+  assert.ok(locLru.pageFaults < locFifo.pageFaults, 'LRU should beat FIFO on hot-loop locality');
+  assert.ok(locLru.totalLatency < locFifo.totalLatency);
+
+  const thrash = simulatePagingWorkload('thrashing', 'lru');
+  assert.equal(thrash.pageFaults, thrash.steps.length);
+  assert.equal(thrash.tlbHits, 0);
+
+  const seq = simulatePagingWorkload('sequential', 'lru');
+  assert.ok(seq.tlbHitRatePct >= 60);
+  assert.equal(seq.pageFaults, 3);
+});
+
+test('C++ Concurrency simulator models data races, mutex/atomic safety, AB-BA deadlock, and ring buffer', () => {
+  assert.ok(Object.keys(CONCURRENCY_SCENARIOS).length >= 3);
+  const raceUnsafe = getConcurrencyTrace('race', 'unsafe');
+  const raceMutex = getConcurrencyTrace('race', 'mutex');
+  const raceAtomic = getConcurrencyTrace('race', 'atomic');
+  assert.equal(raceUnsafe.finalCounter, 1);
+  assert.equal(raceUnsafe.hasHazard, true);
+  assert.equal(raceMutex.finalCounter, 2);
+  assert.equal(raceMutex.hasHazard, false);
+  assert.equal(raceAtomic.finalCounter, 2);
+  assert.equal(raceAtomic.hasHazard, false);
+
+  const dlUnsafe = getConcurrencyTrace('deadlock', 'unsafe');
+  const dlSafe = getConcurrencyTrace('deadlock', 'scoped_lock');
+  assert.equal(dlUnsafe.endsInDeadlock, true);
+  assert.equal(dlSafe.endsInDeadlock, false);
+  assert.equal(dlSafe.finalCounter, 2);
+
+  const ring = getConcurrencyTrace('ringbuf', 'sync');
+  assert.equal(ring.finalCounter, 3);
+  assert.equal(ring.hasHazard, false);
+});
+
+test('C++ OOP simulator models vtable dispatch, object slicing, diamond inheritance, and virtual destructors', () => {
+  assert.equal(Object.keys(OOP_SCENARIOS).length, 4);
+  const vtEnd = summarizeOopStep('vtable', 2);
+  assert.equal(vtEnd.hasHazard, false);
+  assert.match(vtEnd.dispatchTarget, /78\.5/);
+
+  const sliced = summarizeOopStep('slicing', 1);
+  assert.equal(sliced.hasHazard, true);
+  const refSafe = summarizeOopStep('slicing', 2);
+  assert.equal(refSafe.hasHazard, false);
+
+  const diaBad = summarizeOopStep('diamond', 0);
+  const diaGood = summarizeOopStep('diamond', 1);
+  assert.equal(diaBad.hasHazard, true);
+  assert.equal(diaGood.hasHazard, false);
+
+  const leak = summarizeOopStep('vdtor', 1);
+  const clean = summarizeOopStep('vdtor', 2);
+  assert.equal(leak.hasHazard, true);
+  assert.equal(clean.hasHazard, false);
+  assert.equal(clean.objectBytes, 0);
+});
+
+test('STL Containers simulator models vector growth/invalidation, deque chunks, hash map rehash, and list splicing', () => {
+  // std::vector geometric growth & iterator invalidation
+  let v = createVectorState();
+  assert.equal(v.items.length, 2);
+  assert.equal(v.capacity, 2);
+  v = vectorPushBack(v, 30);
+  assert.equal(v.capacity, 4);
+  assert.equal(v.reallocCount, 1);
+  assert.equal(v.totalCopies, 2);
+  assert.equal(v.iteratorsInvalidated, true);
+  v = vectorPushBack(v, 40);
+  assert.equal(v.capacity, 4);
+  assert.equal(v.iteratorsInvalidated, false);
+  v = vectorReserve(v, 8);
+  assert.equal(v.capacity, 8);
+  assert.equal(v.reallocCount, 2);
+  v = vectorPopBack(v);
+  assert.equal(v.items.length, 3);
+  assert.equal(v.capacity, 8);
+
+  // std::deque chunk growth without moving elements
+  let d = createDequeState();
+  d = dequePushFront(d, 10);
+  assert.equal(d.chunks.length, 1);
+  d = dequePushFront(d, 5);
+  assert.equal(d.chunks.length, 2);
+  d = dequePushBack(d, 40);
+  d = dequePushBack(d, 50);
+  assert.equal(d.chunks.length, 3);
+  d = dequePopFront(d);
+  assert.equal(d.size, 5);
+
+  // std::unordered_map auto-rehash & lookup
+  let hm = createHashMapState();
+  assert.equal(hm.bucketCount, 4);
+  hm = hashMapInsert(hm, 'gpu', 8);
+  hm = hashMapInsert(hm, 'ssd', 512);
+  assert.equal(hm.bucketCount, 4);
+  hm = hashMapInsert(hm, 'nic', 10); // 5th item > load 1.0 -> rehash to 8
+  assert.equal(hm.bucketCount, 8);
+  assert.equal(hm.rehashCount, 1);
+  assert.equal(hm.iteratorsInvalidated, true);
+  const found = hashMapFind(hm, 'ssd');
+  assert.equal(found.lastLookup.found, true);
+  assert.equal(found.lastLookup.val, 512);
+  const missed = hashMapFind(hm, 'missing_key');
+  assert.equal(missed.lastLookup.found, false);
+
+  // std::list doubly-linked O(1) splice
+  let lst = createListState();
+  assert.equal(lst.nodes.length, 3);
+  lst = listPushFront(lst, 5);
+  lst = listPushBack(lst, 99);
+  lst = listInsertMid(lst, 42);
+  assert.equal(lst.nodes.length, 6);
+  lst = listEraseMid(lst);
+  assert.equal(lst.nodes.length, 5);
+});
+
+test('Compilation & Linker simulator models 4-stage pipeline, undefined references, ODR violations, and static vs dynamic linking', () => {
+  assert.equal(Object.keys(COMPILER_SCENARIOS).length, 4);
+  const prepEnd = summarizeCompilerStep('preprocess', 3);
+  assert.equal(prepEnd.activeStage, 'link');
+  assert.equal(prepEnd.hasHazard, false);
+
+  const symFail = summarizeCompilerStep('symbols', 1);
+  const symOk = summarizeCompilerStep('symbols', 2);
+  assert.equal(symFail.hasHazard, true);
+  assert.equal(symOk.hasHazard, false);
+
+  const odrFail = summarizeCompilerStep('odr', 0);
+  const odrFix = summarizeCompilerStep('odr', 1);
+  assert.equal(odrFail.hasHazard, true);
+  assert.equal(odrFix.hasHazard, false);
+
+  const dynStatic = summarizeCompilerStep('dynlink', 0);
+  const dynShared = summarizeCompilerStep('dynlink', 1);
+  assert.ok(dynStatic.totalBytes > dynShared.totalBytes);
+});
+
+test('Templates & Move Semantics simulator distinguishes O(N) deep copy from O(1) std::move and zero-cost RVO/constexpr', () => {
+  assert.equal(Object.keys(TEMPLATE_SCENARIOS).length, 4);
+  const deepCopy = summarizeTemplateStep('move', 1);
+  const moved = summarizeTemplateStep('move', 2);
+  assert.equal(deepCopy.copies, 1024);
+  assert.equal(deepCopy.hasHazard, true);
+  assert.equal(moved.copies, 0);
+  assert.equal(moved.moves, 1);
+  assert.equal(moved.hasHazard, false);
+
+  const rvo = summarizeTemplateStep('nrvo', 1);
+  assert.equal(rvo.copies, 0);
+  assert.equal(rvo.moves, 0);
+
+  const ce = summarizeTemplateStep('constexpr', 0);
+  assert.equal(ce.hasHazard, false);
+});
+
+test('OS CPU Scheduler simulator computes deterministic FCFS, SJF, Round-Robin, and Priority metrics', () => {
+  assert.equal(Object.keys(SCHEDULER_SCENARIOS).length, 4);
+  const fcfs = runSchedulerSimulation('fcfs');
+  const sjf = runSchedulerSimulation('sjf');
+  const rr1 = runSchedulerSimulation('rr', 1);
+  const rr4 = runSchedulerSimulation('rr', 4);
+  const pri = runSchedulerSimulation('priority');
+
+  assert.equal(fcfs.totalTicks, 12);
+  assert.equal(sjf.totalTicks, 12);
+  assert.ok(sjf.avgWaiting <= fcfs.avgWaiting, 'SJF should have avg waiting <= FCFS');
+  assert.ok(rr1.contextSwitches > rr4.contextSwitches, 'Smaller RR quantum should trigger more context switches');
+  assert.equal(pri.ticks[2].running.pid, 'P3', 'Highest priority P3 (pri 1) should preempt immediately at t=2');
+});
+
+test('TCP/IP & TLS 1.3 Network Stack simulator tracks handshake states, encapsulation layers, and congestion loss', () => {
+  assert.equal(Object.keys(NETWORK_SCENARIOS).length, 4);
+  const syn = summarizeNetworkStep('tcp_handshake', 0);
+  const est = summarizeNetworkStep('tcp_handshake', 2);
+  assert.equal(syn.clientState, 'SYN_SENT');
+  assert.equal(est.clientState, 'ESTABLISHED');
+  assert.equal(est.serverState, 'ESTABLISHED');
+
+  const encap = summarizeNetworkStep('encap', 0);
+  assert.equal(encap.layerCount, 4);
+
+  const tlsEnd = summarizeNetworkStep('tls13', 2);
+  assert.equal(tlsEnd.clientState, 'TLS_ESTABLISHED');
+
+  const drop = summarizeNetworkStep('congestion', 1);
+  const recover = summarizeNetworkStep('congestion', 2);
+  assert.equal(drop.hasHazard, true);
+  assert.equal(recover.hasHazard, false);
+});
+
+
+

@@ -1050,6 +1050,7 @@ int main() {
               <p class="module-feedback" role="status"></p>
             </fieldset>
             <h2>Continue studying</h2>
+            <p><a href="#module-versions">Continue to language versions</a></p>
             <p><a href="cpp-questions.html?category=Multithreading#main" data-concurrency-link>Multithreading practice</a> · <a href="labs.html#panel-conc3d" data-concurrency-link>Concurrency lab</a> · <a href="#module-errors">Exception safety</a></p>
             <h2>References</h2>
             <ul>
@@ -1058,6 +1059,210 @@ int main() {
               <li><a href="https://timsong-cpp.github.io/cppwp/n4659/thread.mutex.requirements">C++17 working draft · Mutexes</a></li>
               <li><a href="https://timsong-cpp.github.io/cppwp/n4659/thread.condition.condvar">C++17 working draft · Condition variables</a></li>
               <li><a href="https://timsong-cpp.github.io/cppwp/n4659/atomics.order">C++17 working draft · Atomic ordering</a></li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="card cpp-module" id="module-versions">
+          <summary>Study module · C++17, C++20 and C++23</summary>
+          <div class="cpp-module-body">
+            <p><strong>C++17–23 · Suggested time 45–60 minutes.</strong> Familiarity with templates, ranges of elements and thread lifetime helps.</p>
+            <h2>Learning objectives</h2>
+            <ul>
+              <li>Identify the standard that introduced a language or library feature.</li>
+              <li>Use concepts, ranges, spans, joining threads and a simple coroutine in C++20.</li>
+              <li>Return a value or an error with C++23 <code>std::expected</code> and check library support.</li>
+            </ul>
+            <h2>Explore the standards</h2>
+            <p>Select a standard to see which features in this lesson are available. Later standards generally build on earlier features, though individual rules can change.</p>
+            <p>The standard values of <code>__cplusplus</code> are <code>201703L</code> for C++17, <code>202002L</code> for C++20 and <code>202302L</code> for C++23. Check library feature-test macros as well. A language mode alone does not establish that a library implements every facility.</p>
+            <div class="algorithm-lab" id="version-lab">
+              <label for="version-select">Language standard</label>
+              <select id="version-select">
+                <option value="17">C++17</option>
+                <option value="20">C++20</option>
+                <option value="23">C++23</option>
+              </select>
+              <div id="version-features" class="version-features"></div>
+              <p id="version-status" role="status" aria-live="polite"></p>
+            </div>
+            <h2>C++17 · Structured bindings and optional</h2>
+            <p>A structured binding introduces names for parts of an object. <code>std::optional</code> represents a value that may be absent. Check it before dereferencing.</p>
+            <pre data-version-example="cpp17"><code>#include &lt;iostream&gt;
+#include &lt;optional&gt;
+#include &lt;utility&gt;
+
+int main() {
+    auto [value, count] = std::pair{42, 2};
+    std::optional&lt;int&gt; maybe = value;
+    std::optional&lt;int&gt; missing;
+    std::cout &lt;&lt; maybe.value_or(0) &lt;&lt; ' ' &lt;&lt; count &lt;&lt; ' '
+              &lt;&lt; missing.value_or(-1) &lt;&lt; '\n';
+}</code></pre>
+            <p>The output is <code>42 2 -1</code>. The empty optional supplies the fallback value.</p>
+            <h2>C++20 · Concepts, ranges and span</h2>
+            <p>A concept constrains a template. A range algorithm can accept a range directly. A <code>std::span</code> is a non-owning view of contiguous objects and must not outlive their storage.</p>
+            <pre data-version-example="ranges"><code>#include &lt;algorithm&gt;
+#include &lt;concepts&gt;
+#include &lt;iostream&gt;
+#include &lt;span&gt;
+
+template&lt;std::integral T&gt;
+T sum(std::span&lt;const T&gt; values) {
+    T total = 0;
+    for (T value : values) total += value;
+    return total;
+}
+int main() {
+    int values[]{3, 1, 2};
+    std::ranges::sort(values);
+    std::cout &lt;&lt; values[0] &lt;&lt; ' ' &lt;&lt; sum&lt;int&gt;(values) &lt;&lt; '\n';
+}</code></pre>
+            <p>The output is <code>1 6</code>. The array owns the elements. The span only views them.</p>
+            <h2>C++20 · Joining threads and cooperative stopping</h2>
+            <p><code>std::jthread</code> requests stop and joins on destruction when joinable. A stop request is cooperative. The worker must observe the token or use a stop-aware operation.</p>
+            <pre data-version-example="jthread"><code>#include &lt;condition_variable&gt;
+#include &lt;iostream&gt;
+#include &lt;latch&gt;
+#include &lt;mutex&gt;
+#include &lt;thread&gt;
+
+int main() {
+    std::mutex mutex;
+    std::condition_variable_any cv;
+    std::latch started(1);
+    bool stopped = false;
+    {
+        std::jthread worker([&amp;](std::stop_token token) {
+            std::unique_lock lock(mutex);
+            started.count_down();
+            cv.wait(lock, token, [] { return false; });
+            stopped = token.stop_requested();
+        });
+        started.wait();
+    }
+    std::cout &lt;&lt; (stopped ? "stopped" : "running") &lt;&lt; '\n';
+}</code></pre>
+            <p>The output is <code>stopped</code>. The stop-aware wait returns after the destructor requests stop. Joining makes the final read safe.</p>
+            <h2>C++20 · Coroutines</h2>
+            <p>A coroutine can suspend and resume. Its return type supplies a promise that controls the coroutine’s behavior. The owner below destroys the coroutine frame when it is finished using it.</p>
+            <pre data-version-example="coroutine"><code>#include &lt;coroutine&gt;
+#include &lt;exception&gt;
+#include &lt;iostream&gt;
+
+struct Sequence {
+    struct promise_type {
+        int value = 0;
+        Sequence get_return_object() {
+            return Sequence{std::coroutine_handle&lt;promise_type&gt;::from_promise(*this)};
+        }
+        std::suspend_always initial_suspend() noexcept { return {}; }
+        std::suspend_always final_suspend() noexcept { return {}; }
+        std::suspend_always yield_value(int n) noexcept { value = n; return {}; }
+        void return_void() noexcept {}
+        void unhandled_exception() { std::terminate(); }
+    };
+    std::coroutine_handle&lt;promise_type&gt; handle;
+    explicit Sequence(std::coroutine_handle&lt;promise_type&gt; h) : handle(h) {}
+    Sequence(const Sequence&amp;) = delete;
+    Sequence&amp; operator=(const Sequence&amp;) = delete;
+    ~Sequence() { handle.destroy(); }
+};
+Sequence numbers() {
+    co_yield 1;
+    co_yield 2;
+}
+int main() {
+    auto sequence = numbers();
+    while (!sequence.handle.done()) {
+        sequence.handle.resume();
+        if (!sequence.handle.done()) std::cout &lt;&lt; sequence.handle.promise().value &lt;&lt; ' ';
+    }
+    std::cout &lt;&lt; '\n';
+}</code></pre>
+            <p>The output is <code>1 2</code> followed by a space and newline. The initial suspension lets the caller control each resume. The final suspension leaves the frame available for destruction.</p>
+            <h2>C++23 · Expected values and errors</h2>
+            <p><code>std::expected&lt;T, E&gt;</code> holds a value or an error. Check it before accessing the value. Library support can differ from language-mode support, so check the feature-test macro and compile a small example.</p>
+            <pre data-version-example="expected"><code>#include &lt;expected&gt;
+#include &lt;limits&gt;
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+#if !defined(__cpp_lib_expected) || __cpp_lib_expected &lt; 202202L
+#error C++23 expected support is required
+#endif
+
+std::expected&lt;int, std::string&gt; divide(int a, int b) {
+    if (b == 0) return std::unexpected(std::string("zero"));
+    if (a == std::numeric_limits&lt;int&gt;::min() &amp;&amp; b == -1)
+        return std::unexpected(std::string("overflow"));
+    return a / b;
+}
+int main() {
+    auto good = divide(8, 2);
+    auto bad = divide(8, 0);
+    auto overflow = divide(std::numeric_limits&lt;int&gt;::min(), -1);
+    if (good) std::cout &lt;&lt; *good &lt;&lt; ' ';
+    if (!bad) std::cout &lt;&lt; bad.error() &lt;&lt; ' ';
+    if (!overflow) std::cout &lt;&lt; overflow.error() &lt;&lt; '\n';
+}</code></pre>
+            <p>The output is <code>4 zero overflow</code>. The error is returned as a value, including for signed division overflow.</p>
+            <h2>Practice the decisions</h2>
+            <fieldset class="module-exercise" data-version-exercise="binding">
+              <legend>1. Which standard introduced structured bindings?</legend>
+              <label><input type="radio" name="version-1" value="0"> C++14</label>
+              <label><input type="radio" name="version-1" value="1"> C++17</label>
+              <label><input type="radio" name="version-1" value="2"> C++20</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <fieldset class="module-exercise" data-version-exercise="span">
+              <legend>2. Who owns the elements viewed by a span?</legend>
+              <label><input type="radio" name="version-2" value="0"> The underlying storage owner.</label>
+              <label><input type="radio" name="version-2" value="1"> The span.</label>
+              <label><input type="radio" name="version-2" value="2"> Both independently.</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <fieldset class="module-exercise" data-version-exercise="concept">
+              <legend>3. What does a concept provide?</legend>
+              <label><input type="radio" name="version-3" value="0"> Automatic runtime validation of every value.</label>
+              <label><input type="radio" name="version-3" value="1"> Ownership of template arguments.</label>
+              <label><input type="radio" name="version-3" value="2"> A named constraint on template arguments.</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <fieldset class="module-exercise" data-version-exercise="stop">
+              <legend>4. What does a jthread stop request do?</legend>
+              <label><input type="radio" name="version-4" value="0"> It forcibly kills the worker.</label>
+              <label><input type="radio" name="version-4" value="1"> It signals a cooperative stop request.</label>
+              <label><input type="radio" name="version-4" value="2"> It detaches the worker.</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <fieldset class="module-exercise" data-version-exercise="expected">
+              <legend>5. Which standard introduced std::expected?</legend>
+              <label><input type="radio" name="version-5" value="0"> C++17</label>
+              <label><input type="radio" name="version-5" value="1"> C++20</label>
+              <label><input type="radio" name="version-5" value="2"> C++23</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <h2>Continue studying</h2>
+            <p><a href="cpp-questions.html?category=Modern%20C%2B%2B%20%28C%2B%2B11%E2%80%9320%29#main" data-version-link>Modern C++ practice</a> · <a href="labs.html#panel-cpp203d" data-version-link>Modern C++ lab</a> · <a href="#module-concurrency">Concurrency module</a></p>
+            <h2>References</h2>
+            <ul>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/dcl.struct.bind">C++17 working draft · Structured bindings</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/optional">C++17 working draft · Optional</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4861/temp.concept">C++20 working draft · Concepts</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4861/expr.prim.req">C++20 working draft · Requires expressions</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4861/ranges">C++20 working draft · Ranges</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4861/views.span">C++20 working draft · Span</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4861/thread.jthread.class">C++20 working draft · Jthread</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4861/dcl.fct.def.coroutine">C++20 working draft · Coroutines</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4950/version.syn">C++23 working draft · Feature-test macros</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4950/cpp.predefined">C++23 working draft · Predefined macros</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4950/expected">C++23 working draft · Expected</a></li>
             </ul>
           </div>
         </details>
@@ -1244,6 +1449,8 @@ int main() {
   <script src="assets/cpp-errors.js"></script>
   <script src="assets/cpp-concurrency-traces.js"></script>
   <script src="assets/cpp-concurrency.js"></script>
+  <script src="assets/cpp-version-features.js"></script>
+  <script src="assets/cpp-versions.js"></script>
   <script src="assets/cpp-quiz.js"></script>
 </body>
 </html>

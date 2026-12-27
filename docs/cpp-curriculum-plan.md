@@ -14,7 +14,7 @@ A search for RAII, unique_ptr, shared_ptr, weak_ptr or lifetime in question prom
 | 4 | Standard algorithms | STL questions and DSA sorting chapters | Module delivered in [the C/C++ quiz](../cpp-questions.html#module-algorithms) |
 | 5 | Error handling | Exception questions and the ownership module | Module delivered in [the C/C++ quiz](../cpp-questions.html#module-errors) |
 | 6 | Concurrency | Multithreading questions and concurrency lab | Module delivered in [the C/C++ quiz](../cpp-questions.html#module-concurrency) |
-| 7 | Language versions | Modern C++ questions and C++20/23 lab | Separate C++17, C++20 and C++23 features and record compiler support |
+| 7 | Language versions | Modern C++ questions and C++20/23 lab | Module delivered in [the C/C++ quiz](../cpp-questions.html#module-versions) |
 
 Review the bank and existing labs again before each module. Priorities reflect the value of connecting concepts across modules and the availability of examples for practice.
 
@@ -67,3 +67,11 @@ The C++17 lesson covers thread lifetime, joining guards, data races, mutexes, re
 The lesson references the N4659 working draft sections on [data races](https://timsong-cpp.github.io/cppwp/n4659/intro.races), [threads](https://timsong-cpp.github.io/cppwp/n4659/thread.thread.class), [mutexes](https://timsong-cpp.github.io/cppwp/n4659/thread.mutex.requirements), [condition variables](https://timsong-cpp.github.io/cppwp/n4659/thread.condition.condvar) and [atomic ordering](https://timsong-cpp.github.io/cppwp/n4659/atomics.order).
 
 Run `npm run audit:cpp-concurrency` with GCC or Clang and thread support. The audit uses `-pthread`, checks deterministic results after joining and verifies that copying a thread is rejected. The [concurrency audit report](../reports/cpp-concurrency-audit.json) records source fingerprints and results. The visual traces are illustrative schedules.
+
+## Language versions module
+
+The lesson separates C++17 structured bindings and optional values, C++20 concepts, ranges, spans, joining threads and coroutines, and C++23 expected values. Its feature explorer shows the standard in which each listed feature was introduced. The explorer describes the standard, while actual availability depends on the compiler and library.
+
+The lesson links to the N4659 working draft sections on [structured bindings](https://timsong-cpp.github.io/cppwp/n4659/dcl.struct.bind) and [optional](https://timsong-cpp.github.io/cppwp/n4659/optional), N4861 sections on [concepts](https://timsong-cpp.github.io/cppwp/n4861/temp.concept), [ranges](https://timsong-cpp.github.io/cppwp/n4861/ranges), [span](https://timsong-cpp.github.io/cppwp/n4861/views.span), [joining threads](https://timsong-cpp.github.io/cppwp/n4861/thread.jthread.class) and [coroutines](https://timsong-cpp.github.io/cppwp/n4861/dcl.fct.def.coroutine), and N4950 sections on [expected](https://timsong-cpp.github.io/cppwp/n4950/expected) and [feature-test macros](https://timsong-cpp.github.io/cppwp/n4950/version.syn).
+
+Run `npm run audit:cpp-versions` with GCC or Clang, thread support and a C++23 library providing `std::expected`. The audit checks `__cplusplus` in each language mode, compiles and runs five programs in their assigned modes, and checks two expected compilation failures in older modes. The [version audit report](../reports/cpp-versions-audit.json) records the compiler and source fingerprints.

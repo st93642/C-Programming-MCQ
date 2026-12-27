@@ -575,10 +575,27 @@
     .concurrency-cell span { font-size: 0.8rem; }
     .concurrency-cell strong { font-size: 1.3rem; }
     .concurrency-cell.is-active { border: 2px solid currentColor; animation: algorithm-highlight 250ms ease-out; }
+    .version-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+      gap: 0.6rem;
+      margin: 1rem 0;
+    }
+    .version-feature {
+      padding: 0.7rem;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-control);
+    }
+    .version-feature.is-available {
+      border: 1px solid currentColor;
+      animation: algorithm-highlight 250ms ease-out;
+    }
+    .version-feature p { margin: 0.4rem 0 0; }
     @keyframes algorithm-highlight {
       from { transform: translateY(0.3rem); }
       to { transform: translateY(0); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .algorithm-cell.is-active, .unwind-frame.is-active, .concurrency-cell.is-active { animation: none; }
+      .algorithm-cell.is-active, .unwind-frame.is-active, .concurrency-cell.is-active,
+      .version-feature.is-available { animation: none; }
     }

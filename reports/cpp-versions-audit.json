@@ -1,0 +1,62 @@
+{
+  "compiler": "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r1) 16.2.0",
+  "flags": [
+    "-pthread"
+  ],
+  "languageMacros": {
+    "c++17": "201703L",
+    "c++20": "202002L",
+    "c++23": "202302L"
+  },
+  "examples": [
+    {
+      "id": "cpp17",
+      "standard": "c++17",
+      "sha256": "a9ad98981c851ef8f8ce73b328f8fa78bdc32f78f28bfec4b15161a9768bb71b",
+      "status": "passed",
+      "output": "42 2 -1\n"
+    },
+    {
+      "id": "ranges",
+      "standard": "c++20",
+      "sha256": "663079690faa0c385d98d64ac396794783114850748638a83f9c4c1cecb9ca8a",
+      "status": "passed",
+      "output": "1 6\n"
+    },
+    {
+      "id": "jthread",
+      "standard": "c++20",
+      "sha256": "0970beac29db99bb6eda564ef67eefeb213c7772df515669a490fa2743abf503",
+      "status": "passed",
+      "output": "stopped\n"
+    },
+    {
+      "id": "coroutine",
+      "standard": "c++20",
+      "sha256": "bd90fcad1a83b238893aa2ac7c1d4a8f86d473fbe2b96d408e4ae0adb49f44d8",
+      "status": "passed",
+      "output": "1 2 \n"
+    },
+    {
+      "id": "expected",
+      "standard": "c++23",
+      "sha256": "808ab49616c1769bfab2464f57bfa4290738693691fe7cc345b16bb7b4d5282f",
+      "status": "passed",
+      "output": "4 zero overflow\n"
+    }
+  ],
+  "rejections": [
+    {
+      "id": "concept-in-17",
+      "standard": "c++17",
+      "sha256": "647fa6c0cea8a33a0f1544cf82639c5bbdbc1f9f4e620a20b4e206333b905a1e",
+      "rejected": true
+    },
+    {
+      "id": "expected-in-20",
+      "standard": "c++20",
+      "sha256": "2e82e51f5287b509c2efa15d08b955beaa92c59f5fdb449ab993a7d3360ed215",
+      "rejected": true
+    }
+  ]
+}

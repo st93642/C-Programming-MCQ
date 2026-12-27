@@ -218,6 +218,31 @@ try:
         concurrency.get_by_role("link", name="Concurrency lab").click()
         expect(page.locator("#panel-conc3d")).to_be_visible()
         print("PASS concurrency exercises, shared-state traces and lab navigation")
+        page.goto(f"{base}/cpp-questions.html?study=intermediate#module-versions")
+        versions = page.locator("#module-versions")
+        expect(versions).to_have_attribute("open", "")
+        expect(page.locator("#toggle-timer-btn")).to_have_text("Resume Timer")
+        page.set_viewport_size({"width": 320, "height": 844})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "Versions module overflows at 320px"
+        page.set_viewport_size({"width": 390, "height": 844})
+        for version, count in {"17": 2, "20": 7, "23": 8}.items():
+            page.locator("#version-select").select_option(version)
+            expect(page.locator("#version-status")).to_contain_text(f"{count} of 8")
+            assert page.locator(".version-feature.is-available").count() == count
+        for key, correct in {"binding": 1, "span": 0, "concept": 2, "stop": 1, "expected": 2}.items():
+            exercise = versions.locator(f"[data-version-exercise='{key}']")
+            exercise.get_by_role("button", name="Check answer").click()
+            expect(exercise.get_by_role("status")).to_contain_text("Choose an answer")
+            for wrong in (i for i in range(3) if i != correct):
+                exercise.locator("input").nth(wrong).check()
+                exercise.get_by_role("button", name="Check answer").click()
+                expect(exercise.get_by_role("status")).to_contain_text("Try again")
+            exercise.locator("input").nth(correct).check()
+            exercise.get_by_role("button", name="Check answer").click()
+            expect(exercise.get_by_role("status")).to_contain_text("Correct.")
+        versions.get_by_role("link", name="Modern C++ lab").click()
+        expect(page.locator("#panel-cpp203d")).to_be_visible()
+        print("PASS version exercises, feature explorer and lab navigation")
         page.goto(f"{base}/cpp-questions.html?study=intermediate#module-ownership")
         module.locator("a", has_text="Explore the memory").click()
         expect(page.locator("#panel-memory3d")).to_be_visible()

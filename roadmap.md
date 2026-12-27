@@ -46,6 +46,8 @@ The test cache is now local and ignored by Git. Its fingerprints include the run
 
 **Acceptance** - Every question has an audit status. Reviewed items have supporting evidence and assumptions, and the remaining course-dependent items are separately identifiable. Counts of reviewed and outstanding items can be reproduced.
 
+The source inventory and review workflow are implemented in [question review](docs/question-review.md). The first batch reviewed eight questions against language drafts. The inventory currently lists 1,328 pending questions and 89 with possible course source dependencies. The course flag uses a text search and needs individual confirmation. Continue reviewing the remaining questions by topic, including converted multi-select distractors and reconstructed diagrams. Compiler evidence is recorded separately from factual review.
+
 ### 4. Extend the C++ example audit
 
 1. Inventory examples in tutorial listings, quiz prompts, exam cards and lab explanations. Classify them as complete programs, contextual fragments, intentionally invalid examples or conceptual illustrations.

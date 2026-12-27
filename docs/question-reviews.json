@@ -1,0 +1,72 @@
+{
+  "cpp-0383": {
+    "fingerprint": "2a16e1129d3053639b53b6b924ce480671706497924b88bf10e58783d42b4acf",
+    "version": "C++20",
+    "source": [
+      "https://timsong-cpp.github.io/cppwp/std20/class.access",
+      "https://timsong-cpp.github.io/cppwp/std20/class.access.base",
+      "https://timsong-cpp.github.io/cppwp/std20/class.pre"
+    ],
+    "notes": "Checked member and base defaults and the ability of both class keys to declare members and bases. Speed is not determined by the key."
+  },
+  "cpp-0399": {
+    "fingerprint": "621891deca91e7ad8a5bc0cedab19551fcc24817b898eedc02804eb43d0f135a",
+    "version": "C++20",
+    "source": [
+      "https://timsong-cpp.github.io/cppwp/std20/class.access"
+    ],
+    "notes": "Members before an access specifier in a class definition default to private. The other options do not describe the default."
+  },
+  "cpp-0405": {
+    "fingerprint": "9dc4afc46e168338222ef332ef05324cd18b641f5d870b3dc0b753b4eec37234",
+    "version": "C++20",
+    "source": [
+      "https://timsong-cpp.github.io/cppwp/std20/class.access",
+      "https://timsong-cpp.github.io/cppwp/std20/class.access.base",
+      "https://timsong-cpp.github.io/cppwp/std20/class.pre"
+    ],
+    "notes": "Checked default member and base access and the shared class capabilities."
+  },
+  "cpp-1053": {
+    "fingerprint": "dfbeda3d28aa8d94aceda16da936d07ccf52c76a899f839849969bb7a4444241",
+    "version": "C++20",
+    "source": [
+      "https://timsong-cpp.github.io/cppwp/std20/class.access"
+    ],
+    "notes": "Members before an access specifier in a struct definition default to public."
+  },
+  "cpp-0008": {
+    "fingerprint": "5a847c620413708001c4a614de0352433989c973129a38023619591734725dd6",
+    "version": "C++20",
+    "source": [
+      "https://timsong-cpp.github.io/cppwp/std20/dcl.type.cv",
+      "https://timsong-cpp.github.io/cppwp/std20/dcl.constexpr",
+      "https://timsong-cpp.github.io/cppwp/std20/cpp.replace"
+    ],
+    "notes": "The two const declarations are equivalent. constexpr declares a constant object here. A macro does not declare a typed variable."
+  },
+  "cpp-0062": {
+    "fingerprint": "0f1f5141a9001ace66feeb3fbcc439844349c8f2792ab0330470fe4fd3c162f4",
+    "version": "C11",
+    "source": [
+      "https://www.sigbus.info/n1570"
+    ],
+    "notes": "Sections 6.5.2.1 and 6.7.6.2 describe nested arrays and row-major indexing. The column-major statement is false."
+  },
+  "cpp-0069": {
+    "fingerprint": "25d7224e2d2f3b93a66101b909d88fe633dbd1942eed0ba97ff9e83af9883840",
+    "version": "C11",
+    "source": [
+      "https://www.sigbus.info/n1570"
+    ],
+    "notes": "Section 6.7.2.1 paragraphs 16 and 17 describe overlapping union members, sufficient size and possible padding."
+  },
+  "cpp-0070": {
+    "fingerprint": "c24375161e6f58838abb884d9bc218e8f07c86269a9450885aecd55199fa37fe",
+    "version": "C11",
+    "source": [
+      "https://www.sigbus.info/n1570"
+    ],
+    "notes": "Section 6.7.2.1 specifies bit-field widths and implementation-defined allocation order. Packing flags is a possible use."
+  }
+}

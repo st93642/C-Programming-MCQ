@@ -78,895 +78,1103 @@
   "questions": [
     {
       "number": 1,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0001"
     },
     {
       "number": 2,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0002"
     },
     {
       "number": 3,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0003"
     },
     {
       "number": 4,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0004"
     },
     {
       "number": 5,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0005"
     },
     {
       "number": 6,
       "status": "platform-dependent-answer",
-      "output": "4"
+      "output": "4",
+      "id": "cpp-0006"
     },
     {
       "number": 58,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0058"
     },
     {
       "number": 63,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0063"
     },
     {
       "number": 66,
       "status": "platform-dependent-answer",
-      "output": "4"
+      "output": "4",
+      "id": "cpp-0066"
     },
     {
       "number": 90,
       "status": "output-match",
-      "output": "10"
+      "output": "10",
+      "id": "cpp-0090"
     },
     {
       "number": 91,
       "status": "output-match",
-      "output": "6"
+      "output": "6",
+      "id": "cpp-0091"
     },
     {
       "number": 92,
       "status": "output-match",
-      "output": "2"
+      "output": "2",
+      "id": "cpp-0092"
     },
     {
       "number": 93,
       "status": "output-match",
-      "output": "6"
+      "output": "6",
+      "id": "cpp-0093"
     },
     {
       "number": 94,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0094"
     },
     {
       "number": 95,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0095"
     },
     {
       "number": 110,
-      "status": "conceptual-or-not-extractable"
+      "status": "conceptual-or-not-extractable",
+      "id": "cpp-0110"
     },
     {
       "number": 115,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0115"
     },
     {
       "number": 122,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0122"
     },
     {
       "number": 128,
       "status": "output-match",
-      "output": "5 7"
+      "output": "5 7",
+      "id": "cpp-0128"
     },
     {
       "number": 129,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0129"
     },
     {
       "number": 164,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0164"
     },
     {
       "number": 166,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0166"
     },
     {
       "number": 171,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0171"
     },
     {
       "number": 175,
       "status": "output-match",
-      "output": "20"
+      "output": "20",
+      "id": "cpp-0175"
     },
     {
       "number": 176,
       "status": "output-match",
-      "output": "5"
+      "output": "5",
+      "id": "cpp-0176"
     },
     {
       "number": 177,
       "status": "output-match",
-      "output": "2"
+      "output": "2",
+      "id": "cpp-0177"
     },
     {
       "number": 178,
       "status": "output-match",
-      "output": "2"
+      "output": "2",
+      "id": "cpp-0178"
     },
     {
       "number": 179,
-      "status": "undefined-behavior-answer"
+      "status": "undefined-behavior-answer",
+      "id": "cpp-0179"
     },
     {
       "number": 180,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0180"
     },
     {
       "number": 181,
       "status": "output-match",
-      "output": "8"
+      "output": "8",
+      "id": "cpp-0181"
     },
     {
       "number": 182,
       "status": "output-match",
-      "output": "7"
+      "output": "7",
+      "id": "cpp-0182"
     },
     {
       "number": 183,
       "status": "output-match",
-      "output": "10"
+      "output": "10",
+      "id": "cpp-0183"
     },
     {
       "number": 184,
       "status": "output-match",
-      "output": "3"
+      "output": "3",
+      "id": "cpp-0184"
     },
     {
       "number": 185,
       "status": "output-match",
-      "output": "1"
+      "output": "1",
+      "id": "cpp-0185"
     },
     {
       "number": 186,
       "status": "output-match",
-      "output": "10"
+      "output": "10",
+      "id": "cpp-0186"
     },
     {
       "number": 187,
       "status": "output-match",
-      "output": "5"
+      "output": "5",
+      "id": "cpp-0187"
     },
     {
       "number": 188,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0188"
     },
     {
       "number": 189,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0189"
     },
     {
       "number": 190,
       "status": "output-match",
-      "output": "6"
+      "output": "6",
+      "id": "cpp-0190"
     },
     {
       "number": 191,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0191"
     },
     {
       "number": 192,
       "status": "output-match",
-      "output": "11"
+      "output": "11",
+      "id": "cpp-0192"
     },
     {
       "number": 193,
       "status": "output-match",
-      "output": "9"
+      "output": "9",
+      "id": "cpp-0193"
     },
     {
       "number": 194,
       "status": "output-match",
-      "output": "20"
+      "output": "20",
+      "id": "cpp-0194"
     },
     {
       "number": 195,
       "status": "output-match",
-      "output": "5"
+      "output": "5",
+      "id": "cpp-0195"
     },
     {
       "number": 196,
       "status": "output-match",
-      "output": "1"
+      "output": "1",
+      "id": "cpp-0196"
     },
     {
       "number": 197,
       "status": "output-match",
-      "output": "10"
+      "output": "10",
+      "id": "cpp-0197"
     },
     {
       "number": 198,
       "status": "output-match",
-      "output": "5"
+      "output": "5",
+      "id": "cpp-0198"
     },
     {
       "number": 199,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0199"
     },
     {
       "number": 200,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0200"
     },
     {
       "number": 201,
       "status": "output-match",
-      "output": "6"
+      "output": "6",
+      "id": "cpp-0201"
     },
     {
       "number": 216,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0216"
     },
     {
       "number": 258,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0258"
     },
     {
       "number": 265,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0265"
     },
     {
       "number": 267,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0267"
     },
     {
       "number": 269,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0269"
     },
     {
       "number": 293,
       "status": "platform-dependent-answer",
-      "output": "1"
+      "output": "1",
+      "id": "cpp-0293"
     },
     {
       "number": 294,
       "status": "platform-dependent-answer",
-      "output": "1"
+      "output": "1",
+      "id": "cpp-0294"
     },
     {
       "number": 298,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0298"
     },
     {
       "number": 307,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0307"
     },
     {
       "number": 315,
       "status": "expected-invalid-program",
-      "diagnostics": "<stdin>: In function 'int main()':\n<stdin>:5:13: error: 'i' was not declared in this scope\n<stdin>: At global scope:\n<stdin>:13:1: error: 'cout' does not name a type\n"
+      "diagnostics": "<stdin>: In function 'int main()':\n<stdin>:5:13: error: 'i' was not declared in this scope\n<stdin>: At global scope:\n<stdin>:13:1: error: 'cout' does not name a type\n",
+      "id": "cpp-0315"
     },
     {
       "number": 316,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0316"
     },
     {
       "number": 317,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0317"
     },
     {
       "number": 328,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0328"
     },
     {
       "number": 357,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0357"
     },
     {
       "number": 368,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0368"
     },
     {
       "number": 406,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0406"
     },
     {
       "number": 408,
       "status": "output-match",
-      "output": "5 7"
+      "output": "5 7",
+      "id": "cpp-0408"
     },
     {
       "number": 409,
       "status": "output-match",
-      "output": "0"
+      "output": "0",
+      "id": "cpp-0409"
     },
     {
       "number": 410,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0410"
     },
     {
       "number": 411,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0411"
     },
     {
       "number": 412,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0412"
     },
     {
       "number": 413,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0413"
     },
     {
       "number": 414,
       "status": "output-match",
-      "output": "2"
+      "output": "2",
+      "id": "cpp-0414"
     },
     {
       "number": 415,
       "status": "output-match",
-      "output": "20"
+      "output": "20",
+      "id": "cpp-0415"
     },
     {
       "number": 416,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0416"
     },
     {
       "number": 417,
       "status": "undefined-behavior-answer",
-      "output": "40"
+      "output": "40",
+      "id": "cpp-0417"
     },
     {
       "number": 418,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0418"
     },
     {
       "number": 419,
       "status": "undefined-behavior-answer",
-      "output": "8"
+      "output": "8",
+      "id": "cpp-0419"
     },
     {
       "number": 420,
       "status": "output-match",
-      "output": "40"
+      "output": "40",
+      "id": "cpp-0420"
     },
     {
       "number": 421,
       "status": "undefined-behavior-answer",
-      "output": "3 8"
+      "output": "3 8",
+      "id": "cpp-0421"
     },
     {
       "number": 422,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0422"
     },
     {
       "number": 423,
       "status": "output-match",
-      "output": "5"
+      "output": "5",
+      "id": "cpp-0423"
     },
     {
       "number": 424,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0424"
     },
     {
       "number": 425,
       "status": "output-match",
-      "output": "6"
+      "output": "6",
+      "id": "cpp-0425"
     },
     {
       "number": 426,
       "status": "output-match",
-      "output": "4"
+      "output": "4",
+      "id": "cpp-0426"
     },
     {
       "number": 427,
       "status": "output-match",
-      "output": "5"
+      "output": "5",
+      "id": "cpp-0427"
     },
     {
       "number": 429,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0429"
     },
     {
       "number": 430,
       "status": "output-match",
-      "output": "2"
+      "output": "2",
+      "id": "cpp-0430"
     },
     {
       "number": 431,
       "status": "output-match",
-      "output": "0"
+      "output": "0",
+      "id": "cpp-0431"
     },
     {
       "number": 433,
       "status": "output-match",
-      "output": "15"
+      "output": "15",
+      "id": "cpp-0433"
     },
     {
       "number": 434,
       "status": "output-match",
-      "output": "7"
+      "output": "7",
+      "id": "cpp-0434"
     },
     {
       "number": 435,
       "status": "output-match",
-      "output": "7"
+      "output": "7",
+      "id": "cpp-0435"
     },
     {
       "number": 436,
       "status": "output-match",
-      "output": "2"
+      "output": "2",
+      "id": "cpp-0436"
     },
     {
       "number": 437,
       "status": "output-match",
-      "output": "1"
+      "output": "1",
+      "id": "cpp-0437"
     },
     {
       "number": 438,
       "status": "output-match",
-      "output": "4"
+      "output": "4",
+      "id": "cpp-0438"
     },
     {
       "number": 439,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0439"
     },
     {
       "number": 440,
       "status": "output-match",
-      "output": "3"
+      "output": "3",
+      "id": "cpp-0440"
     },
     {
       "number": 441,
       "status": "output-match",
-      "output": "0"
+      "output": "0",
+      "id": "cpp-0441"
     },
     {
       "number": 442,
       "status": "output-match",
-      "output": "2"
+      "output": "2",
+      "id": "cpp-0442"
     },
     {
       "number": 443,
       "status": "output-match",
-      "output": "1"
+      "output": "1",
+      "id": "cpp-0443"
     },
     {
       "number": 444,
       "status": "output-match",
-      "output": "2"
+      "output": "2",
+      "id": "cpp-0444"
     },
     {
       "number": 445,
       "status": "output-match",
-      "output": "1"
+      "output": "1",
+      "id": "cpp-0445"
     },
     {
       "number": 446,
-      "status": "conceptual-or-not-extractable"
+      "status": "conceptual-or-not-extractable",
+      "id": "cpp-0446"
     },
     {
       "number": 447,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0447"
     },
     {
       "number": 448,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0448"
     },
     {
       "number": 449,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0449"
     },
     {
       "number": 450,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0450"
     },
     {
       "number": 452,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0452"
     },
     {
       "number": 461,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0461"
     },
     {
       "number": 466,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0466"
     },
     {
       "number": 468,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0468"
     },
     {
       "number": 470,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0470"
     },
     {
       "number": 543,
-      "status": "conceptual-or-not-extractable"
+      "status": "conceptual-or-not-extractable",
+      "id": "cpp-0543"
     },
     {
       "number": 578,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0578"
     },
     {
       "number": 602,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0602"
     },
     {
       "number": 603,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0603"
     },
     {
       "number": 604,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0604"
     },
     {
       "number": 605,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0605"
     },
     {
       "number": 606,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0606"
     },
     {
       "number": 607,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0607"
     },
     {
       "number": 608,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0608"
     },
     {
       "number": 609,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0609"
     },
     {
       "number": 610,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0610"
     },
     {
       "number": 611,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0611"
     },
     {
       "number": 612,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0612"
     },
     {
       "number": 613,
       "status": "output-match",
-      "output": "12"
+      "output": "12",
+      "id": "cpp-0613"
     },
     {
       "number": 614,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0614"
     },
     {
       "number": 615,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0615"
     },
     {
       "number": 616,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0616"
     },
     {
       "number": 617,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0617"
     },
     {
       "number": 618,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0618"
     },
     {
       "number": 619,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0619"
     },
     {
       "number": 620,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0620"
     },
     {
       "number": 621,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0621"
     },
     {
       "number": 622,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0622"
     },
     {
       "number": 623,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0623"
     },
     {
       "number": 624,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0624"
     },
     {
       "number": 625,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0625"
     },
     {
       "number": 626,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0626"
     },
     {
       "number": 627,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0627"
     },
     {
       "number": 628,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0628"
     },
     {
       "number": 629,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0629"
     },
     {
       "number": 630,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0630"
     },
     {
       "number": 631,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0631"
     },
     {
       "number": 632,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0632"
     },
     {
       "number": 633,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0633"
     },
     {
       "number": 634,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0634"
     },
     {
       "number": 635,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0635"
     },
     {
       "number": 636,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0636"
     },
     {
       "number": 637,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0637"
     },
     {
       "number": 638,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0638"
     },
     {
       "number": 639,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0639"
     },
     {
       "number": 640,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0640"
     },
     {
       "number": 641,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0641"
     },
     {
       "number": 642,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0642"
     },
     {
       "number": 643,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0643"
     },
     {
       "number": 644,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0644"
     },
     {
       "number": 645,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0645"
     },
     {
       "number": 646,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0646"
     },
     {
       "number": 647,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0647"
     },
     {
       "number": 648,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0648"
     },
     {
       "number": 649,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0649"
     },
     {
       "number": 650,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0650"
     },
     {
       "number": 651,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0651"
     },
     {
       "number": 652,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0652"
     },
     {
       "number": 653,
       "status": "output-match",
-      "output": "100"
+      "output": "100",
+      "id": "cpp-0653"
     },
     {
       "number": 654,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0654"
     },
     {
       "number": 655,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0655"
     },
     {
       "number": 656,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0656"
     },
     {
       "number": 657,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0657"
     },
     {
       "number": 658,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0658"
     },
     {
       "number": 659,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0659"
     },
     {
       "number": 660,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0660"
     },
     {
       "number": 661,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0661"
     },
     {
       "number": 662,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0662"
     },
     {
       "number": 663,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0663"
     },
     {
       "number": 664,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0664"
     },
     {
       "number": 665,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0665"
     },
     {
       "number": 666,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0666"
     },
     {
       "number": 667,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0667"
     },
     {
       "number": 668,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0668"
     },
     {
       "number": 669,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0669"
     },
     {
       "number": 670,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0670"
     },
     {
       "number": 936,
       "status": "output-match",
-      "output": "12"
+      "output": "12",
+      "id": "cpp-0936"
     },
     {
       "number": 937,
       "status": "output-match",
-      "output": "10"
+      "output": "10",
+      "id": "cpp-0937"
     },
     {
       "number": 950,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0950"
     },
     {
       "number": 951,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0951"
     },
     {
       "number": 955,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0955"
     },
     {
       "number": 971,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-0971"
     },
     {
       "number": 1001,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-1001"
     },
     {
       "number": 1002,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-1002"
     },
     {
       "number": 1009,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-1009"
     },
     {
       "number": 1010,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-1010"
     },
     {
       "number": 1011,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-1011"
     },
     {
       "number": 1015,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-1015"
     },
     {
       "number": 1018,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-1018"
     },
     {
       "number": 1019,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-1019"
     },
     {
       "number": 1020,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-1020"
     },
     {
       "number": 1021,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-1021"
     },
     {
       "number": 1022,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-1022"
     },
     {
       "number": 1029,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-1029"
     },
     {
       "number": 1031,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-1031"
     },
     {
       "number": 1040,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-1040"
     },
     {
       "number": 1041,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-1041"
     },
     {
       "number": 1047,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-1047"
     },
     {
       "number": 1059,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-1059"
     },
     {
       "number": 1060,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-1060"
     },
     {
       "number": 1061,
-      "status": "syntax-pass"
+      "status": "syntax-pass",
+      "id": "cpp-1061"
     }
   ],
   "dsaQuiz": [
@@ -1113,5 +1321,7 @@
       "diagnostics": "",
       "expectedInvalid": false
     }
-  ]
+  ],
+  "bankSha256": "201c95c3ae308c57befeeb671fb6d28012a74ff1251d5ffbae0be5d1e2f9a49e",
+  "evidenceNote": "Historical audit matched to the original bank fingerprint. Permanent IDs and wording of an unaudited conceptual question were added afterward. Compiler results retain their original scope."
 }

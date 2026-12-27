@@ -41,6 +41,8 @@ The server defaults to `http://127.0.0.1:3000`. Set `HOST` or `PORT` to configur
 
 Question IDs and saved progress migration are documented in [Quiz question IDs and saved progress](docs/quiz-progress.md).
 
+The [question review guide](docs/question-review.md) explains the source inventory, review statuses and how to update them. Run `npm run audit:questions` to check the published inventory.
+
 ## Validation and Tests
 
 Run the repository validator with:

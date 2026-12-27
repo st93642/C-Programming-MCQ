@@ -9,6 +9,7 @@ import vm from 'node:vm';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { DSA_QUIZ_BANK } from '../assets/dsa-quiz-data.mjs';
+import { bankDigest } from './provenance-lib.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const compiler = process.env.CXX || 'g++';
@@ -211,6 +212,8 @@ try {
   fs.rmSync(temp, { recursive: true, force: true });
 }
 fs.mkdirSync(path.join(root, 'reports'), { recursive: true });
+report.bankSha256 = bankDigest(root);
+for (const question of report.questions) question.id = bank[question.number - 1].id;
 fs.writeFileSync(path.join(root, 'reports/compiler-audit.json'), JSON.stringify(report, null, 2) + '\n');
 const counts = {};
 for (const q of report.questions) counts[q.status] = (counts[q.status] || 0) + 1;

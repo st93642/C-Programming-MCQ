@@ -989,6 +989,11 @@ html:not(.dark) .lab3d-stage {
   display: none;
 }
 
+.lab3d-canvas[hidden],
+.lab3d-pin[hidden] {
+  display: none;
+}
+
 .lab3d-pin {
   position: absolute;
   top: 0;

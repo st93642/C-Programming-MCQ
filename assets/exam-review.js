@@ -11,6 +11,25 @@
       var statusEl = document.getElementById('exam-filter-status');
       var emptyEl = document.getElementById('exam-empty-state');
 
+      function syncAnswerVisibility(card) {
+        var hidden = studyMode && !card.classList.contains('is-revealed');
+        card.querySelectorAll('.match-table td:last-child').forEach(function (cell) {
+          if (hidden) cell.setAttribute('aria-hidden', 'true');
+          else cell.removeAttribute('aria-hidden');
+        });
+        var button = card.querySelector('.reveal-btn');
+        if (button) button.setAttribute('aria-expanded', card.classList.contains('is-revealed') ? 'true' : 'false');
+      }
+
+      function searchableText(card) {
+        if (!studyMode || card.classList.contains('is-revealed')) return card.textContent;
+        var copy = card.cloneNode(true);
+        copy.querySelectorAll('.explanation, .numerical-answer, .match-table td:last-child').forEach(function (el) {
+          el.remove();
+        });
+        return copy.textContent;
+      }
+
       function applyFilters() {
         var visible = 0;
         var q = query.trim().toLowerCase();
@@ -18,7 +37,7 @@
           var card = cards[i];
           var topic = card.getAttribute('data-topic') || '';
           var matchTopic = activeTopic === 'all' || topic === activeTopic;
-          var matchQuery = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+          var matchQuery = !q || searchableText(card).toLowerCase().indexOf(q) !== -1;
           var show = matchTopic && matchQuery;
           card.hidden = !show;
           if (show) visible++;
@@ -56,7 +75,9 @@
           studyBtn.textContent = studyMode ? 'Self-Test Mode: On' : 'Self-Test Mode: Off';
           for (var i = 0; i < cards.length; i++) {
             cards[i].classList.remove('is-revealed');
+            syncAnswerVisibility(cards[i]);
           }
+          applyFilters();
         });
       }
 
@@ -64,8 +85,21 @@
         (function (card) {
           var btn = card.querySelector('.reveal-btn');
           if (!btn) return;
+          var explanation = card.querySelector('.explanation');
+          if (explanation) {
+            explanation.id = 'exam-explanation-' + (c + 1);
+            btn.setAttribute('aria-controls', explanation.id);
+          }
+          syncAnswerVisibility(card);
           btn.addEventListener('click', function () {
             card.classList.add('is-revealed');
+            syncAnswerVisibility(card);
+            applyFilters();
+            var heading = card.querySelector('.explanation h3');
+            if (heading) {
+              heading.setAttribute('tabindex', '-1');
+              heading.focus();
+            }
           });
         })(cards[c]);
       }

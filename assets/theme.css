@@ -784,7 +784,7 @@ html.dark .site-nav a[aria-current="page"] {
     padding: 1rem;
     transform: translateX(-105%);
     visibility: hidden;
-    transition: transform 0.2s ease, visibility 0.2s ease;
+    transition: transform 0.2s ease;
   }
 
   .sidebar.is-open,

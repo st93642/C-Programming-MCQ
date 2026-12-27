@@ -72,6 +72,8 @@ The [expanded audit](docs/example-audit.md) records 251 syntax passes, four matc
 
 **Acceptance** - Each main flow can be completed using a keyboard. Exam answers remain hidden from the accessibility tree until reveal, and interactive visualizations have a usable textual path when graphics are unavailable.
 
+**Progress** - The quiz drawers share keyboard focus handling, exam self-test hides matching answers from the accessibility tree and search, and the 3D viewport supports reduced-motion camera changes and a context-loss message. The focused Chromium checks in `scripts/accessibility-smoke.py` cover these quiz and exam flows plus lab failure states. The [manual checklist](docs/accessibility.md) records the remaining screen-reader, contrast, zoom and touch review. Keep this milestone open until those checks are complete.
+
 ### 6. Learning and navigation improvements
 
 1. Map existing topics across tutorials, questions and labs. Identify missing prerequisites and link each tutorial section to relevant practice and a lab when one exists.

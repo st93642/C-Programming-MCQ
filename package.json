@@ -10,6 +10,7 @@
     "test": "node scripts/test-changed.mjs",
     "test:all": "node --test scripts/server.test.mjs scripts/labs3d.test.mjs scripts/quiz-common.test.mjs scripts/question-audit.test.mjs scripts/dsa-content.test.mjs scripts/exam-content.test.mjs scripts/quiz-progress.test.mjs scripts/test-cache.test.mjs scripts/provenance.test.mjs scripts/example-audit.test.mjs",
     "audit:questions": "node scripts/question-provenance.mjs",
+    "test:accessibility": "python scripts/accessibility-smoke.py",
     "audit:examples": "node scripts/compiler-audit.mjs --examples"
   },
   "dependencies": {

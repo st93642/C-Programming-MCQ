@@ -605,7 +605,14 @@
       }
       syncInert();
       if (isOpen && closeBtn && typeof closeBtn.focus === 'function') {
-        closeBtn.focus();
+        // Wait until the drawer is visible before moving focus into it.
+        var focusDeadline = performance.now() + 500;
+        var focusClose = function () {
+          if (!isOpen) return;
+          if (global.getComputedStyle(closeBtn).visibility === 'visible') closeBtn.focus();
+          else if (performance.now() < focusDeadline) global.requestAnimationFrame(focusClose);
+        };
+        global.requestAnimationFrame(focusClose);
       } else if (!isOpen && restoreFocus && lastTrigger && typeof lastTrigger.focus === 'function') {
         lastTrigger.focus();
       }
@@ -628,8 +635,28 @@
       });
     }
     document.addEventListener('keydown', function (ev) {
+      // A modal dialog owns Escape and Tab while it is open.
+      if (document.querySelector('dialog[open]')) return;
       if (ev.key === 'Escape' && isOpen) {
+        ev.preventDefault();
         setOpen(false, true);
+      } else if (ev.key === 'Tab' && isOpen && mql && mql.matches) {
+        var focusable = Array.prototype.slice.call(sidebar.querySelectorAll(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )).filter(function (el) {
+          return el.tabIndex >= 0 && !el.matches(':disabled') && el.getClientRects().length > 0 &&
+            global.getComputedStyle(el).visibility === 'visible' && !el.closest('[hidden], [inert]');
+        });
+        if (!focusable.length) return;
+        var first = focusable[0];
+        var last = focusable[focusable.length - 1];
+        if (ev.shiftKey && (document.activeElement === first || !sidebar.contains(document.activeElement))) {
+          ev.preventDefault();
+          last.focus();
+        } else if (!ev.shiftKey && (document.activeElement === last || !sidebar.contains(document.activeElement))) {
+          ev.preventDefault();
+          first.focus();
+        }
       }
     });
     if (mql) {

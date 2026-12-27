@@ -327,7 +327,11 @@
           var idx = Number(target.getAttribute('data-q-index'));
           if (Number.isInteger(idx) && idx >= 0 && idx < total) {
             goToQuestion(idx);
-            if (drawer.isMobile()) drawer.close(false);
+            if (drawer.isMobile()) {
+              drawer.close(false);
+              var heading = document.getElementById('active-question-text');
+              if (heading) { heading.tabIndex = -1; heading.focus(); }
+            }
           }
         });
 
@@ -716,7 +720,11 @@
           }
           goToQuestion(val - 1);
           jumpInput.value = '';
-          if (drawer.isMobile()) drawer.close(false);
+          if (drawer.isMobile()) {
+            drawer.close(false);
+            var heading = document.getElementById('active-question-text');
+            if (heading) { heading.tabIndex = -1; heading.focus(); }
+          }
         });
 
         // Filters

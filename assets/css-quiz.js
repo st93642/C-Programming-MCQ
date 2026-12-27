@@ -455,43 +455,10 @@
         return Math.max(1, cols);
       }
 
-      // ---------- Mobile sidebar drawer ----------
-      function isMobileViewport() {
-        return window.innerWidth <= 960;
-      }
-
-      function openSidebar() {
-        sidebar.classList.add('is-open');
-        sidebar.setAttribute('data-open', 'true');
-        sidebarBackdrop.classList.add('is-open');
-        sidebarBackdrop.setAttribute('data-open', 'true');
-        sidebarToggle.setAttribute('aria-expanded', 'true');
-        if (sidebarClose) sidebarClose.focus();
-      }
-
-      function closeSidebar(restoreFocus) {
-        sidebar.classList.remove('is-open');
-        sidebar.removeAttribute('data-open');
-        sidebarBackdrop.classList.remove('is-open');
-        sidebarBackdrop.removeAttribute('data-open');
-        sidebarToggle.setAttribute('aria-expanded', 'false');
-        if (restoreFocus && isMobileViewport()) {
-          sidebarToggle.focus();
-        }
-      }
-
-      sidebarToggle.addEventListener('click', () => {
-        const isOpen = sidebar.classList.contains('is-open');
-        if (isOpen) closeSidebar(true);
-        else openSidebar();
-      });
-      sidebarClose.addEventListener('click', () => closeSidebar(true));
-      sidebarBackdrop.addEventListener('click', () => closeSidebar(true));
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && sidebar.classList.contains('is-open')) {
-          closeSidebar(true);
-        }
-      });
+      // Share the mobile drawer's focus and visibility behavior with the C/C++ quiz.
+      const drawer = window.mcqQuiz.initSidebarDrawer();
+      function isMobileViewport() { return drawer.isMobile(); }
+      function closeSidebar(restoreFocus) { drawer.close(restoreFocus); }
 
       // ---------- Dialog helpers ----------
       function openDialog(dialog, trigger) {
@@ -562,7 +529,12 @@
         btn.setAttribute('tabindex', i === rovingNavIdx ? '0' : '-1');
         btn.addEventListener('click', () => {
           goToQuestion(i);
-          if (isMobileViewport()) closeSidebar(false);
+          if (isMobileViewport()) {
+            closeSidebar(false);
+            const heading = document.getElementById('question-text');
+            heading.tabIndex = -1;
+            heading.focus();
+          }
         });
         navButtons.push(btn);
         questionNav.appendChild(btn);
@@ -835,7 +807,7 @@
         saveState();
         showQuizView();
         if (navButtons[idx] && !navButtons[idx].hidden) {
-          navButtons[idx].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+          navButtons[idx].scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'nearest', inline: 'nearest' });
         }
       }
 
@@ -936,7 +908,7 @@
         resultsSection.hidden = false;
         renderResultsList();
         updateProgressAndNav();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
       }
 
       // ---------- Timer ----------

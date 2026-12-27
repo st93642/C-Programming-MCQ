@@ -434,7 +434,8 @@ export function createStudioViewport(mountEl, opts = {}) {
   canvas.className = 'lab3d-canvas';
   canvas.setAttribute('role', 'img');
   canvas.setAttribute('tabindex', '0');
-  canvas.setAttribute('aria-label', opts.ariaLabel || 'Interactive 3D simulation viewport');
+  canvas.setAttribute('aria-label', (opts.ariaLabel || 'Interactive 3D simulation viewport') +
+    '. Use arrow keys to orbit, plus or minus to zoom, and R to reset.');
   mountEl.innerHTML = '';
   mountEl.appendChild(canvas);
 
@@ -470,7 +471,8 @@ export function createStudioViewport(mountEl, opts = {}) {
 
   const controls = new OrbitControls(camera, canvas);
   controls.target.set(startTarget[0], startTarget[1], startTarget[2]);
-  controls.enableDamping = !isSoftwareGl;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  controls.enableDamping = !isSoftwareGl && !reducedMotion.matches;
   controls.dampingFactor = 0.07;
   controls.minDistance = opts.minDistance || 3.5;
   controls.maxDistance = opts.maxDistance || 24;
@@ -565,6 +567,18 @@ export function createStudioViewport(mountEl, opts = {}) {
   // Camera smooth transition target (cancelled on user drag)
   let camGoalPos = null;
   let camGoalTarget = null;
+  function onMotionChange() {
+    controls.enableDamping = !isSoftwareGl && !reducedMotion.matches;
+    if (reducedMotion.matches && camGoalPos && camGoalTarget) {
+      camera.position.copy(camGoalPos);
+      controls.target.copy(camGoalTarget);
+      camGoalPos = null;
+      camGoalTarget = null;
+      controls.update();
+      requestRender();
+    }
+  }
+  reducedMotion.addEventListener('change', onMotionChange);
   controls.addEventListener('start', () => {
     camGoalPos = null;
     camGoalTarget = null;
@@ -572,6 +586,7 @@ export function createStudioViewport(mountEl, opts = {}) {
 
   // Render scheduling with fenceSync afterDraw() on software WebGL
   let active = false;
+  let contextLost = false;
   let continuous = false;
   let frameId = 0;
   let renderBusy = false;
@@ -642,14 +657,14 @@ export function createStudioViewport(mountEl, opts = {}) {
   }
 
   function requestRender() {
-    if (!active) return;
+    if (!active || contextLost) return;
     if (renderBusy) {
       renderDirty = true;
       return;
     }
     renderBusy = true;
     const schedule = () => {
-      if (!active) {
+      if (!active || contextLost) {
         renderBusy = false;
         return;
       }
@@ -739,7 +754,7 @@ export function createStudioViewport(mountEl, opts = {}) {
         offsetY: item.offsetY ?? 0
       });
     }
-    labelsLayer.hidden = !labelsVisible;
+    labelsLayer.hidden = !labelsVisible || contextLost;
     updateProjectedLabels();
   }
 
@@ -762,10 +777,11 @@ export function createStudioViewport(mountEl, opts = {}) {
       }
       _v3a.project(camera);
       if (_v3a.z < -1 || _v3a.z > 1) {
-        rec.el.style.opacity = '0';
-        rec.el.style.pointerEvents = 'none';
+        if (rec.el === document.activeElement) canvas.focus();
+        rec.el.hidden = true;
         continue;
       }
+      rec.el.hidden = false;
       const ew = rec.el.offsetWidth || 140;
       const eh = rec.el.offsetHeight || 42;
       const x = (_v3a.x * 0.5 + 0.5) * w;
@@ -839,12 +855,29 @@ export function createStudioViewport(mountEl, opts = {}) {
   });
 
   // WebGL context loss safety
+  let contextMessage = null;
   canvas.addEventListener('webglcontextlost', (ev) => {
     ev.preventDefault();
-    active = false;
+    contextLost = true;
+    const restoreFocus = document.activeElement === canvas || labelsLayer.contains(document.activeElement);
+    canvas.hidden = true;
+    labelsLayer.hidden = true;
+    contextMessage = document.createElement('div');
+    contextMessage.className = 'lab3d-fallback';
+    contextMessage.setAttribute('role', 'status');
+    contextMessage.tabIndex = -1;
+    contextMessage.textContent = 'The 3D viewport was interrupted. The step controls and text remain available.';
+    mountEl.appendChild(contextMessage);
+    if (restoreFocus) contextMessage.focus();
   });
   canvas.addEventListener('webglcontextrestored', () => {
-    active = true;
+    contextLost = false;
+    const restoreFocus = document.activeElement === contextMessage;
+    contextMessage?.remove();
+    contextMessage = null;
+    canvas.hidden = false;
+    labelsLayer.hidden = !labelsVisible;
+    if (restoreFocus) canvas.focus();
     requestRender();
   });
 
@@ -884,13 +917,22 @@ export function createStudioViewport(mountEl, opts = {}) {
     setLabels,
     setLabelsVisible(flag) {
       labelsVisible = Boolean(flag);
-      labelsLayer.hidden = !labelsVisible;
+      labelsLayer.hidden = !labelsVisible || contextLost;
       if (labelsVisible) updateProjectedLabels();
     },
     areLabelsVisible() {
       return labelsVisible;
     },
     flyTo(pos, target) {
+      if (reducedMotion.matches) {
+        camGoalPos = null;
+        camGoalTarget = null;
+        camera.position.set(pos[0], pos[1], pos[2]);
+        controls.target.set(target[0], target[1], target[2]);
+        controls.update();
+        requestRender();
+        return;
+      }
       camGoalPos = new THREE.Vector3(pos[0], pos[1], pos[2]);
       camGoalTarget = new THREE.Vector3(target[0], target[1], target[2]);
       requestRender();
@@ -904,6 +946,8 @@ export function createStudioViewport(mountEl, opts = {}) {
       if (resizeObserver) resizeObserver.disconnect();
       window.removeEventListener('resize', resize);
       document.removeEventListener('mcq:labs-theme', applyTheme);
+      reducedMotion.removeEventListener('change', onMotionChange);
+      contextMessage?.remove();
       canvas.removeEventListener('keydown', onCanvasKeydown);
       controls.dispose();
       envRT.dispose();

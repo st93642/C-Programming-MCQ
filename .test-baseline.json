@@ -1,8 +1,9 @@
 {
-  "scripts/server.test.mjs": "3b83153dd0699ae61103cc5c93c341450c80762513233704cf7fcc88aed7eec3",
+  "scripts/server.test.mjs": "200020540087909ac1122eed09b8f21e103d46be5b95e43feb267cdf9322c958",
   "scripts/labs3d.test.mjs": "de7e8804f0eb53bf158bbaf302cdc5f64cf21cc9b55bd1ded9abf8b1ccdf5ba0",
   "scripts/quiz-common.test.mjs": "a531ae425820f96f583185e1a647c4b329e11c478fa789252d4bdfcc0118d5e8",
-  "scripts/question-audit.test.mjs": "a73ed77d45940b0b44541816b2dbe711883b9e8668f7406dfbd2a2889c823ab4",
+  "scripts/question-audit.test.mjs": "eef425d28030317184a2ce08628586f74253c1db6dbbdd0e7511f417bdfaaa44",
   "scripts/dsa-content.test.mjs": "4ec06887c544f1f4769204f817105ca70289bd3a338b4b9996e16d5da6e38bf5",
-  "scripts/exam-content.test.mjs": "6fd5fe71e00e9b1de257061b543857d12fb0ecbf9b05bde37e174c0b92be90fc"
+  "scripts/exam-content.test.mjs": "6fd5fe71e00e9b1de257061b543857d12fb0ecbf9b05bde37e174c0b92be90fc",
+  "scripts/quiz-progress.test.mjs": "c34a79193deff40c5d4110fb083a058d294088144cacca098208c6763b825839"
 }

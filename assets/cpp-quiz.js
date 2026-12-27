@@ -117,7 +117,7 @@
         return list;
       }
 
-      var state = sanitizeState(Q.safeStorageGet(STORAGE_KEY));
+      var state = sanitizeState(window.quizProgress.decode(Q.safeStorageGet(STORAGE_KEY), quizData, 'cpp'));
       var shuffleCache = {};
       var isTimerRunning = state.isTimerRunning && !state.submitted;
       var timerInterval = null;
@@ -125,12 +125,12 @@
       var resultsShownCount = RESULTS_PAGE_SIZE;
 
       function saveState() {
-        Q.safeStorageSet(STORAGE_KEY, state);
+        Q.safeStorageSet(STORAGE_KEY, window.quizProgress.encode(state, quizData, 'cpp'));
       }
 
       function getOrder(qIndex) {
         if (!shuffleCache[qIndex]) {
-          shuffleCache[qIndex] = Q.getShuffledOrder(quizData[qIndex].options, state.seed, qIndex);
+          shuffleCache[qIndex] = Q.getShuffledOrder(quizData[qIndex].options, state.seed, window.quizProgress.shuffleIndex(quizData[qIndex].id));
         }
         return shuffleCache[qIndex];
       }

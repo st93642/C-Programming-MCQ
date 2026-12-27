@@ -31,6 +31,9 @@
 
   function countQuizAnswers(state) {
     if (!state || typeof state !== 'object') return 0;
+    if (state.version === 2 && state.records && typeof state.records === 'object') {
+      return Object.keys(state.records).filter(function (id) { return hasAnswer(state.records[id] && state.records[id].answer); }).length;
+    }
     return countTruthy(Object.prototype.hasOwnProperty.call(state, 'userAnswers') ? state.userAnswers : state.answers);
   }
 

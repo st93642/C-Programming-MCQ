@@ -39,6 +39,8 @@ The server defaults to `http://127.0.0.1:3000`. Set `HOST` or `PORT` to configur
 - **Progress and reset**: Quiz progress and preferences are saved locally in browser `localStorage`. Use the page Reset button to clear saved progress and start over.
 - **Keyboard navigation**: Quiz controls and navigation links support keyboard focus with visible focus outlines. The 3D canvas supports arrow keys to orbit, plus and minus to zoom and `R` or `0` to reset the view.
 
+Question IDs and saved progress migration are documented in [Quiz question IDs and saved progress](docs/quiz-progress.md).
+
 ## Validation and Tests
 
 Run the repository validator with:

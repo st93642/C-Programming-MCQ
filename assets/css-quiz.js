@@ -300,7 +300,7 @@
         try {
           const raw = window.localStorage.getItem(STORAGE_KEY);
           if (!raw) return fallback;
-          const parsed = JSON.parse(raw);
+          const parsed = window.quizProgress.decode(JSON.parse(raw), quizData, 'css');
           if (!parsed || typeof parsed !== 'object') return fallback;
 
           if (typeof parsed.currentQuestion === 'number' && parsed.currentQuestion >= 0 && parsed.currentQuestion < TOTAL) {
@@ -354,7 +354,7 @@
 
       function saveState() {
         try {
-          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(window.quizProgress.encode(state, quizData, 'css')));
         } catch (err) {
           // Ignore storage quota/access errors
         }

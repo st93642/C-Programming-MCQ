@@ -92,6 +92,31 @@ try:
         assert page.locator("#questions-container input[type=checkbox]:checked").count() == 3
         assert page.locator("#questions-container input[type=checkbox]").count() == 4
         page.close()
+        page = browser.new_page()
+        page.goto(f"{base}/index.html")
+        page.evaluate("""() => {
+          localStorage.setItem('mcq-cpp-quiz-state-v1', JSON.stringify({
+            version: 1, seed: 123, currentQuestion: 0, userAnswers: {0: 0}, checked: {0: true}
+          }));
+          localStorage.setItem('css-quiz-state-v1', JSON.stringify({
+            currentQuestion: 0, userAnswers: [1, ...Array(209).fill(null)],
+            checkedMap: {0: true}, optionOrders: []
+          }));
+        }""")
+        page.goto(f"{base}/cpp-questions.html", wait_until="networkidle")
+        page.goto(f"{base}/computer-systems-structure-quiz.html", wait_until="networkidle")
+        page.goto(f"{base}/index.html", wait_until="networkidle")
+        assert "1 / 1,095" in page.locator("#home-progress-strip").inner_text()
+        assert "1 / 210" in page.locator("#home-progress-strip").inner_text()
+        assert page.evaluate("""() => {
+          const cpp = JSON.parse(localStorage.getItem('mcq-cpp-quiz-state-v1'));
+          const sys = JSON.parse(localStorage.getItem('css-quiz-state-v1'));
+          return cpp.version === 2 && cpp.records['cpp-0001'].answer === 0 &&
+            sys.version === 2 && sys.records['sys-0001'].answer === 1;
+        }""")
+        page.goto(f"{base}/computer-systems-structure-quiz.html", wait_until="networkidle")
+        assert page.locator("#options-mount input:checked").count() == 1
+        page.close()
         for name in ["labs.html", "dsa.html"]:
             page = browser.new_page()
             page.goto((root / name).as_uri())

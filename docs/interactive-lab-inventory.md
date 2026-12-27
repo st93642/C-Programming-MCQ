@@ -30,7 +30,7 @@ The original collection contains 23 lab tabs and 22 guided tracks. The table map
 
 ## Prototype selection
 
-The existing Dijkstra and graph labs already show graph traversal. A* adds an editable spatial grid and a goal-directed heuristic comparison. The memory lab already includes fragmentation and coalescing, and the build lab already traces compilation stages. Those candidates need a distinct exercise before a separate lab is useful.
+The existing Dijkstra and graph labs already show graph traversal. A* adds an editable spatial grid and a goal-directed heuristic comparison. The memory lab already includes fragmentation and coalescing, and the build lab already traces compilation stages. The allocator and optimization labs add separate exercises in placement policy and intermediate representation transformations.
 
 The [A* lab](../labs.html#astar) uses a 10 by 7 grid, four-direction moves of cost one, and impassable walls. It compares Manhattan distance with a zero heuristic. The search selects the lowest f = g + h, breaking ties by h and then cell index. A frame follows each selection and neighbor update. The goal counts as expanded. The final path is shown after the goal is selected.
 
@@ -56,6 +56,16 @@ The [Stanford CS107 heap lecture](https://web.stanford.edu/class/archive/cs/cs10
 
 Run `npm run test:allocator-browser` with Playwright for Python and Chromium. The check exercises workload replay, manual allocation, coalescing and reduced motion with WebGL disabled. A December 2026 run on headless Chromium 159, Windows AMD64, used localhost without throttling. DOM content loaded in 277 ms at 320 by 844 and 221 ms at 1280 by 900. Ten policy replays took 1 ms at each size, and the 30-frame samples reported 60 frames per second. These short samples do not predict performance on a physical phone.
 
+## Compiler optimization lab
+
+The [optimization lab](../labs.html#optimizer) follows a pure integer function through lowering, constant folding and propagation, common subexpression elimination, and dead code elimination. The build and linker lab covers the broader toolchain and symbol resolution. This lab exposes individual intermediate instructions, their dependencies and their values for adjustable inputs.
+
+The model uses a fixed set of source examples, single-assignment temporaries and straight-line arithmetic. Inputs range from -20 to 20. It has no side effects, branches, memory operations or machine-code generation. Real compilers use more complex IRs and must account for language rules, overflow and observable effects before removing or reusing operations.
+
+The [Aalto optimization notes](https://opencs.aalto.fi/en/courses/programming-languages/part-7/3-compiler-optimization-techniques) and [CMU compiler design notes](https://www.cs.cmu.edu/~411/lec/17-basicopts-notes.pdf) describe the passes. Run `npm run audit:optimizer-cpp` with GCC or Clang to compile all four displayed C++17 functions at -O0 and -O2 and compare each result with every modeled pass for all 1,681 input pairs. The [audit report](../reports/optimizer-cpp-audit.json) records the builds. The test suite checks its fingerprints without requiring a compiler.
+
+Run `npm run test:optimizer-browser` with Playwright for Python and Chromium. A local December 2026 run on headless Chromium 159, Windows AMD64, with no throttling loaded DOM content in 269 ms at 320 by 844 and 224 ms at 1280 by 900. Twenty pass renders took 30 ms at each size and the 30-frame samples reported 60 frames per second. These short samples do not predict performance on a physical phone.
+
 ## Follow-up
 
-The compiler candidate needs a distinct learning objective beyond the existing build and linker lab. Collect learner feedback on grid editing, policy comparison and allocator traces before expanding the prototypes.
+Collect learner feedback on grid editing, policy comparison, allocator traces and optimization passes before expanding the prototypes. The next roadmap priority is measuring page performance and reducing coupling.

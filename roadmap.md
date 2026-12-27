@@ -124,7 +124,7 @@ The [expanded audit](docs/example-audit.md) records 251 syntax passes, four matc
 
 **Acceptance** - Each new lab has a verified simulation, clear learning objectives, animated state changes, accessible controls and a usable fallback. Its guided exercise can be completed on mobile and desktop, and its behavior matches the documented model.
 
-**Progress** - The [lab inventory](docs/interactive-lab-inventory.md) maps the original 23 labs and 22 tracks. [A* Pathfinding](labs.html#astar) adds an editable grid and heuristic comparison. The [Memory Allocator](labs.html#allocator) adds adjustable requests, fit policies and replayable coalescing. The compiler candidate remains under review for overlap with the build and linker lab.
+**Progress** - The [lab inventory](docs/interactive-lab-inventory.md) maps the original 23 labs and 22 tracks. [A* Pathfinding](labs.html#astar) adds an editable grid and heuristic comparison. The [Memory Allocator](labs.html#allocator) adds adjustable requests, fit policies and replayable coalescing. The [Compiler Optimization Lab](labs.html#optimizer) adds a separate source-to-IR pass explorer with compiled C++ comparisons. The build and linker lab continues to cover translation and symbol resolution.
 
 ## Priority 5 - Maintainability and performance
 

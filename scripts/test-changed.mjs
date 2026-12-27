@@ -12,6 +12,11 @@ const BASELINE = path.join(ROOT, '.test-baseline.json');
 
 // suite -> files/dirs whose content it depends on
 const SUITES = {
+  'scripts/optimizer.test.mjs': [
+    'scripts/optimizer.test.mjs', 'scripts/optimizer-cpp-audit.mjs', 'reports/optimizer-cpp-audit.json',
+    'assets/labs3d/sim-optimizer.mjs', 'assets/labs3d/lab-optimizer.mjs',
+    'assets/labs3d/boot3d.mjs', 'assets/labs.js', 'assets/labs.css', 'labs.html',
+  ],
   'scripts/allocator.test.mjs': [
     'scripts/allocator.test.mjs', 'assets/labs3d/sim-allocator.mjs', 'assets/labs3d/lab-allocator.mjs',
     'assets/labs3d/boot3d.mjs', 'assets/labs.js', 'assets/labs.css', 'labs.html',

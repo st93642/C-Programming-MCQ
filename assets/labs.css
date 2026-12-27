@@ -1832,3 +1832,29 @@ html:not(.dark) .lab3d-dock {
 @media (prefers-reduced-motion: reduce) {
   .allocator-segment.is-highlight { animation: none; }
 }
+.optimizer-controls, .optimizer-stages { display: flex; flex-wrap: wrap; align-items: end; gap: 0.6rem; margin: 0.8rem 0; }
+.optimizer-controls label { display: grid; gap: 0.25rem; min-width: 0; max-width: 100%; }
+.optimizer-controls input, .optimizer-controls select { max-width: 100%; }
+.optimizer-controls input { width: 7rem; }
+.optimizer-stage, .optimizer-instruction {
+  border: 1px solid var(--border-strong); border-radius: var(--radius-control);
+  color: var(--text); background: var(--surface); padding: 0.5rem 0.7rem; cursor: pointer;
+}
+.optimizer-stage[aria-pressed="true"], .optimizer-instruction[aria-pressed="true"] {
+  border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: -2px;
+}
+.optimizer-source { padding-left: 2.3rem; font-family: var(--font-mono); }
+.optimizer-source li { padding: 0.2rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.optimizer-source .is-active { background: var(--surface-subtle); outline: 2px solid var(--accent); }
+.optimizer-graph-wrap { max-width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-control); }
+#optimizer-graph { display: block; width: 100%; min-width: 480px; max-height: 34rem; color: var(--text); }
+.optimizer-edge { fill: none; stroke: var(--border-strong); stroke-width: 2; }
+.optimizer-edge.is-active { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 6 3; animation: optimizer-flow 700ms linear infinite; }
+.optimizer-node rect { fill: var(--surface); stroke: var(--border-strong); stroke-width: 2; }
+.optimizer-node text { fill: var(--text); font: 13px var(--font-mono); }
+.optimizer-node.is-active rect { stroke: var(--accent); stroke-width: 4; fill: var(--surface-subtle); }
+.optimizer-instruction { font-family: var(--font-mono); text-align: left; }
+@keyframes optimizer-flow { to { stroke-dashoffset: -18; } }
+@media (prefers-reduced-motion: reduce) {
+  .optimizer-edge.is-active { animation: none; }
+}

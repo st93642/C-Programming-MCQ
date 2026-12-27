@@ -29,6 +29,8 @@ The [A* pathfinding lab](labs.html#astar) adds an editable grid, search playback
 
 The [memory allocator lab](labs.html#allocator) lets learners allocate and free blocks, compare fit policies and inspect coalescing.
 
+The [compiler optimization lab](labs.html#optimizer) traces constant folding, expression reuse and dead code elimination. Its [C++ audit](reports/optimizer-cpp-audit.json) compares the model with compiled examples.
+
 ## Open or Serve Locally
 
 Open any of the five static pages directly in a modern browser using `file://`, or serve them with any static HTTP server. Both `labs.html` and `dsa.html` need the Express server so the local `/vendor/three/` modules can load. Neither interactive page works over `file://`.

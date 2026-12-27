@@ -1,0 +1,74 @@
+{
+  "compiler": "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r1) 16.2.0",
+  "fingerprints": {
+    "assets/labs3d/sim-optimizer.mjs": "08b5714d1a38a1954919651415f4ab56726592a7e6a5074110229de781ffdb75",
+    "scripts/optimizer-cpp-audit.mjs": "e880e10b5657270ae4529449ea248de0bf2c0fec9877c74824c8e0c55b631386"
+  },
+  "entries": [
+    {
+      "example": "mixed",
+      "standard": "c++17",
+      "optimization": "-O0",
+      "sourceHash": "b5da3bb91808f61869bfb0487fee3497dac1651821f08b2eaf9afafc75ca98c0",
+      "inputPairs": 1681,
+      "passes": 4
+    },
+    {
+      "example": "mixed",
+      "standard": "c++17",
+      "optimization": "-O2",
+      "sourceHash": "b5da3bb91808f61869bfb0487fee3497dac1651821f08b2eaf9afafc75ca98c0",
+      "inputPairs": 1681,
+      "passes": 4
+    },
+    {
+      "example": "constants",
+      "standard": "c++17",
+      "optimization": "-O0",
+      "sourceHash": "7c2baae51c014b69bed77ce9eab2c267e856514bfdd97cab326e5535bc026bfc",
+      "inputPairs": 1681,
+      "passes": 4
+    },
+    {
+      "example": "constants",
+      "standard": "c++17",
+      "optimization": "-O2",
+      "sourceHash": "7c2baae51c014b69bed77ce9eab2c267e856514bfdd97cab326e5535bc026bfc",
+      "inputPairs": 1681,
+      "passes": 4
+    },
+    {
+      "example": "reuse",
+      "standard": "c++17",
+      "optimization": "-O0",
+      "sourceHash": "98d70c0d7fa670215e655fbd669568d517f7a6ecc4ccfed4f8211991b63cefd1",
+      "inputPairs": 1681,
+      "passes": 4
+    },
+    {
+      "example": "reuse",
+      "standard": "c++17",
+      "optimization": "-O2",
+      "sourceHash": "98d70c0d7fa670215e655fbd669568d517f7a6ecc4ccfed4f8211991b63cefd1",
+      "inputPairs": 1681,
+      "passes": 4
+    },
+    {
+      "example": "dead",
+      "standard": "c++17",
+      "optimization": "-O0",
+      "sourceHash": "62c721523944206d4206388361c98b1402aecfd261e2543706b518562c9e443e",
+      "inputPairs": 1681,
+      "passes": 4
+    },
+    {
+      "example": "dead",
+      "standard": "c++17",
+      "optimization": "-O2",
+      "sourceHash": "62c721523944206d4206388361c98b1402aecfd261e2543706b518562c9e443e",
+      "inputPairs": 1681,
+      "passes": 4
+    }
+  ],
+  "failures": []
+}

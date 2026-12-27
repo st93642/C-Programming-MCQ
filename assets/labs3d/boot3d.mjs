@@ -24,6 +24,7 @@ import { initRoute3dLab } from './lab-route3d.mjs';
 import { initAdvDsa3dLab } from './lab-advdsa3d.mjs';
 import { initAstarLab } from './lab-astar.mjs';
 import { initAllocatorLab } from './lab-allocator.mjs';
+import { initOptimizerLab } from './lab-optimizer.mjs';
 
 const PROGRESS_KEY = 'mcq-labs-mastery-v1';
 
@@ -98,7 +99,7 @@ function saveMastery(state) {
 function updateMasteryUI() {
   const state = loadMastery();
   const solvedCount = Object.values(state).filter(Boolean).length;
-  const totalChecks = 25; // At least 1 verified check per lab
+  const totalChecks = 26; // At least 1 verified check per lab
   const pct = Math.min(100, Math.round((solvedCount / totalChecks) * 100));
 
   const statEl = document.getElementById('labs-mastery-stat');
@@ -269,6 +270,7 @@ function boot3d() {
   mount3d('templ3d', initTempl3dLab);
   mount3d('cpp203d', initCpp203dLab);
   mount3d('comp3d', initComp3dLab);
+  mount3d('optimizer', initOptimizerLab);
   mount3d('conc3d', initConc3dLab);
   mount3d('cpu3d', initCpu3dLab);
   mount3d('sched3d', initSched3dLab);

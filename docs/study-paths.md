@@ -11,6 +11,7 @@ The DSA tutorial also provides practice and lab links at the end of each chapter
 | Tutorial | Suggested prerequisite | Practice topic | Lab |
 | --- | --- | --- | --- |
 | [Complexity](../dsa.html#ch-complexity) | Loops and logarithms | Complexity | [AVL, heap and sorting](../labs.html#ds3d) |
+| [Compiler optimization](../labs.html#optimizer) | Integer expressions and functions | C++ practice | [Build and linker](../labs.html#comp3d), [optimization](../labs.html#optimizer) |
 | [Arrays and lists](../dsa.html#ch-linear) | Arrays and pointers | Linear | [STL containers](../labs.html#stl3d), [memory allocator](../labs.html#allocator) |
 | [Stacks and deques](../dsa.html#ch-stack-deque) | Arrays and container operations | Linear | [STL containers](../labs.html#stl3d) |
 | [Hash tables](../dsa.html#ch-hashing) | Arrays and modular arithmetic | Linear | [STL containers](../labs.html#stl3d) |

@@ -32,6 +32,7 @@ test('isAllowedPath permits only static pages, LICENSE, and assets', () => {
   assert.equal(isAllowedPath('/computer-systems-structure-quiz.html'), true);
   assert.equal(isAllowedPath('/exam_answers_all_questions.html'), true);
   assert.equal(isAllowedPath('/soc_analyst_guide.html'), true);
+  assert.equal(isAllowedPath('/dsa.html'), true);
   assert.equal(isAllowedPath('/LICENSE'), true);
   assert.equal(isAllowedPath('/assets/theme.css'), true);
   assert.equal(isAllowedPath('/assets/favicon.svg'), true);
@@ -63,6 +64,10 @@ test('Express server serves study pages and blocks internal files', async () => 
     const labs = await request(server, '/labs.html');
     assert.equal(labs.status, 200);
     assert.match(labs.body, /Interactive Labs/);
+
+    const dsa = await request(server, '/dsa.html');
+    assert.equal(dsa.status, 200);
+    assert.match(dsa.body, /Data Structures &amp; Algorithms/);
 
     const css = await request(server, '/assets/theme.css');
     assert.equal(css.status, 200);

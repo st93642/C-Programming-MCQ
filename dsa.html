@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Structures &amp; Algorithms (DSA)</title>
+  <meta name="description" content="Complete offline Data Structures and Algorithms (DSA) section featuring a 10-chapter C++17/20 tutorial, six interactive algorithm animations, four hands-on DSA labs, and a 64-question C++ DSA quiz studio.">
+  <link rel="canonical" href="dsa.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta property="og:title" content="Data Structures &amp; Algorithms (DSA)">
+  <meta property="og:description" content="Master Data Structures and Algorithms with a 10-chapter C++ tutorial, six live animations, interactive labs, and 64 practice quiz questions.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="assets/labs.css">
+  <link rel="stylesheet" href="assets/dsa-page.css">
+  <script src="assets/theme.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header no-print">
+    <div class="site-header-inner">
+      <a class="brand" href="index.html">C &amp; C++ Study Compendium</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="cpp-questions.html">C/C++ Quiz</a>
+        <a href="computer-systems-structure-quiz.html">Computer Systems</a>
+        <a href="exam_answers_all_questions.html">Exam Review</a>
+        <a href="soc_analyst_guide.html">SOC Guide</a>
+        <a href="dsa.html" aria-current="page">DSA</a>
+        <a href="labs.html">Interactive Labs</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Theme: System (switch to Light)" title="Theme: System">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="card dsa-hero">
+      <div class="dsa-hero-head">
+        <div>
+          <span class="kicker">C++17/20 Curriculum &middot; Offline Practice Hub</span>
+          <h1>Data Structures &amp; Algorithms (DSA)</h1>
+        </div>
+        <div class="dsa-progress-box" aria-label="DSA quiz mastery progress">
+          <div class="dsa-progress-row">
+            <strong>DSA Quiz Progress</strong>
+            <span id="dsa-progress-stat">0 / 64 answered (0% acc)</span>
+          </div>
+          <div class="dsa-progress-track" role="presentation">
+            <div class="dsa-progress-fill" id="dsa-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="dsa-hero-lead">
+        Study the full 10-chapter DSA curriculum with production C++17/20 implementations, step through
+        six algorithm animations (Big-O curves, vector resizing, monotonic deque, hash rehashing,
+        4-algorithm sorting race, and KMP pattern matching), explore four interactive DSA simulations,
+        and test your retention with 64 targeted C++ DSA quiz questions.
+      </p>
+
+      <div class="dsa-workspace-nav" role="tablist" aria-label="DSA learning workspaces">
+        <button type="button" class="dsa-workspace-btn" role="tab" id="dsa-tab-tutorial" data-view="tutorial" aria-selected="true" aria-controls="dsa-view-tutorial">
+          <span>Full Tutorial &amp; C++</span>
+          <span class="dsa-workspace-count">10 ch</span>
+        </button>
+        <button type="button" class="dsa-workspace-btn" role="tab" id="dsa-tab-animations" data-view="animations" aria-selected="false" aria-controls="dsa-view-animations">
+          <span>Animations</span>
+          <span class="dsa-workspace-count">6 live</span>
+        </button>
+        <button type="button" class="dsa-workspace-btn" role="tab" id="dsa-tab-labs" data-view="labs" aria-selected="false" aria-controls="dsa-view-labs">
+          <span>Interactive Labs</span>
+          <span class="dsa-workspace-count">4 labs</span>
+        </button>
+        <button type="button" class="dsa-workspace-btn" role="tab" id="dsa-tab-quizzes" data-view="quizzes" aria-selected="false" aria-controls="dsa-view-quizzes">
+          <span>DSA Quizzes</span>
+          <span class="dsa-workspace-count">64 Qs</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Pillar 1: Full Tutorial & C++ Examples -->
+    <section id="dsa-view-tutorial" class="dsa-view" role="tabpanel" aria-labelledby="dsa-tab-tutorial">
+      <div class="dsa-tutorial-layout">
+        <aside class="dsa-toc-card" aria-label="DSA tutorial chapters">
+          <span class="dsa-toc-label">Tutorial Chapters</span>
+          <input
+            type="search"
+            id="dsa-toc-search"
+            class="dsa-toc-search"
+            placeholder="Filter topics (AVL, DP, BFS)..."
+            aria-label="Filter DSA tutorial chapters"
+          >
+          <div class="dsa-toc-list" id="dsa-toc-list"></div>
+        </aside>
+        <div class="dsa-chapters" id="dsa-chapters-list"></div>
+      </div>
+    </section>
+
+    <!-- Pillar 2: Interactive Animations Studio -->
+    <section id="dsa-view-animations" class="dsa-view" role="tabpanel" aria-labelledby="dsa-tab-animations" hidden>
+      <div class="dsa-anim-shell">
+        <div class="dsa-anim-tabs" role="group" aria-label="Choose algorithm animation">
+          <button type="button" class="lab-chip" data-anim-tab="bigo" aria-pressed="true">Big-O Curves</button>
+          <button type="button" class="lab-chip" data-anim-tab="vector" aria-pressed="false">Vector Resize &amp; Shift</button>
+          <button type="button" class="lab-chip" data-anim-tab="deque" aria-pressed="false">Monotonic Deque</button>
+          <button type="button" class="lab-chip" data-anim-tab="hash" aria-pressed="false">Hash Table &amp; Rehash</button>
+          <button type="button" class="lab-chip" data-anim-tab="sort" aria-pressed="false">4-Algorithm Sorting Race</button>
+          <button type="button" class="lab-chip" data-anim-tab="kmp" aria-pressed="false">KMP Pattern Matching</button>
+        </div>
+        <div id="dsa-anim-content"></div>
+      </div>
+    </section>
+
+    <!-- Pillar 3: Embedded Interactive DSA Labs -->
+    <section id="dsa-view-labs" class="dsa-view" role="tabpanel" aria-labelledby="dsa-tab-labs" hidden>
+      <div class="dsa-labs-bar">
+        <div class="dsa-lab-tablist" role="tablist" aria-label="Interactive DSA simulations">
+          <button type="button" class="lab-chip dsa-lab-tab" role="tab" data-embed-lab="ds3d" aria-selected="true" aria-controls="dsa-embed-ds3d">AVL, Heap &amp; Sorting</button>
+          <button type="button" class="lab-chip dsa-lab-tab" role="tab" data-embed-lab="graph3d" aria-selected="false" aria-controls="dsa-embed-graph3d">Graph Algorithms</button>
+          <button type="button" class="lab-chip dsa-lab-tab" role="tab" data-embed-lab="dp3d" aria-selected="false" aria-controls="dsa-embed-dp3d">Dynamic Programming</button>
+          <button type="button" class="lab-chip dsa-lab-tab" role="tab" data-embed-lab="pat3d" aria-selected="false" aria-controls="dsa-embed-pat3d">Trie, SegTree &amp; Search</button>
+        </div>
+        <a class="btn btn-secondary lab3d-btn-sm" href="labs.html">Open All 19 Labs &rarr;</a>
+      </div>
+      <div id="dsa-embed-ds3d" class="lab-panel" role="tabpanel"></div>
+      <div id="dsa-embed-graph3d" class="lab-panel" role="tabpanel" hidden></div>
+      <div id="dsa-embed-dp3d" class="lab-panel" role="tabpanel" hidden></div>
+      <div id="dsa-embed-pat3d" class="lab-panel" role="tabpanel" hidden></div>
+    </section>
+
+    <!-- Pillar 4: DSA Quiz Studio -->
+    <section id="dsa-view-quizzes" class="dsa-view" role="tabpanel" aria-labelledby="dsa-tab-quizzes" hidden>
+      <div class="dsa-quiz-shell">
+        <div class="dsa-quiz-toolbar">
+          <div class="dsa-anim-tabs" id="dsa-quiz-topics" style="margin-bottom:0" role="group" aria-label="Filter quiz by DSA topic"></div>
+          <div class="dsa-quiz-stats" id="dsa-quiz-stats"></div>
+        </div>
+        <div class="dsa-anim-controls" style="margin-top:0;padding-top:0;border-top:0;margin-bottom:1rem">
+          <button type="button" class="lab-chip" id="dsa-quiz-mistakes-btn" aria-pressed="false">Review Mistakes (0)</button>
+          <button type="button" class="btn btn-secondary lab3d-btn-sm" id="dsa-quiz-shuffle-btn">Shuffle Order</button>
+          <button type="button" class="btn btn-ghost lab3d-btn-sm" id="dsa-quiz-reset-btn">Reset Quiz Progress</button>
+        </div>
+        <div class="dsa-quiz-list" id="dsa-quiz-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <span>Offline static study pages. Theme preference and DSA quiz progress are saved locally in your browser.</span>
+    <a href="LICENSE">Public Domain (Unlicense)</a>
+  </footer>
+
+  <script src="assets/labs.js"></script>
+  <script type="module" src="assets/dsa-studio.mjs"></script>
+</body>
+</html>

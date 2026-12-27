@@ -63,6 +63,26 @@ import {
   runSlidingWindowSteps,
   runBinarySearchSteps
 } from '../assets/labs3d/dsa-logic.mjs';
+import {
+  SOC_TRIAGE_DRILLS,
+  evaluateTriageVerdict,
+  filterGuideSections
+} from '../assets/soc-triage.mjs';
+import {
+  DSA_TOPICS,
+  DSA_QUIZ_BANK,
+  filterDsaQuestions,
+  scoreDsaAttempt,
+  computeTopicBreakdown,
+  evaluateComplexityCurves,
+  buildVectorInsertAnimation,
+  buildMonotonicDequeSteps,
+  createHashTableState,
+  hashTableInsert,
+  generateSortRaceFrames,
+  computeKmpLps,
+  buildKmpMatchSteps
+} from '../assets/dsa-quiz-data.mjs';
 
 test('Memory 3D simulation tracks recursion depth, fragmentation, overflow hazards, and shared_ptr ref-counting', () => {
   const peak = summarizeMemoryStep('recursion', 4);
@@ -438,6 +458,117 @@ test('DSA Trees & Patterns simulator models Prefix Trie, Segment Tree range sum/
   const bsMiss = runBinarySearchSteps([4, 9, 14, 19, 23, 28, 34, 41, 47, 55, 62, 71], 50);
   assert.equal(bsMiss.found, false);
 });
+
+test('DSA Quiz Bank has 64 valid C++/DSA questions across 8 topics and scores/filters accurately', () => {
+  assert.equal(DSA_TOPICS.length, 9);
+  assert.equal(DSA_QUIZ_BANK.length, 64);
+
+  const ids = new Set();
+  for (const q of DSA_QUIZ_BANK) {
+    assert.ok(!ids.has(q.id), `Duplicate question id ${q.id}`);
+    ids.add(q.id);
+    assert.equal(q.options.length, 4);
+    assert.ok(q.correct >= 0 && q.correct < 4);
+    assert.ok(q.explanation.length > 20);
+  }
+
+  const byTopic = computeTopicBreakdown(DSA_QUIZ_BANK, {});
+  assert.equal(Object.keys(byTopic).length, 8);
+  for (const [topic, stats] of Object.entries(byTopic)) {
+    assert.equal(stats.total, 8, `Expected 8 questions in topic ${topic}`);
+  }
+
+  const answers = {
+    'cmp-1': DSA_QUIZ_BANK.find((q) => q.id === 'cmp-1').correct,
+    'str-1': (DSA_QUIZ_BANK.find((q) => q.id === 'str-1').correct + 1) % 4
+  };
+  const score = scoreDsaAttempt(DSA_QUIZ_BANK, answers);
+  assert.equal(score.answered, 2);
+  assert.equal(score.correct, 1);
+  assert.equal(score.mistakes, 1);
+  assert.equal(score.accuracy, 50);
+
+  const mistakes = filterDsaQuestions(DSA_QUIZ_BANK, 'all', true, answers);
+  assert.equal(mistakes.length, 1);
+  assert.equal(mistakes[0].id, 'str-1');
+});
+
+test('DSA Animation Engines compute Big-O curves, vector shift, monotonic deque, hash rehash, sorting race, and KMP LPS', () => {
+  const c16 = evaluateComplexityCurves(16);
+  assert.equal(c16.o1, 1);
+  assert.equal(c16.ologn, 4);
+  assert.equal(c16.on, 16);
+  assert.equal(c16.onlogn, 64);
+  assert.equal(c16.on2, 256);
+  assert.equal(c16.o2n, 65536);
+
+  const vecSteps = buildVectorInsertAnimation([12, 27, 41, 58], 1, 99);
+  assert.equal(vecSteps[0].cap, 4);
+  const lastVec = vecSteps[vecSteps.length - 1];
+  assert.equal(lastVec.cap, 8);
+  assert.deepEqual(lastVec.arr, [12, 99, 27, 41, 58]);
+
+  const dq = buildMonotonicDequeSteps([1, 3, -1, -3, 5, 3, 6, 7], 3);
+  assert.deepEqual(dq.result, [3, 3, 5, 5, 6, 7]);
+
+  let ht = createHashTableState(5);
+  for (const k of [12, 22, 7, 19, 32]) {
+    ht = hashTableInsert(ht, k);
+  }
+  assert.equal(ht.buckets.length, 5);
+  assert.equal(ht.rehashCount, 0);
+  ht = hashTableInsert(ht, 44);
+  assert.equal(ht.didRehash, true);
+  assert.equal(ht.buckets.length, 10);
+  assert.equal(ht.rehashCount, 1);
+  assert.equal(ht.count, 6);
+
+  const sample = [42, 17, 88, 25, 63, 9, 74, 31];
+  const expected = [9, 17, 25, 31, 42, 63, 74, 88];
+  for (const algo of ['insertion', 'merge', 'quick', 'heap']) {
+    const run = generateSortRaceFrames(sample, algo);
+    assert.deepEqual(run.sorted, expected, `${algo} did not sort array properly`);
+    assert.ok(run.frames.length >= 2);
+    assert.ok(run.comparisons > 0);
+  }
+
+  assert.deepEqual(computeKmpLps('ABABCABAB'), [0, 0, 1, 2, 0, 1, 2, 3, 4]);
+  const kmp = buildKmpMatchSteps('ABABDABACDABABCABAB', 'ABABCABAB');
+  assert.deepEqual(kmp.matches, [10]);
+  assert.ok(kmp.comparisons <= 30);
+  const kmpRep = buildKmpMatchSteps('AAAAAAAAAB', 'AAAB');
+  assert.deepEqual(kmpRep.matches, [6]);
+});
+
+test('SOC Guide triage drills and live section filter validate verdicts and search tokens', () => {
+  assert.equal(SOC_TRIAGE_DRILLS.length, 6);
+  const ids = new Set();
+  for (const drill of SOC_TRIAGE_DRILLS) {
+    assert.ok(!ids.has(drill.id), `Duplicate SOC drill id: ${drill.id}`);
+    ids.add(drill.id);
+    assert.equal(drill.options.length, 4);
+    assert.ok(drill.answerIndex >= 0 && drill.answerIndex < 4);
+    assert.ok(drill.mitre.startsWith('T1'));
+    const ok = evaluateTriageVerdict(drill.id, drill.answerIndex);
+    assert.equal(ok.isCorrect, true);
+    const wrongIdx = (drill.answerIndex + 1) % 4;
+    const bad = evaluateTriageVerdict(drill.id, wrongIdx);
+    assert.equal(bad.isCorrect, false);
+  }
+
+  assert.equal(evaluateTriageVerdict('unknown-id', 0), null);
+  assert.equal(evaluateTriageVerdict('kerberoasting', 99), null);
+
+  const sampleSections = [
+    { id: 'splunk', searchText: 'Splunk Enterprise SIEM Platform index=security stats count' },
+    { id: 'sentinel', searchText: 'Microsoft Sentinel KQL SecurityEvent 4625 Kerberoasting' },
+    { id: 'linux', searchText: 'Linux Log Analysis auth.log auditd cron' }
+  ];
+  assert.deepEqual(filterGuideSections(sampleSections, ''), ['splunk', 'sentinel', 'linux']);
+  assert.deepEqual(filterGuideSections(sampleSections, 'kql 4625'), ['sentinel']);
+  assert.deepEqual(filterGuideSections(sampleSections, 'nonexistent_token_xyz'), []);
+});
+
 
 
 

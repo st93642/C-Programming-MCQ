@@ -273,6 +273,278 @@
       color: var(--text);
     }
 
+    .soc-search-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .soc-search-input {
+      flex: 1 1 16rem;
+      min-height: var(--tap-min);
+      padding: 0.5rem 0.85rem;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface-subtle);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+    }
+
+    .soc-search-input:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+      border-color: var(--accent);
+    }
+
+    .soc-search-status {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .soc-search-empty {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .soc-search-empty[hidden] {
+      display: none;
+    }
+
+    .soc-code-wrap {
+      position: relative;
+      margin: 0.85rem 0;
+    }
+
+    .soc-code-wrap > .query-box,
+    .soc-code-wrap > .code-block {
+      margin: 0;
+      padding-right: 4.8rem;
+    }
+
+    .soc-copy-btn {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      min-height: 2rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .soc-copy-btn:hover {
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+    }
+
+    .soc-copy-btn.is-copied {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .soc-triage-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-control);
+      background-color: var(--surface-subtle);
+    }
+
+    .soc-triage-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .soc-triage-stats strong {
+      color: var(--text);
+    }
+
+    .soc-triage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .soc-drill-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-control);
+      background-color: var(--surface-subtle);
+      padding: 1.15rem 1.25rem;
+    }
+
+    .soc-drill-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .soc-drill-title {
+      margin: 0 !important;
+      font-size: 1.05rem;
+    }
+
+    .soc-drill-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .soc-severity {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .soc-sev-critical {
+      color: var(--error-text);
+    }
+
+    .soc-sev-high {
+      color: var(--note-text);
+    }
+
+    .soc-drill-log {
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      line-height: 1.5;
+      background-color: var(--code-bg);
+      color: var(--code-text);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-control);
+      padding: 0.8rem 0.9rem;
+      margin: 0 0 0.85rem;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .soc-drill-log code {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    .soc-drill-question {
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 0.7rem;
+    }
+
+    .soc-drill-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+    }
+
+    .soc-drill-opt {
+      text-align: left;
+      min-height: var(--tap-min);
+      padding: 0.6rem 0.85rem;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .soc-drill-opt:hover:not(:disabled) {
+      background-color: var(--accent-bg);
+      border-color: var(--accent-border);
+    }
+
+    .soc-drill-opt:disabled {
+      cursor: default;
+    }
+
+    .soc-drill-opt.is-correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+      font-weight: 700;
+    }
+
+    .soc-drill-opt.is-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .soc-drill-feedback {
+      margin-top: 0.8rem;
+      padding: 0.85rem 0.95rem;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--border);
+      font-size: 0.91rem;
+    }
+
+    .soc-drill-feedback.is-correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .soc-drill-feedback.is-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+    }
+
+    .soc-drill-verdict {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .soc-drill-feedback p {
+      margin: 0 0 0.45rem;
+    }
+
+    .soc-drill-feedback p:last-child {
+      margin-bottom: 0;
+    }
+
     @media print {
       .section {
         break-inside: avoid-page;
@@ -304,6 +576,7 @@
         <a href="computer-systems-structure-quiz.html">Computer Systems</a>
         <a href="exam_answers_all_questions.html">Exam Review</a>
         <a href="soc_analyst_guide.html" aria-current="page">SOC Guide</a>
+        <a href="dsa.html">DSA</a>
         <a href="labs.html">Interactive Labs</a>
       </nav>
       <div class="header-actions">
@@ -324,7 +597,13 @@
     <section class="card soc-hero">
       <span class="kicker">Module 04</span>
       <h1>SOC Analyst Guide</h1>
-      <p>SIEM Query Cheatsheets &amp; Log Analysis Guide</p>
+      <p>SIEM Query Cheatsheets, Log Analysis Playbooks, and Alert Triage Drills</p>
+      <div class="soc-search-row no-print">
+        <label class="sr-only" for="soc-guide-search">Filter SOC guide sections and SIEM queries</label>
+        <input id="soc-guide-search" class="soc-search-input" type="search" placeholder="Filter sections, SPL/KQL queries, Event IDs, or MITRE IDs (e.g. 4625, Kerberoasting, Sentinel)...">
+        <button id="soc-search-clear" type="button" class="btn btn-ghost" hidden>Clear</button>
+        <span id="soc-search-status" class="soc-search-status" aria-live="polite">Showing all 19 guide sections</span>
+      </div>
     </section>
 
     <div class="layout">
@@ -359,14 +638,19 @@
                     <a href="#tools-techniques" class="nav-btn">Tools & Techniques</a>
                     <a href="#career-development" class="nav-btn">Career Development</a>
                     <a href="#best-practices" class="nav-btn">Best Practices</a>
+                    <a href="#triage-drills" class="nav-btn">Alert Triage Drills</a>
           </nav>
         </div>
       </aside>
 
       <div class="content">
+        <div id="soc-search-empty" class="soc-search-empty" hidden>
+          <span>No guide sections matched your filter. Try a broader SIEM, Linux, or MITRE keyword.</span>
+          <button id="soc-search-empty-reset" type="button" class="btn btn-primary">Reset Filter</button>
+        </div>
         <!-- Introduction Section -->
             <div id="intro" class="section">
-                <h2>📖 Introduction</h2>
+                <h2>Introduction</h2>
                 
                 <h3>What is a Security Operations Center (SOC)?</h3>
                 <p>A Security Operations Center (SOC) is a centralized unit within an organization that employs people, processes, and technology to continuously monitor, detect, analyze, and respond to cybersecurity incidents. SOC analysts serve as the first line of defense against cyber threats, utilizing Security Information and Event Management (SIEM) systems as their primary investigative tool.</p>
@@ -432,13 +716,13 @@
                 </div>
                 
                 <div class="tip">
-                    <strong>💡 Learning Tip:</strong> For maximum benefit, practice these queries in a controlled lab environment before deploying in production. Consider using datasets like Security Onion, BOTS (Boss of the SOC), or custom test data to develop proficiency without impacting live security monitoring.
+                    <strong>Learning Tip:</strong> For maximum benefit, practice these queries in a controlled lab environment before deploying in production. Consider using datasets like Security Onion, BOTS (Boss of the SOC), or custom test data to develop proficiency without impacting live security monitoring.
                 </div>
             </div>
 
             <!-- SOC Career Path Section -->
             <div id="career-path" class="section">
-                <h2>🎯 SOC Analyst Career Path</h2>
+                <h2>SOC Analyst Career Path</h2>
                 
                 <h3>The SOC Career Outlook</h3>
                 <p>The cybersecurity field continues to experience unprecedented growth, with the SOC analyst role serving as a critical entry point into the security profession. According to industry projections, cybersecurity jobs are expected to grow significantly faster than most other occupations, with hundreds of thousands of positions remaining unfilled annually.</p>
@@ -594,13 +878,13 @@
                 </div>
                 
                 <div class="tip">
-                    <strong>💡 Career Tip:</strong> The SOC operates 24/7/365. Be prepared for shift work, including nights, weekends, and holidays, especially in entry-level roles. Many organizations offer shift differential pay. After 1-2 years, opportunities for day shift or remote work typically increase.
+                    <strong>Career Tip:</strong> The SOC operates 24/7/365. Be prepared for shift work, including nights, weekends, and holidays, especially in entry-level roles. Many organizations offer shift differential pay. After 1-2 years, opportunities for day shift or remote work typically increase.
                 </div>
             </div>
 
             <!-- Job Hunting & Interview Preparation Section -->
             <div id="job-hunting" class="section">
-                <h2>💼 Job Hunting & Interview Preparation</h2>
+                <h2>Job Hunting &amp; Interview Preparation</h2>
                 
                 <h3>Networking and Professional Connections</h3>
                 <p>Building a strong professional network is crucial for finding opportunities in cybersecurity. Word of mouth and personal connections often lead to job opportunities before they're publicly posted.</p>
@@ -615,7 +899,7 @@
                 </ul>
                 
                 <div class="tip">
-                    <strong>💡 Networking Tip:</strong> Always bring a notepad to write down contact information. Follow up within 24 hours after meeting someone new. Share your resume and express interest in staying connected.
+                    <strong>Networking Tip:</strong> Always bring a notepad to write down contact information. Follow up within 24 hours after meeting someone new. Share your resume and express interest in staying connected.
                 </div>
                 
                 <h3>Resume and Application Strategy</h3>
@@ -736,13 +1020,13 @@
                 </ul>
                 
                 <div class="tip">
-                    <strong>💡 Career Accelerator:</strong> Create a portfolio website showcasing your projects, write-ups from CTF competitions, and technical blog posts. This demonstrates initiative and technical capability beyond what a resume can show.
+                    <strong>Career Accelerator:</strong> Create a portfolio website showcasing your projects, write-ups from CTF competitions, and technical blog posts. This demonstrates initiative and technical capability beyond what a resume can show.
                 </div>
             </div>
 
             <!-- SOC Roles Deep Dive Section -->
             <div id="soc-roles" class="section">
-                <h2>👥 SOC Roles: Comprehensive Analysis</h2>
+                <h2>SOC Roles: Comprehensive Analysis</h2>
                 
                 <h3>SOC Analyst (Tier 1) - The First Line of Defense</h3>
                 
@@ -913,7 +1197,7 @@
 
             <!-- Splunk Section -->
             <div id="splunk" class="section">
-                <h2>🔍 Splunk: Enterprise SIEM Platform</h2>
+                <h2>Splunk: Enterprise SIEM Platform</h2>
                 
                 <h3>Splunk Architecture and Data Model</h3>
                 <p>Splunk is a distributed search and analytics platform that ingests machine-generated data through Universal Forwarders or HTTP Event Collectors (HEC). Data flows through the following pipeline:</p>
@@ -949,7 +1233,7 @@
                     <li><strong>Time range:</strong> Default is "All time" but should be limited to relevant period (last 24h, last 7d, etc.)</li>
                 </ul>
                 <div class="tip">
-                    <strong>💡 Performance Tip:</strong> Searches without index specification scan all indexes, dramatically increasing query time and resource consumption. Always include index= as the first filter.
+                    <strong>Performance Tip:</strong> Searches without index specification scan all indexes, dramatically increasing query time and resource consumption. Always include index= as the first filter.
                 </div>
 
                 <h3>Incident Response Methodology</h3>
@@ -1210,7 +1494,7 @@
                 <p><strong>Bidirectional Analysis:</strong> Also check source IPs (<code>lookup ... ip as src_ip</code>) to detect compromised internal hosts.</p>
 
                 <div class="tip">
-                    <strong>💡 Splunk Performance Optimization:</strong>
+                    <strong>Splunk Performance Optimization:</strong>
                     <ul>
                         <li><strong>Testing:</strong> Use <code>| head 100</code> to limit results during query development</li>
                         <li><strong>Field selection:</strong> Use <code>| fields src_ip, dest_ip, user</code> to return only necessary fields</li>
@@ -1228,7 +1512,7 @@
 
             <!-- Elastic Section -->
             <div id="elastic" class="section">
-                <h2>🔎 Elastic (ELK Stack): Open Source Security Analytics</h2>
+                <h2>Elastic (ELK Stack): Open Source Security Analytics</h2>
                 
                 <h3>Elastic Stack Architecture</h3>
                 <p>The Elastic Stack (formerly ELK Stack) is a collection of open-source tools for searching, analyzing, and visualizing log data in real-time:</p>
@@ -1584,7 +1868,7 @@
                 </ul>
 
                 <div class="tip">
-                    <strong>💡 Elastic Performance Best Practices:</strong>
+                    <strong>Elastic Performance Best Practices:</strong>
                     <ul>
                         <li><strong>Index patterns:</strong> Use specific index patterns (/logs-2024.01.*/) instead of wildcards when possible</li>
                         <li><strong>Keyword fields:</strong> Use .keyword suffix for aggregations and exact matching</li>
@@ -1602,7 +1886,7 @@
 
             <!-- Microsoft Sentinel Section -->
             <div id="sentinel" class="section">
-                <h2>🛰️ Microsoft Sentinel: Cloud-Native SIEM</h2>
+                <h2>Microsoft Sentinel: Cloud-Native SIEM</h2>
                 
                 <h3>Microsoft Sentinel Architecture and Azure Integration</h3>
                 <p>Microsoft Sentinel is a cloud-native Security Information and Event Management (SIEM) and Security Orchestration, Automation, and Response (SOAR) solution built on Azure's scalable infrastructure. Unlike traditional on-premises SIEM solutions, Sentinel leverages Azure's compute and storage capabilities, enabling elastic scaling and pay-as-you-go pricing models.</p>
@@ -1666,7 +1950,7 @@ TableName                           // Start with a table
                 </ul>
                 
                 <div class="tip">
-                    <strong>💡 KQL Performance Optimization:</strong>
+                    <strong>KQL Performance Optimization:</strong>
                     <ul>
                         <li><strong>Filter early:</strong> Place time filters (where TimeGenerated) at the beginning of queries</li>
                         <li><strong>Use "has" over "contains":</strong> "has" searches whole words and is indexed</li>
@@ -1786,7 +2070,7 @@ TableName                           // Start with a table
                 </ol>
                 
                 <div class="tip">
-                    <strong>💡 Investigation Graph Tips:</strong>
+                    <strong>Investigation Graph Tips:</strong>
                     <ul>
                         <li>Use <strong>Related Alerts</strong> to identify if the same attacker targeted multiple systems</li>
                         <li><strong>Timeline view</strong> reveals the attack sequence and dwell time</li>
@@ -2055,7 +2339,7 @@ SecurityEvent
                 <p><strong>MITRE ATT&CK:</strong> T1068 (Exploitation for Privilege Escalation), T1134 (Access Token Manipulation)</p>
 
                 <div class="tip">
-                    <strong>💡 Sentinel Hunting Best Practices:</strong>
+                    <strong>Sentinel Hunting Best Practices:</strong>
                     <ul>
                         <li><strong>Time optimization:</strong> Start with narrow time ranges (1h, 6h) before expanding to 24h or 7d</li>
                         <li><strong>Hypothesis-driven:</strong> Begin with MITRE ATT&CK technique and work backward to log sources</li>
@@ -2175,7 +2459,7 @@ SecurityEvent
                 </ul>
                 
                 <div class="tip">
-                    <strong>💡 Sentinel Resources:</strong>
+                    <strong>Sentinel Resources:</strong>
                     <ul>
                         <li><strong>Content Hub:</strong> Browse and install solution packages with pre-built rules, workbooks, and playbooks for specific technologies</li>
                         <li><strong>Repositories:</strong> Sentinel community GitHub (Azure/Azure-Sentinel) contains 800+ hunting queries and detection rules</li>
@@ -2189,7 +2473,7 @@ SecurityEvent
 
             <!-- Cloud Security for SOC Section -->
             <div id="cloud-security" class="section">
-                <h2>☁️ Cloud Security for SOC Analysts</h2>
+                <h2>Cloud Security for SOC Analysts</h2>
                 
                 <h3>Introduction to Cloud Security</h3>
                 <p>Cloud adoption has accelerated dramatically, driven by digital transformation, work-from-home models, and the need for scalability. As organizations migrate to the cloud, SOC analysts must understand cloud-specific security challenges, tools, and incident response procedures.</p>
@@ -2332,7 +2616,7 @@ protoPayload.authenticationInfo.principalEmail="suspicious@example.com"</code></
                 </ul>
                 
                 <div class="tip">
-                    <strong>💡 Cloud Security Tip:</strong> Start with one cloud provider (AWS, Azure, or GCP) and master its security services before expanding to others. Most organizations use one primary cloud provider, making depth more valuable than breadth initially.
+                    <strong>Cloud Security Tip:</strong> Start with one cloud provider (AWS, Azure, or GCP) and master its security services before expanding to others. Most organizations use one primary cloud provider, making depth more valuable than breadth initially.
                 </div>
                 
                 <div class="important">
@@ -2343,7 +2627,7 @@ protoPayload.authenticationInfo.principalEmail="suspicious@example.com"</code></
 
             <!-- SOC Automation and SOAR Section -->
             <div id="soc-automation" class="section">
-                <h2>🤖 SOC Automation and SOAR</h2>
+                <h2>SOC Automation and SOAR</h2>
                 
                 <h3>What is SOC Automation?</h3>
                 <p>Security Automation, Orchestration, and Response (SOAR) refers to the machine implementation of security-related actions and workflows. Automation handles low-level repetitive tasks, while orchestration coordinates multiple automated actions across different systems to complete complex workflows.</p>
@@ -2583,7 +2867,7 @@ END</pre>
                 </ul>
                 
                 <div class="tip">
-                    <strong>💡 SOAR Career Tip:</strong> Learning SOAR platforms is highly valuable. Many organizations are adopting or planning to adopt SOAR. Hands-on experience building playbooks makes you significantly more marketable. Explore free/community editions like Shuffle, TheHive, or Tines free tier.
+                    <strong>SOAR Career Tip:</strong> Learning SOAR platforms is highly valuable. Many organizations are adopting or planning to adopt SOAR. Hands-on experience building playbooks makes you significantly more marketable. Explore free/community editions like Shuffle, TheHive, or Tines free tier.
                 </div>
                 
                 <div class="important">
@@ -2594,7 +2878,7 @@ END</pre>
 
             <!-- AI and ChatGPT for SOC Analysts Section -->
             <div id="ai-for-soc" class="section">
-                <h2>🤖 AI and ChatGPT for SOC Analysts</h2>
+                <h2>AI and ChatGPT for SOC Analysts</h2>
                 
                 <h3>Introduction to AI in Security Operations</h3>
                 <p>Large Language Models (LLMs) like ChatGPT represent a new category of tools that can assist SOC analysts with various tasks, from code analysis to documentation. However, it's crucial to understand both their capabilities and limitations, especially regarding data security and accuracy.</p>
@@ -2748,7 +3032,7 @@ END</pre>
                 </div>
                 
                 <div class="tip">
-                    <strong>💡 Pro Tip:</strong> Create a personal knowledge base by saving useful ChatGPT outputs (sanitized and verified) in a personal wiki or notes app. This builds your reference library while keeping sensitive data separate.
+                    <strong>Pro Tip:</strong> Create a personal knowledge base by saving useful ChatGPT outputs (sanitized and verified) in a personal wiki or notes app. This builds your reference library while keeping sensitive data separate.
                 </div>
                 
                 <h3>The Future of AI in SOC</h3>
@@ -2768,7 +3052,7 @@ END</pre>
 
             <!-- Linux Log Analysis Section -->
             <div id="linux" class="section">
-                <h2>🐧 Linux Log Analysis and System Forensics</h2>
+                <h2>Linux Log Analysis and System Forensics</h2>
                 
                 <h3>Linux System Administration Fundamentals</h3>
                 <p>Linux systems are ubiquitous in modern infrastructure, powering web servers, databases, containers, and cloud instances. Understanding Linux logging architecture is essential for security monitoring and incident response in environments where SIEM agents may not be deployed or during forensic investigations requiring host-level analysis.</p>
@@ -2886,7 +3170,7 @@ END</pre>
                 </div>
                 
                 <div class="tip">
-                    <strong>💡 Distribution Differences:</strong>
+                    <strong>Distribution Differences:</strong>
                     <ul>
                         <li><strong>Debian/Ubuntu:</strong> Use <code>/var/log/auth.log</code> and <code>/var/log/syslog</code></li>
                         <li><strong>RHEL/CentOS/Fedora:</strong> Use <code>/var/log/secure</code> and <code>/var/log/messages</code></li>
@@ -3391,7 +3675,7 @@ journalctl | grep "Failed password"</code>
                 </ul>
 
                 <div class="tip">
-                    <strong>💡 Linux Log Analysis Best Practices:</strong>
+                    <strong>Linux Log Analysis Best Practices:</strong>
                     <ul>
                         <li><strong>Root access:</strong> Always use sudo for system logs; many logs have restrictive permissions (640 root:adm)</li>
                         <li><strong>Command chaining:</strong> Use pipes (|) to combine tools: <code>grep | awk | sort | uniq -c | sort -rn</code></li>
@@ -3418,7 +3702,7 @@ journalctl | grep "Failed password"</code>
 
             <!-- Intrusion Detection Section -->
             <div id="intrusion-detection" class="section">
-                <h2>🔍 Intrusion Detection - Playbook & Theory</h2>
+                <h2>Intrusion Detection - Playbook &amp; Theory</h2>
                 
                 <h3>What is Intrusion Detection?</h3>
                 <p>Intrusion Detection Systems (IDS) are security tools that monitor network traffic and system activities to identify suspicious patterns, policy violations, and malicious behavior. IDS serves as a critical component of defense-in-depth strategies by providing real-time visibility into potential security breaches.</p>
@@ -3495,7 +3779,7 @@ alert tcp any any -> $HOME_NET 80 (msg:"SQL Injection Attempt"; \
                 </ol>
                 
                 <div class="tip">
-                    <strong>💡 Triage Tip:</strong> Not all alerts are equal. Prioritize based on:
+                    <strong>Triage Tip:</strong> Not all alerts are equal. Prioritize based on:
                     <ul>
                         <li>Asset criticality (production servers > test systems)</li>
                         <li>Attack type (data exfiltration > reconnaissance)</li>
@@ -3672,7 +3956,7 @@ dig malicious-domain.com ANY +noall +answer</code>
                 </ul>
                 
                 <div class="tip">
-                    <strong>💡 Performance Tip:</strong> In high-traffic environments, consider:
+                    <strong>Performance Tip:</strong> In high-traffic environments, consider:
                     <ul>
                         <li>Using hardware-accelerated NICs for packet capture</li>
                         <li>Load balancing across multiple IDS sensors</li>
@@ -3762,7 +4046,7 @@ dig malicious-domain.com ANY +noall +answer</code>
 
             <!-- Detection Engineering Section -->
             <div id="detection-engineering" class="section">
-                <h2>🔧 Detection Engineering: Building Effective Security Controls</h2>
+                <h2>Detection Engineering: Building Effective Security Controls</h2>
                 
                 <h3>What is Detection Engineering?</h3>
                 <p>Detection engineering is the discipline of designing, implementing, and maintaining security detection logic that identifies malicious activity while minimizing false positives. It bridges the gap between security theory and operational reality, converting threat intelligence and attack patterns into actionable alerts.</p>
@@ -3993,13 +4277,13 @@ tags:
                 </div>
                 
                 <div class="tip">
-                    <strong>💡 Detection Engineering Career Tip:</strong> Detection engineers are highly sought after with salaries ranging $100k-$150k. Develop skills in: SIEM query languages (SPL, KQL), scripting (Python, PowerShell), threat intelligence analysis, and attack simulation tools (Atomic Red Team, Caldera). Contribute to open-source projects like Sigma rules repository to build your portfolio.
+                    <strong>Detection Engineering Career Tip:</strong> Detection engineers are highly sought after with salaries ranging $100k-$150k. Develop skills in: SIEM query languages (SPL, KQL), scripting (Python, PowerShell), threat intelligence analysis, and attack simulation tools (Atomic Red Team, Caldera). Contribute to open-source projects like Sigma rules repository to build your portfolio.
                 </div>
             </div>
 
             <!-- Incident Response Section -->
             <div id="incident-response" class="section">
-                <h2>🚨 Incident Response: Comprehensive Methodology</h2>
+                <h2>Incident Response: Comprehensive Methodology</h2>
                 
                 <h3>The Incident Response Lifecycle (NIST 800-61)</h3>
                 <p>Incident response is a structured approach to managing security breaches, minimizing damage, and recovering normal operations.</p>
@@ -4207,13 +4491,13 @@ tags:
                 </ul>
                 
                 <div class="tip">
-                    <strong>💡 Incident Response Career Tip:</strong> Incident responders earn $100k-$140k with experience. Differentiate yourself by: obtaining GCIH or GCFA certifications, practicing with hands-on incident simulation labs, learning forensics tools (FTK, EnCase, Volatility), and understanding legal aspects of incident handling. Maintain a "war stories" document of incidents handled for interview discussions.
+                    <strong>Incident Response Career Tip:</strong> Incident responders earn $100k-$140k with experience. Differentiate yourself by: obtaining GCIH or GCFA certifications, practicing with hands-on incident simulation labs, learning forensics tools (FTK, EnCase, Volatility), and understanding legal aspects of incident handling. Maintain a "war stories" document of incidents handled for interview discussions.
                 </div>
             </div>
 
             <!-- Threat Hunting Section -->
             <div id="threat-hunting" class="section">
-                <h2>🎯 Threat Hunting: Proactive Defense</h2>
+                <h2>Threat Hunting: Proactive Defense</h2>
                 
                 <h3>What is Threat Hunting?</h3>
                 <p>Threat hunting is the proactive search for cyber threats that evade existing security solutions. Unlike reactive alert-driven analysis, hunting assumes breach and seeks evidence of compromise through hypothesis-driven investigation.</p>
@@ -4383,13 +4667,13 @@ index=security EventCode=4624 LogonType=3
                 <p><strong>Indicators:</strong> Same account logging into many systems, admin shares access (C$, ADMIN$), remote execution</p>
                 
                 <div class="tip">
-                    <strong>💡 Threat Hunting Career Tip:</strong> Threat hunters are among the highest-paid SOC roles ($100k-$145k) due to required expertise. Build hunting skills by: studying ATT&CK techniques deeply, practicing with open datasets (BOTS, Mordor), learning advanced analytics (statistics, machine learning basics), and documenting your hunt hypotheses and findings in a blog or GitHub repository.
+                    <strong>Threat Hunting Career Tip:</strong> Threat hunters are among the highest-paid SOC roles ($100k-$145k) due to required expertise. Build hunting skills by: studying ATT&CK techniques deeply, practicing with open datasets (BOTS, Mordor), learning advanced analytics (statistics, machine learning basics), and documenting your hunt hypotheses and findings in a blog or GitHub repository.
                 </div>
             </div>
 
             <!-- Tools and Techniques Section -->
             <div id="tools-techniques" class="section">
-                <h2>🛠️ Essential Tools and Techniques</h2>
+                <h2>Essential Tools and Techniques</h2>
                 
                 <h3>Blue Team Essential Tools</h3>
                 
@@ -4530,13 +4814,13 @@ Attacker Network: 192.168.100.0/24
                 </ol>
                 
                 <div class="tip">
-                    <strong>💡 Lab Building Tip:</strong> Start small - don't try to build everything at once. Begin with 1 Windows DC, 1 workstation, Security Onion, and Kali. Add complexity as you gain comfort. Document your builds - you'll need to rebuild systems frequently. Use snapshots liberally before making changes.
+                    <strong>Lab Building Tip:</strong> Start small - don't try to build everything at once. Begin with 1 Windows DC, 1 workstation, Security Onion, and Kali. Add complexity as you gain comfort. Document your builds - you'll need to rebuild systems frequently. Use snapshots liberally before making changes.
                 </div>
             </div>
 
             <!-- Career Development Section -->
             <div id="career-development" class="section">
-                <h2>📈 Professional Career Development</h2>
+                <h2>Professional Career Development</h2>
                 
                 <h3>Continuous Learning and Skill Development</h3>
                 
@@ -4743,13 +5027,13 @@ Attacker Network: 192.168.100.0/24
                 </div>
                 
                 <div class="tip">
-                    <strong>💡 Career Progression Tip:</strong> Most successful SOC professionals follow this path: Tier 1 Analyst (1-2 years) → Tier 2 Analyst (2-3 years) → Specialization (Detection Engineer, Threat Hunter, Incident Responder, or SOC Manager). Total time to senior role: 4-6 years with continuous learning and certification acquisition. Fastest progression occurs when you demonstrate initiative, document well, and solve problems proactively.
+                    <strong>Career Progression Tip:</strong> Most successful SOC professionals follow this path: Tier 1 Analyst (1-2 years) → Tier 2 Analyst (2-3 years) → Specialization (Detection Engineer, Threat Hunter, Incident Responder, or SOC Manager). Total time to senior role: 4-6 years with continuous learning and certification acquisition. Fastest progression occurs when you demonstrate initiative, document well, and solve problems proactively.
                 </div>
             </div>
 
             <!-- Best Practices Section -->
             <div id="best-practices" class="section">
-                <h2>✅ Best Practices and Investigation Frameworks</h2>
+                <h2>Best Practices and Investigation Frameworks</h2>
                 
                 <h3>Governance, Risk, and Compliance (GRC) in the SOC</h3>
                 <p>SOC operations exist at the intersection of technical security and regulatory compliance. Understanding GRC requirements is essential for SOC analysts, particularly when handling incidents involving regulated data.</p>
@@ -5322,9 +5606,15 @@ Attacker Network: 192.168.100.0/24
                 </ul>
 
                 <div class="tip">
-                    <strong>💡 Pro Tip:</strong> Create a personal cheatsheet with queries specific to your environment and 
+                    <strong>Pro Tip:</strong> Create a personal cheatsheet with queries specific to your environment and 
                     regularly used commands. This will significantly speed up your investigation process.
                 </div>
+            </div>
+
+            <div id="triage-drills" class="section">
+                <h2>Interactive SOC Alert Triage Drills</h2>
+                <p>Analyze realistic SIEM log telemetry from Windows Security, Sysmon, Entra ID, Linux auditd, and Zeek DNS logs. Select the accurate analytical verdict for each incident to verify your MITRE ATT&amp;CK mapping and containment workflow.</p>
+                <div id="soc-triage-root"></div>
             </div>
       </div>
     </div>
@@ -5503,5 +5793,6 @@ Attacker Network: 192.168.100.0/24
       });
     });
   </script>
+  <script type="module" src="assets/soc-triage.mjs"></script>
 </body>
 </html>

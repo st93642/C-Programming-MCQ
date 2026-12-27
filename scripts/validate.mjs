@@ -26,6 +26,7 @@ const ALL_SITE_PAGES = [
   'computer-systems-structure-quiz.html',
   'exam_answers_all_questions.html',
   'soc_analyst_guide.html',
+  'dsa.html',
   'labs.html',
 ];
 
@@ -34,6 +35,7 @@ const EXPECTED_NAV_HREFS = [
   'computer-systems-structure-quiz.html',
   'exam_answers_all_questions.html',
   'soc_analyst_guide.html',
+  'dsa.html',
   'labs.html',
 ];
 

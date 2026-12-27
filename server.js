@@ -13,6 +13,7 @@ const PUBLIC_FILES = new Set([
   '/computer-systems-structure-quiz.html',
   '/exam_answers_all_questions.html',
   '/soc_analyst_guide.html',
+  '/dsa.html',
   '/labs.html',
   '/LICENSE',
 ]);

@@ -5,14 +5,106 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>C &amp; C++ Study Compendium</title>
-  <meta name="description" content="Offline static study hub with 1,095 C and C++ multiple-choice questions, 210 computer systems structure questions, an annotated C++ exam review, and a SOC analyst SIEM and log analysis guide.">
+  <meta name="description" content="Offline static study hub with a complete Data Structures and Algorithms (DSA) section, 19 interactive labs, 1,095 C and C++ quiz questions, 210 computer systems structure questions, an annotated C++ exam review, and an interactive SOC analyst guide.">
   <link rel="canonical" href="index.html">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <meta property="og:title" content="C &amp; C++ Study Compendium">
-  <meta property="og:description" content="Offline static study hub featuring 1,095 C/C++ quiz questions, 210 computer systems structure questions, a complete C++ exam review, and a SOC analyst guide.">
+  <meta property="og:description" content="Offline static study hub featuring DSA tutorials, animations, and quizzes, 19 interactive labs, 1,095 C/C++ quiz questions, 210 computer systems questions, a C++ exam review, and a SOC analyst guide.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="assets/theme.css">
   <script src="assets/theme.js"></script>
+  <style>
+    .home-progress-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 1.15rem;
+      padding-top: 1.05rem;
+      border-top: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 760px) {
+      .home-progress-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .home-stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+      padding: 0.65rem 0.8rem;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--border);
+      background-color: var(--surface-subtle);
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .home-stat-item:hover {
+      border-color: var(--accent-border);
+      background-color: var(--surface);
+      color: var(--text);
+    }
+
+    .home-stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .home-stat-value {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--accent-text);
+    }
+
+    .featured-hub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (max-width: 900px) {
+      .featured-hub-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .featured-hub-grid .card-featured {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .featured-hub-grid .card-featured .card-link {
+      height: auto;
+      flex: 1 1 auto;
+    }
+
+    .hub-quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.65rem;
+      margin-top: 0.75rem;
+      padding-top: 0.35rem;
+      font-size: 0.84rem;
+    }
+
+    .hub-quick-sep {
+      color: var(--text-muted);
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 0 0 0.65rem;
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -24,6 +116,7 @@
         <a href="computer-systems-structure-quiz.html">Computer Systems</a>
         <a href="exam_answers_all_questions.html">Exam Review</a>
         <a href="soc_analyst_guide.html">SOC Guide</a>
+        <a href="dsa.html">DSA</a>
         <a href="labs.html">Interactive Labs</a>
       </nav>
       <div class="header-actions">
@@ -43,65 +136,77 @@
       <span class="kicker">Static Offline Study Hub</span>
       <h1>C &amp; C++ Study Compendium</h1>
       <p class="hero-lead">
-        Five self-contained study modules covering C and C++ programming, computer systems
-        structure, an annotated C++ exam reference, SOC analyst SIEM and log analysis workflows,
-        and interactive offline practice labs. Everything runs locally in your browser with no
-        build step or external dependencies.
+        Six self-contained study modules covering Data Structures &amp; Algorithms (DSA), C and C++
+        programming, computer systems structure, an annotated C++ exam reference, SOC analyst SIEM
+        workflows and triage drills, and nineteen interactive practice simulations. Everything runs
+        locally in your browser with saved local progress.
       </p>
+      <div class="home-progress-strip" id="home-progress-strip" aria-label="Saved local study progress"></div>
     </section>
 
-    <section aria-label="Featured interactive labs" style="margin-bottom:1.25rem">
-      <div class="card card-featured">
-        <a class="card-link" href="labs.html">
-          <div class="card-meta-row">
-            <span class="kicker">Featured &middot; Hands-On Practice</span>
-            <span class="card-meta">19 interactive labs &middot; 18 guided tutorials</span>
+    <section aria-label="Featured practice hubs">
+      <p class="section-eyebrow">Featured Interactive Hubs</p>
+      <div class="featured-hub-grid">
+        <div class="card card-featured">
+          <a class="card-link" href="dsa.html">
+            <div class="card-meta-row">
+              <span class="kicker">Featured &middot; DSA Curriculum</span>
+              <span class="card-meta">10 chapters &middot; 6 animations &middot; 64 Qs</span>
+            </div>
+            <h2 class="card-link-title">Data Structures &amp; Algorithms (DSA)</h2>
+            <p class="card-link-desc">
+              Master Big-O, arrays, monotonic deques, hashing, AVL/heaps/tries/segment trees,
+              sorting, graph algorithms, dynamic programming, KMP string matching, and bitmask
+              backtracking with modern C++17/20 code, live animations, embedded labs, and 64 quizzes.
+            </p>
+            <span class="card-link-foot">Open DSA Section &rarr;</span>
+          </a>
+          <div class="hub-quick-links">
+            <a href="dsa.html#dsa-view-tutorial">10-Chapter Tutorial</a>
+            <span aria-hidden="true" class="hub-quick-sep">&middot;</span>
+            <a href="dsa.html#dsa-view-animations">6 Live Animations</a>
+            <span aria-hidden="true" class="hub-quick-sep">&middot;</span>
+            <a href="dsa.html#dsa-view-labs">4 Interactive DSA Labs</a>
+            <span aria-hidden="true" class="hub-quick-sep">&middot;</span>
+            <a href="dsa.html#dsa-view-quizzes">64 DSA Quizzes</a>
           </div>
-          <h2 class="card-link-title">Interactive Labs: DSA, C++, OOP, STL, OS, Networking &amp; SOC</h2>
-          <p class="card-link-desc">
-            Explore nineteen interactive simulations covering Data Structures &amp; Algorithms (AVL, heaps,
-            sorting, BFS/DFS, Kruskal MST, topological sort, dynamic programming, tries, segment trees,
-            sliding window, binary search), C++ memory, OOP vtables, STL containers, templates, build
-            pipelines, concurrency, CPU pipelines, OS scheduling, virtual memory, TCP/IP, and SOC defense
-            alongside eighteen guided tutorial tracks.
-          </p>
-          <span class="card-link-foot">Launch All 19 Interactive Labs &rarr;</span>
-        </a>
-        <div style="display:flex;flex-wrap:wrap;gap:0.45rem 0.75rem;margin-top:0.7rem;font-size:0.84rem">
-          <a href="labs.html#panel-ds3d">AVL, Heap &amp; Sort</a>
-          <span aria-hidden="true" style="color:var(--text-muted)">&middot;</span>
-          <a href="labs.html#panel-graph3d">Graph Algorithms</a>
-          <span aria-hidden="true" style="color:var(--text-muted)">&middot;</span>
-          <a href="labs.html#panel-dp3d">Dynamic Programming</a>
-          <span aria-hidden="true" style="color:var(--text-muted)">&middot;</span>
-          <a href="labs.html#panel-pat3d">Trie &amp; Segment Tree</a>
-          <span aria-hidden="true" style="color:var(--text-muted)">&middot;</span>
-          <a href="labs.html#panel-memory3d">Memory &amp; Stack</a>
-          <span aria-hidden="true" style="color:var(--text-muted)">&middot;</span>
-          <a href="labs.html#panel-oop3d">OOP &amp; Vtables</a>
-          <span aria-hidden="true" style="color:var(--text-muted)">&middot;</span>
-          <a href="labs.html#panel-stl3d">STL Containers</a>
-          <span aria-hidden="true" style="color:var(--text-muted)">&middot;</span>
-          <a href="labs.html#panel-templ3d">Templates &amp; Move</a>
-          <span aria-hidden="true" style="color:var(--text-muted)">&middot;</span>
-          <a href="labs.html#panel-comp3d">Build &amp; Linker</a>
-          <span aria-hidden="true" style="color:var(--text-muted)">&middot;</span>
-          <a href="labs.html#panel-conc3d">Multithreading</a>
-          <span aria-hidden="true" style="color:var(--text-muted)">&middot;</span>
-          <a href="labs.html#panel-cpu3d">CPU Pipeline</a>
-          <span aria-hidden="true" style="color:var(--text-muted)">&middot;</span>
-          <a href="labs.html#panel-sched3d">CPU Scheduler</a>
-          <span aria-hidden="true" style="color:var(--text-muted)">&middot;</span>
-          <a href="labs.html#panel-os3d">Virtual Memory</a>
-          <span aria-hidden="true" style="color:var(--text-muted)">&middot;</span>
-          <a href="labs.html#panel-net3d">TCP/IP &amp; TLS</a>
-          <span aria-hidden="true" style="color:var(--text-muted)">&middot;</span>
-          <a href="labs.html#panel-soc3d">SOC Defense</a>
+        </div>
+
+        <div class="card card-featured">
+          <a class="card-link" href="labs.html">
+            <div class="card-meta-row">
+              <span class="kicker">Featured &middot; Hands-On Practice</span>
+              <span class="card-meta">19 interactive labs &middot; 18 guided tutorials</span>
+            </div>
+            <h2 class="card-link-title">Interactive Labs: C++, DSA, Systems &amp; SOC</h2>
+            <p class="card-link-desc">
+              Explore nineteen interactive simulations covering C++ memory, OOP vtables, STL
+              containers, templates, build pipelines, concurrency, DSA (AVL, graphs, DP, tries,
+              segment trees), CPU pipelines, OS scheduling, virtual memory, TCP/IP, and SOC defense.
+            </p>
+            <span class="card-link-foot">Launch All 19 Interactive Labs &rarr;</span>
+          </a>
+          <div class="hub-quick-links">
+            <a href="labs.html#panel-memory3d">Memory &amp; Stack</a>
+            <span aria-hidden="true" class="hub-quick-sep">&middot;</span>
+            <a href="labs.html#panel-oop3d">OOP &amp; Vtables</a>
+            <span aria-hidden="true" class="hub-quick-sep">&middot;</span>
+            <a href="labs.html#panel-stl3d">STL Containers</a>
+            <span aria-hidden="true" class="hub-quick-sep">&middot;</span>
+            <a href="labs.html#panel-cpu3d">CPU Pipeline</a>
+            <span aria-hidden="true" class="hub-quick-sep">&middot;</span>
+            <a href="labs.html#panel-os3d">Virtual Memory</a>
+            <span aria-hidden="true" class="hub-quick-sep">&middot;</span>
+            <a href="labs.html#panel-net3d">TCP/IP &amp; TLS</a>
+            <span aria-hidden="true" class="hub-quick-sep">&middot;</span>
+            <a href="labs.html#panel-soc3d">SOC Defense</a>
+          </div>
         </div>
       </div>
     </section>
 
     <section aria-label="Study modules">
+      <p class="section-eyebrow">Question Banks &amp; Reference Guides</p>
       <div class="card-grid">
         <a class="card card-link" href="cpp-questions.html">
           <div class="card-meta-row">
@@ -147,13 +252,13 @@
         <a class="card card-link" href="soc_analyst_guide.html">
           <div class="card-meta-row">
             <span class="kicker">Module 04</span>
-            <span class="card-meta">Reference guide</span>
+            <span class="card-meta">Searchable guide &middot; 6 triage drills</span>
           </div>
           <h2 class="card-link-title">SOC Analyst Guide</h2>
           <p class="card-link-desc">
-            SIEM and log analysis cheatsheet covering SOC roles and career paths, Splunk,
-            Elastic (ELK Stack), Microsoft Sentinel, cloud security, SOAR automation, Linux log
-            forensics, intrusion detection, detection engineering, incident response, and threat hunting.
+            Searchable SIEM and log analysis cheatsheet covering Splunk SPL, Elastic KQL, Microsoft
+            Sentinel, cloud security, SOAR, Linux forensics, detection engineering, incident
+            response, threat hunting, and interactive alert triage drills.
           </p>
           <span class="card-link-foot">Open SOC Guide &rarr;</span>
         </a>
@@ -162,8 +267,9 @@
   </main>
 
   <footer class="site-footer no-print">
-    <span>Offline static study pages. Theme preference is saved locally in your browser.</span>
+    <span>Offline static study pages. Theme preference and study progress are saved locally in your browser.</span>
     <a href="LICENSE">Public Domain (Unlicense)</a>
   </footer>
+  <script src="assets/home-progress.js"></script>
 </body>
 </html>

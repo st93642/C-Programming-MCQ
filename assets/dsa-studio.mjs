@@ -1,0 +1,1971 @@
+/* ==========================================================================
+   DSA Section Controller (dsa.html)
+   4-Pillar Workspace:
+     1. Full DSA Tutorial & Modern C++17/20 Examples (8 chapters + TOC + search)
+     2. Interactive Animations Studio (Big-O, Vector Shift, Monotonic Deque,
+        Hash Table Rehash, Side-by-Side 4-Algorithm Sorting Race)
+     3. Embedded Interactive DSA Labs (AVL/Heap/Sort, Graphs, DP, Trie/SegTree)
+     4. DSA Quiz Studio (48 C++ & DSA questions across 6 topics, localStorage)
+   ========================================================================== */
+import {
+  DSA_TOPICS,
+  DSA_QUIZ_BANK,
+  filterDsaQuestions,
+  scoreDsaAttempt,
+  computeTopicBreakdown,
+  evaluateComplexityCurves,
+  buildVectorInsertAnimation,
+  buildMonotonicDequeSteps,
+  createHashTableState,
+  hashTableInsert,
+  generateSortRaceFrames,
+  computeKmpLps,
+  buildKmpMatchSteps
+} from './dsa-quiz-data.mjs';
+import { initDs3dLab } from './labs3d/lab-ds3d.mjs';
+import { initGraph3dLab } from './labs3d/lab-graph3d.mjs';
+import { initDp3dLab } from './labs3d/lab-dp3d.mjs';
+import { initPat3dLab } from './labs3d/lab-pat3d.mjs';
+
+const QUIZ_STORAGE_KEY = 'dsa-quiz-progress-v1';
+const LAB_MASTERY_KEY = 'mcq-labs-mastery-v1';
+
+const COMPLEXITY_MATRIX = [
+  { ds: 'std::vector<T>', access: 'O(1)', search: 'O(n)', insert: 'O(1)* back / O(n) mid', erase: 'O(1) back / O(n) mid', space: 'O(n) contiguous' },
+  { ds: 'std::deque<T>', access: 'O(1)', search: 'O(n)', insert: 'O(1) ends / O(n) mid', erase: 'O(1) ends / O(n) mid', space: 'O(n) chunked' },
+  { ds: 'std::list<T>', access: 'O(n)', search: 'O(n)', insert: 'O(1) with iter', erase: 'O(1) with iter', space: 'O(n) + 2 ptrs/node' },
+  { ds: 'std::unordered_map', access: 'O(1) avg / O(n) worst', search: 'O(1) avg / O(n) worst', insert: 'O(1)* avg', erase: 'O(1) avg', space: 'O(n + buckets)' },
+  { ds: 'std::map / std::set (RB-Tree)', access: 'O(log n)', search: 'O(log n)', insert: 'O(log n)', erase: 'O(log n)', space: 'O(n)' },
+  { ds: 'std::priority_queue (Heap)', access: 'O(1) top', search: 'O(n)', insert: 'O(log n)', erase: 'O(log n) pop', space: 'O(n) flat array' },
+  { ds: 'Prefix Trie (length L)', access: 'O(L)', search: 'O(L)', insert: 'O(L)', erase: 'O(L)', space: 'O(nodes * alphabet)' },
+  { ds: 'Segment Tree', access: 'O(log n) range', search: 'O(log n)', insert: 'O(log n) update', erase: 'O(n) build', space: 'O(4n)' }
+];
+
+const DSA_CHAPTERS = [
+  {
+    id: 'ch-complexity',
+    num: '01',
+    title: 'Big-O Complexity, Recurrences & Cache Locality',
+    subtitle: 'Asymptotic bounds, Master Theorem, amortized growth & hardware reality',
+    keywords: 'big-o complexity master theorem amortized cache locality row major space harmonic',
+    intro: 'Algorithm analysis predicts how runtime and memory scale as input size n grows from hundreds to millions. In C++, pairing asymptotic Big-O analysis with CPU cache locality explains why a contiguous std::vector often beats pointer-chasing trees for moderate n.',
+    concepts: [
+      {
+        heading: 'Core Asymptotic Rules & Master Theorem',
+        bullets: [
+          'Drop lower-order terms and constant multipliers: 3n log n + 50n + 12 = Theta(n log n).',
+          'Master Theorem for T(n) = aT(n/b) + f(n): compare f(n) against n^(log_b a). Merge Sort (a=2, b=2, f=n) hits Case 2 -> Theta(n log n).',
+          'Harmonic sums appear in sieves and divisor loops: n/1 + n/2 + ... + n/n = Theta(n log n).',
+          'Amortized analysis spreads rare expensive work (like 2x vector reallocation) across cheap operations for O(1) amortized push_back.'
+        ]
+      },
+      {
+        heading: 'C++ Memory & Cache Locality',
+        bullets: [
+          'L1 cache lines fetch 64 contiguous bytes at once (16 ints). Sequential scans exploit hardware prefetchers.',
+          'Row-major traversal (a[r][c]) accesses adjacent memory; column-major traversal (a[c][r]) strides across cache lines.',
+          'Call-stack space counts toward auxiliary space: recursive binary search uses O(log n) stack frames while iterative uses O(1).',
+          'Pre-allocating capacity with v.reserve(n) avoids repeated reallocations and pointer invalidations.'
+        ]
+      }
+    ],
+    showMatrix: true,
+    codeTitle: 'complexity_patterns.cpp (C++17)',
+    code: [
+      '#include <vector>',
+      '',
+      '// Harmonic divisor count: Theta(n log n) total work, not O(n^2)',
+      'std::vector<int> count_divisors(int n) {',
+      '  std::vector<int> div(n + 1, 0);',
+      '  for (int i = 1; i <= n; ++i) {',
+      '    for (int j = i; j <= n; j += i) {',
+      '      div[j]++;',
+      '    }',
+      '  }',
+      '  return div;',
+      '}',
+      '',
+      '// Row-major sum: O(R * C) with optimal L1 cache line hits',
+      'long long sum_matrix(const std::vector<std::vector<int>>& grid) {',
+      '  long long total = 0;',
+      '  for (const auto& row : grid)',
+      '    for (int x : row) total += x;',
+      '  return total;',
+      '}'
+    ],
+    trap: 'Do not confuse worst-case single-operation cost with amortized cost: std::vector::push_back is O(n) on a reallocation step, yet O(1) amortized over n insertions.',
+    animId: 'bigo',
+    labId: 'ds3d',
+    quizTopic: 'complexity'
+  },
+  {
+    id: 'ch-linear',
+    num: '02',
+    title: 'Arrays, Dynamic Vectors & Linked Lists',
+    subtitle: 'Contiguous buffers, iterator invalidation, in-place reversal & Floyd cycle detection',
+    keywords: 'array vector linked list pointer iterator invalidation floyd cycle reverse',
+    intro: 'Arrays and std::vector deliver O(1) random access and unbeatable cache locality, while linked lists offer O(1) node splicing given an iterator or predecessor pointer at the cost of extra pointer memory and cache misses.',
+    concepts: [
+      {
+        heading: 'std::vector Internals',
+        bullets: [
+          'Tracks three words on the stack: data pointer, size, and capacity (typically 24 bytes on 64-bit platforms).',
+          'Growing past capacity allocates a new contiguous heap block (usually 2x), moves elements, and frees the old block.',
+          'Any reallocation invalidates ALL raw pointers, references, and iterators into the vector.',
+          'Inserting or erasing at index i shifts (n - i) elements in O(n) time.'
+        ]
+      },
+      {
+        heading: 'Linked List Pointer Patterns',
+        bullets: [
+          'Use a stack-allocated dummy sentinel node (Node dummy{0, head}) to eliminate head-insert edge cases.',
+          'In-place reversal needs three pointers (prev, cur, next) in O(n) time and O(1) space.',
+          'Floyd Tortoise & Hare advances slow by 1 and fast by 2 to detect cycles in O(1) space; resetting one pointer to head finds the cycle entry.',
+          'Fast/slow pointers also locate the middle node in a single pass for Merge Sort on lists.'
+        ]
+      }
+    ],
+    codeTitle: 'linked_list_patterns.cpp (C++17)',
+    code: [
+      'struct ListNode {',
+      '  int val;',
+      '  ListNode* next = nullptr;',
+      '};',
+      '',
+      '// In-place reversal: O(n) time, O(1) extra space',
+      'ListNode* reverse_list(ListNode* head) {',
+      '  ListNode* prev = nullptr;',
+      '  for (ListNode* cur = head; cur != nullptr; ) {',
+      '    ListNode* nxt = cur->next;',
+      '    cur->next = prev;',
+      '    prev = cur;',
+      '    cur = nxt;',
+      '  }',
+      '  return prev;',
+      '}',
+      '',
+      '// Floyd cycle detection: returns true if a cycle exists',
+      'bool has_cycle(ListNode* head) {',
+      '  ListNode *slow = head, *fast = head;',
+      '  while (fast && fast->next) {',
+      '    slow = slow->next;',
+      '    fast = fast->next->next;',
+      '    if (slow == fast) return true;',
+      '  }',
+      '  return false;',
+      '}'
+    ],
+    trap: 'Never hold a reference `int& x = v[0]` across `v.push_back(...)` unless `v.reserve(...)` guarantees capacity will not grow; reallocation turns `x` into a dangling reference (Undefined Behavior).',
+    animId: 'vector',
+    labId: 'pat3d',
+    quizTopic: 'linear'
+  },
+  {
+    id: 'ch-stack-deque',
+    num: '03',
+    title: 'Stacks, Queues & Monotonic Deques',
+    subtitle: 'LIFO/FIFO container adapters, Next Greater Element & O(n) Sliding Window Maximum',
+    keywords: 'stack queue deque monotonic next greater sliding window maximum lifo fifo',
+    intro: 'Stacks and queues restrict where elements enter and leave so invariants stay simple and fast. Maintaining monotonic order inside a stack or deque collapses many seemingly O(n^2) range-extremum queries into crisp O(n) single-pass solutions.',
+    concepts: [
+      {
+        heading: 'STL Container Adapters',
+        bullets: [
+          'std::stack<T> (LIFO) and std::queue<T> (FIFO) default to std::deque<T> as their underlying container.',
+          'std::deque uses a map of fixed-size contiguous blocks, giving O(1) push/pop at BOTH ends plus O(1) operator[] access.',
+          'Two stacks simulate a FIFO queue with O(1) amortized dequeue by transferring inStack -> outStack only when outStack empties.',
+          'Iterative DFS uses an explicit stack; BFS level traversal uses a FIFO queue.'
+        ]
+      },
+      {
+        heading: 'Monotonic Stack & Deque Invariant',
+        bullets: [
+          'Store INDICES (not just values) so you can check both value ordering and sliding-window expiration.',
+          'Monotonic decreasing deque for Sliding Window Max: pop expired front indices (idx <= i - k), pop smaller back values, push i; front is always the window maximum.',
+          'Every index is pushed once and popped at most once -> <= 2n operations total = O(n).',
+          'Monotonic stacks also solve Largest Rectangle in Histogram, Daily Temperatures, and Stock Span.'
+        ]
+      }
+    ],
+    codeTitle: 'monotonic_deque_max.cpp (C++17)',
+    code: [
+      '#include <deque>',
+      '#include <vector>',
+      '',
+      '// Sliding Window Maximum in O(n) time, O(k) space',
+      'std::vector<int> max_sliding_window(const std::vector<int>& nums, int k) {',
+      '  std::deque<int> dq; // indices with strictly decreasing nums[idx]',
+      '  std::vector<int> ans;',
+      '  ans.reserve(nums.size() - k + 1);',
+      '  for (int i = 0; i < static_cast<int>(nums.size()); ++i) {',
+      '    if (!dq.empty() && dq.front() <= i - k) dq.pop_front();',
+      '    while (!dq.empty() && nums[dq.back()] <= nums[i]) dq.pop_back();',
+      '    dq.push_back(i);',
+      '    if (i >= k - 1) ans.push_back(nums[dq.front()]);',
+      '  }',
+      '  return ans;',
+      '}'
+    ],
+    trap: 'Calling `st.pop()` or `q.front()` on an empty C++ STL stack/queue is Undefined Behavior (it does NOT throw). Always guard with `if (!dq.empty())`.',
+    animId: 'deque',
+    labId: 'pat3d',
+    quizTopic: 'linear'
+  },
+  {
+    id: 'ch-hashing',
+    num: '04',
+    title: 'Hash Tables, Collisions & Custom Hashers',
+    subtitle: 'Separate chaining, load factor rehashing, O(1) average lookup & anti-collision defense',
+    keywords: 'hash table unordered_map collision chaining open addressing load factor rehash',
+    intro: 'Hash tables map arbitrary keys to bucket indices in O(1) average time. Understanding collision resolution, load factor thresholds, and why adversarial integer keys can degrade std::unordered_map to O(n) is critical in both systems and interview code.',
+    concepts: [
+      {
+        heading: 'Separate Chaining vs Open Addressing',
+        bullets: [
+          'C++ std::unordered_map mandates separate chaining (bucket array of linked node chains) to guarantee reference stability on rehash.',
+          'Load factor alpha = count / bucket_count. When alpha exceeds max_load_factor() (default 1.0), the table allocates more buckets and re-inserts every key.',
+          'Open addressing (linear probing, Robin Hood, SwissTable) stores entries inline for superior L1 cache density but requires tombstones on delete.',
+          'Pre-sizing with mp.reserve(n) eliminates intermediate rehashes and cuts runtime dramatically.'
+        ]
+      },
+      {
+        heading: 'Custom Keys & Collision Safety',
+        bullets: [
+          'To use a custom struct (or std::pair) as a key, provide both operator== and a hash functor.',
+          'libstdc++ std::hash<int> is the identity function! Predictable multiples of prime bucket counts can force O(n) worst-case collisions.',
+          'Mixing keys with a randomized SplitMix64 hash defends against hash-flooding DoS attacks.',
+          'Classic hashing patterns: Two-Sum complement lookup, prefix-sum frequency map (subarray sum = K), and LRU Cache (list + unordered_map).'
+        ]
+      }
+    ],
+    codeTitle: 'custom_hash_subarray.cpp (C++17)',
+    code: [
+      '#include <cstdint>',
+      '#include <unordered_map>',
+      '#include <vector>',
+      '',
+      '// SplitMix64 mixer prevents adversarial integer hash collisions',
+      'struct SafeHash {',
+      '  size_t operator()(uint64_t x) const noexcept {',
+      '    x += 0x9e3779b97f4a7c15ULL;',
+      '    x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;',
+      '    x = (x ^ (x >> 27)) * 0x94d049bb133111ebULL;',
+      '    return static_cast<size_t>(x ^ (x >> 31));',
+      '  }',
+      '};',
+      '',
+      '// Count subarrays whose sum equals target k in O(n) average time',
+      'int subarray_sum_equals_k(const std::vector<int>& a, int k) {',
+      '  std::unordered_map<long long, int, SafeHash> freq;',
+      '  freq.reserve(a.size() * 2);',
+      '  freq[0] = 1;',
+      '  long long pref = 0;',
+      '  int count = 0;',
+      '  for (int x : a) {',
+      '    pref += x;',
+      '    if (auto it = freq.find(pref - k); it != freq.end()) count += it->second;',
+      '    freq[pref]++;',
+      '  }',
+      '  return count;',
+      '}'
+    ],
+    trap: 'Using `mp[key]` merely to check existence INSERTS a default-constructed `0` entry into `std::unordered_map`, inflating size and potentially triggering a rehash. Use `mp.find(key)` or C++20 `mp.contains(key)`.',
+    animId: 'hash',
+    labId: 'ds3d',
+    quizTopic: 'linear'
+  },
+  {
+    id: 'ch-trees',
+    num: '05',
+    title: 'Trees, BST, AVL, Heaps, Tries & Segment Trees',
+    subtitle: 'Self-balancing trees, 0-indexed binary heaps, prefix tries & O(log n) range queries',
+    keywords: 'tree bst avl rotation red-black heap priority_queue trie segment tree',
+    intro: 'Hierarchical structures turn O(n) linear scans into O(log n) logarithmic paths. Each variant specializes for a distinct query shape: ordered predecessors (BST/AVL/RB-Tree), dynamic min/max (Binary Heap), string prefixes (Trie), and mutable interval aggregates (Segment Tree).',
+    concepts: [
+      {
+        heading: 'BST, AVL & Red-Black Trees',
+        bullets: [
+          'In-order traversal (Left, Root, Right) of any BST visits keys in sorted order.',
+          'Inserting sorted keys into an unbalanced BST creates a height-n chain (O(n) search).',
+          'AVL trees enforce |height(L) - height(R)| <= 1 using four rotations: LL (Right), RR (Left), LR (Left-Right), RL (Right-Left).',
+          'C++ std::map and std::set use Red-Black Trees: O(log n) worst-case insert, erase, find, and lower_bound.'
+        ]
+      },
+      {
+        heading: 'Binary Heaps, Tries & Segment Trees',
+        bullets: [
+          '0-indexed Binary Heap in a flat vector: left = 2i + 1, right = 2i + 2, parent = (i - 1) / 2. Floyd bottom-up build runs in O(n).',
+          'std::priority_queue<int> is a MAX-heap by default; pass std::greater<int> for a MIN-heap.',
+          'Prefix Trie searches any word or prefix of length L in O(L) time, completely independent of dictionary size N.',
+          'Segment Tree stores hierarchical range aggregates in a 4*n array for O(log n) range query AND O(log n) point update.'
+        ]
+      }
+    ],
+    codeTitle: 'segment_tree_and_heap.cpp (C++17)',
+    code: [
+      '#include <functional>',
+      '#include <queue>',
+      '#include <vector>',
+      '',
+      '// Min-Heap declaration in C++ STL',
+      'using MinHeap = std::priority_queue<int, std::vector<int>, std::greater<int>>;',
+      '',
+      '// 1-indexed Recursive Segment Tree for Range Sum + Point Update',
+      'struct SegTree {',
+      '  int n;',
+      '  std::vector<long long> tree;',
+      '  explicit SegTree(const std::vector<int>& a) : n(a.size()), tree(4 * n, 0) {',
+      '    build(1, 0, n - 1, a);',
+      '  }',
+      '  void build(int idx, int l, int r, const std::vector<int>& a) {',
+      '    if (l == r) { tree[idx] = a[l]; return; }',
+      '    int m = l + (r - l) / 2;',
+      '    build(2 * idx, l, m, a);',
+      '    build(2 * idx + 1, m + 1, r, a);',
+      '    tree[idx] = tree[2 * idx] + tree[2 * idx + 1];',
+      '  }',
+      '  void update(int idx, int l, int r, int pos, int val) {',
+      '    if (l == r) { tree[idx] = val; return; }',
+      '    int m = l + (r - l) / 2;',
+      '    if (pos <= m) update(2 * idx, l, m, pos, val);',
+      '    else update(2 * idx + 1, m + 1, r, pos, val);',
+      '    tree[idx] = tree[2 * idx] + tree[2 * idx + 1];',
+      '  }',
+      '  long long query(int idx, int l, int r, int ql, int qr) const {',
+      '    if (qr < l || r < ql) return 0;',
+      '    if (ql <= l && r <= qr) return tree[idx];',
+      '    int m = l + (r - l) / 2;',
+      '    return query(2 * idx, l, m, ql, qr) + query(2 * idx + 1, m + 1, r, ql, qr);',
+      '  }',
+      '};'
+    ],
+    trap: 'Allocating only `2 * n` entries for a recursive 1-indexed Segment Tree causes out-of-bounds memory corruption whenever `n` is not a power of two; always size it to `4 * n`.',
+    animId: 'bigo',
+    labId: 'ds3d',
+    quizTopic: 'trees'
+  },
+  {
+    id: 'ch-sorting',
+    num: '06',
+    title: 'Sorting, Binary Search & Sliding Window',
+    subtitle: 'Introsort, Merge Sort stability, non-comparison sorts & overflow-safe binary search',
+    keywords: 'sort merge quick heap introsort radix counting binary search lower_bound sliding window',
+    intro: 'Sorting unlocks O(log n) binary search, duplicate detection, greedy interval scheduling, and two-pointer sweeps. Knowing stability, worst-case guarantees, and binary-search-on-answer invariants turns complex optimization problems into short loops.',
+    concepts: [
+      {
+        heading: 'Comparison vs Non-Comparison Sorting',
+        bullets: [
+          'Any comparison sort requires Omega(n log n) comparisons in the worst case (decision tree height >= log2(n!)).',
+          'Merge Sort: guaranteed O(n log n), stable, O(n) extra buffer. std::stable_sort uses Merge Sort.',
+          'std::sort (Introsort): Quicksort with a 2*log2(n) depth cap that falls back to Heapsort (guarantees O(n log n) worst case) + Insertion Sort on tiny partitions.',
+          'Counting Sort O(n + k) and Radix Sort O(d * (n + B)) beat O(n log n) by indexing integer digits directly.'
+        ]
+      },
+      {
+        heading: 'Binary Search & Two-Pointer Invariants',
+        bullets: [
+          'Always compute `mid = lo + (hi - lo) / 2` to prevent signed 32-bit integer overflow (UB).',
+          'Half-open lower_bound [lo, hi): while (lo < hi), if (a[mid] < target) lo = mid + 1; else hi = mid. Terminates with lo == first index >= target.',
+          'Binary Search on Answer applies whenever predicate P(x) is monotonic (false, false, ..., true, true).',
+          'Sliding Window requires monotonicity (e.g. non-negative numbers for sum >= target); negative numbers break window shrinking.'
+        ]
+      }
+    ],
+    codeTitle: 'binary_search_and_merge.cpp (C++17)',
+    code: [
+      '#include <algorithm>',
+      '#include <vector>',
+      '',
+      '// Overflow-safe half-open lower_bound: first index with a[i] >= target',
+      'int lower_bound_idx(const std::vector<int>& a, int target) {',
+      '  int lo = 0, hi = static_cast<int>(a.size());',
+      '  while (lo < hi) {',
+      '    int mid = lo + (hi - lo) / 2;',
+      '    if (a[mid] < target) lo = mid + 1;',
+      '    else hi = mid;',
+      '  }',
+      '  return lo;',
+      '}',
+      '',
+      '// Custom comparator for std::sort: MUST be a strict weak ordering (<, never <=)',
+      'void sort_intervals(std::vector<std::pair<int, int>>& ivs) {',
+      '  std::sort(ivs.begin(), ivs.end(), [](const auto& a, const auto& b) {',
+      '    return a.second != b.second ? a.second < b.second : a.first < b.first;',
+      '  });',
+      '}'
+    ],
+    trap: 'Returning `<=` instead of `<` in a `std::sort` comparator violates Strict Weak Ordering and can trigger out-of-bounds reads or infinite loops (Undefined Behavior).',
+    animId: 'sort',
+    labId: 'pat3d',
+    quizTopic: 'sorting'
+  },
+  {
+    id: 'ch-graphs',
+    num: '07',
+    title: 'Graph Algorithms: BFS, DFS, Dijkstra, MST & Topo Sort',
+    subtitle: 'Adjacency lists, shortest paths, 3-color cycle detection, Union-Find & DAG ordering',
+    keywords: 'graph bfs dfs dijkstra bellman-ford kruskal prim mst union-find dsu topological kahn dag',
+    intro: 'Graphs model networks, dependencies, maps, and state transitions. Choosing an adjacency list (O(V + E) memory) and matching the right traversal to edge weights (unweighted BFS, non-negative Dijkstra, negative Bellman-Ford, spanning tree Kruskal) solves the vast majority of graph tasks.',
+    concepts: [
+      {
+        heading: 'Traversals, DAGs & Cycle Detection',
+        bullets: [
+          'BFS (FIFO queue) explores vertices by hop count and guarantees shortest paths in unweighted graphs in O(V + E).',
+          'DFS (stack/recursion) tracks 3 colors (0=unvisited, 1=active/GRAY, 2=done/BLACK) to detect directed cycles via back edges to GRAY ancestors.',
+          'Kahn Algorithm (BFS Topological Sort) peels in-degree-0 vertices; if emitted.size() < V, the directed graph contains a cycle.',
+          'Bipartite checking colors neighbors alternately with BFS/DFS; an odd cycle means non-bipartite.'
+        ]
+      },
+      {
+        heading: 'Weighted Shortest Paths & MST (DSU)',
+        bullets: [
+          'Dijkstra uses a Min-Heap in O((V + E) log V) for non-negative edge weights; skip stale popped entries where d > dist[u].',
+          'Negative weights break Dijkstra greedy finalization; use Bellman-Ford in O(V * E) (also detects negative cycles).',
+          'Kruskal MST sorts edges by weight and greedily merges components with Union-Find until V - 1 edges are chosen.',
+          'Disjoint Set Union (DSU) with Path Compression + Union by Rank runs in O(alpha(V)) amortized time per operation.'
+        ]
+      }
+    ],
+    codeTitle: 'dijkstra_and_dsu.cpp (C++17)',
+    code: [
+      '#include <limits>',
+      '#include <numeric>',
+      '#include <queue>',
+      '#include <vector>',
+      '',
+      'using Edge = std::pair<int, int>; // {neighbor, weight}',
+      'constexpr long long INF = std::numeric_limits<long long>::max() / 4;',
+      '',
+      '// Dijkstra with Min-Heap: O((V + E) log V) for non-negative weights',
+      'std::vector<long long> dijkstra(int n, int src, const std::vector<std::vector<Edge>>& adj) {',
+      '  std::vector<long long> dist(n, INF);',
+      '  using State = std::pair<long long, int>;',
+      '  std::priority_queue<State, std::vector<State>, std::greater<State>> pq;',
+      '  dist[src] = 0;',
+      '  pq.push({0, src});',
+      '  while (!pq.empty()) {',
+      '    auto [d, u] = pq.top(); pq.pop();',
+      '    if (d > dist[u]) continue; // Skip stale heap entry',
+      '    for (auto [v, w] : adj[u]) {',
+      '      if (d + w < dist[v]) {',
+      '        dist[v] = d + w;',
+      '        pq.push({dist[v], v});',
+      '      }',
+      '    }',
+      '  }',
+      '  return dist;',
+      '}',
+      '',
+      '// Disjoint Set Union (Union-Find) with Path Compression + Rank',
+      'struct DSU {',
+      '  std::vector<int> parent, rank;',
+      '  explicit DSU(int n) : parent(n), rank(n, 0) { std::iota(parent.begin(), parent.end(), 0); }',
+      '  int find(int x) { return parent[x] == x ? x : parent[x] = find(parent[x]); }',
+      '  bool unite(int a, int b) {',
+      '    a = find(a); b = find(b);',
+      '    if (a == b) return false;',
+      '    if (rank[a] < rank[b]) std::swap(a, b);',
+      '    parent[b] = a;',
+      '    if (rank[a] == rank[b]) rank[a]++;',
+      '    return true;',
+      '  }',
+      '};'
+    ],
+    trap: 'Forgetting `if (d > dist[u]) continue;` in lazy-heap Dijkstra re-relaxes all outgoing edges of stale heap entries and can blow up runtime to O(E^2) on dense graphs.',
+    animId: 'bigo',
+    labId: 'graph3d',
+    quizTopic: 'graphs'
+  },
+  {
+    id: 'ch-dp',
+    num: '08',
+    title: 'Dynamic Programming & Greedy Strategies',
+    subtitle: 'Optimal substructure, state transitions, 1D knapsack rolling arrays, LCS, LIS & greedy proofs',
+    keywords: 'dynamic programming dp memoization tabulation knapsack lcs lis coin change kadane greedy',
+    intro: 'Dynamic Programming eliminates exponential recomputation whenever subproblems overlap and compose optimally. Every DP solution follows four steps: define the state, write the recurrence transition, set base cases, and choose a safe topological evaluation order.',
+    concepts: [
+      {
+        heading: 'Core DP Families',
+        bullets: [
+          '1D Linear DP: Climbing Stairs, House Robber, Coin Change, Kadane Max Subarray (O(n) time, O(1) space).',
+          '0/1 Knapsack: dp[i][w] = max(dp[i-1][w], val[i] + dp[i-1][w - wt[i]]). Compressing to 1D dp[w] REQUIRES iterating w backward (W down to wt[i]).',
+          '2D Sequence DP: Longest Common Subsequence (LCS) and Edit Distance compare prefixes s1[0..i-1] and s2[0..j-1] in O(m * n).',
+          'Patience Sorting LIS maintains tails[] + std::lower_bound to compute Longest Increasing Subsequence length in O(n log n).'
+        ]
+      },
+      {
+        heading: 'When Greedy Works vs Fails',
+        bullets: [
+          'Greedy works when a locally optimal choice never blocks the global optimum (proven by Exchange Argument): Activity Selection (earliest finish), Huffman Coding, Kruskal/Prim MST, Dijkstra (>= 0 weights).',
+          'Greedy FAILS on general Coin Change (coins {1, 5, 6, 8}, target 11 -> greedy picks 8+1+1+1=4 coins, DP finds 5+6=2) and 0/1 Knapsack.',
+          'Bottom-up tabulation avoids recursion call-stack overflow on deep chains (n = 200,000) and enables O(1)/O(W) rolling-array memory.'
+        ]
+      }
+    ],
+    codeTitle: 'dp_knapsack_and_lis.cpp (C++17)',
+    code: [
+      '#include <algorithm>',
+      '#include <vector>',
+      '',
+      '// 0/1 Knapsack in O(n * W) time and O(W) rolling-array space',
+      'int knapsack_01(const std::vector<int>& wt, const std::vector<int>& val, int W) {',
+      '  std::vector<int> dp(W + 1, 0);',
+      '  for (size_t i = 0; i < wt.size(); ++i) {',
+      '    // Iterate BACKWARD so item i is considered at most once',
+      '    for (int w = W; w >= wt[i]; --w) {',
+      '      dp[w] = std::max(dp[w], val[i] + dp[w - wt[i]]);',
+      '    }',
+      '  }',
+      '  return dp[W];',
+      '}',
+      '',
+      '// Longest Increasing Subsequence length in O(n log n)',
+      'int lis_length(const std::vector<int>& nums) {',
+      '  std::vector<int> tails;',
+      '  for (int x : nums) {',
+      '    auto it = std::lower_bound(tails.begin(), tails.end(), x);',
+      '    if (it == tails.end()) tails.push_back(x);',
+      '    else *it = x;',
+      '  }',
+      '  return static_cast<int>(tails.size());',
+      '}'
+    ],
+    trap: 'Iterating `for (int w = wt[i]; w <= W; ++w)` forward in 1D Knapsack reuses item `i` unlimited times (Unbounded Knapsack), silently producing wrong answers for 0/1 Knapsack.',
+    animId: 'bigo',
+    labId: 'dp3d',
+    quizTopic: 'dp'
+  },
+  {
+    id: 'ch-strings',
+    num: '09',
+    title: 'String Algorithms: KMP, Rabin-Karp & Z-Algorithm',
+    subtitle: 'Linear O(n + m) pattern matching, prefix-function fallbacks, rolling hashes & string_view',
+    keywords: 'string kmp lps prefix function rabin-karp rolling hash z-algorithm manacher aho-corasick string_view',
+    intro: 'Naive substring search backtracks to O(n * m) on repetitive inputs like searching "AAAB" in "AAAAAAAAB". KMP and the Z-Algorithm exploit prefix-suffix self-similarity to guarantee strictly linear O(n + m) matching, while Rabin-Karp rolling hashes power multi-pattern fingerprinting and plagiarism detection.',
+    concepts: [
+      {
+        heading: 'KMP Prefix Function & Z-Algorithm',
+        bullets: [
+          'KMP builds lps[i] = length of the longest proper prefix of pattern[0..i] that is also a suffix.',
+          'On mismatch at pattern[j], KMP never moves text pointer i backward; it jumps j = lps[j - 1] in O(1) amortized, guaranteeing O(n + m) worst case.',
+          'Z-Algorithm computes Z[i] = LCP(s, s[i..]) in O(n) by tracking the rightmost matching Z-box [L, R].',
+          'Aho-Corasick merges a Trie with KMP failure links to match thousands of signatures simultaneously in one linear pass.'
+        ]
+      },
+      {
+        heading: 'Rolling Hash & Zero-Copy C++17 string_view',
+        bullets: [
+          'Rabin-Karp treats a window as a base-B polynomial mod M, sliding across the text in O(1) per character; always verify exact characters on hash hits to rule out collisions.',
+          'Use double-hashing (two independent prime moduli) when collision resistance is critical.',
+          'Prefer `std::string_view` for read-only slicing: `sv.substr(pos, len)` runs in O(1) with zero heap allocations.',
+          'Never concatenate in a loop with `s = s + c` (O(n^2) copies); use `s.push_back(c)` or `s += c`.'
+        ]
+      }
+    ],
+    codeTitle: 'kmp_pattern_search.cpp (C++17)',
+    code: [
+      '#include <string_view>',
+      '#include <vector>',
+      '',
+      '// Precompute KMP prefix-function (LPS / pi[]) in O(m)',
+      'std::vector<int> build_lps(std::string_view pat) {',
+      '  std::vector<int> lps(pat.size(), 0);',
+      '  for (size_t i = 1, len = 0; i < pat.size(); ) {',
+      '    if (pat[i] == pat[len]) lps[i++] = static_cast<int>(++len);',
+      '    else if (len > 0) len = lps[len - 1];',
+      '    else lps[i++] = 0;',
+      '  }',
+      '  return lps;',
+      '}',
+      '',
+      '// Return all starting indices where pat occurs in text: O(n + m)',
+      'std::vector<int> kmp_search(std::string_view text, std::string_view pat) {',
+      '  if (pat.empty()) return {};',
+      '  auto lps = build_lps(pat);',
+      '  std::vector<int> hits;',
+      '  for (size_t i = 0, j = 0; i < text.size(); ) {',
+      '    if (text[i] == pat[j]) {',
+      '      ++i; ++j;',
+      '      if (j == pat.size()) { hits.push_back(static_cast<int>(i - j)); j = lps[j - 1]; }',
+      '    } else if (j > 0) {',
+      '      j = lps[j - 1];',
+      '    } else {',
+      '      ++i;',
+      '    }',
+      '  }',
+      '  return hits;',
+      '}'
+    ],
+    trap: 'Never return a `std::string_view` referring to a local `std::string` destroyed at function exit; it becomes a dangling view (Undefined Behavior).',
+    animId: 'kmp',
+    labId: 'pat3d',
+    quizTopic: 'strings'
+  },
+  {
+    id: 'ch-bits',
+    num: '10',
+    title: 'Bit Manipulation, Backtracking & Bitmasking',
+    subtitle: 'C++20 <bit>, Kernighan trick, O(3^n) submask loops, N-Queens pruning & Meet-in-the-Middle',
+    keywords: 'bit manipulation bitwise xor popcount kernighan bitmask backtracking n-queens meet in the middle',
+    intro: 'Bitwise operations turn set membership, subset DP, and backtracking constraint checks into single-cycle CPU instructions. Paired with systematic backtracking pruning and Meet-in-the-Middle splitting, they solve combinatorial search problems that defeat naive recursion.',
+    concepts: [
+      {
+        heading: 'Essential Bitwise Idioms & C++20 <bit>',
+        bullets: [
+          'Clear lowest set bit: `x &= (x - 1)` (Brian Kernighan popcount loop). Isolate lowest set bit: `x & -x`.',
+          'Power-of-two test: `n > 0 && (n & (n - 1)) == 0`, or C++20 `std::has_single_bit(u)`.',
+          'XOR cancels pairs (`a ^ a == 0`), solving Single Number and missing-integer problems in O(n) time and O(1) space.',
+          'Submask iteration `for (int s = m; s; s = (s - 1) & m)` visits all submasks of all masks in O(3^n) total time.'
+        ]
+      },
+      {
+        heading: 'Backtracking Pruning & Meet-in-the-Middle',
+        bullets: [
+          'Backtracking follows Choose -> Explore -> Unchoose; prune invalid branches immediately using bitmasks (e.g. col, diag1, diag2 in N-Queens).',
+          'Use unsigned literals (`1U << k` or `1ULL << k`) so shifting into bit 31 never triggers signed-overflow UB.',
+          'When n <= 20, Bitmask DP runs in O(n * 2^n) (Traveling Salesperson, Assignment Problem).',
+          'When n = 40, Meet-in-the-Middle splits the input into two halves of 20 (2^20 ~ 1M each) and combines with sort + binary search in O(n * 2^(n/2)).'
+        ]
+      }
+    ],
+    codeTitle: 'bitmask_nqueens_and_bits.cpp (C++20)',
+    code: [
+      '#include <bit>',
+      '#include <cstdint>',
+      '',
+      '// Count N-Queens solutions using O(1) bitmask conflict checks',
+      'int solve_nqueens(int n, int row, uint32_t cols, uint32_t d1, uint32_t d2) {',
+      '  if (row == n) return 1;',
+      '  int total = 0;',
+      '  uint32_t avail = ((1U << n) - 1U) & ~(cols | d1 | d2);',
+      '  while (avail) {',
+      '    uint32_t bit = avail & (~avail + 1U); // lowest available column bit',
+      '    avail &= (avail - 1U);                // clear lowest set bit',
+      '    total += solve_nqueens(n, row + 1, cols | bit, (d1 | bit) << 1, (d2 | bit) >> 1);',
+      '  }',
+      '  return total;',
+      '}',
+      '',
+      '// C++20 hardware-accelerated bit queries (<bit>)',
+      'bool is_pow2(uint64_t x) noexcept { return std::has_single_bit(x); }',
+      'int ones_count(uint64_t x) noexcept { return std::popcount(x); }'
+    ],
+    trap: 'Bitwise operators `&`, `|`, and `^` have LOWER precedence than `==` and `!=` in C++! Always parenthesize `(mask & (1U << i)) != 0`, never `mask & (1U << i) != 0`.',
+    animId: 'kmp',
+    labId: 'dp3d',
+    quizTopic: 'bits'
+  }
+];
+
+const EMBED_LAB_META = [
+  { id: 'ds3d', title: 'AVL, Heap & Sorting', init: initDs3dLab },
+  { id: 'graph3d', title: 'Graph Algorithms', init: initGraph3dLab },
+  { id: 'dp3d', title: 'Dynamic Programming', init: initDp3dLab },
+  { id: 'pat3d', title: 'Trie, SegTree & Search', init: initPat3dLab }
+];
+
+/* --------------------------------------------------------------------------
+   Storage Helpers
+   -------------------------------------------------------------------------- */
+function loadJson(key, fallback) {
+  try {
+    const raw = window.localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function saveJson(key, value) {
+  try {
+    window.localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Shared Concept Check Renderer for Embedded 3D DSA Labs
+   -------------------------------------------------------------------------- */
+function renderConceptCheck(container, checkId, checkData) {
+  if (!container || !checkData) return;
+  const L = window.mcqLabs;
+  const mastery = loadJson(LAB_MASTERY_KEY, {});
+  const solved = Boolean(mastery[checkId]);
+
+  container.innerHTML =
+    '<div class="concept-check" data-check-id="' + L.esc(checkId) + '">' +
+      '<div class="concept-check-head">' +
+        '<span class="kicker">Check Your Understanding</span>' +
+        '<span class="concept-check-state ' + (solved ? 'is-done' : '') + '">' + (solved ? 'Verified' : 'Quick Challenge') + '</span>' +
+      '</div>' +
+      '<p class="concept-check-q">' + L.esc(checkData.prompt) + '</p>' +
+      '<div class="concept-check-opts">' +
+        checkData.options.map((opt, idx) =>
+          `<button type="button" class="concept-opt-btn" data-opt-idx="${idx}">${String.fromCharCode(65 + idx)}. ${L.esc(opt)}</button>`
+        ).join('') +
+      '</div>' +
+      '<div class="concept-check-fb" role="status" aria-live="polite"></div>' +
+    '</div>';
+
+  container.querySelectorAll('.concept-opt-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const picked = Number(btn.getAttribute('data-opt-idx'));
+      const isCorrect = picked === checkData.correct;
+      container.querySelectorAll('.concept-opt-btn').forEach((b) => {
+        b.classList.remove('is-correct', 'is-incorrect');
+      });
+      btn.classList.add(isCorrect ? 'is-correct' : 'is-incorrect');
+      const fb = container.querySelector('.concept-check-fb');
+      if (isCorrect) {
+        fb.className = 'concept-check-fb is-ok';
+        fb.innerHTML = `<strong>Correct!</strong> ${L.esc(checkData.explanation)}`;
+        const next = loadJson(LAB_MASTERY_KEY, {});
+        next[checkId] = true;
+        saveJson(LAB_MASTERY_KEY, next);
+        const stateBadge = container.querySelector('.concept-check-state');
+        if (stateBadge) {
+          stateBadge.textContent = 'Verified';
+          stateBadge.classList.add('is-done');
+        }
+      } else {
+        fb.className = 'concept-check-fb is-err';
+        fb.innerHTML = '<strong>Not quite.</strong> Inspect the simulation state above and try another option.';
+      }
+    });
+  });
+}
+
+/* --------------------------------------------------------------------------
+   Main DSA Studio Controller
+   -------------------------------------------------------------------------- */
+function initDsaStudio() {
+  const L = window.mcqLabs;
+  if (!L) return;
+
+  let activeView = 'tutorial';
+  let activeAnim = 'bigo';
+  let activeEmbedLab = 'ds3d';
+  const embedControllers = {};
+  const animTimers = new Set();
+
+  // Quiz state
+  let quizAnswers = loadJson(QUIZ_STORAGE_KEY, {});
+  let quizTopic = 'all';
+  let quizOnlyMistakes = false;
+  let quizOrder = DSA_QUIZ_BANK.map((_, i) => i);
+
+  function clearAnimTimers() {
+    for (const id of animTimers) {
+      window.clearInterval(id);
+    }
+    animTimers.clear();
+  }
+
+  function updateHeroProgress() {
+    const score = scoreDsaAttempt(DSA_QUIZ_BANK, quizAnswers);
+    const statEl = document.getElementById('dsa-progress-stat');
+    const fillEl = document.getElementById('dsa-progress-fill');
+    if (statEl) {
+      statEl.textContent = `${score.answered} / ${score.total} answered (${score.accuracy}% acc)`;
+    }
+    if (fillEl) {
+      const pct = Math.round((score.answered / score.total) * 100);
+      fillEl.style.width = `${pct}%`;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     1. Workspace Switcher (Tutorial | Animations | Interactive Labs | Quizzes)
+     ------------------------------------------------------------------------ */
+  function syncEmbedLabVisibility() {
+    for (const meta of EMBED_LAB_META) {
+      const ctrl = embedControllers[meta.id];
+      if (ctrl && typeof ctrl.setVisible === 'function') {
+        ctrl.setVisible(activeView === 'labs' && activeEmbedLab === meta.id);
+      }
+    }
+  }
+
+  function selectEmbedLab(labId) {
+    if (!EMBED_LAB_META.some((m) => m.id === labId)) labId = 'ds3d';
+    activeEmbedLab = labId;
+
+    document.querySelectorAll('.dsa-lab-tab').forEach((btn) => {
+      const isSelected = btn.getAttribute('data-embed-lab') === labId;
+      btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+      btn.setAttribute('tabindex', isSelected ? '0' : '-1');
+    });
+
+    for (const meta of EMBED_LAB_META) {
+      const panel = document.getElementById(`dsa-embed-${meta.id}`);
+      if (!panel) continue;
+      panel.hidden = meta.id !== labId;
+    }
+
+    if (activeView === 'labs' && !embedControllers[labId]) {
+      const meta = EMBED_LAB_META.find((m) => m.id === labId);
+      const panel = document.getElementById(`dsa-embed-${labId}`);
+      if (meta && panel) {
+        embedControllers[labId] = meta.init(panel, { renderConceptCheck });
+      }
+    }
+    syncEmbedLabVisibility();
+  }
+
+  function selectView(viewId, opts = {}) {
+    const valid = ['tutorial', 'animations', 'labs', 'quizzes'];
+    if (!valid.includes(viewId)) viewId = 'tutorial';
+    activeView = viewId;
+
+    if (viewId !== 'animations') {
+      clearAnimTimers();
+    }
+
+    document.querySelectorAll('.dsa-workspace-btn').forEach((btn) => {
+      const isSel = btn.getAttribute('data-view') === viewId;
+      btn.setAttribute('aria-selected', isSel ? 'true' : 'false');
+    });
+
+    for (const v of valid) {
+      const sec = document.getElementById(`dsa-view-${v}`);
+      if (sec) sec.hidden = v !== viewId;
+    }
+
+    if (viewId === 'labs') {
+      selectEmbedLab(activeEmbedLab);
+    } else {
+      syncEmbedLabVisibility();
+    }
+
+    if (opts.updateHash !== false) {
+      const nextHash = `#${viewId}`;
+      if (window.location.hash !== nextHash) {
+        try {
+          window.history.replaceState(null, '', nextHash);
+        } catch {
+          window.location.hash = nextHash;
+        }
+      }
+    }
+  }
+
+  document.querySelectorAll('.dsa-workspace-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectView(btn.getAttribute('data-view'));
+    });
+  });
+
+  document.querySelectorAll('.dsa-lab-tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectEmbedLab(btn.getAttribute('data-embed-lab'));
+    });
+  });
+
+  // Keyboard 'H' toggles Cinema/Zen dock on active embedded lab
+  document.addEventListener('keydown', (ev) => {
+    if (activeView !== 'labs') return;
+    if (ev.key !== 'h' && ev.key !== 'H') return;
+    const tag = ((ev.target && ev.target.tagName) || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+    const ctrl = embedControllers[activeEmbedLab];
+    if (ctrl && typeof ctrl.toggleDock === 'function') {
+      ctrl.toggleDock();
+    }
+  });
+
+  /* ------------------------------------------------------------------------
+     2. Tutorial Chapters + TOC + Copy C++ + Live Filter
+     ------------------------------------------------------------------------ */
+  function buildMatrixHtml() {
+    return (
+      '<div class="dsa-table-wrap">' +
+        '<table class="dsa-table">' +
+          '<thead><tr>' +
+            '<th>Data Structure / Container</th>' +
+            '<th>Access</th>' +
+            '<th>Search</th>' +
+            '<th>Insert</th>' +
+            '<th>Delete</th>' +
+            '<th>Space</th>' +
+          '</tr></thead>' +
+          '<tbody>' +
+            COMPLEXITY_MATRIX.map((r) =>
+              '<tr>' +
+                `<td><code>${L.esc(r.ds)}</code></td>` +
+                `<td>${L.esc(r.access)}</td>` +
+                `<td>${L.esc(r.search)}</td>` +
+                `<td>${L.esc(r.insert)}</td>` +
+                `<td>${L.esc(r.erase)}</td>` +
+                `<td>${L.esc(r.space)}</td>` +
+              '</tr>'
+            ).join('') +
+          '</tbody>' +
+        '</table>' +
+      '</div>'
+    );
+  }
+
+  function renderTutorial(query = '') {
+    const tocEl = document.getElementById('dsa-toc-list');
+    const listEl = document.getElementById('dsa-chapters-list');
+    if (!tocEl || !listEl) return;
+
+    const q = query.trim().toLowerCase();
+    const filtered = DSA_CHAPTERS.filter((ch) => {
+      if (!q) return true;
+      const haystack = `${ch.title} ${ch.subtitle} ${ch.keywords} ${ch.intro}`.toLowerCase();
+      return haystack.includes(q);
+    });
+
+    tocEl.innerHTML = filtered.map((ch, idx) =>
+      `<button type="button" class="dsa-toc-link${idx === 0 ? ' is-active' : ''}" data-toc-target="${L.esc(ch.id)}">` +
+        `<span class="dsa-toc-num">${L.esc(ch.num)}</span>` +
+        `<span>${L.esc(ch.title.split(':')[0])}</span>` +
+      '</button>'
+    ).join('');
+
+    if (!filtered.length) {
+      listEl.innerHTML =
+        '<div class="dsa-empty-state">' +
+          '<p>No DSA tutorial chapters match that search term.</p>' +
+          '<button type="button" class="btn btn-secondary" id="dsa-clear-search">Clear Search</button>' +
+        '</div>';
+      const clearBtn = document.getElementById('dsa-clear-search');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          const inp = document.getElementById('dsa-toc-search');
+          if (inp) inp.value = '';
+          renderTutorial('');
+        });
+      }
+      return;
+    }
+
+    listEl.innerHTML = filtered.map((ch) => {
+      const conceptsHtml = ch.concepts.map((c) =>
+        '<div class="dsa-concept-box">' +
+          `<h3>${L.esc(c.heading)}</h3>` +
+          '<ul>' + c.bullets.map((b) => `<li>${L.esc(b)}</li>`).join('') + '</ul>' +
+        '</div>'
+      ).join('');
+
+      return (
+        `<article class="dsa-chapter" id="${L.esc(ch.id)}">` +
+          `<div class="dsa-chapter-meta"><span>Chapter ${L.esc(ch.num)}</span><span>&middot;</span><span>${L.esc(ch.subtitle)}</span></div>` +
+          `<h2>${L.esc(ch.title)}</h2>` +
+          `<p class="dsa-chapter-intro">${L.esc(ch.intro)}</p>` +
+          `<div class="dsa-concepts-grid">${conceptsHtml}</div>` +
+          (ch.showMatrix ? buildMatrixHtml() : '') +
+          '<div class="dsa-code-block">' +
+            '<div class="dsa-code-bar">' +
+              `<span class="dsa-code-title">${L.esc(ch.codeTitle)}</span>` +
+              `<button type="button" class="dsa-copy-btn" data-copy-chapter="${L.esc(ch.id)}">Copy C++</button>` +
+            '</div>' +
+            L.renderCodeListing(ch.code, -1, false) +
+          '</div>' +
+          `<div class="dsa-trap-note"><strong>Exam Trap:</strong> ${L.esc(ch.trap)}</div>` +
+          '<div class="dsa-chapter-actions">' +
+            `<button type="button" class="btn btn-primary lab3d-btn-sm" data-jump-anim="${L.esc(ch.animId)}">Watch Animation</button>` +
+            `<button type="button" class="btn btn-secondary lab3d-btn-sm" data-jump-embed-lab="${L.esc(ch.labId)}">Open Interactive Lab</button>` +
+            `<button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-quiz-topic="${L.esc(ch.quizTopic)}">Practice Quiz</button>` +
+          '</div>' +
+        '</article>'
+      );
+    }).join('');
+
+    // Wire TOC jump links
+    tocEl.querySelectorAll('[data-toc-target]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tocEl.querySelectorAll('.dsa-toc-link').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        const target = document.getElementById(btn.getAttribute('data-toc-target'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // Wire Copy C++ buttons
+    listEl.querySelectorAll('[data-copy-chapter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const ch = DSA_CHAPTERS.find((item) => item.id === btn.getAttribute('data-copy-chapter'));
+        if (!ch) return;
+        const text = ch.code.join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        btn.textContent = 'Copied!';
+        window.setTimeout(() => {
+          btn.textContent = 'Copy C++';
+        }, 1400);
+      });
+    });
+
+    // Wire cross-pillar jump actions
+    listEl.querySelectorAll('[data-jump-anim]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectAnimTab(btn.getAttribute('data-jump-anim'));
+        selectView('animations');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    listEl.querySelectorAll('[data-jump-embed-lab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeEmbedLab = btn.getAttribute('data-jump-embed-lab');
+        selectView('labs');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    listEl.querySelectorAll('[data-jump-quiz-topic]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        quizTopic = btn.getAttribute('data-jump-quiz-topic');
+        quizOnlyMistakes = false;
+        renderQuiz();
+        selectView('quizzes');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  }
+
+  const searchInp = document.getElementById('dsa-toc-search');
+  if (searchInp) {
+    searchInp.addEventListener('input', () => {
+      renderTutorial(searchInp.value);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Interactive Animations Studio (5 Interactive Engines)
+     ------------------------------------------------------------------------ */
+  const animStageEl = document.getElementById('dsa-anim-content');
+
+  function selectAnimTab(animId) {
+    const valid = ['bigo', 'vector', 'deque', 'hash', 'sort', 'kmp'];
+    if (!valid.includes(animId)) animId = 'bigo';
+    clearAnimTimers();
+    activeAnim = animId;
+
+    document.querySelectorAll('[data-anim-tab]').forEach((btn) => {
+      const isSel = btn.getAttribute('data-anim-tab') === animId;
+      btn.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+    });
+
+    if (animId === 'bigo') renderBigOAnim();
+    else if (animId === 'vector') renderVectorAnim();
+    else if (animId === 'deque') renderDequeAnim();
+    else if (animId === 'hash') renderHashAnim();
+    else if (animId === 'sort') renderSortRaceAnim();
+    else if (animId === 'kmp') renderKmpAnim();
+  }
+
+  document.querySelectorAll('[data-anim-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectAnimTab(btn.getAttribute('data-anim-tab'));
+    });
+  });
+
+  // --- Animation 1: Big-O Growth Curve Explorer ---
+  function renderBigOAnim() {
+    if (!animStageEl) return;
+    let currentN = 24;
+    let playing = false;
+
+    animStageEl.innerHTML =
+      '<div class="dsa-anim-grid">' +
+        '<div class="dsa-anim-stage">' +
+          '<svg id="dsa-bigo-svg" class="dsa-bigo-svg" viewBox="0 0 560 300" role="img" aria-label="Big-O complexity growth curves"></svg>' +
+          '<div class="dsa-bigo-readout" id="dsa-bigo-readout"></div>' +
+          '<div class="dsa-anim-controls">' +
+            '<label class="dsa-slider-group" for="anim-bigo-n">' +
+              '<span>Input size n =</span>' +
+              '<input type="range" id="anim-bigo-n" min="1" max="64" value="24">' +
+              '<strong id="anim-bigo-n-val">24</strong>' +
+            '</label>' +
+            '<button type="button" class="btn btn-primary lab3d-btn-sm" id="anim-bigo-play">Animate Sweep</button>' +
+            '<button type="button" class="btn btn-secondary lab3d-btn-sm" id="anim-bigo-reset">Reset</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="dsa-concept-box">' +
+          '<h3>How to Read Growth Curves</h3>' +
+          '<ul>' +
+            '<li><strong>O(1) &amp; O(log n)</strong> stay flat near the axis even as n doubles repeatedly (hash lookup, binary search, AVL/heap ops).</li>' +
+            '<li><strong>O(n) &amp; O(n log n)</strong> scale smoothly to millions of elements (linear scan, Merge/Quick/Heapsort).</li>' +
+            '<li><strong>O(n^2)</strong> hits 4,096 ops at just n=64 and 10^10 ops at n=100,000.</li>' +
+            '<li><strong>O(2^n)</strong> explodes vertically past the top of the chart before n=12 (naive recursion without DP memoization).</li>' +
+          '</ul>' +
+        '</div>' +
+      '</div>';
+
+    const svgEl = document.getElementById('dsa-bigo-svg');
+    const readoutEl = document.getElementById('dsa-bigo-readout');
+    const sliderEl = document.getElementById('anim-bigo-n');
+    const valEl = document.getElementById('anim-bigo-n-val');
+    const playBtn = document.getElementById('anim-bigo-play');
+    const resetBtn = document.getElementById('anim-bigo-reset');
+
+    const curves = [
+      { key: 'o1', label: 'O(1)', color: '#10b981' },
+      { key: 'ologn', label: 'O(log n)', color: '#06b6d4' },
+      { key: 'on', label: 'O(n)', color: '#3b82f6' },
+      { key: 'onlogn', label: 'O(n log n)', color: '#8b5cf6' },
+      { key: 'on2', label: 'O(n^2)', color: '#f59e0b' },
+      { key: 'o2n', label: 'O(2^n)', color: '#ef4444' }
+    ];
+
+    function draw() {
+      const W = 560;
+      const H = 300;
+      const padL = 48;
+      const padR = 24;
+      const padT = 22;
+      const padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const maxY = 500;
+      const dark = L.isDark();
+      const gridColor = dark ? '#334155' : '#cbd5e1';
+      const txtColor = dark ? '#cbd5e1' : '#334155';
+
+      const xOf = (n) => padL + ((n - 1) / 63) * plotW;
+      const yOf = (ops) => padT + plotH - (Math.min(maxY, ops) / maxY) * plotH;
+
+      let svg = '';
+      // Grid lines
+      for (let g = 0; g <= 4; g++) {
+        const yv = Math.round((maxY / 4) * g);
+        const y = yOf(yv);
+        svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${gridColor}" stroke-dasharray="3 4" opacity="0.6" />`;
+        svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="${txtColor}" font-family="monospace">${yv}</text>`;
+      }
+      // Axes
+      svg += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="${gridColor}" stroke-width="1.5" />`;
+      svg += `<line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="${gridColor}" stroke-width="1.5" />`;
+
+      // Curves
+      for (const c of curves) {
+        const pts = [];
+        for (let x = 1; x <= 64; x++) {
+          const val = evaluateComplexityCurves(x)[c.key];
+          pts.push(`${xOf(x).toFixed(1)},${yOf(val).toFixed(1)}`);
+          if (c.key === 'o2n' && val > maxY) break;
+        }
+        svg += `<polyline fill="none" stroke="${c.color}" stroke-width="2.4" points="${pts.join(' ')}" />`;
+      }
+
+      // Current n vertical rule and dots
+      const curX = xOf(currentN);
+      const metrics = evaluateComplexityCurves(currentN);
+      svg += `<line x1="${curX.toFixed(1)}" y1="${padT}" x2="${curX.toFixed(1)}" y2="${H - padB}" stroke="${txtColor}" stroke-width="1.2" stroke-dasharray="4 3" />`;
+      svg += `<text x="${curX.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="11" font-weight="700" fill="${txtColor}" font-family="monospace">n=${currentN}</text>`;
+
+      for (const c of curves) {
+        const val = metrics[c.key];
+        const cy = yOf(val);
+        svg += `<circle cx="${curX.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5" fill="${c.color}" stroke="${dark ? '#0f172a' : '#ffffff'}" stroke-width="1.5" />`;
+      }
+
+      svgEl.innerHTML = svg;
+      valEl.textContent = String(currentN);
+      sliderEl.value = String(currentN);
+
+      readoutEl.innerHTML = curves.map((c) => {
+        const raw = metrics[c.key];
+        const fmt = c.key === 'o2n' && currentN > 20 ? '> 1,048,576' : raw.toLocaleString();
+        return (
+          '<div class="dsa-bigo-metric">' +
+            `<span style="color:${c.color};font-weight:700">${c.label}</span>` +
+            `<strong>${fmt} ops</strong>` +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    sliderEl.addEventListener('input', () => {
+      currentN = Number(sliderEl.value);
+      draw();
+    });
+
+    playBtn.addEventListener('click', () => {
+      if (playing) {
+        clearAnimTimers();
+        playing = false;
+        playBtn.textContent = 'Animate Sweep';
+        return;
+      }
+      playing = true;
+      playBtn.textContent = 'Pause';
+      if (currentN >= 64) currentN = 1;
+      const tid = window.setInterval(() => {
+        currentN += 1;
+        draw();
+        if (currentN >= 64) {
+          clearAnimTimers();
+          playing = false;
+          playBtn.textContent = 'Animate Sweep';
+        }
+      }, 95);
+      animTimers.add(tid);
+    });
+
+    resetBtn.addEventListener('click', () => {
+      clearAnimTimers();
+      playing = false;
+      playBtn.textContent = 'Animate Sweep';
+      currentN = 24;
+      draw();
+    });
+
+    draw();
+  }
+
+  // --- Animation 2: std::vector Reallocation & Insertion Shift ---
+  function renderVectorAnim() {
+    if (!animStageEl) return;
+    let insertIdx = 1;
+    let steps = buildVectorInsertAnimation([12, 27, 41, 58], insertIdx, 99);
+    let idx = 0;
+    let playing = false;
+
+    animStageEl.innerHTML =
+      '<div class="dsa-anim-grid">' +
+        '<div class="dsa-anim-stage">' +
+          '<div class="dsa-race-head">' +
+            '<span class="dsa-race-title">std::vector&lt;int&gt; Contiguous Heap Buffer</span>' +
+            '<span class="dsa-race-stats" id="anim-vec-meta"></span>' +
+          '</div>' +
+          '<div class="dsa-mem-row" id="anim-vec-cells"></div>' +
+          '<p class="dsa-chapter-intro" id="anim-vec-desc" style="margin:0.5rem 0 0"></p>' +
+          '<div class="dsa-anim-controls">' +
+            '<button type="button" class="btn btn-primary lab3d-btn-sm" id="anim-vec-play">Play</button>' +
+            '<button type="button" class="btn btn-secondary lab3d-btn-sm" id="anim-vec-prev">Prev</button>' +
+            '<button type="button" class="btn btn-secondary lab3d-btn-sm" id="anim-vec-next">Next Step</button>' +
+            '<button type="button" class="btn btn-ghost lab3d-btn-sm" id="anim-vec-reset">Reset</button>' +
+            '<label class="dsa-slider-group" for="anim-vec-idx">' +
+              '<span>Insert index:</span>' +
+              '<select id="anim-vec-idx" class="lab-select">' +
+                '<option value="0">index 0 (front)</option>' +
+                '<option value="1" selected>index 1</option>' +
+                '<option value="2">index 2</option>' +
+                '<option value="4">index 4 (back)</option>' +
+              '</select>' +
+            '</label>' +
+          '</div>' +
+        '</div>' +
+        '<div class="dsa-concept-box">' +
+          '<h3>Why Insert Position Matters</h3>' +
+          '<ul>' +
+            '<li>Inserting at <strong>index 0</strong> shifts every existing element right by one slot -> O(n).</li>' +
+            '<li>Inserting at <strong>index 4 (back)</strong> shifts zero elements once capacity is available -> O(1) amortized.</li>' +
+            '<li>When <code>size == capacity</code>, growing 4 -&gt; 8 allocates a fresh heap block and invalidates prior pointers/iterators.</li>' +
+          '</ul>' +
+        '</div>' +
+      '</div>';
+
+    const metaEl = document.getElementById('anim-vec-meta');
+    const cellsEl = document.getElementById('anim-vec-cells');
+    const descEl = document.getElementById('anim-vec-desc');
+    const playBtn = document.getElementById('anim-vec-play');
+
+    function draw() {
+      const s = steps[idx];
+      const liveCount = s.arr.filter((v) => v !== null).length;
+      metaEl.textContent = `Step ${idx + 1}/${steps.length} | size=${liveCount} | cap=${s.cap} | moves=${s.ops}`;
+      descEl.textContent = s.desc;
+
+      let html = '';
+      for (let i = 0; i < s.cap; i++) {
+        const val = i < s.arr.length ? s.arr[i] : null;
+        let cls = 'dsa-mem-cell';
+        if (val === null) cls += ' is-empty';
+        if (s.inserted === i) cls += ' is-inserted';
+        else if (s.highlight.includes(i)) cls += ' is-active';
+        html +=
+          `<div class="${cls}">` +
+            `<span class="dsa-mem-val">${val === null ? '-' : val}</span>` +
+            `<span class="dsa-mem-idx">[${i}]</span>` +
+          '</div>';
+      }
+      cellsEl.innerHTML = html;
+    }
+
+    document.getElementById('anim-vec-prev').addEventListener('click', () => {
+      idx = Math.max(0, idx - 1);
+      draw();
+    });
+    document.getElementById('anim-vec-next').addEventListener('click', () => {
+      idx = Math.min(steps.length - 1, idx + 1);
+      draw();
+    });
+    document.getElementById('anim-vec-reset').addEventListener('click', () => {
+      clearAnimTimers();
+      playing = false;
+      playBtn.textContent = 'Play';
+      idx = 0;
+      draw();
+    });
+    document.getElementById('anim-vec-idx').addEventListener('change', (ev) => {
+      clearAnimTimers();
+      playing = false;
+      playBtn.textContent = 'Play';
+      insertIdx = Number(ev.target.value);
+      steps = buildVectorInsertAnimation([12, 27, 41, 58], insertIdx, 99);
+      idx = 0;
+      draw();
+    });
+    playBtn.addEventListener('click', () => {
+      if (playing) {
+        clearAnimTimers();
+        playing = false;
+        playBtn.textContent = 'Play';
+        return;
+      }
+      playing = true;
+      playBtn.textContent = 'Pause';
+      if (idx >= steps.length - 1) idx = 0;
+      const tid = window.setInterval(() => {
+        idx += 1;
+        draw();
+        if (idx >= steps.length - 1) {
+          clearAnimTimers();
+          playing = false;
+          playBtn.textContent = 'Play';
+        }
+      }, 750);
+      animTimers.add(tid);
+    });
+
+    draw();
+  }
+
+  // --- Animation 3: Monotonic Decreasing Deque (Sliding Window Max) ---
+  function renderDequeAnim() {
+    if (!animStageEl) return;
+    const sim = buildMonotonicDequeSteps([1, 3, -1, -3, 5, 3, 6, 7], 3);
+    let idx = 0;
+    let playing = false;
+
+    animStageEl.innerHTML =
+      '<div class="dsa-anim-grid">' +
+        '<div class="dsa-anim-stage">' +
+          '<div class="dsa-race-head">' +
+            '<span class="dsa-race-title">Input Array &amp; Active Window (k = 3)</span>' +
+            '<span class="dsa-race-stats" id="anim-dq-meta"></span>' +
+          '</div>' +
+          '<div class="dsa-mem-row" id="anim-dq-arr"></div>' +
+          '<div class="dsa-race-head" style="margin-top:0.85rem">' +
+            '<span class="dsa-race-title">Monotonic Decreasing Deque (front = window max)</span>' +
+          '</div>' +
+          '<div class="dsa-mem-row" id="anim-dq-queue"></div>' +
+          '<p class="dsa-chapter-intro" id="anim-dq-out" style="margin:0.4rem 0 0;font-family:var(--font-mono);font-size:0.86rem"></p>' +
+          '<p class="dsa-chapter-intro" id="anim-dq-desc" style="margin:0.4rem 0 0"></p>' +
+          '<div class="dsa-anim-controls">' +
+            '<button type="button" class="btn btn-primary lab3d-btn-sm" id="anim-dq-play">Play</button>' +
+            '<button type="button" class="btn btn-secondary lab3d-btn-sm" id="anim-dq-prev">Prev</button>' +
+            '<button type="button" class="btn btn-secondary lab3d-btn-sm" id="anim-dq-next">Next Step</button>' +
+            '<button type="button" class="btn btn-ghost lab3d-btn-sm" id="anim-dq-reset">Reset</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="dsa-concept-box">' +
+          '<h3>Why It Runs in O(n)</h3>' +
+          '<ul>' +
+            '<li>Any older element smaller than <code>nums[i]</code> can NEVER win a future window while <code>nums[i]</code> is present, so we pop it from the back immediately.</li>' +
+            '<li>Expired indices (<code>dq.front() &lt;= i - k</code>) are evicted from the front in O(1).</li>' +
+            '<li>Each element enters the deque once and exits at most once: at most 2n operations total.</li>' +
+          '</ul>' +
+        '</div>' +
+      '</div>';
+
+    const metaEl = document.getElementById('anim-dq-meta');
+    const arrEl = document.getElementById('anim-dq-arr');
+    const dqEl = document.getElementById('anim-dq-queue');
+    const outEl = document.getElementById('anim-dq-out');
+    const descEl = document.getElementById('anim-dq-desc');
+    const playBtn = document.getElementById('anim-dq-play');
+
+    function draw() {
+      const s = sim.steps[idx];
+      metaEl.textContent = `Step ${idx + 1}/${sim.steps.length}`;
+      descEl.textContent = s.desc;
+      outEl.textContent = `Output maxes: [${s.out.join(', ')}]`;
+
+      arrEl.innerHTML = sim.nums.map((v, i) => {
+        const inWin = s.i >= 0 && i >= s.winStart && i <= s.winEnd;
+        const isMax = s.deque.length > 0 && s.deque[0] === i && s.i >= sim.k - 1;
+        let cls = 'dsa-mem-cell';
+        if (isMax) cls += ' is-inserted';
+        else if (inWin) cls += ' is-active';
+        return `<div class="${cls}"><span class="dsa-mem-val">${v}</span><span class="dsa-mem-idx">i=${i}</span></div>`;
+      }).join('');
+
+      dqEl.innerHTML = s.deque.length
+        ? s.deque.map((dIdx, pos) =>
+            `<div class="dsa-mem-cell${pos === 0 ? ' is-inserted' : ''}">` +
+              `<span class="dsa-mem-val">${sim.nums[dIdx]}</span>` +
+              `<span class="dsa-mem-idx">idx ${dIdx}${pos === 0 ? ' (max)' : ''}</span>` +
+            '</div>'
+          ).join('')
+        : '<span style="color:var(--text-muted);font-size:0.86rem">Deque is empty</span>';
+    }
+
+    document.getElementById('anim-dq-prev').addEventListener('click', () => {
+      idx = Math.max(0, idx - 1);
+      draw();
+    });
+    document.getElementById('anim-dq-next').addEventListener('click', () => {
+      idx = Math.min(sim.steps.length - 1, idx + 1);
+      draw();
+    });
+    document.getElementById('anim-dq-reset').addEventListener('click', () => {
+      clearAnimTimers();
+      playing = false;
+      playBtn.textContent = 'Play';
+      idx = 0;
+      draw();
+    });
+    playBtn.addEventListener('click', () => {
+      if (playing) {
+        clearAnimTimers();
+        playing = false;
+        playBtn.textContent = 'Play';
+        return;
+      }
+      playing = true;
+      playBtn.textContent = 'Pause';
+      if (idx >= sim.steps.length - 1) idx = 0;
+      const tid = window.setInterval(() => {
+        idx += 1;
+        draw();
+        if (idx >= sim.steps.length - 1) {
+          clearAnimTimers();
+          playing = false;
+          playBtn.textContent = 'Play';
+        }
+      }, 750);
+      animTimers.add(tid);
+    });
+
+    draw();
+  }
+
+  // --- Animation 4: Hash Table Separate Chaining + Rehash ---
+  function renderHashAnim() {
+    if (!animStageEl) return;
+    let state = createHashTableState(5);
+    for (const seedKey of [12, 22, 7, 19]) {
+      state = hashTableInsert(state, seedKey);
+    }
+
+    animStageEl.innerHTML =
+      '<div class="dsa-anim-grid">' +
+        '<div class="dsa-anim-stage">' +
+          '<div class="dsa-race-head">' +
+            '<span class="dsa-race-title">Separate Chaining Buckets (h(k) = k % buckets)</span>' +
+            '<span class="dsa-race-stats" id="anim-hash-meta"></span>' +
+          '</div>' +
+          '<div class="dsa-hash-buckets" id="anim-hash-buckets"></div>' +
+          '<p class="dsa-chapter-intro" id="anim-hash-desc" style="margin:0.5rem 0 0"></p>' +
+          '<div class="dsa-anim-controls">' +
+            '<label class="dsa-slider-group" for="anim-hash-key">' +
+              '<span>Key:</span>' +
+              '<input type="number" id="anim-hash-key" value="32" min="1" max="999" style="width:4.8rem;min-height:2.1rem;padding:0.2rem 0.45rem;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text)">' +
+            '</label>' +
+            '<button type="button" class="btn btn-primary lab3d-btn-sm" id="anim-hash-insert">Insert Key</button>' +
+            '<button type="button" class="btn btn-secondary lab3d-btn-sm" id="anim-hash-trigger">Insert 2 More (Trigger Rehash)</button>' +
+            '<button type="button" class="btn btn-ghost lab3d-btn-sm" id="anim-hash-reset">Reset</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="dsa-concept-box">' +
+          '<h3>Collisions &amp; Load Factor</h3>' +
+          '<ul>' +
+            '<li>Notice keys <strong>12, 22, 7</strong> all map to bucket 2 (<code>k % 5 == 2</code>), forming a linked chain.</li>' +
+            '<li>Insert keys until <code>count / buckets &gt; 1.0</code>: the table doubles buckets (<code>5 -&gt; 10</code>) and recomputes <code>k % 10</code>, splitting the chain!</li>' +
+            '<li>Keeping load factor bounded guarantees O(1) average lookup.</li>' +
+          '</ul>' +
+        '</div>' +
+      '</div>';
+
+    const metaEl = document.getElementById('anim-hash-meta');
+    const bucketsEl = document.getElementById('anim-hash-buckets');
+    const descEl = document.getElementById('anim-hash-desc');
+    const keyInp = document.getElementById('anim-hash-key');
+
+    function draw() {
+      const load = (state.count / state.buckets.length).toFixed(2);
+      metaEl.textContent = `keys=${state.count} | buckets=${state.buckets.length} | load=${load} | rehashes=${state.rehashCount}`;
+      descEl.textContent = state.lastOp;
+
+      bucketsEl.innerHTML = state.buckets.map((chain, bIdx) => {
+        const isActive = state.activeBucket === bIdx;
+        const nodes = chain.length
+          ? chain.map((k) =>
+              `<span class="dsa-hash-node${k === state.activeKey ? ' is-new' : ''}">${k}</span>`
+            ).join('<span style="color:var(--text-muted)">&rarr;</span>')
+          : '<span style="color:var(--text-muted);font-size:0.8rem">nullptr</span>';
+        return (
+          `<div class="dsa-hash-row${isActive ? ' is-active' : ''}">` +
+            `<span class="dsa-hash-idx">[${bIdx}]</span>` +
+            `<div class="dsa-hash-chain">${nodes}</div>` +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    document.getElementById('anim-hash-insert').addEventListener('click', () => {
+      const k = Number(keyInp.value);
+      state = hashTableInsert(state, k);
+      keyInp.value = String((k + 13) % 97 + 1);
+      draw();
+    });
+
+    document.getElementById('anim-hash-trigger').addEventListener('click', () => {
+      state = hashTableInsert(state, 32);
+      state = hashTableInsert(state, 44);
+      draw();
+    });
+
+    document.getElementById('anim-hash-reset').addEventListener('click', () => {
+      state = createHashTableState(5);
+      for (const seedKey of [12, 22, 7, 19]) {
+        state = hashTableInsert(state, seedKey);
+      }
+      draw();
+    });
+
+    draw();
+  }
+
+  // --- Animation 5: Side-by-Side 4-Algorithm Sorting Race ---
+  function renderSortRaceAnim() {
+    if (!animStageEl) return;
+    const PRESETS = {
+      random: [42, 17, 88, 25, 63, 9, 74, 31, 56, 14, 91, 38, 67, 22],
+      nearly: [10, 15, 22, 19, 31, 38, 45, 42, 54, 61, 68, 64, 79, 86],
+      reversed: [92, 85, 78, 71, 64, 57, 50, 43, 36, 29, 22, 15, 11, 6]
+    };
+    const ALGOS = [
+      { id: 'merge', label: 'Merge Sort (O(n log n), Stable)' },
+      { id: 'quick', label: 'Quicksort Lomuto (O(n log n) avg / O(n^2) rev)' },
+      { id: 'heap', label: 'Heapsort (O(n log n), O(1) space)' },
+      { id: 'insertion', label: 'Insertion Sort (O(n) nearly / O(n^2) rev)' }
+    ];
+
+    let presetKey = 'random';
+    let runs = {};
+    let frameIdx = 0;
+    let maxFrames = 1;
+    let playing = false;
+
+    function rebuildRuns() {
+      const base = PRESETS[presetKey];
+      runs = {};
+      maxFrames = 1;
+      for (const a of ALGOS) {
+        runs[a.id] = generateSortRaceFrames(base, a.id);
+        if (runs[a.id].frames.length > maxFrames) {
+          maxFrames = runs[a.id].frames.length;
+        }
+      }
+      frameIdx = 0;
+    }
+
+    rebuildRuns();
+
+    animStageEl.innerHTML =
+      '<div>' +
+        '<div class="dsa-anim-controls" style="margin-top:0;padding-top:0;border-top:0;margin-bottom:0.85rem">' +
+          '<button type="button" class="btn btn-primary lab3d-btn-sm" id="anim-sort-play">Start Race</button>' +
+          '<button type="button" class="btn btn-secondary lab3d-btn-sm" id="anim-sort-step">Step +1</button>' +
+          '<button type="button" class="btn btn-ghost lab3d-btn-sm" id="anim-sort-reset">Reset</button>' +
+          '<button type="button" class="lab-chip" data-sort-preset="random" aria-pressed="true">Random Input</button>' +
+          '<button type="button" class="lab-chip" data-sort-preset="nearly" aria-pressed="false">Nearly Sorted</button>' +
+          '<button type="button" class="lab-chip" data-sort-preset="reversed" aria-pressed="false">Reversed (Worst Case)</button>' +
+        '</div>' +
+        '<div class="dsa-race-grid" id="anim-sort-grid"></div>' +
+      '</div>';
+
+    const gridEl = document.getElementById('anim-sort-grid');
+    const playBtn = document.getElementById('anim-sort-play');
+
+    function draw() {
+      gridEl.innerHTML = ALGOS.map((a) => {
+        const run = runs[a.id];
+        const fIdx = Math.min(frameIdx, run.frames.length - 1);
+        const f = run.frames[fIdx];
+        const done = fIdx === run.frames.length - 1;
+        const bars = f.arr.map((v, i) => {
+          const pct = Math.max(8, Math.round((v / 95) * 100));
+          let cls = 'dsa-race-bar';
+          if (done || f.sorted.includes(i)) cls += ' is-sorted';
+          else if (f.active.includes(i)) cls += ' is-active';
+          return `<div class="${cls}" style="height:${pct}%" title="${v}"></div>`;
+        }).join('');
+        return (
+          '<div class="dsa-race-lane">' +
+            '<div class="dsa-race-head">' +
+              `<span class="dsa-race-title">${L.esc(a.label)}</span>` +
+              `<span class="dsa-race-stats">${done ? 'Done | ' : ''}cmp=${f.comparisons} | wr=${f.writes}</span>` +
+            '</div>' +
+            `<div class="dsa-race-bars">${bars}</div>` +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    document.querySelectorAll('[data-sort-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        clearAnimTimers();
+        playing = false;
+        playBtn.textContent = 'Start Race';
+        presetKey = btn.getAttribute('data-sort-preset');
+        document.querySelectorAll('[data-sort-preset]').forEach((b) => {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        rebuildRuns();
+        draw();
+      });
+    });
+
+    document.getElementById('anim-sort-step').addEventListener('click', () => {
+      frameIdx = Math.min(maxFrames - 1, frameIdx + 1);
+      draw();
+    });
+
+    document.getElementById('anim-sort-reset').addEventListener('click', () => {
+      clearAnimTimers();
+      playing = false;
+      playBtn.textContent = 'Start Race';
+      frameIdx = 0;
+      draw();
+    });
+
+    playBtn.addEventListener('click', () => {
+      if (playing) {
+        clearAnimTimers();
+        playing = false;
+        playBtn.textContent = 'Start Race';
+        return;
+      }
+      playing = true;
+      playBtn.textContent = 'Pause Race';
+      if (frameIdx >= maxFrames - 1) frameIdx = 0;
+      const tid = window.setInterval(() => {
+        frameIdx += 1;
+        draw();
+        if (frameIdx >= maxFrames - 1) {
+          clearAnimTimers();
+          playing = false;
+          playBtn.textContent = 'Start Race';
+        }
+      }, 65);
+      animTimers.add(tid);
+    });
+
+    draw();
+  }
+
+  // --- Animation 6: KMP Pattern Matching & LPS Fallback Explorer ---
+  function renderKmpAnim() {
+    if (!animStageEl) return;
+    const KMP_PRESETS = {
+      classic: { text: 'ABABDABACDABABCABAB', pattern: 'ABABCABAB' },
+      repetitive: { text: 'AAAAAAAAAB', pattern: 'AAAB' }
+    };
+    let presetKey = 'classic';
+    let sim = buildKmpMatchSteps(KMP_PRESETS[presetKey].text, KMP_PRESETS[presetKey].pattern);
+    let idx = 0;
+    let playing = false;
+
+    animStageEl.innerHTML =
+      '<div class="dsa-anim-grid">' +
+        '<div class="dsa-anim-stage">' +
+          '<div class="dsa-race-head">' +
+            '<span class="dsa-race-title">KMP Linear Scan &amp; LPS (pi[]) Fallback Table</span>' +
+            '<span class="dsa-race-stats" id="anim-kmp-meta"></span>' +
+          '</div>' +
+          '<div class="dsa-mem-row dsa-kmp-strip" id="anim-kmp-text"></div>' +
+          '<div class="dsa-race-head" style="margin-top:0.65rem">' +
+            '<span class="dsa-race-title">Pattern &amp; Precomputed LPS Table</span>' +
+            '<span class="dsa-race-stats" id="anim-kmp-lps-summary"></span>' +
+          '</div>' +
+          '<div class="dsa-mem-row dsa-kmp-strip" id="anim-kmp-pat"></div>' +
+          '<p class="dsa-chapter-intro" id="anim-kmp-desc" style="margin:0.55rem 0 0"></p>' +
+          '<div class="dsa-anim-controls">' +
+            '<button type="button" class="btn btn-primary lab3d-btn-sm" id="anim-kmp-play">Play</button>' +
+            '<button type="button" class="btn btn-secondary lab3d-btn-sm" id="anim-kmp-prev">Prev</button>' +
+            '<button type="button" class="btn btn-secondary lab3d-btn-sm" id="anim-kmp-next">Next Step</button>' +
+            '<button type="button" class="btn btn-ghost lab3d-btn-sm" id="anim-kmp-reset">Reset</button>' +
+            '<button type="button" class="lab-chip" data-kmp-preset="classic" aria-pressed="true">Classic (ABABCABAB)</button>' +
+            '<button type="button" class="lab-chip" data-kmp-preset="repetitive" aria-pressed="false">Worst-Case Naive (AAAB)</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="dsa-concept-box">' +
+          '<h3>Why KMP Never Backtracks</h3>' +
+          '<ul>' +
+            '<li>Precomputing <code>lps[k]</code> records the longest proper prefix of <code>pat[0..k]</code> that is also a suffix.</li>' +
+            '<li>On mismatch at <code>pat[j]</code>, text index <code>i</code> stays fixed while <code>j</code> jumps directly to <code>lps[j - 1]</code>, reusing already matched characters.</li>' +
+            '<li>Notice on <strong>AAAAAAAAAB / AAAB</strong>, naive search backtracks repeatedly while KMP finishes in linear <code>O(n + m)</code> comparisons.</li>' +
+          '</ul>' +
+        '</div>' +
+      '</div>';
+
+    const metaEl = document.getElementById('anim-kmp-meta');
+    const textEl = document.getElementById('anim-kmp-text');
+    const patEl = document.getElementById('anim-kmp-pat');
+    const lpsSumEl = document.getElementById('anim-kmp-lps-summary');
+    const descEl = document.getElementById('anim-kmp-desc');
+    const playBtn = document.getElementById('anim-kmp-play');
+
+    function draw() {
+      const s = sim.steps[idx];
+      const lps = computeKmpLps(sim.pattern);
+      metaEl.textContent = `Step ${idx + 1}/${sim.steps.length} | cmp=${s.comparisons} | hits=${s.matches.length}`;
+      lpsSumEl.textContent = `lps = [${lps.join(', ')}]`;
+      descEl.textContent = s.desc;
+
+      textEl.innerHTML = sim.text.split('').map((ch, ti) => {
+        let cls = 'dsa-mem-cell';
+        const inFound = s.matches.some((m) => ti >= m && ti < m + sim.pattern.length);
+        if (s.status === 'found' && ti >= s.alignStart && ti < s.alignStart + sim.pattern.length) {
+          cls += ' is-inserted';
+        } else if (ti === s.i && s.status !== 'init' && s.status !== 'done') {
+          cls += s.status === 'match' ? ' is-inserted' : ' is-active';
+        } else if (inFound) {
+          cls += ' is-inserted';
+        }
+        return `<div class="${cls} dsa-kmp-text-cell"><span class="dsa-mem-val">${L.esc(ch)}</span><span class="dsa-mem-idx">${ti}</span></div>`;
+      }).join('');
+
+      patEl.innerHTML = sim.pattern.split('').map((ch, pj) => {
+        let cls = 'dsa-mem-cell';
+        if (pj === s.j && s.status !== 'init' && s.status !== 'done') {
+          cls += s.status === 'match' || s.status === 'found' ? ' is-inserted' : ' is-active';
+        } else if (pj < s.j && s.status !== 'done') {
+          cls += ' is-inserted';
+        }
+        return `<div class="${cls} dsa-kmp-pat-cell"><span class="dsa-mem-val">${L.esc(ch)}</span><span class="dsa-mem-idx">pi=${lps[pj]}</span></div>`;
+      }).join('');
+    }
+
+    document.querySelectorAll('[data-kmp-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        clearAnimTimers();
+        playing = false;
+        playBtn.textContent = 'Play';
+        presetKey = btn.getAttribute('data-kmp-preset');
+        document.querySelectorAll('[data-kmp-preset]').forEach((b) => {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        sim = buildKmpMatchSteps(KMP_PRESETS[presetKey].text, KMP_PRESETS[presetKey].pattern);
+        idx = 0;
+        draw();
+      });
+    });
+
+    document.getElementById('anim-kmp-prev').addEventListener('click', () => {
+      idx = Math.max(0, idx - 1);
+      draw();
+    });
+    document.getElementById('anim-kmp-next').addEventListener('click', () => {
+      idx = Math.min(sim.steps.length - 1, idx + 1);
+      draw();
+    });
+    document.getElementById('anim-kmp-reset').addEventListener('click', () => {
+      clearAnimTimers();
+      playing = false;
+      playBtn.textContent = 'Play';
+      idx = 0;
+      draw();
+    });
+    playBtn.addEventListener('click', () => {
+      if (playing) {
+        clearAnimTimers();
+        playing = false;
+        playBtn.textContent = 'Play';
+        return;
+      }
+      playing = true;
+      playBtn.textContent = 'Pause';
+      if (idx >= sim.steps.length - 1) idx = 0;
+      const tid = window.setInterval(() => {
+        idx += 1;
+        draw();
+        if (idx >= sim.steps.length - 1) {
+          clearAnimTimers();
+          playing = false;
+          playBtn.textContent = 'Play';
+        }
+      }, 420);
+      animTimers.add(tid);
+    });
+
+    draw();
+  }
+
+  /* ------------------------------------------------------------------------
+     4. DSA Quiz Studio (64 C++/DSA Questions across 8 Topics)
+     ------------------------------------------------------------------------ */
+  function renderQuiz() {
+    const filterBar = document.getElementById('dsa-quiz-topics');
+    const statsEl = document.getElementById('dsa-quiz-stats');
+    const mistakesBtn = document.getElementById('dsa-quiz-mistakes-btn');
+    const listEl = document.getElementById('dsa-quiz-list');
+    if (!filterBar || !listEl) return;
+
+    const orderedBank = quizOrder.map((idx) => DSA_QUIZ_BANK[idx]);
+    const score = scoreDsaAttempt(DSA_QUIZ_BANK, quizAnswers);
+    const breakdown = computeTopicBreakdown(DSA_QUIZ_BANK, quizAnswers);
+
+    filterBar.innerHTML = DSA_TOPICS.map((t) => {
+      const count = t.id === 'all' ? DSA_QUIZ_BANK.length : (breakdown[t.id] ? breakdown[t.id].total : 0);
+      const isSel = quizTopic === t.id;
+      return (
+        `<button type="button" class="lab-chip" data-quiz-topic="${L.esc(t.id)}" aria-pressed="${isSel ? 'true' : 'false'}">` +
+          `${L.esc(t.label)} (${count})` +
+        '</button>'
+      );
+    }).join('');
+
+    filterBar.querySelectorAll('[data-quiz-topic]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        quizTopic = btn.getAttribute('data-quiz-topic');
+        renderQuiz();
+      });
+    });
+
+    if (statsEl) {
+      statsEl.innerHTML =
+        `<span>Answered: <strong>${score.answered}/${score.total}</strong></span>` +
+        `<span>Correct: <strong>${score.correct}</strong></span>` +
+        `<span>Accuracy: <strong>${score.accuracy}%</strong></span>`;
+    }
+
+    if (mistakesBtn) {
+      mistakesBtn.textContent = `Review Mistakes (${score.mistakes})`;
+      mistakesBtn.setAttribute('aria-pressed', quizOnlyMistakes ? 'true' : 'false');
+    }
+
+    const visible = filterDsaQuestions(orderedBank, quizTopic, quizOnlyMistakes, quizAnswers);
+    updateHeroProgress();
+
+    if (!visible.length) {
+      listEl.innerHTML =
+        '<div class="dsa-empty-state">' +
+          '<p>' + (quizOnlyMistakes ? 'Zero mistakes in this topic! Switch off Review Mistakes to practice all questions.' : 'No questions match this filter.') + '</p>' +
+        '</div>';
+      return;
+    }
+
+    const topicLabels = {};
+    for (const t of DSA_TOPICS) topicLabels[t.id] = t.label;
+
+    listEl.innerHTML = visible.map((q, idx) => {
+      const picked = quizAnswers[q.id];
+      const hasAnswered = picked !== undefined;
+      const isRight = hasAnswered && picked === q.correct;
+      const codeHtml = q.code
+        ? '<div class="dsa-code-block" style="margin-bottom:0.75rem">' +
+            L.renderCodeListing(q.code.split('\n'), -1, false) +
+          '</div>'
+        : '';
+      const optsHtml = q.options.map((opt, optIdx) => {
+        let cls = 'dsa-q-opt';
+        if (hasAnswered) {
+          if (optIdx === q.correct) cls += ' is-correct';
+          else if (optIdx === picked) cls += ' is-wrong';
+        }
+        return (
+          `<button type="button" class="${cls}" data-qid="${L.esc(q.id)}" data-opt="${optIdx}">` +
+            `<span class="dsa-q-letter">${String.fromCharCode(65 + optIdx)}.</span>` +
+            `<span>${L.esc(opt)}</span>` +
+          '</button>'
+        );
+      }).join('');
+
+      const expHtml = hasAnswered
+        ? `<div class="dsa-q-exp ${isRight ? 'is-ok' : 'is-err'}" role="status">` +
+            `<strong>${isRight ? 'Correct!' : 'Incorrect.'}</strong> ${L.esc(q.explanation)}` +
+          '</div>'
+        : '';
+
+      return (
+        `<article class="dsa-q-card" data-question-id="${L.esc(q.id)}">` +
+          '<div class="dsa-q-meta">' +
+            `<span>Q${idx + 1} &middot; ${L.esc(topicLabels[q.topic] || q.topic)}</span>` +
+            `<span>${L.esc(q.difficulty)}</span>` +
+          '</div>' +
+          `<p class="dsa-q-prompt">${L.esc(q.question)}</p>` +
+          codeHtml +
+          `<div class="dsa-q-opts">${optsHtml}</div>` +
+          expHtml +
+        '</article>'
+      );
+    }).join('');
+
+    listEl.querySelectorAll('.dsa-q-opt').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const qid = btn.getAttribute('data-qid');
+        const optIdx = Number(btn.getAttribute('data-opt'));
+        quizAnswers[qid] = optIdx;
+        saveJson(QUIZ_STORAGE_KEY, quizAnswers);
+        renderQuiz();
+      });
+    });
+  }
+
+  const mistakesBtn = document.getElementById('dsa-quiz-mistakes-btn');
+  if (mistakesBtn) {
+    mistakesBtn.addEventListener('click', () => {
+      quizOnlyMistakes = !quizOnlyMistakes;
+      renderQuiz();
+    });
+  }
+
+  const shuffleBtn = document.getElementById('dsa-quiz-shuffle-btn');
+  if (shuffleBtn) {
+    shuffleBtn.addEventListener('click', () => {
+      for (let i = quizOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const t = quizOrder[i];
+        quizOrder[i] = quizOrder[j];
+        quizOrder[j] = t;
+      }
+      renderQuiz();
+    });
+  }
+
+  const resetBtn = document.getElementById('dsa-quiz-reset-btn');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      quizAnswers = {};
+      quizOnlyMistakes = false;
+      saveJson(QUIZ_STORAGE_KEY, quizAnswers);
+      renderQuiz();
+    });
+  }
+
+  // Re-render Big-O SVG when Light/Dark theme toggles
+  document.addEventListener('mcq:labs-theme', () => {
+    if (activeView === 'animations' && activeAnim === 'bigo') {
+      renderBigOAnim();
+    }
+  });
+
+  // Initial render & hash deep-linking
+  renderTutorial('');
+  selectAnimTab('bigo');
+  renderQuiz();
+
+  const initialHash = (window.location.hash || '').replace(/^#(?:dsa-view-)?/, '');
+  if (['tutorial', 'animations', 'labs', 'quizzes'].includes(initialHash)) {
+    selectView(initialHash, { updateHash: false });
+  } else {
+    selectView('tutorial', { updateHash: false });
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initDsaStudio);
+} else {
+  initDsaStudio();
+}

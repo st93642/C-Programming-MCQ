@@ -134,7 +134,7 @@ function toRel(filePath) {
 function walkFiles(dir, out = []) {
   const entries = fs.readdirSync(dir, { withFileTypes: true });
   for (const entry of entries) {
-    if (entry.name === '.git' || entry.name === 'node_modules') continue;
+    if (entry.name === '.git' || entry.name === 'node_modules' || entry.name === '.aistudio' || entry.name === '.playwright-cli') continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       walkFiles(full, out);

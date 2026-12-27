@@ -1,11 +1,11 @@
 /* ==========================================================================
    DSA Section Controller (dsa.html)
    4-Pillar Workspace:
-     1. Full DSA Tutorial & Modern C++17/20 Examples (10 chapters + TOC + search)
+     1. Full DSA Tutorial & Modern C++17/20 Examples (12 chapters + TOC + search)
      2. Interactive Animations Studio (Big-O, Vector Shift, Monotonic Deque,
-        Hash Table Rehash, Side-by-Side 4-Algorithm Sorting Race)
-     3. Embedded Interactive DSA Labs (AVL/Heap/Sort, Graphs, DP, Trie/SegTree)
-     4. DSA Quiz Studio (64 C++ & DSA questions across 8 topics, localStorage)
+        Hash Table Rehash, 4-Algorithm Sorting Race, KMP, DSU, Fenwick Tree)
+     3. Embedded Interactive DSA Labs (AVL/Heap/Sort, Graphs, DP, Trie/SegTree, DSU/Flow/Paths)
+     4. DSA Quiz Studio (80 C++ & DSA questions across 10 topics, localStorage)
    ========================================================================== */
 import {
   DSA_TOPICS,
@@ -22,10 +22,17 @@ import {
   computeKmpLps,
   buildKmpMatchSteps
 } from './dsa-quiz-data.mjs';
+import {
+  runDsuSteps,
+  createFenwickState,
+  fenwickAddSteps,
+  fenwickPrefixSumSteps
+} from './labs3d/expansion-logic.mjs';
 import { initDs3dLab } from './labs3d/lab-ds3d.mjs';
 import { initGraph3dLab } from './labs3d/lab-graph3d.mjs';
 import { initDp3dLab } from './labs3d/lab-dp3d.mjs';
 import { initPat3dLab } from './labs3d/lab-pat3d.mjs';
+import { initAdvDsa3dLab } from './labs3d/lab-advdsa3d.mjs';
 
 const QUIZ_STORAGE_KEY = 'dsa-quiz-progress-v1';
 const LAB_MASTERY_KEY = 'mcq-labs-mastery-v1';
@@ -38,6 +45,8 @@ const COMPLEXITY_MATRIX = [
   { ds: 'std::map / std::set (RB-Tree)', access: 'O(log n)', search: 'O(log n)', insert: 'O(log n)', erase: 'O(log n)', space: 'O(n)' },
   { ds: 'std::priority_queue (Heap)', access: 'O(1) top', search: 'O(n)', insert: 'O(log n)', erase: 'O(log n) pop', space: 'O(n) flat array' },
   { ds: 'Prefix Trie (length L)', access: 'O(L)', search: 'O(L)', insert: 'O(L)', erase: 'O(L)', space: 'O(nodes * alphabet)' },
+  { ds: 'Disjoint Set Union (DSU)', access: 'O(alpha(n)) find', search: 'O(alpha(n))', insert: 'O(alpha(n)) unite', erase: 'N/A (offline rollback)', space: 'O(n)' },
+  { ds: 'Fenwick Tree (BIT)', access: 'O(log n) prefix', search: 'O(log n)', insert: 'O(log n) add', erase: 'O(n) build', space: 'O(n)' },
   { ds: 'Segment Tree', access: 'O(log n) range', search: 'O(log n)', insert: 'O(log n) update', erase: 'O(n) build', space: 'O(4n)' }
 ];
 
@@ -654,6 +663,123 @@ const DSA_CHAPTERS = [
     animId: 'kmp',
     labId: 'dp3d',
     quizTopic: 'bits'
+  },
+  {
+    id: 'ch-dsu-range',
+    num: '11',
+    title: 'Disjoint Set Union (DSU), Fenwick Tree (BIT) & Sparse Tables',
+    subtitle: 'Path compression, union by rank, lowbit prefix sums & O(1) static RMQ',
+    keywords: 'dsu union find path compression rank fenwick bit lowbit binary indexed tree sparse table rmq range query',
+    intro: 'When problems require dynamic connectivity or thousands of interleaved updates and range queries, naive O(n) scans time out. DSU maintains connected components in near-O(1) O(alpha(n)) time, Fenwick Trees answer mutable prefix sums in O(log n) using a single flat array, and Sparse Tables deliver O(1) static Range Minimum Queries.',
+    concepts: [
+      {
+        heading: 'Disjoint Set Union (Union-Find)',
+        bullets: [
+          'Union by rank (or size) attaches the shallower root under the deeper root, bounding worst-case height to O(log n).',
+          'Path compression rewires every visited node on find(x) directly to the root, lowering amortized cost to O(alpha(n)) <= 4 ops.',
+          'Powers Kruskal MST cycle detection, dynamic island counting, and equivalence-class merging.'
+        ]
+      },
+      {
+        heading: 'Fenwick Tree (BIT) & Sparse Tables',
+        bullets: [
+          'In a 1-indexed Fenwick Tree, bit[i] stores the sum of the last (i & -i) elements ending at i; add() walks upward via i += (i & -i) and sum() walks downward via i -= (i & -i).',
+          'Uses half the memory of a Segment Tree (exact n + 1 ints) with a tiny 6-line loop and excellent cache locality.',
+          'For immutable arrays with idempotent operations (min, max, gcd), a Sparse Table precomputes 2^k intervals in O(n log n) for exact O(1) range queries.'
+        ]
+      }
+    ],
+    codeTitle: 'dsu_and_fenwick_tree.cpp (C++20)',
+    code: [
+      '#include <numeric>',
+      '#include <vector>',
+      '',
+      'struct DSU {',
+      '  std::vector<int> parent, rnk;',
+      '  explicit DSU(int n) : parent(n), rnk(n, 0) { std::iota(parent.begin(), parent.end(), 0); }',
+      '  int find(int x) { return parent[x] == x ? x : parent[x] = find(parent[x]); }',
+      '  bool unite(int a, int b) {',
+      '    a = find(a); b = find(b);',
+      '    if (a == b) return false;',
+      '    if (rnk[a] < rnk[b]) std::swap(a, b);',
+      '    parent[b] = a;',
+      '    if (rnk[a] == rnk[b]) ++rnk[a];',
+      '    return true;',
+      '  }',
+      '};',
+      '',
+      'struct Fenwick { // 1-indexed Binary Indexed Tree',
+      '  int n; std::vector<long long> bit;',
+      '  explicit Fenwick(int n) : n(n), bit(n + 1, 0) {}',
+      '  void add(int i, long long delta) { for (; i <= n; i += i & -i) bit[i] += delta; }',
+      '  long long sum(int i) const { long long s = 0; for (; i > 0; i -= i & -i) s += bit[i]; return s; }',
+      '  long long range_sum(int l, int r) const { return sum(r) - sum(l - 1); }',
+      '};'
+    ],
+    trap: 'Never pass index 0 to Fenwick::add(0, delta): because (0 & -0) == 0, the loop `i += i & -i` spins forever! Always shift 0-based input indices by +1.',
+    animId: 'fenwick',
+    labId: 'advdsa3d',
+    quizTopic: 'dsu_range'
+  },
+  {
+    id: 'ch-flow-paths',
+    num: '12',
+    title: 'Shortest Paths II & Network Flow: Bellman-Ford, Floyd-Warshall & Max-Flow',
+    subtitle: 'Negative weights, negative-cycle detection, all-pairs DP & Edmonds-Karp residual flow',
+    keywords: 'bellman ford negative cycle floyd warshall all pairs apsp max flow min cut edmonds karp residual augmenting path',
+    intro: 'Dijkstra breaks when graphs contain negative edge weights, and single-source searches do not directly answer dense all-pairs or network-capacity bottlenecks. Bellman-Ford handles negative edges and flags negative cycles, Floyd-Warshall solves all-pairs shortest paths in 4 lines of DP, and Edmonds-Karp maximizes throughput across capacitated networks.',
+    concepts: [
+      {
+        heading: 'Bellman-Ford & Floyd-Warshall',
+        bullets: [
+          'Bellman-Ford relaxes all E edges for (V - 1) passes in O(V * E); if any edge still relaxes on pass V, a negative-weight cycle is reachable.',
+          'Floyd-Warshall relaxes `d[i][j] = min(d[i][j], d[i][k] + d[k][j])` in O(V^3) time and O(V^2) space; the pivot `k` MUST be the outermost loop.',
+          'Checking `d[i][i] < 0` after Floyd-Warshall immediately reveals negative cycles anywhere in the graph.'
+        ]
+      },
+      {
+        heading: 'Max-Flow / Min-Cut (Edmonds-Karp)',
+        bullets: [
+          'Models bandwidth routing, bipartite matching, and project selection as flow from source s to sink t subject to edge capacities.',
+          'Each forward push of bottleneck `b` subtracts `b` from residual `cap[u][v]` and ADDS `b` to reverse edge `cap[v][u]` so suboptimal earlier paths can be rerouted.',
+          'Edmonds-Karp picks the shortest-hop augmenting path via BFS, guaranteeing O(V * E^2) worst-case runtime and proving Max-Flow == Min-Cut.'
+        ]
+      }
+    ],
+    codeTitle: 'bellman_ford_floyd_edmonds_karp.cpp (C++20)',
+    code: [
+      '#include <algorithm>',
+      '#include <queue>',
+      '#include <vector>',
+      '',
+      '// Edmonds-Karp Max-Flow using BFS shortest augmenting paths: O(V * E^2)',
+      'int max_flow(int n, int s, int t, std::vector<std::vector<int>> cap) {',
+      '  int flow = 0;',
+      '  while (true) {',
+      '    std::vector<int> parent(n, -1);',
+      '    parent[s] = s;',
+      '    std::queue<int> q; q.push(s);',
+      '    while (!q.empty() && parent[t] == -1) {',
+      '      int u = q.front(); q.pop();',
+      '      for (int v = 0; v < n; ++v)',
+      '        if (parent[v] == -1 && cap[u][v] > 0) { parent[v] = u; q.push(v); }',
+      '    }',
+      '    if (parent[t] == -1) break; // No augmenting path -> optimal Max-Flow',
+      '    int push = 1e9;',
+      '    for (int v = t; v != s; v = parent[v]) push = std::min(push, cap[parent[v]][v]);',
+      '    for (int v = t; v != s; v = parent[v]) {',
+      '      cap[parent[v]][v] -= push; // Consume forward residual capacity',
+      '      cap[v][parent[v]] += push; // Add reverse residual capacity for rerouting',
+      '    }',
+      '    flow += push;',
+      '  }',
+      '  return flow;',
+      '}'
+    ],
+    trap: 'In Bellman-Ford and Floyd-Warshall, guard against INF overflow (`if (dist[u] < INF)`) before adding a negative edge weight `dist[u] + w`, or unreachable nodes will appear reachable via `INF - 5`!',
+    animId: 'dsu',
+    labId: 'advdsa3d',
+    quizTopic: 'flow_paths'
   }
 ];
 
@@ -661,7 +787,8 @@ const EMBED_LAB_META = [
   { id: 'ds3d', title: 'AVL, Heap & Sorting', init: initDs3dLab },
   { id: 'graph3d', title: 'Graph Algorithms', init: initGraph3dLab },
   { id: 'dp3d', title: 'Dynamic Programming', init: initDp3dLab },
-  { id: 'pat3d', title: 'Trie, SegTree & Search', init: initPat3dLab }
+  { id: 'pat3d', title: 'Trie, SegTree & Search', init: initPat3dLab },
+  { id: 'advdsa3d', title: 'DSU, Bellman-Ford & Flow', init: initAdvDsa3dLab }
 ];
 
 /* --------------------------------------------------------------------------
@@ -1043,12 +1170,12 @@ function initDsaStudio() {
   }
 
   /* ------------------------------------------------------------------------
-     3. Interactive Animations Studio (5 Interactive Engines)
+     3. Interactive Animations Studio (8 Interactive Engines)
      ------------------------------------------------------------------------ */
   const animStageEl = document.getElementById('dsa-anim-content');
 
   function selectAnimTab(animId) {
-    const valid = ['bigo', 'vector', 'deque', 'hash', 'sort', 'kmp'];
+    const valid = ['bigo', 'vector', 'deque', 'hash', 'sort', 'kmp', 'dsu', 'fenwick'];
     if (!valid.includes(animId)) animId = 'bigo';
     clearAnimTimers();
     activeAnim = animId;
@@ -1064,6 +1191,8 @@ function initDsaStudio() {
     else if (animId === 'hash') renderHashAnim();
     else if (animId === 'sort') renderSortRaceAnim();
     else if (animId === 'kmp') renderKmpAnim();
+    else if (animId === 'dsu') renderDsuAnim();
+    else if (animId === 'fenwick') renderFenwickAnim();
   }
 
   document.querySelectorAll('[data-anim-tab]').forEach((btn) => {
@@ -1809,8 +1938,244 @@ function initDsaStudio() {
     draw();
   }
 
+  // --- Animation 7: Disjoint Set Union (DSU) Path Compression ---
+  function renderDsuAnim() {
+    if (!animStageEl) return;
+    const ops = [
+      { type: 'union', a: 0, b: 1 },
+      { type: 'union', a: 2, b: 3 },
+      { type: 'union', a: 1, b: 3 },
+      { type: 'union', a: 4, b: 5 },
+      { type: 'union', a: 5, b: 6 },
+      { type: 'union', a: 6, b: 7 },
+      { type: 'union', a: 3, b: 7 },
+      { type: 'find', x: 7 },
+      { type: 'union', a: 2, b: 6 }
+    ];
+    const sim = runDsuSteps(8, ops);
+    let idx = 0;
+    let playing = false;
+
+    animStageEl.innerHTML =
+      '<div class="dsa-anim-grid">' +
+        '<div class="dsa-anim-stage">' +
+          '<div class="dsa-race-head">' +
+            '<span class="dsa-race-title">Disjoint Set Union: parent[] &amp; rank[] Table</span>' +
+            '<span class="dsa-race-stats" id="anim-dsu-meta"></span>' +
+          '</div>' +
+          '<div class="dsa-mem-row" id="anim-dsu-cells"></div>' +
+          '<p class="dsa-chapter-intro" id="anim-dsu-desc" style="margin:0.65rem 0 0"></p>' +
+          '<div class="dsa-anim-controls">' +
+            '<button type="button" class="btn btn-primary lab3d-btn-sm" id="anim-dsu-play">Play</button>' +
+            '<button type="button" class="btn btn-secondary lab3d-btn-sm" id="anim-dsu-prev">Prev</button>' +
+            '<button type="button" class="btn btn-secondary lab3d-btn-sm" id="anim-dsu-next">Next Step</button>' +
+            '<button type="button" class="btn btn-ghost lab3d-btn-sm" id="anim-dsu-reset">Reset</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="dsa-concept-box">' +
+          '<h3>How Path Compression Flattens Trees</h3>' +
+          '<ul>' +
+            '<li>Each cell shows <strong>node i</strong>, its current <code>parent[i]</code>, and root <code>rank[i]</code>.</li>' +
+            '<li>When <code>parent[i] == i</code>, node <code>i</code> is a set root.</li>' +
+            '<li>Watch step <strong>find(7)</strong> rewire intermediate nodes straight to root 0 in a single pass, making future queries O(1).</li>' +
+          '</ul>' +
+        '</div>' +
+      '</div>';
+
+    const metaEl = document.getElementById('anim-dsu-meta');
+    const cellsEl = document.getElementById('anim-dsu-cells');
+    const descEl = document.getElementById('anim-dsu-desc');
+    const playBtn = document.getElementById('anim-dsu-play');
+
+    function draw() {
+      const s = sim.steps[idx];
+      metaEl.textContent = `Step ${idx + 1}/${sim.steps.length} | ${s.label} | sets=${s.components}`;
+      descEl.textContent = s.desc;
+      cellsEl.innerHTML = s.parent.map((p, node) => {
+        let cls = 'dsa-mem-cell dsa-dsu-cell';
+        if (s.compressed.includes(node)) cls += ' is-inserted';
+        else if (s.activeNodes.includes(node)) cls += ' is-active';
+        const isRoot = p === node;
+        return (
+          `<div class="${cls}">` +
+            `<span class="dsa-mem-val">${node} &rarr; ${p}</span>` +
+            `<span class="dsa-mem-idx">${isRoot ? `ROOT r=${s.rank[node]}` : `parent=${p}`}</span>` +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    document.getElementById('anim-dsu-prev').addEventListener('click', () => {
+      idx = Math.max(0, idx - 1);
+      draw();
+    });
+    document.getElementById('anim-dsu-next').addEventListener('click', () => {
+      idx = Math.min(sim.steps.length - 1, idx + 1);
+      draw();
+    });
+    document.getElementById('anim-dsu-reset').addEventListener('click', () => {
+      clearAnimTimers();
+      playing = false;
+      playBtn.textContent = 'Play';
+      idx = 0;
+      draw();
+    });
+    playBtn.addEventListener('click', () => {
+      if (playing) {
+        clearAnimTimers();
+        playing = false;
+        playBtn.textContent = 'Play';
+        return;
+      }
+      playing = true;
+      playBtn.textContent = 'Pause';
+      if (idx >= sim.steps.length - 1) idx = 0;
+      const tid = window.setInterval(() => {
+        idx += 1;
+        draw();
+        if (idx >= sim.steps.length - 1) {
+          clearAnimTimers();
+          playing = false;
+          playBtn.textContent = 'Play';
+        }
+      }, 650);
+      animTimers.add(tid);
+    });
+
+    draw();
+  }
+
+  // --- Animation 8: Fenwick Tree (Binary Indexed Tree) Lowbit Ops ---
+  function renderFenwickAnim() {
+    if (!animStageEl) return;
+    let state = createFenwickState([3, 2, -1, 6, 5, 4, -3, 3]);
+    let trace = fenwickPrefixSumSteps(state, 7);
+    let traceMode = 'sum';
+    let stepCursor = trace.visited.length;
+
+    animStageEl.innerHTML =
+      '<div class="dsa-anim-grid">' +
+        '<div class="dsa-anim-stage">' +
+          '<div class="dsa-race-head">' +
+            '<span class="dsa-race-title">1-Indexed Input Array arr[1..8]</span>' +
+            '<span class="dsa-race-stats" id="anim-bit-meta"></span>' +
+          '</div>' +
+          '<div class="dsa-mem-row" id="anim-bit-arr"></div>' +
+          '<div class="dsa-race-head" style="margin-top:0.65rem">' +
+            '<span class="dsa-race-title">Fenwick Tree bit[1..8] (Stores Range [i - lowbit + 1 .. i])</span>' +
+            '<span class="dsa-race-stats" id="anim-bit-sum"></span>' +
+          '</div>' +
+          '<div class="dsa-mem-row" id="anim-bit-tree"></div>' +
+          '<p class="dsa-chapter-intro" id="anim-bit-desc" style="margin:0.6rem 0 0"></p>' +
+          '<div class="dsa-anim-controls">' +
+            '<button type="button" class="btn btn-primary lab3d-btn-sm" data-bit-sum="7">PrefixSum(7)</button>' +
+            '<button type="button" class="btn btn-secondary lab3d-btn-sm" data-bit-sum="6">PrefixSum(6)</button>' +
+            '<button type="button" class="btn btn-secondary lab3d-btn-sm" data-bit-add="3">Add(idx=3, +5)</button>' +
+            '<button type="button" class="btn btn-secondary lab3d-btn-sm" data-bit-add="5">Add(idx=5, +4)</button>' +
+            '<button type="button" class="btn btn-ghost lab3d-btn-sm" id="anim-bit-reset">Reset</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="dsa-concept-box">' +
+          '<h3>Why Fenwick Jumps in O(log n)</h3>' +
+          '<ul>' +
+            '<li><strong>PrefixSum(7)</strong> decomposes <code>7 (0b0111)</code> by subtracting <code>i &amp; -i</code>: <code>7 -&gt; 6 -&gt; 4 -&gt; 0</code> (only 3 array reads!).</li>' +
+            '<li><strong>Add(3, +5)</strong> climbs upward by adding <code>i &amp; -i</code>: <code>3 (0b0011) -&gt; 4 (0b0100) -&gt; 8 (0b1000)</code>.</li>' +
+            '<li>Only O(log n) buckets are touched per operation with exact <code>n + 1</code> integer storage.</li>' +
+          '</ul>' +
+        '</div>' +
+      '</div>';
+
+    const metaEl = document.getElementById('anim-bit-meta');
+    const arrEl = document.getElementById('anim-bit-arr');
+    const treeEl = document.getElementById('anim-bit-tree');
+    const sumEl = document.getElementById('anim-bit-sum');
+    const descEl = document.getElementById('anim-bit-desc');
+
+    function draw() {
+      const activeVisited = trace.visited.slice(0, stepCursor);
+      const activeIdxSet = new Set(activeVisited.map((v) => v.index));
+      const lastVisited = activeVisited.length ? activeVisited[activeVisited.length - 1] : null;
+
+      arrEl.innerHTML = state.arr.map((val, i) => {
+        const idx1 = i + 1;
+        const isTarget = idx1 === trace.index;
+        return `<div class="dsa-mem-cell${isTarget ? ' is-active' : ''}"><span class="dsa-mem-val">${val}</span><span class="dsa-mem-idx">a[${idx1}]</span></div>`;
+      }).join('');
+
+      treeEl.innerHTML = state.bit.slice(1).map((val, i) => {
+        const idx1 = i + 1;
+        const lsb = idx1 & -idx1;
+        let cls = 'dsa-mem-cell dsa-bit-cell';
+        if (lastVisited && lastVisited.index === idx1) cls += ' is-inserted';
+        else if (activeIdxSet.has(idx1)) cls += ' is-active';
+        return (
+          `<div class="${cls}">` +
+            `<span class="dsa-mem-val">${val}</span>` +
+            `<span class="dsa-mem-idx">b[${idx1}] &middot; ${idx1 - lsb + 1}..${idx1}</span>` +
+          '</div>'
+        );
+      }).join('');
+
+      if (traceMode === 'sum') {
+        metaEl.textContent = `PrefixSum(1..${trace.index}) = ${trace.sum} (${trace.visited.length} jumps)`;
+        sumEl.textContent = 'Path: ' + trace.visited.map((v) => `${v.index}[0b${v.binary}]`).join(' -> ') + ' -> 0';
+        descEl.textContent = `Summed ${trace.visited.map((v) => `bit[${v.index}]=${v.added} (range ${v.rangeStart}..${v.rangeEnd})`).join(' + ')} = ${trace.sum}.`;
+      } else {
+        metaEl.textContent = `Add(idx=${trace.index}, +${trace.delta}) updated ${trace.visited.length} buckets`;
+        sumEl.textContent = 'Climb: ' + trace.visited.map((v) => `${v.index}[0b${v.binary}]`).join(' -> ');
+        descEl.textContent = `Updated arr[${trace.index}] by +${trace.delta} and climbed i += (i & -i) through buckets [${trace.visited.map((v) => v.index).join(', ')}].`;
+      }
+    }
+
+    function animateTrace() {
+      clearAnimTimers();
+      stepCursor = 1;
+      draw();
+      if (trace.visited.length <= 1) return;
+      const tid = window.setInterval(() => {
+        stepCursor += 1;
+        draw();
+        if (stepCursor >= trace.visited.length) {
+          clearAnimTimers();
+        }
+      }, 450);
+      animTimers.add(tid);
+    }
+
+    animStageEl.querySelectorAll('[data-bit-sum]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx1 = Number(btn.getAttribute('data-bit-sum'));
+        traceMode = 'sum';
+        trace = fenwickPrefixSumSteps(state, idx1);
+        animateTrace();
+      });
+    });
+
+    animStageEl.querySelectorAll('[data-bit-add]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx1 = Number(btn.getAttribute('data-bit-add'));
+        const delta = idx1 === 3 ? 5 : 4;
+        traceMode = 'add';
+        trace = fenwickAddSteps(state, idx1, delta);
+        state = trace.nextState;
+        animateTrace();
+      });
+    });
+
+    document.getElementById('anim-bit-reset').addEventListener('click', () => {
+      clearAnimTimers();
+      state = createFenwickState([3, 2, -1, 6, 5, 4, -3, 3]);
+      traceMode = 'sum';
+      trace = fenwickPrefixSumSteps(state, 7);
+      stepCursor = trace.visited.length;
+      draw();
+    });
+
+    draw();
+  }
+
   /* ------------------------------------------------------------------------
-     4. DSA Quiz Studio (64 C++/DSA Questions across 8 Topics)
+     4. DSA Quiz Studio (80 C++/DSA Questions across 10 Topics)
      ------------------------------------------------------------------------ */
   function renderQuiz() {
     const filterBar = document.getElementById('dsa-quiz-topics');

@@ -18,6 +18,10 @@ import { initNet3dLab } from './lab-net3d.mjs';
 import { initGraph3dLab } from './lab-graph3d.mjs';
 import { initDp3dLab } from './lab-dp3d.mjs';
 import { initPat3dLab } from './lab-pat3d.mjs';
+import { initCpp203dLab } from './lab-cpp203d.mjs';
+import { initLinux3dLab } from './lab-linux3d.mjs';
+import { initRoute3dLab } from './lab-route3d.mjs';
+import { initAdvDsa3dLab } from './lab-advdsa3d.mjs';
 
 const PROGRESS_KEY = 'mcq-labs-mastery-v1';
 
@@ -92,7 +96,7 @@ function saveMastery(state) {
 function updateMasteryUI() {
   const state = loadMastery();
   const solvedCount = Object.values(state).filter(Boolean).length;
-  const totalChecks = 19; // At least 1 verified check per lab
+  const totalChecks = 23; // At least 1 verified check per lab
   const pct = Math.min(100, Math.round((solvedCount / totalChecks) * 100));
 
   const statEl = document.getElementById('labs-mastery-stat');
@@ -261,16 +265,20 @@ function boot3d() {
   mount3d('oop3d', initOop3dLab);
   mount3d('stl3d', initStl3dLab);
   mount3d('templ3d', initTempl3dLab);
+  mount3d('cpp203d', initCpp203dLab);
   mount3d('comp3d', initComp3dLab);
   mount3d('conc3d', initConc3dLab);
   mount3d('cpu3d', initCpu3dLab);
   mount3d('sched3d', initSched3dLab);
   mount3d('os3d', initOs3dLab);
+  mount3d('linux3d', initLinux3dLab);
   mount3d('net3d', initNet3dLab);
+  mount3d('route3d', initRoute3dLab);
   mount3d('ds3d', initDs3dLab);
   mount3d('graph3d', initGraph3dLab);
   mount3d('dp3d', initDp3dLab);
   mount3d('pat3d', initPat3dLab);
+  mount3d('advdsa3d', initAdvDsa3dLab);
   mount3d('soc3d', initSoc3dLab);
 
   function syncActive3d(activeId) {

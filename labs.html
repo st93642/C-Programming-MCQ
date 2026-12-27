@@ -5,11 +5,11 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Interactive Labs</title>
-  <meta name="description" content="Offline interactive C, C++, DSA, OOP, STL containers, templates, compilation, concurrency, computer architecture, operating systems, networking, and SOC labs with nineteen hands-on simulations and eighteen guided tutorial tracks.">
+  <meta name="description" content="Offline interactive C, C++20/23, DSA, OOP, STL containers, templates, Linux kernel internals, networking, routing, DNS, and SOC labs with twenty-three hands-on simulations and twenty-two guided tutorial tracks.">
   <link rel="canonical" href="labs.html">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <meta property="og:title" content="Interactive Labs">
-  <meta property="og:description" content="Explore 19 interactive C/C++, DSA (graphs, dynamic programming, tries, segment trees, AVL, sorting), OOP, STL, systems, networking, and SOC labs plus 18 guided tutorial tracks.">
+  <meta property="og:description" content="Explore 23 interactive C/C++20/23, DSA (DSU, Bellman-Ford, Floyd-Warshall, Max-Flow, graphs, DP, tries, segment trees, AVL), Linux kernel, routing/DNS, systems, and SOC labs plus 22 guided tutorial tracks.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="assets/theme.css">
   <link rel="stylesheet" href="assets/labs.css">
@@ -58,7 +58,7 @@
         <div class="labs-mastery" aria-label="Concept check mastery progress">
           <div class="labs-mastery-row">
             <strong>Mastery Progress</strong>
-            <span id="labs-mastery-stat">0 / 19 labs verified (0%)</span>
+            <span id="labs-mastery-stat">0 / 23 labs verified (0%)</span>
           </div>
           <div class="labs-mastery-track" role="presentation">
             <div class="labs-mastery-fill" id="labs-mastery-fill"></div>
@@ -67,19 +67,21 @@
       </div>
 
       <p class="labs-lead">
-        Nineteen interactive simulations covering C++ memory, OOP vtables, STL containers, templates,
-        compilation, concurrency, Data Structures &amp; Algorithms (AVL, heaps, Dijkstra, BFS/DFS,
-        Kruskal MST, topological sort, dynamic programming, tries, segment trees, sliding window,
-        binary search), CPU pipelines, OS scheduling, virtual memory, networking, and SOC defense.
+        Twenty-three interactive simulations covering C++ memory, OOP vtables, STL containers,
+        templates, Modern C++20/23 (concepts, ranges, coroutines, span, expected), compilation,
+        concurrency, Linux kernel internals (fork COW, pipes, epoll, namespaces), Data Structures
+        &amp; Algorithms (AVL, heaps, Dijkstra, BFS/DFS, Kruskal MST, topological sort, DSU,
+        Bellman-Ford, Floyd-Warshall, Max-Flow, DP, tries, segment trees), CPU pipelines, OS
+        scheduling, virtual memory, TCP/TLS, CIDR routing &amp; DNS, and SOC defense.
       </p>
 
       <div class="labs-filter-bar">
         <div class="labs-filter-group" role="group" aria-label="Filter labs by subject">
-          <button type="button" class="lab-chip" data-lab-filter="all" aria-pressed="true">All Labs (19)</button>
-          <button type="button" class="lab-chip" data-lab-filter="dsa" aria-pressed="false">DSA &amp; Algorithms (4)</button>
-          <button type="button" class="lab-chip" data-lab-filter="cpp" aria-pressed="false">C++ &amp; OOP (7)</button>
-          <button type="button" class="lab-chip" data-lab-filter="systems" aria-pressed="false">Systems &amp; OS (6)</button>
-          <button type="button" class="lab-chip" data-lab-filter="net-soc" aria-pressed="false">Net &amp; SOC (2)</button>
+          <button type="button" class="lab-chip" data-lab-filter="all" aria-pressed="true">All Labs (23)</button>
+          <button type="button" class="lab-chip" data-lab-filter="dsa" aria-pressed="false">DSA &amp; Algorithms (5)</button>
+          <button type="button" class="lab-chip" data-lab-filter="cpp" aria-pressed="false">C++ &amp; OOP (8)</button>
+          <button type="button" class="lab-chip" data-lab-filter="systems" aria-pressed="false">Systems &amp; OS (7)</button>
+          <button type="button" class="lab-chip" data-lab-filter="net-soc" aria-pressed="false">Net &amp; SOC (3)</button>
         </div>
         <span class="labs-hotkey-hint">Drag to orbit &middot; Click any component to inspect &middot; Press <kbd>H</kbd> to toggle controls</span>
       </div>
@@ -179,6 +181,28 @@
           <span class="lab-tab-text">
             <span class="lab-tab-title">Templates &amp; Move</span>
             <span class="lab-tab-sub">std::move, RVO &amp; constexpr</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="lab-tab"
+          role="tab"
+          id="tab-cpp203d"
+          data-lab="cpp203d"
+          data-category="cpp"
+          aria-selected="false"
+          aria-controls="panel-cpp203d"
+          tabindex="-1"
+        >
+          <span class="lab-tab-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </span>
+          <span class="lab-tab-text">
+            <span class="lab-tab-title">Modern C++20/23</span>
+            <span class="lab-tab-sub">Concepts, ranges, coroutines</span>
           </span>
         </button>
 
@@ -313,6 +337,30 @@
           type="button"
           class="lab-tab"
           role="tab"
+          id="tab-linux3d"
+          data-lab="linux3d"
+          data-category="systems"
+          aria-selected="false"
+          aria-controls="panel-linux3d"
+          tabindex="-1"
+        >
+          <span class="lab-tab-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <path d="m7 10 3 2-3 2"></path>
+              <line x1="12" y1="14" x2="17" y2="14"></line>
+            </svg>
+          </span>
+          <span class="lab-tab-text">
+            <span class="lab-tab-title">Linux Kernel &amp; I/O</span>
+            <span class="lab-tab-sub">fork COW, pipes, epoll &amp; ns</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="lab-tab"
+          role="tab"
           id="tab-net3d"
           data-lab="net3d"
           data-category="net-soc"
@@ -331,6 +379,32 @@
           <span class="lab-tab-text">
             <span class="lab-tab-title">TCP/IP &amp; TLS 1.3</span>
             <span class="lab-tab-sub">Handshake, L2-L7 &amp; AIMD</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="lab-tab"
+          role="tab"
+          id="tab-route3d"
+          data-lab="route3d"
+          data-category="net-soc"
+          aria-selected="false"
+          aria-controls="panel-route3d"
+          tabindex="-1"
+        >
+          <span class="lab-tab-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="5" cy="12" r="3"></circle>
+              <circle cx="19" cy="6" r="3"></circle>
+              <circle cx="19" cy="18" r="3"></circle>
+              <path d="M8 10.5 16 7.5"></path>
+              <path d="M8 13.5 16 16.5"></path>
+            </svg>
+          </span>
+          <span class="lab-tab-text">
+            <span class="lab-tab-title">Routing &amp; DNS</span>
+            <span class="lab-tab-sub">CIDR LPM, ARP, DNS &amp; NAT</span>
           </span>
         </button>
 
@@ -434,6 +508,35 @@
           <span class="lab-tab-text">
             <span class="lab-tab-title">Trees &amp; Patterns</span>
             <span class="lab-tab-sub">Trie, SegTree, Window &amp; BSearch</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="lab-tab"
+          role="tab"
+          id="tab-advdsa3d"
+          data-lab="advdsa3d"
+          data-category="dsa"
+          aria-selected="false"
+          aria-controls="panel-advdsa3d"
+          tabindex="-1"
+        >
+          <span class="lab-tab-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6" cy="6" r="2.5"></circle>
+              <circle cx="18" cy="6" r="2.5"></circle>
+              <circle cx="6" cy="18" r="2.5"></circle>
+              <circle cx="18" cy="18" r="2.5"></circle>
+              <path d="M8.5 6h7"></path>
+              <path d="M6 8.5v7"></path>
+              <path d="M8.5 18h7"></path>
+              <path d="M8 8l8 8"></path>
+            </svg>
+          </span>
+          <span class="lab-tab-text">
+            <span class="lab-tab-title">DSU, Flow &amp; Paths</span>
+            <span class="lab-tab-sub">Union-Find, Bellman-Ford, APSP</span>
           </span>
         </button>
 
@@ -595,6 +698,14 @@
     <section
       class="card lab-panel panel-enter"
       role="tabpanel"
+      id="panel-cpp203d"
+      aria-labelledby="tab-cpp203d"
+      hidden
+    ></section>
+
+    <section
+      class="card lab-panel panel-enter"
+      role="tabpanel"
       id="panel-comp3d"
       aria-labelledby="tab-comp3d"
       hidden
@@ -635,8 +746,24 @@
     <section
       class="card lab-panel panel-enter"
       role="tabpanel"
+      id="panel-linux3d"
+      aria-labelledby="tab-linux3d"
+      hidden
+    ></section>
+
+    <section
+      class="card lab-panel panel-enter"
+      role="tabpanel"
       id="panel-net3d"
       aria-labelledby="tab-net3d"
+      hidden
+    ></section>
+
+    <section
+      class="card lab-panel panel-enter"
+      role="tabpanel"
+      id="panel-route3d"
+      aria-labelledby="tab-route3d"
       hidden
     ></section>
 
@@ -669,6 +796,14 @@
       role="tabpanel"
       id="panel-pat3d"
       aria-labelledby="tab-pat3d"
+      hidden
+    ></section>
+
+    <section
+      class="card lab-panel panel-enter"
+      role="tabpanel"
+      id="panel-advdsa3d"
+      aria-labelledby="tab-advdsa3d"
       hidden
     ></section>
 
@@ -718,16 +853,16 @@
           <span class="kicker">Structured Learning Paths &amp; Deep-Dive Notes</span>
           <h2>Guided Tutorial Tracks</h2>
         </div>
-        <span class="lab-meta-inline">18 structured tracks &middot; Expandable C/C++ &amp; DSA lessons &amp; exam traps</span>
+        <span class="lab-meta-inline">22 structured tracks &middot; Expandable C/C++, Linux, Networking &amp; DSA lessons &amp; exam traps</span>
       </div>
 
       <div class="labs-filter-bar" style="margin-bottom:0.85rem">
         <div class="labs-filter-group" role="group" aria-label="Filter tutorial tracks by topic">
-          <button type="button" class="lab-chip" data-track-filter="all" aria-pressed="true">All Tracks (18)</button>
-          <button type="button" class="lab-chip" data-track-filter="dsa" aria-pressed="false">DSA &amp; Algorithms (5)</button>
-          <button type="button" class="lab-chip" data-track-filter="cpp" aria-pressed="false">C++ &amp; OOP (6)</button>
-          <button type="button" class="lab-chip" data-track-filter="systems" aria-pressed="false">Systems &amp; OS (5)</button>
-          <button type="button" class="lab-chip" data-track-filter="net-soc" aria-pressed="false">Net &amp; SOC (2)</button>
+          <button type="button" class="lab-chip" data-track-filter="all" aria-pressed="true">All Tracks (22)</button>
+          <button type="button" class="lab-chip" data-track-filter="dsa" aria-pressed="false">DSA &amp; Algorithms (6)</button>
+          <button type="button" class="lab-chip" data-track-filter="cpp" aria-pressed="false">C++ &amp; OOP (7)</button>
+          <button type="button" class="lab-chip" data-track-filter="systems" aria-pressed="false">Systems &amp; OS (6)</button>
+          <button type="button" class="lab-chip" data-track-filter="net-soc" aria-pressed="false">Net &amp; SOC (3)</button>
         </div>
       </div>
 
@@ -1288,6 +1423,137 @@ while (lo &lt; hi) {
               <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="pat3d" data-jump-scenario="bsearch">Binary Search</button>
             </div>
             <a class="tutorial-card-link" href="exam_answers_all_questions.html">Exam Review &rarr;</a>
+          </div>
+        </article>
+
+        <article class="tutorial-card" data-track-lab="cpp203d" data-track-cat="cpp">
+          <div class="tutorial-card-meta">
+            <span>Track 19 &middot; Modern C++20 &amp; C++23</span>
+            <span class="tutorial-card-status">Interactive Lab</span>
+          </div>
+          <h3>Concepts, Lazy Ranges, Coroutines, std::span &amp; std::expected</h3>
+          <p>
+            Replace cryptic SFINAE errors with explicit <code>requires</code> constraints, compose
+            zero-allocation <code>std::views</code> pipelines, suspend and resume heap coroutine
+            frames via <code>co_yield</code>, and adopt non-owning <code>std::span</code> and
+            exception-free <code>std::expected</code>.
+          </p>
+          <details class="tutorial-deep">
+            <summary>Read Mini-Tutorial &amp; Exam Trap</summary>
+            <div class="tutorial-deep-body">
+              <pre>// C++20 lazy ranges pipeline: zero intermediate vectors allocated
+auto top3 = nums
+  | std::views::filter([](int x) { return x % 2 == 0; })
+  | std::views::transform([](int x) { return x * x; })
+  | std::views::take(3);</pre>
+              <p class="tutorial-trap"><strong>Exam Trap:</strong> <code>std::span&lt;T&gt;</code> is a non-owning view (16 bytes: pointer + size). Returning a <code>std::span</code> pointing to a local stack array or temporary <code>std::vector</code> immediately creates a dangling view.</p>
+            </div>
+          </details>
+          <div class="tutorial-card-actions">
+            <div class="tutorial-card-btns">
+              <button type="button" class="btn btn-secondary lab3d-btn-sm" data-jump-lab="cpp203d" data-jump-scenario="ranges">Ranges Pipeline</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="cpp203d" data-jump-scenario="coroutines">Coroutines</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="cpp203d" data-jump-scenario="concepts">Concepts</button>
+            </div>
+            <a class="tutorial-card-link" href="cpp-questions.html">C/C++ Quiz &rarr;</a>
+          </div>
+        </article>
+
+        <article class="tutorial-card" data-track-lab="linux3d" data-track-cat="systems">
+          <div class="tutorial-card-meta">
+            <span>Track 20 &middot; Linux Kernel &amp; Systems I/O</span>
+            <span class="tutorial-card-status">Interactive Lab</span>
+          </div>
+          <h3>fork() Copy-on-Write, File Descriptors, Pipes, epoll &amp; Namespaces</h3>
+          <p>
+            Trace how <code>fork()</code> shares read-only PTEs until a write triggers a kernel COW
+            page fault, wire stdout to a kernel pipe buffer with <code>dup2()</code>, multiplex
+            sockets with O(1) ready-list <code>epoll_wait()</code>, and isolate containers using
+            Linux namespaces and cgroups v2.
+          </p>
+          <details class="tutorial-deep">
+            <summary>Read Mini-Tutorial &amp; Exam Trap</summary>
+            <div class="tutorial-deep-body">
+              <pre>int p[2]; pipe(p);
+if (fork() == 0) {
+  dup2(p[1], STDOUT_FILENO); // fd 1 now points to kernel pipe write end
+  close(p[0]); close(p[1]);  // MUST close unused ends so EOF propagates!
+  execvp("ls", argv);
+}</pre>
+              <p class="tutorial-trap"><strong>Exam Trap:</strong> If the reader forgets to close the pipe write end <code>p[1]</code>, <code>read()</code> will block forever waiting for EOF even after the writer process exits.</p>
+            </div>
+          </details>
+          <div class="tutorial-card-actions">
+            <div class="tutorial-card-btns">
+              <button type="button" class="btn btn-secondary lab3d-btn-sm" data-jump-lab="linux3d" data-jump-scenario="fork_cow">fork() COW</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="linux3d" data-jump-scenario="epoll_io">epoll I/O</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="linux3d" data-jump-scenario="namespaces">Namespaces</button>
+            </div>
+            <a class="tutorial-card-link" href="computer-systems-structure-quiz.html">Systems Quiz &rarr;</a>
+          </div>
+        </article>
+
+        <article class="tutorial-card" data-track-lab="route3d" data-track-cat="net-soc">
+          <div class="tutorial-card-meta">
+            <span>Track 21 &middot; Network Routing, Subnetting &amp; DNS</span>
+            <span class="tutorial-card-status">Interactive Lab</span>
+          </div>
+          <h3>CIDR Longest-Prefix Match, ARP &amp; L2 Rewrite, Recursive DNS &amp; NAT</h3>
+          <p>
+            Evaluate overlapping CIDR subnets with Longest-Prefix Match, trace how routers rewrite
+            L2 Ethernet MAC headers at every hop while preserving L3 IP addresses, follow recursive
+            DNS resolution from Root to TLD to Authoritative, and inspect NAT/PAT port translation.
+          </p>
+          <details class="tutorial-deep">
+            <summary>Read Mini-Tutorial &amp; Exam Trap</summary>
+            <div class="tutorial-deep-body">
+              <pre>// Destination IP: 10.20.4.15 matched against routing table:
+10.0.0.0/8      -&gt; matches (8 bits)
+10.20.0.0/16    -&gt; matches (16 bits)
+10.20.4.0/24    -&gt; WINNER! Longest prefix (24 bits) via eth1</pre>
+              <p class="tutorial-trap"><strong>Exam Trap:</strong> Across routers, Layer-3 source and destination IP addresses remain end-to-end (unless NAT rewrites them), while Layer-2 Ethernet source/destination MAC addresses are rewritten at EVERY Layer-3 hop.</p>
+            </div>
+          </details>
+          <div class="tutorial-card-actions">
+            <div class="tutorial-card-btns">
+              <button type="button" class="btn btn-secondary lab3d-btn-sm" data-jump-lab="route3d" data-jump-scenario="cidr_lpm">CIDR LPM</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="route3d" data-jump-scenario="dns_recursive">DNS Lookup</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="route3d" data-jump-scenario="nat_pat">NAT / PAT</button>
+            </div>
+            <a class="tutorial-card-link" href="soc_analyst_guide.html">SOC Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="tutorial-card" data-track-lab="advdsa3d" data-track-cat="dsa">
+          <div class="tutorial-card-meta">
+            <span>Track 22 &middot; Advanced Graph, Flow &amp; Connectivity</span>
+            <span class="tutorial-card-status">Interactive Lab</span>
+          </div>
+          <h3>DSU Path Compression, Bellman-Ford, Floyd-Warshall &amp; Max-Flow</h3>
+          <p>
+            Flatten Union-Find parent pointers to near-O(1) <code>&alpha;(n)</code> depth, detect
+            negative-weight cycles on pass V with Bellman-Ford, watch all-pairs shortest-path
+            distances drop across intermediate pivots in Floyd-Warshall, and saturate residual
+            augmenting paths in Edmonds-Karp Max-Flow.
+          </p>
+          <details class="tutorial-deep">
+            <summary>Read Mini-Tutorial &amp; Exam Trap</summary>
+            <div class="tutorial-deep-body">
+              <pre>// Floyd-Warshall: pivot loop k MUST be the outermost loop!
+for (int k = 0; k &lt; n; ++k)
+  for (int i = 0; i &lt; n; ++i)
+    for (int j = 0; j &lt; n; ++j)
+      dist[i][j] = std::min(dist[i][j], dist[i][k] + dist[k][j]);</pre>
+              <p class="tutorial-trap"><strong>Exam Trap:</strong> Putting <code>k</code> inside the <code>i, j</code> loops in Floyd-Warshall breaks the DP invariant because paths using multiple intermediate nodes will never be composed.</p>
+            </div>
+          </details>
+          <div class="tutorial-card-actions">
+            <div class="tutorial-card-btns">
+              <button type="button" class="btn btn-secondary lab3d-btn-sm" data-jump-lab="advdsa3d" data-jump-scenario="dsu">DSU Path Comp</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="advdsa3d" data-jump-scenario="bellman_ford">Bellman-Ford</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="advdsa3d" data-jump-scenario="max_flow">Max-Flow</button>
+            </div>
+            <a class="tutorial-card-link" href="dsa.html">DSA Section &rarr;</a>
           </div>
         </article>
       </div>

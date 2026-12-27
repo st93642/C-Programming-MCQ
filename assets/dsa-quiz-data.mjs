@@ -1,6 +1,6 @@
 /* ==========================================================================
    DSA Pure Data & Deterministic Engines (Zero DOM dependencies)
-   - 48 curated C++ & DSA quiz questions across 6 topics
+   - 80 curated C++ & DSA quiz questions across 10 topics
    - Complexity curve evaluator (O(1) .. O(2^n))
    - Deterministic step generators for Array/List, Stack/Queue/Deque,
      Hash Table Separate Chaining + Rehash, and Side-by-Side Sorting Race
@@ -15,7 +15,9 @@ export const DSA_TOPICS = [
   { id: 'graphs', label: 'Graphs & Shortest Paths' },
   { id: 'dp', label: 'Dynamic Programming' },
   { id: 'strings', label: 'String Algorithms' },
-  { id: 'bits', label: 'Bits & Backtracking' }
+  { id: 'bits', label: 'Bits & Backtracking' },
+  { id: 'dsu_range', label: 'DSU & Range Queries' },
+  { id: 'flow_paths', label: 'Shortest Paths & Flow' }
 ];
 
 export const DSA_QUIZ_BANK = [
@@ -800,6 +802,228 @@ export const DSA_QUIZ_BANK = [
     options: ['<bitset_fast>', '<bit>', '<algorithm>', '<cmath>'],
     correct: 1,
     explanation: 'C++20 introduced `<bit>` with zero-overhead constexpr functions (`std::popcount`, `std::has_single_bit`, `std::bit_width`, `std::rotl`) that compile directly to single CPU instructions like POPCNT and TZCNT.'
+  },
+
+  // ---- 9. DSU & Range Queries (8) ----
+  {
+    id: 'dsu-1',
+    topic: 'dsu_range',
+    difficulty: 'Core',
+    question: 'What is the amortized time complexity per find() / unite() operation in a Disjoint Set Union (DSU) using BOTH path compression and union by rank/size?',
+    code: 'int find(int x) {\n  return parent[x] == x ? x : parent[x] = find(parent[x]);\n}',
+    options: ['O(log n)', 'O(alpha(n)) (inverse Ackermann, <= 4 in practice)', 'O(sqrt(n))', 'O(n)'],
+    correct: 1,
+    explanation: 'Combining path compression with union by rank or size yields O(alpha(n)) amortized time per operation, where alpha(n) <= 4 for any realistic number of elements.'
+  },
+  {
+    id: 'dsu-2',
+    topic: 'dsu_range',
+    difficulty: 'Core',
+    question: 'How does Kruskal MST use Disjoint Set Union (DSU) to avoid cycles while greedily adding edges?',
+    options: [
+      'It runs BFS from every vertex before adding an edge',
+      'Before adding edge (u, v), it checks if find(u) == find(v); if equal, the edge forms a cycle and is skipped',
+      'It stores edge weights inside parent[]',
+      'It only allows edges connected to vertex 0'
+    ],
+    correct: 1,
+    explanation: 'Two vertices already sharing the same DSU root belong to the same connected component, so adding (u, v) would close a cycle.'
+  },
+  {
+    id: 'dsu-3',
+    topic: 'dsu_range',
+    difficulty: 'Core',
+    question: 'In a 1-indexed Fenwick Tree (Binary Indexed Tree), what does the bitwise expression `i & -i` compute?',
+    code: 'void add(int i, int delta) {\n  for (; i <= n; i += i & -i) bit[i] += delta;\n}',
+    options: [
+      'The highest power of two <= i',
+      'The lowest set bit (least significant 1-bit) of i, which equals the segment length covered by bit[i]',
+      'The bitwise complement of i',
+      'Whether i is prime'
+    ],
+    correct: 1,
+    explanation: 'In two\'s complement, `-i == ~i + 1`, so `i & -i` isolates the rightmost 1-bit of `i`, determining both the bucket span of `bit[i]` and the exact jump step.'
+  },
+  {
+    id: 'dsu-4',
+    topic: 'dsu_range',
+    difficulty: 'Core',
+    question: 'Why MUST a standard Fenwick Tree (BIT) be 1-indexed rather than 0-indexed?',
+    options: [
+      'Because C++ arrays cannot store index 0',
+      'Because `0 & -0` equals 0, causing `for (i = 0; i <= n; i += i & -i)` to loop infinitely',
+      'Because prefix sums cannot include negative numbers at index 0',
+      'Because index 0 is reserved for the root of a binary heap'
+    ],
+    correct: 1,
+    explanation: 'At i = 0, the lowbit `0 & -0` is 0, so `i += i & -i` never advances and triggers an infinite loop. Starting at index 1 guarantees lowbit >= 1.'
+  },
+  {
+    id: 'dsu-5',
+    topic: 'dsu_range',
+    difficulty: 'Intermediate',
+    question: 'Which property allows a Sparse Table to answer static Range Minimum Queries (RMQ) in O(1) time after O(n log n) preprocessing?',
+    options: [
+      'Addition is invertible',
+      'min(a, b) is idempotent (min(x, x) == x), so two overlapping power-of-two blocks can cover [L, R] safely',
+      'Arrays are always sorted before building a Sparse Table',
+      'Sparse Tables use O(1) total memory'
+    ],
+    correct: 1,
+    explanation: 'Idempotence (`min(x, x) = x`, `gcd(x, x) = x`) means overlapping the left and right 2^k intervals covering `[L, R]` does not distort the answer, yielding O(1) queries.'
+  },
+  {
+    id: 'dsu-6',
+    topic: 'dsu_range',
+    difficulty: 'Intermediate',
+    question: 'When should you choose a Segment Tree over a Fenwick Tree (BIT)?',
+    options: [
+      'When you only need point updates and prefix sums with minimal memory',
+      'When you need non-invertible range queries like Range Min/Max with updates, or Range Add + Range Sum with Lazy Propagation',
+      'When the array is completely static and never updated',
+      'When n <= 4'
+    ],
+    correct: 1,
+    explanation: 'Fenwick Trees rely on invertible prefix queries (`sum(R) - sum(L-1)`) and excel at compact point-update/prefix-sum problems, while Segment Trees handle arbitrary associative monoids (min/max/gcd) and lazy range updates.'
+  },
+  {
+    id: 'dsu-7',
+    topic: 'dsu_range',
+    difficulty: 'Intermediate',
+    question: 'What is the time complexity of building a Segment Tree bottom-up or recursively from an initial array of n elements?',
+    options: ['O(log n)', 'O(n)', 'O(n log n)', 'O(n^2)'],
+    correct: 1,
+    explanation: 'A Segment Tree has at most 2n - 1 active nodes; visiting each node once during `build()` takes O(n) time (not O(n log n)).'
+  },
+  {
+    id: 'dsu-8',
+    topic: 'dsu_range',
+    difficulty: 'Advanced',
+    question: 'In a DSU with rollback (used for offline dynamic connectivity), why must you disable path compression and keep union by size/rank?',
+    options: [
+      'Path compression mutates many parent pointers per find(), making undo stacks complex and losing worst-case O(log n) single-op bounds; union by size alone keeps height O(log n) with O(1) rollback per union',
+      'Union by size is slower than path compression',
+      'Path compression cannot detect cycles',
+      'Rollback DSU requires a linked list'
+    ],
+    correct: 0,
+    explanation: 'Without path compression, union by size guarantees tree height <= log2(n) and modifies only two array entries per union, allowing exact O(1) undo on a stack.'
+  },
+
+  // ---- 10. Shortest Paths II & Network Flow (8) ----
+  {
+    id: 'flw-1',
+    topic: 'flow_paths',
+    difficulty: 'Core',
+    question: 'Why does Bellman-Ford perform exactly (V - 1) full edge-relaxation passes for a graph with V vertices?',
+    code: 'for (int pass = 1; pass <= V - 1; ++pass)\n  for (auto [u, v, w] : edges)\n    if (dist[u] < INF && dist[u] + w < dist[v]) dist[v] = dist[u] + w;',
+    options: [
+      'Because every graph has at most V - 1 edges',
+      'Because any simple shortest path between two vertices contains at most (V - 1) edges, and pass k locks in all shortest paths of length <= k',
+      'Because V - 1 is always prime',
+      'Because Dijkstra requires V - 1 heaps'
+    ],
+    correct: 1,
+    explanation: 'Without negative cycles, a shortest path never repeats a vertex, so it has at most V - 1 edges. By induction, after V - 1 passes every reachable shortest distance has converged.'
+  },
+  {
+    id: 'flw-2',
+    topic: 'flow_paths',
+    difficulty: 'Core',
+    question: 'How does Bellman-Ford detect a negative-weight cycle reachable from the source?',
+    options: [
+      'If any edge weight is negative during initialization',
+      'If any edge (u, v, w) can still relax (`dist[u] + w < dist[v]`) on the V-th pass after V - 1 passes completed',
+      'If the graph is disconnected',
+      'If dist[source] becomes positive'
+    ],
+    correct: 1,
+    explanation: 'If a distance improves on pass V, there must be a path of V edges strictly shorter than any simple path, which by the Pigeonhole Principle contains a negative-weight cycle.'
+  },
+  {
+    id: 'flw-3',
+    topic: 'flow_paths',
+    difficulty: 'Core',
+    question: 'What is the time and space complexity of the Floyd-Warshall all-pairs shortest path algorithm on a graph with V vertices?',
+    options: [
+      'O(V^2) time and O(V) space',
+      'O(V^3) time and O(V^2) space',
+      'O(V * E) time and O(E) space',
+      'O(E log V) time and O(V) space'
+    ],
+    correct: 1,
+    explanation: 'Floyd-Warshall runs three nested loops of length V over an in-place V x V distance matrix, giving O(V^3) time and O(V^2) space.'
+  },
+  {
+    id: 'flw-4',
+    topic: 'flow_paths',
+    difficulty: 'Core',
+    question: 'In Floyd-Warshall, why MUST the intermediate pivot index `k` be the outermost loop (`for k -> for i -> for j`)?',
+    code: 'for (int k = 0; k < n; ++k)\n  for (int i = 0; i < n; ++i)\n    for (int j = 0; j < n; ++j)\n      d[i][j] = std::min(d[i][j], d[i][k] + d[k][j]);',
+    options: [
+      'Only for CPU cache alignment',
+      'Because DP layer k builds shortest paths using intermediate vertices in {0..k} from completed layer (k-1); placing k inside fails to compose multi-hop paths',
+      'Because C++ forbids nested loops starting with i',
+      'To prevent integer overflow on negative edges'
+    ],
+    correct: 1,
+    explanation: 'Each iteration of the outer k loop expands the allowed intermediate vertex set from {0..k-1} to {0..k}. Putting k innermost misses paths that need multiple pivots in sequence.'
+  },
+  {
+    id: 'flw-5',
+    topic: 'flow_paths',
+    difficulty: 'Core',
+    question: 'Why must a residual graph in Ford-Fulkerson / Edmonds-Karp maintain REVERSE edges with residual capacity equal to current forward flow?',
+    options: [
+      'To double the capacity of every pipe',
+      'To allow later augmenting paths to push flow backward, canceling/rerouting an earlier greedy choice that blocked a higher total flow',
+      'To sort edges alphabetically by vertex name',
+      'To convert directed graphs into trees'
+    ],
+    correct: 1,
+    explanation: 'Reverse residual edges let the algorithm undo suboptimal earlier flow assignments so it is guaranteed to reach the global maximum flow.'
+  },
+  {
+    id: 'flw-6',
+    topic: 'flow_paths',
+    difficulty: 'Intermediate',
+    question: 'What distinguishes Edmonds-Karp from generic Ford-Fulkerson, and what is its worst-case time complexity?',
+    options: [
+      'Edmonds-Karp uses BFS to pick the shortest-hop augmenting path, guaranteeing O(V * E^2) worst-case time independent of edge capacities',
+      'Edmonds-Karp uses DFS and runs in O(V + E)',
+      'Edmonds-Karp sorts edges by capacity and runs in O(E log E)',
+      'Edmonds-Karp only works on DAGs'
+    ],
+    correct: 0,
+    explanation: 'Generic Ford-Fulkerson with DFS can take O(E * max_flow) steps on adversarial capacities, whereas BFS shortest augmenting paths in Edmonds-Karp bound augmentations to O(V * E), giving O(V * E^2).'
+  },
+  {
+    id: 'flw-7',
+    topic: 'flow_paths',
+    difficulty: 'Intermediate',
+    question: 'According to the Max-Flow Min-Cut Theorem, after Edmonds-Karp terminates, how do you identify the edges belonging to a Minimum s-t Cut?',
+    options: [
+      'Pick the E / 2 edges with smallest capacity',
+      'Run BFS/DFS from source s in the final residual graph to find reachable set S; the Min-Cut consists of all original edges crossing from S to (V \\ S)',
+      'Take every edge incident to the sink t',
+      'Remove all reverse residual edges with capacity 0'
+    ],
+    correct: 1,
+    explanation: 'Every original edge leaving the residual-reachable set S toward unreachable set T is saturated (`flow == cap`), and the sum of their capacities equals the maximum flow.'
+  },
+  {
+    id: 'flw-8',
+    topic: 'flow_paths',
+    difficulty: 'Intermediate',
+    question: 'Which shortest-path algorithm is best for finding single-source shortest paths in a graph whose edge weights are ONLY 0 or 1?',
+    options: [
+      'Floyd-Warshall in O(V^3)',
+      '0-1 BFS using a std::deque (push_front on weight-0 relaxation, push_back on weight-1) in O(V + E)',
+      'Bellman-Ford in O(V * E)',
+      'Kruskal MST in O(E log E)'
+    ],
+    correct: 1,
+    explanation: '0-1 BFS maintains monotonic distance order in a `std::deque` without a binary heap log factor, finding shortest paths in strictly linear O(V + E) time.'
   }
 ];
 

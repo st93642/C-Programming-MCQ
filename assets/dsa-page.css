@@ -578,6 +578,20 @@
   color: var(--text-muted);
 }
 
+.dsa-bit-cell,
+.dsa-dsu-cell {
+  width: auto;
+  min-width: 5.1rem;
+  padding: 0.42rem 0.55rem;
+  text-align: center;
+}
+
+.dsa-bit-cell .dsa-mem-idx,
+.dsa-dsu-cell .dsa-mem-idx {
+  white-space: nowrap;
+  font-size: 0.72rem;
+}
+
 .dsa-kmp-strip {
   flex-wrap: nowrap;
   overflow-x: auto;

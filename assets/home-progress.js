@@ -51,8 +51,8 @@
     var labDone = labState ? countTruthy(labState) : 0;
 
     var metrics = [
-      { label: 'DSA Quiz', value: dsaDone + ' / 64', href: 'dsa.html#quizzes' },
-      { label: 'Labs Verified', value: labDone + ' / 19', href: 'labs.html' },
+      { label: 'DSA Quiz', value: dsaDone + ' / 80', href: 'dsa.html#quizzes' },
+      { label: 'Labs Verified', value: labDone + ' / 23', href: 'labs.html' },
       { label: 'C/C++ Quiz', value: cppDone + ' / 1,095', href: 'cpp-questions.html' },
       { label: 'Systems Quiz', value: sysDone + ' / 210', href: 'computer-systems-structure-quiz.html' }
     ];

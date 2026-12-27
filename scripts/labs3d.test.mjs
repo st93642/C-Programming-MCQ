@@ -83,6 +83,24 @@ import {
   computeKmpLps,
   buildKmpMatchSteps
 } from '../assets/dsa-quiz-data.mjs';
+import {
+  CPP20_SCENARIOS,
+  summarizeCpp20Step,
+  LINUX_SCENARIOS,
+  summarizeLinuxStep,
+  ipToUint32,
+  matchCidrRoute,
+  SAMPLE_ROUTING_TABLE,
+  ROUTING_SCENARIOS,
+  summarizeRoutingStep,
+  runDsuSteps,
+  runBellmanFordSteps,
+  runFloydWarshallSteps,
+  runEdmondsKarpSteps,
+  createFenwickState,
+  fenwickAddSteps,
+  fenwickPrefixSumSteps
+} from '../assets/labs3d/expansion-logic.mjs';
 
 test('Memory 3D simulation tracks recursion depth, fragmentation, overflow hazards, and shared_ptr ref-counting', () => {
   const peak = summarizeMemoryStep('recursion', 4);
@@ -459,9 +477,9 @@ test('DSA Trees & Patterns simulator models Prefix Trie, Segment Tree range sum/
   assert.equal(bsMiss.found, false);
 });
 
-test('DSA Quiz Bank has 64 valid C++/DSA questions across 8 topics and scores/filters accurately', () => {
-  assert.equal(DSA_TOPICS.length, 9);
-  assert.equal(DSA_QUIZ_BANK.length, 64);
+test('DSA Quiz Bank has 80 valid C++/DSA questions across 10 topics and scores/filters accurately', () => {
+  assert.equal(DSA_TOPICS.length, 11);
+  assert.equal(DSA_QUIZ_BANK.length, 80);
 
   const ids = new Set();
   for (const q of DSA_QUIZ_BANK) {
@@ -473,7 +491,7 @@ test('DSA Quiz Bank has 64 valid C++/DSA questions across 8 topics and scores/fi
   }
 
   const byTopic = computeTopicBreakdown(DSA_QUIZ_BANK, {});
-  assert.equal(Object.keys(byTopic).length, 8);
+  assert.equal(Object.keys(byTopic).length, 10);
   for (const [topic, stats] of Object.entries(byTopic)) {
     assert.equal(stats.total, 8, `Expected 8 questions in topic ${topic}`);
   }
@@ -567,6 +585,116 @@ test('SOC Guide triage drills and live section filter validate verdicts and sear
   assert.deepEqual(filterGuideSections(sampleSections, ''), ['splunk', 'sentinel', 'linux']);
   assert.deepEqual(filterGuideSections(sampleSections, 'kql 4625'), ['sentinel']);
   assert.deepEqual(filterGuideSections(sampleSections, 'nonexistent_token_xyz'), []);
+});
+
+test('Modern C++20/23 and Linux Kernel simulators expose 4 scenarios each with deterministic step summaries', () => {
+  assert.equal(Object.keys(CPP20_SCENARIOS).length, 4);
+  const cBad = summarizeCpp20Step('concepts', 2);
+  const cGood = summarizeCpp20Step('concepts', 1);
+  assert.equal(cBad.hasHazard, true);
+  assert.equal(cGood.hasHazard, false);
+  assert.equal(summarizeCpp20Step('ranges', 2).step.stages.length, 3);
+  assert.equal(summarizeCpp20Step('coroutines', 1).step.stages.length, 3);
+  assert.equal(summarizeCpp20Step('span_expected', 2).hasHazard, true);
+
+  assert.equal(Object.keys(LINUX_SCENARIOS).length, 4);
+  const cowSplit = summarizeLinuxStep('fork_cow', 2);
+  assert.equal(cowSplit.hasHazard, true);
+  assert.equal(summarizeLinuxStep('fd_pipe', 2).hasHazard, false);
+  assert.equal(summarizeLinuxStep('epoll_io', 0).hasHazard, true);
+  assert.equal(summarizeLinuxStep('epoll_io', 2).hasHazard, false);
+  assert.equal(summarizeLinuxStep('namespaces', 2).hasHazard, false);
+});
+
+test('Network Routing simulator performs exact CIDR Longest-Prefix Match and models ARP, DNS, and NAT', () => {
+  assert.equal(ipToUint32('10.20.4.15'), ((10 << 24) | (20 << 16) | (4 << 8) | 15) >>> 0);
+  assert.equal(matchCidrRoute('10.20.4.15', SAMPLE_ROUTING_TABLE).winner.cidr, '10.20.4.0/24');
+  assert.equal(matchCidrRoute('10.20.9.1', SAMPLE_ROUTING_TABLE).winner.cidr, '10.20.0.0/16');
+  assert.equal(matchCidrRoute('10.1.2.3', SAMPLE_ROUTING_TABLE).winner.cidr, '10.0.0.0/8');
+  assert.equal(matchCidrRoute('8.8.8.8', SAMPLE_ROUTING_TABLE).winner.cidr, '0.0.0.0/0');
+
+  assert.equal(Object.keys(ROUTING_SCENARIOS).length, 4);
+  assert.equal(summarizeRoutingStep('cidr_lpm', 2).step.nodes.length, 4);
+  assert.equal(summarizeRoutingStep('arp_hop', 2).step.nodes.length, 4);
+  assert.equal(summarizeRoutingStep('dns_recursive', 2).step.nodes.length, 4);
+  assert.equal(summarizeRoutingStep('nat_pat', 2).step.nodes.length, 4);
+});
+
+test('Advanced DSA engines verify DSU path compression, Bellman-Ford negative cycles, Floyd-Warshall, Edmonds-Karp Max-Flow, and Fenwick BIT', () => {
+  const dsu = runDsuSteps(8, [
+    { type: 'union', a: 0, b: 1 },
+    { type: 'union', a: 2, b: 3 },
+    { type: 'union', a: 1, b: 3 },
+    { type: 'union', a: 4, b: 5 },
+    { type: 'union', a: 5, b: 6 },
+    { type: 'union', a: 6, b: 7 },
+    { type: 'union', a: 3, b: 7 },
+    { type: 'find', x: 7 },
+    { type: 'union', a: 2, b: 6 }
+  ]);
+  assert.equal(dsu.components, 1);
+  assert.equal(dsu.finalParent[7], 0);
+  const findStep = dsu.steps.find((s) => s.label.startsWith('find(7)'));
+  assert.ok(findStep.compressed.length >= 1);
+
+  const bfNodes = ['S', 'A', 'B', 'C', 'T'];
+  const bfClean = runBellmanFordSteps(bfNodes, [
+    { u: 0, v: 1, w: 6 },
+    { u: 0, v: 2, w: 7 },
+    { u: 1, v: 3, w: 5 },
+    { u: 1, v: 2, w: 8 },
+    { u: 2, v: 3, w: -3 },
+    { u: 3, v: 1, w: -2 },
+    { u: 1, v: 4, w: -4 },
+    { u: 3, v: 4, w: 7 }
+  ], 0);
+  assert.equal(bfClean.hasNegativeCycle, false);
+  assert.deepEqual(bfClean.dist, [0, 2, 7, 4, -2]);
+
+  const bfNegCycle = runBellmanFordSteps(bfNodes, [
+    { u: 0, v: 1, w: 1 },
+    { u: 1, v: 2, w: -3 },
+    { u: 2, v: 3, w: 1 },
+    { u: 3, v: 1, w: -2 }
+  ], 0);
+  assert.equal(bfNegCycle.hasNegativeCycle, true);
+
+  const INF = 1e9;
+  const fw = runFloydWarshallSteps(['0', '1', '2', '3'], [
+    [0, 3, INF, 7],
+    [8, 0, 2, INF],
+    [5, INF, 0, 1],
+    [2, INF, INF, 0]
+  ]);
+  assert.deepEqual(fw.finalMatrix[0], [0, 3, 5, 6]);
+  assert.deepEqual(fw.finalMatrix[1], [5, 0, 2, 3]);
+  assert.deepEqual(fw.finalMatrix[3], [2, 5, 7, 0]);
+
+  const ek = runEdmondsKarpSteps(
+    ['S', 'A', 'B', 'C', 'D', 'T'],
+    [
+      { u: 0, v: 1, cap: 10 },
+      { u: 0, v: 2, cap: 8 },
+      { u: 1, v: 2, cap: 2 },
+      { u: 1, v: 3, cap: 6 },
+      { u: 2, v: 4, cap: 9 },
+      { u: 3, v: 5, cap: 10 },
+      { u: 4, v: 3, cap: 5 },
+      { u: 4, v: 5, cap: 7 }
+    ],
+    0,
+    5
+  );
+  assert.equal(ek.maxFlow, 15);
+  assert.ok(ek.steps.length >= 4);
+
+  const bit0 = createFenwickState([3, 2, -1, 6, 5, 4, -3, 3]);
+  const s7 = fenwickPrefixSumSteps(bit0, 7);
+  assert.equal(s7.sum, 3 + 2 - 1 + 6 + 5 + 4 - 3);
+  assert.deepEqual(s7.visited.map((v) => v.index), [7, 6, 4]);
+  const add3 = fenwickAddSteps(bit0, 3, 5);
+  assert.deepEqual(add3.visited.map((v) => v.index), [3, 4, 8]);
+  assert.equal(fenwickPrefixSumSteps(add3.nextState, 7).sum, s7.sum + 5);
 });
 
 

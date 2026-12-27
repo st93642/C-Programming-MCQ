@@ -827,7 +827,7 @@
           isTimerRunning = true;
           state.isTimerRunning = true;
           modulePausedTimer = false;
-          if (ownershipModule) syncModuleTimer();
+          if (studyModules) syncModuleTimer();
           resultFilter = 'all';
           resultsShownCount = RESULTS_PAGE_SIZE;
           categorySelect.value = 'all';
@@ -1024,19 +1024,19 @@
         updateTimerDisplay();
         updateTimerButton();
         startTimer();
-        var ownershipModule = document.getElementById('module-ownership');
+        var studyModules = Array.from(document.querySelectorAll('.cpp-module'));
         function syncModuleTimer() {
-          if (ownershipModule.open && isTimerRunning) {
+          if (studyModules.some(function (module) { return module.open; }) && isTimerRunning) {
             modulePausedTimer = true;
             isTimerRunning = false;
-          } else if (!ownershipModule.open && modulePausedTimer) {
+          } else if (!studyModules.some(function (module) { return module.open; }) && modulePausedTimer) {
             modulePausedTimer = false;
             isTimerRunning = !state.submitted && state.isTimerRunning;
           }
           updateTimerButton();
         }
-        if (ownershipModule) {
-          ownershipModule.addEventListener('toggle', syncModuleTimer);
+        if (studyModules.length) {
+          studyModules.forEach(function (module) { module.addEventListener('toggle', syncModuleTimer); });
           syncModuleTimer();
         }
         if (state.submitted) {

@@ -1,0 +1,46 @@
+{
+  "standard": "c++17",
+  "compiler": "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r1) 16.2.0",
+  "examples": [
+    {
+      "id": "pointer-qualification",
+      "sha256": "7c319783b8147923c8eb9a9b518ac6e397ed192edac48774e7967469a0f3b729",
+      "status": "passed",
+      "output": "9 9\n4\n"
+    },
+    {
+      "id": "const-api",
+      "sha256": "f62c45a73e5e15b399a6ed6d68f969d6071d1c0af2ea76a5bd7aa13268d8fce4",
+      "status": "passed",
+      "output": "8\n"
+    },
+    {
+      "id": "constant-values",
+      "sha256": "2aace941babd88bdd70e2ef85debea29042388ab30209798afaabf02709b5bf7",
+      "status": "passed",
+      "output": "9 7\n"
+    }
+  ],
+  "rejections": [
+    {
+      "id": "write-const-object",
+      "sha256": "9fd2ae7c0bc3335877b7b15ffb526f7435d9c9259e04a97748e7687ac350ffc6",
+      "rejected": true
+    },
+    {
+      "id": "reassign-const-pointer",
+      "sha256": "a35c5330433ed40e5e70ed4418cf89954dc86b9eccfc8e066432b15c2048259d",
+      "rejected": true
+    },
+    {
+      "id": "call-nonconst-member",
+      "sha256": "f68f511f19f95eb9a32fb9728658b51d2bc6f73f6dc49c1bc780efabfa871925",
+      "rejected": true
+    },
+    {
+      "id": "runtime-constexpr",
+      "sha256": "2898fcc0f97c749bb32898473084e004f1aefa45384f69e3ccef105750cc827e",
+      "rejected": true
+    }
+  ]
+}

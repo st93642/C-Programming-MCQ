@@ -182,6 +182,7 @@ int main() {
             </fieldset>
 
             <h2>Continue studying</h2>
+            <p><a href="#module-const" data-module-link>Continue to const correctness</a></p>
             <p><a href="labs.html#panel-memory3d" data-module-link>Explore the memory and RAII lab</a> · <a href="labs.html#panel-oop3d" data-module-link>Explore the object model lab</a> · <a href="cpp-questions.html?category=Memory%20Management#main" data-module-link>Practice memory questions</a></p>
             <h2>References</h2>
             <ul>
@@ -192,6 +193,129 @@ int main() {
               <li><a href="https://timsong-cpp.github.io/cppwp/n4659/util.smartptr.shared">C++17 working draft · Shared ownership</a></li>
               <li><a href="https://timsong-cpp.github.io/cppwp/n4659/util.smartptr.weak">C++17 working draft · Weak pointers</a></li>
               <li><a href="https://en.cppreference.com/c/memory/free">C reference · Freeing allocated memory</a></li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="card cpp-module" id="module-const">
+          <summary>Study module · C++ const correctness</summary>
+          <div class="cpp-module-body">
+            <p><strong>C++17 · Suggested time 25–40 minutes.</strong> Familiarity with pointers, references and classes will help.</p>
+            <h2>Learning objectives</h2>
+            <ul>
+              <li>Read pointer qualifications and distinguish a const object from a read-only access path.</li>
+              <li>Design accessors that work with const and non-const objects.</li>
+              <li>Distinguish a runtime-initialized const value from a constant expression.</li>
+            </ul>
+            <h2>Objects, references and pointers</h2>
+            <p>A const-qualified access path prevents modification through that path. A reference such as <code>const int&amp;</code> can refer to a non-const integer that changes through another path. A reference cannot be reseated.</p>
+            <p>In <code>const int*</code>, the pointed-to integer is const through the pointer. In <code>int* const</code>, the pointer itself is const. <code>const int* const</code> applies both restrictions. Read the declaration from the name outward.</p>
+            <pre data-const-example="pointer-qualification"><code>#include &lt;iostream&gt;
+
+int main() {
+    int value = 3;
+    int other = 4;
+    const int* view = &amp;value;
+    int* const fixed = &amp;value;
+    const int* const both = &amp;value;
+    *fixed = 9;
+    std::cout &lt;&lt; *view &lt;&lt; ' ' &lt;&lt; *both &lt;&lt; '\n';
+    view = &amp;other;
+    std::cout &lt;&lt; *view &lt;&lt; '\n';
+}</code></pre>
+            <p>The output is <code>9 9</code> followed by <code>4</code>. All three pointers initially refer to the same mutable integer. Reassigning <code>view</code> is allowed. Reassigning <code>fixed</code> or writing through <code>both</code> is rejected.</p>
+            <p>Modifying an object originally defined as const through a cast that removes const has undefined behavior. Prefer an interface that expresses the intended access without a cast.</p>
+            <h2>Const member functions</h2>
+            <p>In a const member function, <code>this</code> has type pointer to const class. The function can read ordinary members and call other const member functions. A <code>mutable</code> member can change, which can be useful for bookkeeping. Synchronization is still needed for concurrent writes.</p>
+            <pre data-const-example="const-api"><code>#include &lt;iostream&gt;
+
+class Reading {
+    int value_;
+public:
+    explicit Reading(int value) : value_(value) {}
+    int&amp; value() { return value_; }
+    const int&amp; value() const { return value_; }
+};
+
+int main() {
+    Reading reading(5);
+    reading.value() = 8;
+    const Reading&amp; view = reading;
+    std::cout &lt;&lt; view.value() &lt;&lt; '\n';
+}</code></pre>
+            <p>The output is <code>8</code>. The non-const overload permits assignment through the returned reference. The const overload returns a read-only reference. Both references depend on the lifetime of the <code>Reading</code> object.</p>
+            <h2>Const and constant expressions</h2>
+            <p>A <code>const</code> integer can be initialized from a runtime value. A <code>constexpr</code> variable must have a constant-expression initializer and is const. Some const integral variables are usable in constant expressions when the language requirements are met.</p>
+            <pre data-const-example="constant-values"><code>#include &lt;iostream&gt;
+#include &lt;type_traits&gt;
+
+constexpr int square(int n) { return n * n; }
+int read_limit() { return 7; }
+
+int main() {
+    constexpr int area = square(3);
+    static_assert(area == 9);
+    const int limit = read_limit();
+    auto copy = limit;
+    const auto&amp; alias = limit;
+    static_assert(!std::is_const_v&lt;decltype(copy)&gt;);
+    static_assert(std::is_const_v&lt;std::remove_reference_t&lt;decltype(alias)&gt;&gt;);
+    std::cout &lt;&lt; area &lt;&lt; ' ' &lt;&lt; alias &lt;&lt; '\n';
+}</code></pre>
+            <p>The output is <code>9 7</code>. Plain <code>auto</code> by value drops the initializer’s top-level const. The reference binds to a const integer. The call to <code>read_limit()</code> cannot initialize a constexpr variable.</p>
+            <p>In C17, a const-qualified integer object generally is not an integer constant expression. C++17 permits certain const integral variables in constant expressions. Check the language and standard version when using an array bound or <code>static_assert</code>.</p>
+            <h2>Practice the decisions</h2>
+            <p>Choose an answer and check the reasoning. Each choice can be tried again.</p>
+            <fieldset class="module-exercise" data-const-exercise="pointer">
+              <legend>1. What can change through an <code>int* const p</code>?</legend>
+              <label><input type="radio" name="const-1" value="0"> The pointer can be reassigned.</label>
+              <label><input type="radio" name="const-1" value="1"> The pointed-to int can be modified.</label>
+              <label><input type="radio" name="const-1" value="2"> Neither can change.</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <fieldset class="module-exercise" data-const-exercise="alias">
+              <legend>2. A const reference binds to a non-const int. Can another path change that int?</legend>
+              <label><input type="radio" name="const-2" value="0"> Yes, through a valid non-const path.</label>
+              <label><input type="radio" name="const-2" value="1"> No, the reference makes the object const.</label>
+              <label><input type="radio" name="const-2" value="2"> Only if the reference is reseated.</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <fieldset class="module-exercise" data-const-exercise="method">
+              <legend>3. Which ordinary non-static member function can be called on a const object?</legend>
+              <label><input type="radio" name="const-3" value="0"> A function declared <code>int value()</code> only.</label>
+              <label><input type="radio" name="const-3" value="1"> A function declared <code>int value() const</code>.</label>
+              <label><input type="radio" name="const-3" value="2"> Any member function returning int.</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <fieldset class="module-exercise" data-const-exercise="constexpr">
+              <legend>4. Which declaration can initialize a constexpr int in C++17?</legend>
+              <label><input type="radio" name="const-4" value="0"> <code>constexpr int n = read_limit();</code> where the function is not constexpr.</label>
+              <label><input type="radio" name="const-4" value="1"> <code>constexpr int n = 3 * 3;</code></label>
+              <label><input type="radio" name="const-4" value="2"> <code>constexpr int n;</code></label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <fieldset class="module-exercise" data-const-exercise="cast">
+              <legend>5. What happens if a program modifies an object originally defined as const after casting away const?</legend>
+              <label><input type="radio" name="const-5" value="0"> The modification is always safe.</label>
+              <label><input type="radio" name="const-5" value="1"> The compiler must reject every such cast.</label>
+              <label><input type="radio" name="const-5" value="2"> The modification has undefined behavior.</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <h2>Continue studying</h2>
+            <p><a href="cpp-questions.html?category=Pointers%20%26%20References#main" data-const-link>Pointer and reference practice</a> · <a href="labs.html#panel-oop3d" data-const-link>Object model lab</a> · <a href="#module-ownership">Ownership module</a></p>
+            <h2>References</h2>
+            <ul>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/dcl.type.cv">C++17 working draft · CV qualifiers</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/dcl.ptr">C++17 working draft · Pointers</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/dcl.ref">C++17 working draft · References</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/class.this">C++17 working draft · Const member functions</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/dcl.constexpr">C++17 working draft · Constexpr</a></li>
+              <li><a href="https://en.cppreference.com/c/language/const">C reference · Const qualification</a></li>
             </ul>
           </div>
         </details>
@@ -370,6 +494,7 @@ int main() {
   <script src="assets/quiz-progress.js"></script>
   <script src="assets/study-flags.js"></script>
   <script src="assets/cpp-ownership.js"></script>
+  <script src="assets/cpp-const.js"></script>
   <script src="assets/cpp-quiz.js"></script>
 </body>
 </html>

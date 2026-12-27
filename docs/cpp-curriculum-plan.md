@@ -9,7 +9,7 @@ A search for RAII, unique_ptr, shared_ptr, weak_ptr or lifetime in question prom
 | Priority | Topic | Existing material | Proposed next work |
 | --- | --- | --- | --- |
 | 1 | Object lifetime and ownership | Memory and OOP labs, memory and pointer questions | Pilot module delivered in [the C/C++ quiz](../cpp-questions.html#module-ownership) |
-| 2 | Const correctness | Pointer, OOP and template questions | Cover const objects, references, pointer qualification and const member functions with a small API exercise |
+| 2 | Const correctness | Pointer, OOP and template questions | Module delivered in [the C/C++ quiz](../cpp-questions.html#module-const) |
 | 3 | Templates and deduction | Template questions and template lab | Trace deduction, overload selection and forwarding with C++17 examples |
 | 4 | Standard algorithms | STL questions and DSA sorting chapters | Compare iterator requirements, predicates and invalidation through container exercises |
 | 5 | Error handling | Exception questions and the ownership module | Cover error propagation, invariants, exception guarantees and C error returns |
@@ -27,3 +27,11 @@ The explanations reference the N4659 C++17 working draft sections on [object lif
 Run `npm run audit:cpp-module` with GCC or Clang available as `g++` or the executable specified by `CXX`. The audit compiles and runs the displayed programs in C++17 mode, checks their output and checks that copying a unique pointer fails to compile. It records source fingerprints and results in [cpp-ownership-audit.json](../reports/cpp-ownership-audit.json). The Node test suite checks those fingerprints without requiring a compiler.
 
 Module exercises are separate from the 1,095-question bank and do not affect quiz scores. Their answers are kept only while the page is open. The existing question provenance inventory remains unchanged.
+
+## Const correctness module
+
+The C++17 lesson covers const access paths, pointer qualification, const member overloads, `mutable` bookkeeping, `constexpr`, and the risks of modifying an originally const object. It includes a C17 comparison, three complete programs and five exercises with feedback for each choice.
+
+The lesson links to the N4659 working draft sections on [CV qualifiers](https://timsong-cpp.github.io/cppwp/n4659/dcl.type.cv), [pointers](https://timsong-cpp.github.io/cppwp/n4659/dcl.ptr), [references](https://timsong-cpp.github.io/cppwp/n4659/dcl.ref), [the this pointer](https://timsong-cpp.github.io/cppwp/n4659/class.this) and [constexpr](https://timsong-cpp.github.io/cppwp/n4659/dcl.constexpr). The [C const reference](https://en.cppreference.com/c/language/const) documents the language comparison.
+
+Run `npm run audit:cpp-const` to compile and run the displayed examples and check four expected compilation failures. The [const audit report](../reports/cpp-const-audit.json) records the compiler and source fingerprints. The Node test suite checks the report without requiring a compiler.

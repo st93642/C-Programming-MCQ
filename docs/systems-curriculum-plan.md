@@ -20,8 +20,15 @@ The [CS 61C address translation](https://notes.cs61c.org/content/vm/address-tran
 
 Run `node --test scripts/systems-vm.test.mjs` to verify address formation, cache ordering, faults and input boundaries. Browser checks cover trace controls, reduced motion, exercises and the shared study timer.
 
+## DSA pattern matching exercise
+
+The [guided KMP exercise](../dsa.html#kmp-practice) connects the existing pattern-matching animation to input constraints, algorithm selection and complexity. Learners predict every starting index, including overlaps, before inspecting a fallback. Text accepts up to 32 ASCII letters or digits and the pattern accepts 1 to 12. Matching is case-sensitive.
+
+The exercise checks predictions with an independent direct search. The animation uses the existing KMP implementation. Tests compare both on all binary-alphabet texts up to length 6 and nonempty patterns up to length 4, and check LPS values against the prefix and suffix definition. The direct search can take O(nm) time. KMP takes O(n + m) time and O(m) auxiliary space for the LPS table, excluding output and visualization frames.
+
+The [University of Texas KMP notes](https://www.cs.utexas.edu/~misra/Notes.dir/KMP.pdf) support the algorithm explanation. Run `node --test scripts/dsa-kmp-exercise.test.mjs` for the reference and trace checks.
+
 ## Follow-up sequence
 
-1. Connect a DSA exercise to an existing animation. Specify input constraints, expected outputs, edge cases and an independently tested reference implementation.
-2. Add a defensive SOC scenario with fictional logs, a dated source for any vendor-specific behavior, and an explanation of what the evidence can establish.
-3. Review each new module for source accuracy, accessibility, mobile layout and navigation before expanding the next topic.
+1. Add a defensive SOC scenario with fictional logs, a dated source for any vendor-specific behavior, and an explanation of what the evidence can establish.
+2. Review each new module for source accuracy, accessibility, mobile layout and navigation before expanding the next topic.

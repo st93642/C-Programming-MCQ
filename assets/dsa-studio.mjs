@@ -23,6 +23,7 @@ import {
   buildKmpMatchSteps
 } from './dsa-quiz-data.mjs';
 import './study-flags.js';
+import { initKmpPractice } from './dsa-kmp-practice.mjs';
 import {
   runDsuSteps,
   createFenwickState,
@@ -979,6 +980,7 @@ function initDsaStudio() {
     activeView = viewId;
 
     if (viewId !== 'animations') {
+      stopKmpPlayback();
       clearAnimTimers();
     }
 
@@ -1129,6 +1131,8 @@ function initDsaStudio() {
             (ch.id === 'ch-flow-paths'
               ? '<button type="button" class="btn btn-primary lab3d-btn-sm" data-jump-flow-paths>Watch Animation</button>'
               : `<button type="button" class="btn btn-primary lab3d-btn-sm" data-jump-anim="${L.esc(ch.animId)}">Watch Animation</button>`) +
+            (ch.id === 'ch-strings'
+              ? '<a class="btn btn-secondary lab3d-btn-sm" href="#kmp-practice">Guided KMP exercise</a>' : '') +
             (CHAPTER_LAB_LINKS[ch.id]
               ? `<a class="btn btn-secondary lab3d-btn-sm" href="${L.esc(chapterLabLink(CHAPTER_LAB_LINKS[ch.id]))}">Open Interactive Lab</a>`
               : `<button type="button" class="btn btn-secondary lab3d-btn-sm" data-jump-embed-lab="${L.esc(ch.labId)}">Open Interactive Lab</button>`) +
@@ -1219,12 +1223,32 @@ function initDsaStudio() {
      3. Interactive Animations Studio (8 Interactive Engines)
      ------------------------------------------------------------------------ */
   const animStageEl = document.getElementById('dsa-anim-content');
+  const kmpPracticeRoot = document.getElementById('kmp-practice');
+  let kmpCustom = null;
+  let stopKmpPlayback = () => {};
+  let inspectKmp = () => false;
+  const kmpPractice = initKmpPractice(kmpPracticeRoot, {
+    apply(text, pattern) {
+      stopKmpPlayback();
+      kmpCustom = { text, pattern };
+      renderKmpAnim();
+    },
+    inspect(fallback) { return inspectKmp(fallback); }
+  });
+  document.getElementById('kmp-read-strings').addEventListener('click', event => {
+    event.preventDefault();
+    window.history.replaceState(null, '', '#ch-strings');
+    selectView('tutorial', { updateHash: false });
+    document.getElementById('ch-strings')?.scrollIntoView();
+  });
 
   function selectAnimTab(animId) {
     const valid = ['bigo', 'vector', 'deque', 'hash', 'sort', 'kmp', 'dsu', 'fenwick'];
     if (!valid.includes(animId)) animId = 'bigo';
+    stopKmpPlayback();
     clearAnimTimers();
     activeAnim = animId;
+    kmpPracticeRoot.hidden = animId !== 'kmp';
 
     document.querySelectorAll('[data-anim-tab]').forEach((btn) => {
       const isSel = btn.getAttribute('data-anim-tab') === animId;
@@ -1853,7 +1877,8 @@ function initDsaStudio() {
       classic: { text: 'ABABDABACDABABCABAB', pattern: 'ABABCABAB' },
       repetitive: { text: 'AAAAAAAAAB', pattern: 'AAAB' }
     };
-    let presetKey = 'classic';
+    if (kmpCustom) KMP_PRESETS.custom = kmpCustom;
+    let presetKey = kmpCustom ? 'custom' : 'classic';
     let sim = buildKmpMatchSteps(KMP_PRESETS[presetKey].text, KMP_PRESETS[presetKey].pattern);
     let idx = 0;
     let playing = false;
@@ -1865,12 +1890,16 @@ function initDsaStudio() {
             '<span class="dsa-race-title">KMP Linear Scan &amp; LPS (pi[]) Fallback Table</span>' +
             '<span class="dsa-race-stats" id="anim-kmp-meta"></span>' +
           '</div>' +
-          '<div class="dsa-mem-row dsa-kmp-strip" id="anim-kmp-text"></div>' +
-          '<div class="dsa-race-head" style="margin-top:0.65rem">' +
-            '<span class="dsa-race-title">Pattern &amp; Precomputed LPS Table</span>' +
-            '<span class="dsa-race-stats" id="anim-kmp-lps-summary"></span>' +
+          '<div class="kmp-track" tabindex="0" role="region" aria-label="Text and aligned pattern">' +
+            '<div class="kmp-track-inner">' +
+              '<div class="dsa-mem-row dsa-kmp-strip" id="anim-kmp-text"></div>' +
+              '<div class="dsa-race-head">' +
+                '<span class="dsa-race-title">Pattern · LPS per character</span>' +
+                '<span class="dsa-race-stats" id="anim-kmp-lps-summary"></span>' +
+              '</div>' +
+              '<div class="dsa-mem-row dsa-kmp-strip" id="anim-kmp-pat"></div>' +
+            '</div>' +
           '</div>' +
-          '<div class="dsa-mem-row dsa-kmp-strip" id="anim-kmp-pat"></div>' +
           '<p class="dsa-chapter-intro" id="anim-kmp-desc" style="margin:0.55rem 0 0"></p>' +
           '<div class="dsa-anim-controls">' +
             '<button type="button" class="btn btn-primary lab3d-btn-sm" id="anim-kmp-play">Play</button>' +
@@ -1879,7 +1908,9 @@ function initDsaStudio() {
             '<button type="button" class="btn btn-ghost lab3d-btn-sm" id="anim-kmp-reset">Reset</button>' +
             '<button type="button" class="lab-chip" data-kmp-preset="classic" aria-pressed="true">Classic (ABABCABAB)</button>' +
             '<button type="button" class="lab-chip" data-kmp-preset="repetitive" aria-pressed="false">Worst-Case Naive (AAAB)</button>' +
+            (kmpCustom ? '<button type="button" class="lab-chip" data-kmp-preset="custom" aria-pressed="true">Custom inputs</button>' : '') +
           '</div>' +
+          '<button type="button" class="btn btn-secondary" id="anim-kmp-practice">Go to guided exercise</button>' +
         '</div>' +
         '<div class="dsa-concept-box">' +
           '<h3>Why KMP Never Backtracks</h3>' +
@@ -1897,10 +1928,30 @@ function initDsaStudio() {
     const lpsSumEl = document.getElementById('anim-kmp-lps-summary');
     const descEl = document.getElementById('anim-kmp-desc');
     const playBtn = document.getElementById('anim-kmp-play');
+    document.getElementById('anim-kmp-practice').addEventListener('click', () => {
+      kmpPracticeRoot.scrollIntoView();
+      document.getElementById('kmp-input-text').focus();
+    });
+    stopKmpPlayback = () => {
+      clearAnimTimers();
+      playing = false;
+      playBtn.textContent = 'Play';
+    };
+    inspectKmp = fallback => {
+      const target = fallback ? sim.steps.findIndex(step => step.status === 'fallback') : 0;
+      if (target < 0) return false;
+      stopKmpPlayback();
+      idx = target;
+      draw();
+      descEl.tabIndex = -1;
+      descEl.focus();
+      return true;
+    };
 
     function draw() {
       const s = sim.steps[idx];
       const lps = computeKmpLps(sim.pattern);
+      patEl.style.setProperty('--kmp-shift', String(s.alignStart));
       metaEl.textContent = `Step ${idx + 1}/${sim.steps.length} | cmp=${s.comparisons} | hits=${s.matches.length}`;
       lpsSumEl.textContent = `lps = [${lps.join(', ')}]`;
       descEl.textContent = s.desc;
@@ -1927,28 +1978,41 @@ function initDsaStudio() {
         }
         return `<div class="${cls} dsa-kmp-pat-cell"><span class="dsa-mem-val">${L.esc(ch)}</span><span class="dsa-mem-idx">pi=${lps[pj]}</span></div>`;
       }).join('');
+      const track = patEl.closest('.kmp-track');
+      const activeCell = textEl.children[s.i];
+      if (activeCell) {
+        const bounds = track.getBoundingClientRect();
+        const cell = activeCell.getBoundingClientRect();
+        if (cell.right > bounds.right) track.scrollLeft += cell.right - bounds.right + 8;
+        else if (cell.left < bounds.left) track.scrollLeft -= bounds.left - cell.left + 8;
+      }
     }
 
     document.querySelectorAll('[data-kmp-preset]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', btn.dataset.kmpPreset === presetKey ? 'true' : 'false');
       btn.addEventListener('click', () => {
         clearAnimTimers();
         playing = false;
         playBtn.textContent = 'Play';
         presetKey = btn.getAttribute('data-kmp-preset');
+        kmpCustom = presetKey === 'custom' ? KMP_PRESETS.custom : null;
         document.querySelectorAll('[data-kmp-preset]').forEach((b) => {
           b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
         });
         sim = buildKmpMatchSteps(KMP_PRESETS[presetKey].text, KMP_PRESETS[presetKey].pattern);
+        kmpPractice.setCase(sim.text, sim.pattern);
         idx = 0;
         draw();
       });
     });
 
     document.getElementById('anim-kmp-prev').addEventListener('click', () => {
+      stopKmpPlayback();
       idx = Math.max(0, idx - 1);
       draw();
     });
     document.getElementById('anim-kmp-next').addEventListener('click', () => {
+      stopKmpPlayback();
       idx = Math.min(sim.steps.length - 1, idx + 1);
       draw();
     });
@@ -1966,6 +2030,11 @@ function initDsaStudio() {
         playBtn.textContent = 'Play';
         return;
       }
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        idx = sim.steps.length - 1;
+        draw();
+        return;
+      }
       playing = true;
       playBtn.textContent = 'Pause';
       if (idx >= sim.steps.length - 1) idx = 0;
@@ -1981,6 +2050,7 @@ function initDsaStudio() {
       animTimers.add(tid);
     });
 
+    kmpPractice.setCase(sim.text, sim.pattern);
     draw();
   }
 
@@ -2381,6 +2451,19 @@ function initDsaStudio() {
   const initialHash = (window.location.hash || '').replace(/^#(?:dsa-view-)?/, '');
   const requestedId = new URLSearchParams(window.location.search).get('question');
   const requestedTopic = new URLSearchParams(window.location.search).get('topic');
+  function openKmpPractice() {
+    selectView('animations', { updateHash: false });
+    selectAnimTab('kmp');
+    window.requestAnimationFrame(() => kmpPracticeRoot.scrollIntoView());
+  }
+  window.addEventListener('hashchange', () => {
+    const hash = window.location.hash.slice(1);
+    if (hash === 'kmp-practice') openKmpPractice();
+    else if (hash.startsWith('ch-')) {
+      selectView('tutorial', { updateHash: false });
+      window.requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView());
+    }
+  });
   if (requestedId && DSA_QUIZ_BANK.some((q) => q.id === requestedId)) {
     quizTopic = 'all';
     quizOnlyMistakes = false;
@@ -2393,6 +2476,8 @@ function initDsaStudio() {
     quizTopic = requestedTopic;
     renderQuiz();
     selectView('quizzes', { updateHash: false });
+  } else if (initialHash === 'kmp-practice') {
+    openKmpPractice();
   } else if (['tutorial', 'animations', 'labs', 'quizzes'].includes(initialHash)) {
     selectView(initialHash, { updateHash: false });
   } else if (initialHash.startsWith('ch-')) {

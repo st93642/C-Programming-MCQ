@@ -615,6 +615,50 @@
   font-size: 0.9rem;
 }
 
+.kmp-track {
+  overflow-x: auto;
+  max-width: 100%;
+  padding: 0.35rem 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+.kmp-track-inner { width: max-content; min-width: 100%; }
+.kmp-track .dsa-kmp-strip {
+  width: max-content;
+  overflow: visible;
+  gap: 0.2rem;
+}
+.kmp-track .dsa-kmp-text-cell, .kmp-track .dsa-kmp-pat-cell {
+  flex: 0 0 2.4rem;
+  width: 2.4rem;
+}
+.kmp-track #anim-kmp-pat {
+  margin-left: calc(var(--kmp-shift, 0) * 2.6rem);
+  transition: margin-left 180ms ease;
+}
+.dsa-kmp-practice {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+.dsa-kmp-practice[hidden] { display: none; }
+.kmp-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+.kmp-form label { display: grid; gap: 0.3rem; min-width: 0; max-width: 100%; }
+.kmp-form input, .kmp-form select { min-width: 0; max-width: 100%; }
+.kmp-worked { margin: 1rem 0; }
+.kmp-worked summary { cursor: pointer; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) {
+  .kmp-track #anim-kmp-pat, .kmp-track .dsa-mem-cell { transition: none; }
+}
+
 /* Hash Table buckets */
 .dsa-hash-buckets {
   display: flex;

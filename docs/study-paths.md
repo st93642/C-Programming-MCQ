@@ -18,7 +18,7 @@ The DSA tutorial also provides practice and lab links at the end of each chapter
 | [Sorting and search](../dsa.html#ch-sorting) | Loop bounds and complexity | Sorting | [AVL, heap and sorting](../labs.html#ds3d) |
 | [Graphs](../dsa.html#ch-graphs) | Lists and queues | Graphs | [Graph algorithms](../labs.html#graph3d) |
 | [Dynamic programming](../dsa.html#ch-dp) | Recursion and arrays | DP | [Dynamic programming](../labs.html#dp3d) |
-| [Strings](../dsa.html#ch-strings) | Arrays and string indexing | Strings | [Trie and search](../labs.html#pat3d) |
+| [Strings](../dsa.html#ch-strings) | Arrays and string indexing | Strings, [guided KMP exercise](../dsa.html#kmp-practice) | [Trie and search](../labs.html#pat3d) |
 | [Bit manipulation](../dsa.html#ch-bits) | Binary representation | Bits | [Bit operations](../labs.html#bits) |
 | [DSU and range queries](../dsa.html#ch-dsu-range) | Trees and logarithms | DSU and range | [Advanced DSA](../labs.html#advdsa3d) |
 | [Flow and paths](../dsa.html#ch-flow-paths) | Graph traversal and edge weights | Flow and paths | [Advanced DSA](../labs.html#advdsa3d) |

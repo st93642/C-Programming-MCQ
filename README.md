@@ -21,6 +21,8 @@ Shared styling, theme switching and the favicon live in `assets/theme.css`, `ass
 
 The [CPU pipeline hazard lesson](computer-systems-structure-quiz.html#module-pipeline) adds a cycle-by-cycle model, guided checks and links to the existing CPU lab. The [virtual memory lesson](computer-systems-structure-quiz.html#module-vm) traces page translation, TLB replacement and permission faults. See the [systems curriculum plan](docs/systems-curriculum-plan.md) for assumptions and sources.
 
+The [guided KMP exercise](dsa.html#kmp-practice) connects custom pattern searches to the existing animation, with prediction checks and a fallback inspector. Open it through the local server.
+
 ## Open or Serve Locally
 
 Open any of the five static pages directly in a modern browser using `file://`, or serve them with any static HTTP server. Both `labs.html` and `dsa.html` need the Express server so the local `/vendor/three/` modules can load. Neither interactive page works over `file://`.

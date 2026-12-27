@@ -128,6 +128,55 @@
           <button type="button" class="lab-chip" data-anim-tab="fenwick" aria-pressed="false">Fenwick Tree (BIT)</button>
         </div>
         <div id="dsa-anim-content"></div>
+        <section id="kmp-practice" class="dsa-kmp-practice" aria-labelledby="kmp-practice-title" hidden>
+          <h2 id="kmp-practice-title">Guided exercise · Find all pattern matches</h2>
+          <p>Predict every zero-based start index, including overlapping matches. Then use the KMP animation to inspect how the pattern moves.</p>
+          <p>Text may contain 0 to 32 ASCII letters or digits. Pattern must contain 1 to 12. Matching is case-sensitive.</p>
+          <form id="kmp-input-form" class="kmp-form">
+            <label for="kmp-input-text">Text <input id="kmp-input-text" maxlength="32" value="ABABDABACDABABCABAB" autocomplete="off" spellcheck="false"></label>
+            <label for="kmp-input-pattern">Pattern <input id="kmp-input-pattern" maxlength="12" value="ABABCABAB" required autocomplete="off" spellcheck="false"></label>
+            <button type="submit" class="btn btn-primary">Load inputs</button>
+          </form>
+          <div class="dsa-anim-controls">
+            <button type="button" class="btn btn-secondary" data-kmp-case="overlap">Try overlapping matches</button>
+            <button type="button" class="btn btn-secondary" data-kmp-case="fallback">Try repeated characters</button>
+            <button type="button" class="btn btn-secondary" data-kmp-case="absent">Try no match</button>
+          </div>
+          <p id="kmp-input-status" role="status"></p>
+          <form id="kmp-answer-form" class="kmp-form">
+            <label for="kmp-prediction">Start indices, or “none” <input id="kmp-prediction" autocomplete="off" placeholder="0, 2, 4"></label>
+            <label for="kmp-complexity">Worst-case time including preprocessing
+              <select id="kmp-complexity">
+                <option value="">Choose a bound</option>
+                <option value="linear">O(n + m)</option>
+                <option value="product">O(nm)</option>
+                <option value="pattern">O(m)</option>
+              </select>
+            </label>
+            <label for="kmp-algorithm">Approach for worst-case linear matching
+              <select id="kmp-algorithm">
+                <option value="">Choose an approach</option>
+                <option value="direct">Check each start from scratch</option>
+                <option value="kmp">KMP with an LPS table</option>
+                <option value="sort">Sort the text before searching</option>
+              </select>
+            </label>
+            <button type="submit" class="btn btn-primary">Check prediction</button>
+          </form>
+          <p id="kmp-feedback" role="status"></p>
+          <div class="dsa-anim-controls">
+            <button type="button" class="btn btn-secondary" id="kmp-show-fallback">Inspect first fallback</button>
+            <button type="button" class="btn btn-secondary" id="kmp-show-start">Return to animation start</button>
+          </div>
+          <details class="kmp-worked">
+            <summary>Worked example and algorithm choice</summary>
+            <p>For text ABABABABA and pattern ABABA, matches start at 0, 2 and 4. The pattern’s LPS table is [0, 0, 1, 2, 3]. After a full match, retain the suffix ABA as the next matched prefix.</p>
+            <p>KMP takes O(n + m) time and O(m) auxiliary space for the LPS table, excluding output. A direct search is simple and useful for small inputs and checking answers, but can take O(nm) time.</p>
+            <p>On a mismatch after matching j characters, set j to LPS[j − 1] and keep the text index fixed. If j is zero, advance the text index.</p>
+          </details>
+          <p><a href="#dsa-view-tutorial" id="kmp-read-strings">Read the strings tutorial</a> · <a href="dsa.html?topic=strings#dsa-view-quizzes">Practice string quiz questions</a></p>
+          <p>Reference <a href="https://www.cs.utexas.edu/~misra/Notes.dir/KMP.pdf">University of Texas · Knuth-Morris-Pratt algorithm</a>.</p>
+        </section>
       </div>
     </section>
 

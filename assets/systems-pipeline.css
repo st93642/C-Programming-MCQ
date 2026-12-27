@@ -60,3 +60,43 @@
 .pipeline-exercise legend { font-weight: 600; }
 .pipeline-exercise label { display: block; padding: 0.3rem 0; }
 .pipeline-feedback { min-height: 1.4em; }
+.vm-address-parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+.vm-address-parts > div, .vm-entries li {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  padding: 0.6rem;
+  overflow-wrap: anywhere;
+}
+.vm-address-parts span, .vm-address-parts strong { display: block; }
+.vm-address-parts strong { font-family: monospace; font-size: 1.1rem; }
+.vm-entries { padding-left: 1.5rem; }
+.vm-entries li { margin: 0.3rem 0; }
+.vm-pages { width: 100%; }
+.vm-pages .is-current { background: var(--surface-subtle); outline: 2px solid currentColor; outline-offset: -2px; }
+.pipeline-lab #vm-step { display: block; width: 100%; }
+#vm-address { max-width: 100%; }
+#vm-error:empty { display: none; }
+.vm-stages {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  gap: 0.4rem;
+  padding: 0;
+}
+.vm-stages li {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  padding: 0.35rem 0.6rem;
+  transition: background-color 200ms ease, opacity 200ms ease;
+}
+.vm-stages .is-current { background: var(--surface-subtle); outline: 2px solid currentColor; outline-offset: -2px; font-weight: 700; }
+.vm-stages .is-done { border-color: currentColor; }
+.vm-bits { font-family: monospace; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) {
+  .vm-stages li { transition: none; }
+}

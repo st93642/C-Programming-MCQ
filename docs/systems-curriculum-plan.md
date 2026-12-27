@@ -10,9 +10,18 @@ The sources are [UC Berkeley CS 61C five-stage pipeline notes](https://notes.cs6
 
 Run `node --test scripts/systems-pipeline.test.mjs` to check the schedules, stage occupancy, zero-register handling and dependencies. Browser checks cover forwarding, playback controls, answers and the quiz timer. Course-dependent questions in the [provenance inventory](../reports/question-provenance.json) retain their existing status.
 
+## Virtual memory lesson
+
+The [address translation lab](../computer-systems-structure-quiz.html#module-vm) traces a 16-bit virtual address through an 8-bit VPN and 8-bit offset. A fixed page table supplies a 6-bit PPN and write permission. The physical address combines the PPN with the unchanged offset.
+
+The two-entry, fully associative TLB uses least-recently-used replacement. Successful translations fill or refresh it. Unmapped pages and denied writes leave it unchanged. The model omits multi-level walks, process identifiers, instruction permissions, operating system fault handling and architecture-specific behavior. It illustrates the distinction between a TLB miss and a fault.
+
+The [CS 61C address translation](https://notes.cs61c.org/content/vm/address-translation/) and [TLB notes](https://notes.cs61c.org/content/vm/tlb/) explain the core mechanisms. The [MIT xv6 book](https://pdos.csail.mit.edu/6.1810/2025/xv6/book-riscv-rev5.pdf), chapters 3 and 4, provides a real RISC-V example.
+
+Run `node --test scripts/systems-vm.test.mjs` to verify address formation, cache ordering, faults and input boundaries. Browser checks cover trace controls, reduced motion, exercises and the shared study timer.
+
 ## Follow-up sequence
 
-1. Select a memory or address-translation topic supported by public architecture documentation. State the assumed address size, page size and translation rules before adding a worked trace.
-2. Connect a DSA exercise to an existing animation. Specify input constraints, expected outputs, edge cases and an independently tested reference implementation.
-3. Add a defensive SOC scenario with fictional logs, a dated source for any vendor-specific behavior, and an explanation of what the evidence can establish.
-4. Review each new module for source accuracy, accessibility, mobile layout and navigation before expanding the next topic.
+1. Connect a DSA exercise to an existing animation. Specify input constraints, expected outputs, edge cases and an independently tested reference implementation.
+2. Add a defensive SOC scenario with fictional logs, a dated source for any vendor-specific behavior, and an explanation of what the evidence can establish.
+3. Review each new module for source accuracy, accessibility, mobile layout and navigation before expanding the next topic.

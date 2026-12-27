@@ -925,12 +925,12 @@
       }
 
       // ---------- Timer ----------
-      const studyModule = document.getElementById('module-pipeline');
-      let studyOpen = Boolean(studyModule && studyModule.open);
-      if (studyModule) studyModule.addEventListener('toggle', () => {
-        studyOpen = studyModule.open;
+      const studyModules = Array.from(document.querySelectorAll('.systems-study'));
+      let studyOpen = studyModules.some(module => module.open);
+      studyModules.forEach(module => module.addEventListener('toggle', () => {
+        studyOpen = studyModules.some(item => item.open);
         updateTimerUI();
-      });
+      }));
       function updateTimerUI() {
         timerEl.textContent = formatTime(state.timeElapsed);
         toggleTimerBtn.textContent = studyOpen ? 'Paused for study' : state.isTimerRunning ? 'Pause' : 'Resume';

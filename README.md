@@ -1,6 +1,6 @@
 # C & C++ Study Compendium
 
-A study site with five non-3D pages that work directly over `file://` or any static HTTP server. The 3D simulations in `labs.html` load Three.js from `/vendor/three/` served by the Express app in `server.js`.
+A study site with five static pages that work directly over `file://` and two interactive pages that require the Express server. `labs.html` and `dsa.html` load Three.js from `/vendor/three/` served by `server.js`.
 
 ## Pages
 
@@ -8,13 +8,16 @@ A study site with five non-3D pages that work directly over `file://` or any sta
 - **Computer Systems** (`computer-systems-structure-quiz.html`): Interactive multiple-choice quiz with 210 questions on computer systems structure.
 - **Exam Review** (`exam_answers_all_questions.html`): Annotated reference of 40 foundational C++ examination questions with verified correct answers, compiler-tested explanations, topic filters, keyword search and an interactive Self-Test mode.
 - **SOC Guide** (`soc_analyst_guide.html`): SIEM and log analysis reference covering SOC roles and career preparation, Splunk, Elastic, Microsoft Sentinel, cloud security, SOAR automation, AI workflows, Linux log forensics, intrusion detection, detection engineering, incident response and threat hunting.
+- **DSA Tutorial** (`dsa.html`): Ten-chapter tutorial with six animations, four embedded 3D labs and a 64-question quiz across eight topics.
 - **Interactive Labs** (`labs.html`): Nineteen interactive labs and eighteen guided tutorial tracks covering C++ memory and RAII, OOP vtables, STL container internals, templates and move semantics, compilation and linking, multithreading, CPU pipelines, operating systems, virtual memory, TCP/IP and TLS, Graph Algorithms, Dynamic Programming, Trie & Segment Tree, Merge Sort, SOC defense, pointer arithmetic, bitwise operations, logic gates and expression tracing.
 
-`index.html` is the landing page. Shared styling, theme switching and the favicon live in `assets/theme.css`, `assets/theme.js` and `assets/favicon.svg`. Lab styles and scripts live in `assets/labs.css`, `assets/labs.js`, `assets/lab-*.js` and `assets/labs3d/*.mjs`.
+`index.html` is the landing page. The five static pages `index.html`, `cpp-questions.html`, `computer-systems-structure-quiz.html`, `exam_answers_all_questions.html` and `soc_analyst_guide.html` work over `file://`. Both `labs.html` and `dsa.html` require `npm install` and `npm start` to run `server.js`, and do not work over `file://`.
+
+Shared styling, theme switching and the favicon live in `assets/theme.css`, `assets/theme.js` and `assets/favicon.svg`. Lab styles and scripts live in `assets/labs.css`, `assets/labs.js`, `assets/lab-*.js` and `assets/labs3d/*.mjs`. DSA modules include `assets/dsa-studio.mjs`, `assets/dsa-quiz-data.mjs` and `assets/dsa-page.css`. Home progress and SOC triage behavior live in `assets/home-progress.js` and `assets/soc-triage.mjs`.
 
 ## Open or Serve Locally
 
-Open one of the five non-3D study pages directly in a modern browser using `file://`, or serve them with any static HTTP server. The 3D simulations in `labs.html` need the Express server so the local `/vendor/three/` modules can load.
+Open any of the five static pages directly in a modern browser using `file://`, or serve them with any static HTTP server. Both `labs.html` and `dsa.html` need the Express server so the local `/vendor/three/` modules can load. Neither interactive page works over `file://`.
 
 Install the dependencies and start the Express server:
 

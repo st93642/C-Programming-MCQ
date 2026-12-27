@@ -1,11 +1,11 @@
 /* ==========================================================================
    DSA Section Controller (dsa.html)
    4-Pillar Workspace:
-     1. Full DSA Tutorial & Modern C++17/20 Examples (8 chapters + TOC + search)
+     1. Full DSA Tutorial & Modern C++17/20 Examples (10 chapters + TOC + search)
      2. Interactive Animations Studio (Big-O, Vector Shift, Monotonic Deque,
         Hash Table Rehash, Side-by-Side 4-Algorithm Sorting Race)
      3. Embedded Interactive DSA Labs (AVL/Heap/Sort, Graphs, DP, Trie/SegTree)
-     4. DSA Quiz Studio (48 C++ & DSA questions across 6 topics, localStorage)
+     4. DSA Quiz Studio (64 C++ & DSA questions across 8 topics, localStorage)
    ========================================================================== */
 import {
   DSA_TOPICS,
@@ -990,13 +990,20 @@ function initDsaStudio() {
         const ch = DSA_CHAPTERS.find((item) => item.id === btn.getAttribute('data-copy-chapter'));
         if (!ch) return;
         const text = ch.code.join('\n');
+        if (btn._copyTimer) window.clearTimeout(btn._copyTimer);
+        const originalLabel = 'Copy C++';
+        const showResult = (label) => {
+          btn.textContent = label;
+          btn._copyTimer = window.setTimeout(() => {
+            btn.textContent = originalLabel;
+            btn._copyTimer = null;
+          }, 1400);
+        };
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).catch(() => {});
+          navigator.clipboard.writeText(text).then(() => showResult('Copied!')).catch(() => showResult('Copy failed'));
+        } else {
+          showResult('Copy failed');
         }
-        btn.textContent = 'Copied!';
-        window.setTimeout(() => {
-          btn.textContent = 'Copy C++';
-        }, 1400);
       });
     });
 
@@ -1074,7 +1081,7 @@ function initDsaStudio() {
     animStageEl.innerHTML =
       '<div class="dsa-anim-grid">' +
         '<div class="dsa-anim-stage">' +
-          '<svg id="dsa-bigo-svg" class="dsa-bigo-svg" viewBox="0 0 560 300" role="img" aria-label="Big-O complexity growth curves"></svg>' +
+          '<div class="dsa-bigo-scroll"><svg id="dsa-bigo-svg" class="dsa-bigo-svg" viewBox="0 0 560 300" role="img" aria-label="Big-O complexity growth curves"></svg></div>' +
           '<div class="dsa-bigo-readout" id="dsa-bigo-readout"></div>' +
           '<div class="dsa-anim-controls">' +
             '<label class="dsa-slider-group" for="anim-bigo-n">' +
@@ -1136,7 +1143,7 @@ function initDsaStudio() {
         const yv = Math.round((maxY / 4) * g);
         const y = yOf(yv);
         svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${gridColor}" stroke-dasharray="3 4" opacity="0.6" />`;
-        svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="${txtColor}" font-family="monospace">${yv}</text>`;
+        svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="18" fill="${txtColor}" font-family="monospace">${yv}</text>`;
       }
       // Axes
       svg += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="${gridColor}" stroke-width="1.5" />`;
@@ -1157,7 +1164,7 @@ function initDsaStudio() {
       const curX = xOf(currentN);
       const metrics = evaluateComplexityCurves(currentN);
       svg += `<line x1="${curX.toFixed(1)}" y1="${padT}" x2="${curX.toFixed(1)}" y2="${H - padB}" stroke="${txtColor}" stroke-width="1.2" stroke-dasharray="4 3" />`;
-      svg += `<text x="${curX.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="11" font-weight="700" fill="${txtColor}" font-family="monospace">n=${currentN}</text>`;
+      svg += `<text x="${curX.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="18" font-weight="700" fill="${txtColor}" font-family="monospace">n=${currentN}</text>`;
 
       for (const c of curves) {
         const val = metrics[c.key];

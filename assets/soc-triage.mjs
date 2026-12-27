@@ -16,7 +16,7 @@ export const SOC_TRIAGE_DRILLS = [
     question: 'What attack pattern best describes this authentication telemetry?',
     options: [
       'Single-account credential stuffing against an administrator',
-      'Low-and-slow password spraying across many accounts to evade lockout thresholds',
+      'Password spraying against many accounts from a single source IP',
       'Expired service account token retry loop on DC01',
       'Pass-the-Hash lateral movement using NTLM Event ID 4648'
     ],
@@ -200,16 +200,21 @@ function initCopyButtons() {
     let timer = null;
     btn.addEventListener('click', () => {
       const text = (block.textContent || '').trim();
-      btn.textContent = 'Copied!';
-      btn.classList.add('is-copied');
       if (timer) clearTimeout(timer);
-      timer = setTimeout(() => {
-        btn.textContent = 'Copy';
-        btn.classList.remove('is-copied');
-      }, 1800);
+      const showResult = (label, success) => {
+        btn.textContent = label;
+        btn.classList.toggle('is-copied', success);
+        timer = setTimeout(() => {
+          btn.textContent = 'Copy';
+          btn.classList.remove('is-copied');
+          timer = null;
+        }, 1800);
+      };
 
       if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-        navigator.clipboard.writeText(text).catch(() => {});
+        navigator.clipboard.writeText(text).then(() => showResult('Copied!', true)).catch(() => showResult('Copy failed', false));
+      } else {
+        showResult('Copy failed', false);
       }
     });
 

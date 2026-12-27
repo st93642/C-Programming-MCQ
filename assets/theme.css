@@ -518,21 +518,21 @@ html.dark .site-nav a[aria-current="page"] {
 
 @media (max-width: 640px) {
   :root {
-    --header-height: 5.75rem;
+    --header-height: 9.5rem;
   }
 
   .site-nav {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    gap: 0.2rem;
+    flex-wrap: wrap;
+    overflow: visible;
+    gap: 0.1rem 0.2rem;
     padding-bottom: 0.1rem;
   }
 
   .site-nav a {
-    min-height: 2.2rem;
-    padding: 0.25rem 0.55rem;
-    font-size: 0.82rem;
-    flex-shrink: 0;
+    min-height: 2.1rem;
+    padding: 0.22rem 0.4rem;
+    font-size: 0.78rem;
+    flex-shrink: 1;
   }
 }
 

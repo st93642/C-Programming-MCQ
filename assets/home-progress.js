@@ -15,16 +15,23 @@
     }
   }
 
+  function hasAnswer(value) {
+    return value !== null && value !== undefined && value !== false && value !== '' && !(Array.isArray(value) && value.length === 0);
+  }
+
   function countTruthy(obj) {
     if (!obj || typeof obj !== 'object') return 0;
     var n = 0;
     var keys = Object.keys(obj);
     for (var i = 0; i < keys.length; i++) {
-      if (obj[keys[i]] !== null && obj[keys[i]] !== undefined && obj[keys[i]] !== false) {
-        n += 1;
-      }
+      if (hasAnswer(obj[keys[i]])) n += 1;
     }
     return n;
+  }
+
+  function countQuizAnswers(state) {
+    if (!state || typeof state !== 'object') return 0;
+    return countTruthy(Object.prototype.hasOwnProperty.call(state, 'userAnswers') ? state.userAnswers : state.answers);
   }
 
   function initHomeProgress() {
@@ -32,10 +39,10 @@
     if (!root) return;
 
     var cppState = safeParse('mcq-cpp-quiz-state-v1');
-    var cppDone = cppState && cppState.answers ? countTruthy(cppState.answers) : 0;
+    var cppDone = countQuizAnswers(cppState);
 
     var sysState = safeParse('css-quiz-state-v1');
-    var sysDone = sysState && sysState.answers ? countTruthy(sysState.answers) : 0;
+    var sysDone = countQuizAnswers(sysState);
 
     var dsaState = safeParse('dsa-quiz-progress-v1');
     var dsaDone = dsaState ? countTruthy(dsaState) : 0;

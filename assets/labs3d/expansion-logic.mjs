@@ -604,7 +604,7 @@ export const LINUX_SCENARIOS = {
     label: 'Containers: NS & cgroups',
     code: [
       'unshare(CLONE_NEWPID | CLONE_NEWNET | CLONE_NEWNS);',
-      '// Inside container: getpid() == 1, isolated eth0 & mount root',
+      '// Caller keeps its PID; the first fork() child becomes PID 1 in the new PID namespace',
       '// cgroups v2: memory.max = 256M, cpu.max = "50000 100000"',
       '// Host kernel still sees real host PID 4821 sharing 1 kernel'
     ],
@@ -612,7 +612,7 @@ export const LINUX_SCENARIOS = {
       title: 'Linux Containers Are Isolated Processes, Not Virtual Machines',
       summary: 'Containers share the single host Linux kernel. Namespaces restrict what a process can see (PIDs, network stack, mounts), while cgroups v2 limit what resources it can consume (CPU, RAM, I/O).',
       takeaways: [
-        'PID namespace maps host PID 4821 to container PID 1 without booting a guest kernel.',
+        'The caller keeps host PID 4821 after unshare(); its first child created with fork() becomes PID 1 without booting a guest kernel.',
         'NET namespace gives the container its own loopback, routing table, and veth pair.',
         'cgroups v2 enforces hard memory.max limits, triggering container OOM-kill rather than crashing the host.'
       ]
@@ -649,14 +649,14 @@ export const LINUX_SCENARIOS = {
       {
         label: 'Apply PID, NET & MNT Namespaces',
         line: 2,
-        desc: 'unshare() places process into isolated PID (sees itself as PID 1), NET (private veth0), and MNT (overlayfs root) namespaces.',
-        metric: 'Container PID: 1 · Host PID: 4821',
+        desc: 'unshare(CLONE_NEWPID | CLONE_NEWNET | CLONE_NEWNS) moves the caller into the new NET and MNT namespaces right away, but only processes created after the call enter the new PID namespace, so the caller keeps its PID and its first fork() child becomes PID 1 inside the container.',
+        metric: 'Caller PID: 4821 · First child in container: PID 1',
         hazard: false,
         leftTitle: 'Host Kernel',
-        leftSub: 'Maps host 4821 <-> ns 1',
+        leftSub: 'Host caller 4821; first child -> ns 1',
         leftTone: 'purple',
         midTitle: 'NS Sandbox',
-        midSub: 'PID=1 · veth0 · rootfs',
+        midSub: 'Child PID=1 · veth0 · rootfs',
         midTone: 'ok',
         rightTitle: 'Isolation Boundary',
         rightSub: 'Cannot see host PIDs',

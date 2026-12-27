@@ -69,7 +69,7 @@ export function initRoute3dLab(panel, helpers) {
             '<button type="button" class="btn btn-secondary lab3d-btn-sm" data-action="next">Next</button>' +
             '<button type="button" class="btn btn-ghost lab3d-btn-sm" data-action="reset">Reset</button>' +
           '</div>' +
-          '<div class="lab3d-dock-group" role="group" aria-label="Interactive CIDR lookup presets">' +
+          '<div class="lab3d-dock-group" data-role="cidr-presets" role="group" aria-label="Interactive CIDR lookup presets">' +
             '<button type="button" class="lab-chip lab3d-btn-sm" data-cidr-test="10.20.4.88">Test 10.20.4.88</button>' +
             '<button type="button" class="lab-chip lab3d-btn-sm" data-cidr-test="10.20.99.5">Test 10.20.99.5</button>' +
             '<button type="button" class="lab-chip lab3d-btn-sm" data-cidr-test="198.51.100.2">Test 198.51.100.2</button>' +
@@ -247,6 +247,8 @@ export function initRoute3dLab(panel, helpers) {
     const info = summarizeRoutingStep(scenarioId, stepIdx);
     const sc = info.scenario;
     const step = info.step;
+
+    q('[data-role="cidr-presets"]').hidden = scenarioId !== 'cidr_lpm';
 
     q('[data-role="hud-title"]').textContent = sc.label;
     q('[data-role="hud-step"]').textContent = `Step ${info.stepIdx + 1} / ${info.totalSteps}`;

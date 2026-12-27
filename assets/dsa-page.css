@@ -589,7 +589,7 @@
 .dsa-bit-cell .dsa-mem-idx,
 .dsa-dsu-cell .dsa-mem-idx {
   white-space: nowrap;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 .dsa-kmp-strip {

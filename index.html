@@ -14,6 +14,55 @@
   <link rel="stylesheet" href="assets/theme.css">
   <script src="assets/theme.js"></script>
   <style>
+    .hero-about {
+      margin-top: 0.75rem;
+      max-width: 100%;
+    }
+
+    .hero-about summary {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: fit-content;
+      max-width: 100%;
+      min-height: var(--tap-min);
+      padding: 0.35rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-control);
+      background-color: var(--surface-subtle);
+      color: var(--accent-text);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 600;
+      list-style: none;
+    }
+
+    .hero-about summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .hero-about summary::before {
+      content: "+";
+      color: var(--accent-text);
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .hero-about[open] summary::before {
+      content: "−";
+    }
+
+    .hero-about summary:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .hero-about .hero-lead {
+      margin: 0.65rem 0 0;
+      color: var(--text-muted);
+      max-width: 65ch;
+    }
+
     .home-progress-strip {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -135,12 +184,15 @@
     <section class="card hero">
       <span class="kicker">Static Offline Study Hub</span>
       <h1>C &amp; C++ Study Compendium</h1>
-      <p class="hero-lead">
-        Six self-contained study modules covering Data Structures &amp; Algorithms (DSA), C and C++20/23
-        programming, computer systems and Linux internals, an annotated C++ exam reference, SOC
-        analyst SIEM workflows and triage drills, and twenty-three interactive practice simulations.
-        Everything runs locally in your browser with saved local progress.
-      </p>
+      <details class="hero-about">
+        <summary>About this compendium</summary>
+        <p class="hero-lead">
+          Six self-contained study modules covering Data Structures &amp; Algorithms (DSA), C and C++20/23
+          programming, computer systems and Linux internals, an annotated C++ exam reference, SOC
+          analyst SIEM workflows and triage drills, and twenty-three interactive practice simulations.
+          Everything runs locally in your browser with saved local progress.
+        </p>
+      </details>
       <div class="home-progress-strip" id="home-progress-strip" aria-label="Saved local study progress"></div>
     </section>
 

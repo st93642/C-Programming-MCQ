@@ -777,30 +777,29 @@ export function createStudioViewport(mountEl, opts = {}) {
       placed.push({ rec, x: Math.max(minX, Math.min(maxX, x)), y: Math.max(minY, Math.min(maxY, y)), ew, eh, minX, maxX, minY, maxY });
     }
 
-    for (let pass = 0; pass < 6; pass++) {
-      let moved = false;
-      for (let i = 0; i < placed.length; i++) {
-        for (let j = i + 1; j < placed.length; j++) {
-          const a = placed[i];
-          const b = placed[j];
-          const overlapX = (a.ew + b.ew) / 2 + 8 - Math.abs(a.x - b.x);
-          const overlapY = (a.eh + b.eh) / 2 + 8 - Math.abs(a.y - b.y);
-          if (overlapX <= 0 || overlapY <= 0) continue;
-          if (overlapY <= overlapX) {
-            const shift = overlapY / 2;
-            const direction = b.y >= a.y ? 1 : -1;
-            a.y = Math.max(a.minY, Math.min(a.maxY, a.y - shift * direction));
-            b.y = Math.max(b.minY, Math.min(b.maxY, b.y + shift * direction));
-          } else {
-            const shift = Math.min(overlapX / 2, 14);
-            const direction = b.x >= a.x ? 1 : -1;
-            a.x = Math.max(a.minX, Math.min(a.maxX, a.x - shift * direction));
-            b.x = Math.max(b.minX, Math.min(b.maxX, b.x + shift * direction));
-          }
-          moved = true;
+    placed.sort((a, b) => (b.ew * b.eh) - (a.ew * a.eh));
+    const assigned = [];
+    for (const p of placed) {
+      const candidates = [];
+      const step = 10;
+      for (let y = p.minY; y <= p.maxY; y += step) {
+        for (let x = p.minX; x <= p.maxX; x += step) {
+          const dx = x - p.x;
+          const dy = y - p.y;
+          candidates.push({ x, y, distance: dx * dx + dy * dy });
         }
       }
-      if (!moved) break;
+      candidates.push({ x: p.x, y: p.y, distance: 0 });
+      candidates.sort((a, b) => a.distance - b.distance);
+      const free = candidates.find((candidate) => assigned.every((other) =>
+        Math.abs(candidate.x - other.x) >= (p.ew + other.ew) / 2 + 8 ||
+        Math.abs(candidate.y - other.y) >= (p.eh + other.eh) / 2 + 8
+      ));
+      if (free) {
+        p.x = free.x;
+        p.y = free.y;
+      }
+      assigned.push(p);
     }
 
     for (let i = 0; i < placed.length; i++) {

@@ -1093,7 +1093,9 @@ function initDsaStudio() {
           '</div>' +
           `<div class="dsa-trap-note"><strong>Exam Trap:</strong> ${L.esc(ch.trap)}</div>` +
           '<div class="dsa-chapter-actions">' +
-            `<button type="button" class="btn btn-primary lab3d-btn-sm" data-jump-anim="${L.esc(ch.animId)}">Watch Animation</button>` +
+            (ch.id === 'ch-flow-paths'
+              ? '<button type="button" class="btn btn-primary lab3d-btn-sm" data-jump-flow-paths>Watch Animation</button>'
+              : `<button type="button" class="btn btn-primary lab3d-btn-sm" data-jump-anim="${L.esc(ch.animId)}">Watch Animation</button>`) +
             `<button type="button" class="btn btn-secondary lab3d-btn-sm" data-jump-embed-lab="${L.esc(ch.labId)}">Open Interactive Lab</button>` +
             `<button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-quiz-topic="${L.esc(ch.quizTopic)}">Practice Quiz</button>` +
           '</div>' +
@@ -1139,6 +1141,15 @@ function initDsaStudio() {
       btn.addEventListener('click', () => {
         selectAnimTab(btn.getAttribute('data-jump-anim'));
         selectView('animations');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    listEl.querySelectorAll('[data-jump-flow-paths]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectView('labs');
+        selectEmbedLab('advdsa3d');
+        embedControllers.advdsa3d.selectScenario('bellman_ford');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
@@ -1977,7 +1988,7 @@ function initDsaStudio() {
           '<ul>' +
             '<li>Each cell shows <strong>node i</strong>, its current <code>parent[i]</code>, and root <code>rank[i]</code>.</li>' +
             '<li>When <code>parent[i] == i</code>, node <code>i</code> is a set root.</li>' +
-            '<li>Watch step <strong>find(7)</strong> rewire intermediate nodes straight to root 0 in a single pass, making future queries O(1).</li>' +
+            '<li>Watch step <strong>find(7)</strong> change node 7\'s parent pointer from 4 directly to root 0. Node 4 already points to root 0, so it stays unchanged.</li>' +
           '</ul>' +
         '</div>' +
       '</div>';

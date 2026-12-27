@@ -359,7 +359,7 @@ export function initDp3dLab(panel, helpers) {
         new THREE.PlaneGeometry(0.92, 0.44),
         new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })
       );
-      plate.rotation.x = -Math.PI / 2;
+      plate.rotation.x = -Math.PI / 2 + 0.12;
       plate.position.set(startX + c * stepX, 0.03, startZ + (rows - 1) * stepZ + 0.86);
       dynamicGroup.add(plate);
     }
@@ -377,7 +377,7 @@ export function initDp3dLab(panel, helpers) {
         new THREE.PlaneGeometry(1.52, 0.46),
         new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })
       );
-      plate.rotation.x = -Math.PI / 2;
+      plate.rotation.x = -Math.PI / 2 + 0.12;
       plate.position.set(startX - 1.38, 0.03, startZ + r * stepZ);
       dynamicGroup.add(plate);
     }

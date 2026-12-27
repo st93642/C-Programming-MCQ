@@ -433,6 +433,7 @@ export function createStudioViewport(mountEl, opts = {}) {
   const canvas = renderer.domElement;
   canvas.className = 'lab3d-canvas';
   canvas.setAttribute('role', 'img');
+  canvas.setAttribute('tabindex', '0');
   canvas.setAttribute('aria-label', opts.ariaLabel || 'Interactive 3D simulation viewport');
   mountEl.innerHTML = '';
   mountEl.appendChild(canvas);
@@ -450,10 +451,21 @@ export function createStudioViewport(mountEl, opts = {}) {
 
   const initW = Math.max(mountEl.clientWidth || 720, 320);
   const initH = Math.max(mountEl.clientHeight || 440, 320);
-  const camera = new THREE.PerspectiveCamera(42, initW / initH, 0.1, 120);
+  const camera = new THREE.PerspectiveCamera(opts.fov || 40, initW / initH, 0.1, 120);
   const startCam = opts.cameraPos || [6.2, 5.2, 8.4];
   const startTarget = opts.target || [0, 1.3, 0];
   camera.position.set(startCam[0], startCam[1], startCam[2]);
+  const updateCameraFov = () => {
+    const baseFov = opts.fov || 40;
+    const refAspect = 1.45;
+    const effAspect = Math.max(camera.aspect, 0.68);
+    const vFov = camera.aspect < refAspect
+      ? THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(baseFov) / 2) * (refAspect / effAspect)))
+      : baseFov;
+    camera.fov = Math.min(68, vFov);
+    camera.updateProjectionMatrix();
+  };
+  updateCameraFov();
   renderer.setSize(initW, initH, false);
 
   const controls = new OrbitControls(camera, canvas);
@@ -464,6 +476,36 @@ export function createStudioViewport(mountEl, opts = {}) {
   controls.maxDistance = opts.maxDistance || 24;
   controls.maxPolarAngle = Math.PI * 0.48;
   controls.update();
+
+  function onCanvasKeydown(event) {
+    if (document.activeElement?.matches('input, textarea, select, button, [contenteditable="true"]')) return;
+    const step = 0.08;
+    const offset = camera.position.clone().sub(controls.target);
+    const spherical = new THREE.Spherical().setFromVector3(offset);
+    if (event.key === 'ArrowLeft') spherical.theta -= step;
+    else if (event.key === 'ArrowRight') spherical.theta += step;
+    else if (event.key === 'ArrowUp') spherical.phi = Math.max(0.08, spherical.phi - step);
+    else if (event.key === 'ArrowDown') spherical.phi = Math.min(Math.PI * 0.48, spherical.phi + step);
+    else if (event.key === '+' || event.key === '=' || event.key === '-') {
+      const factor = event.key === '-' ? 1.1 : 0.9;
+      spherical.radius = THREE.MathUtils.clamp(spherical.radius * factor, controls.minDistance, controls.maxDistance);
+    } else if (event.key.toLowerCase() === 'r' || event.key === '0') {
+      if (typeof opts.onReset === 'function') opts.onReset();
+      else {
+        camera.position.set(startCam[0], startCam[1], startCam[2]);
+        controls.target.set(startTarget[0], startTarget[1], startTarget[2]);
+        controls.update();
+      }
+      requestRender();
+      event.preventDefault();
+      return;
+    } else return;
+    camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(spherical));
+    controls.update();
+    requestRender();
+    event.preventDefault();
+  }
+  canvas.addEventListener('keydown', onCanvasKeydown);
 
   // Warm / Cool 3-Point Studio Lighting
   const hemi = new THREE.HemisphereLight(0xdbeafe, 0x334155, 0.95);
@@ -641,7 +683,7 @@ export function createStudioViewport(mountEl, opts = {}) {
     const h = mountEl.clientHeight;
     if (!w || !h) return;
     camera.aspect = w / h;
-    camera.updateProjectionMatrix();
+    updateCameraFov();
     renderer.setSize(w, h, false);
     requestRender();
   }
@@ -728,36 +770,44 @@ export function createStudioViewport(mountEl, opts = {}) {
       const eh = rec.el.offsetHeight || 42;
       const x = (_v3a.x * 0.5 + 0.5) * w;
       const y = (-_v3a.y * 0.5 + 0.5) * h;
-
-      // Clamp using actual rendered width/height so tags NEVER clip at top HUD, sides, or bottom dock
       const minX = ew * 0.5 + 10;
       const maxX = Math.max(minX, w - ew * 0.5 - 10);
-      const minY = eh + 52;
-      const maxY = Math.max(minY, h - 76);
-      const clampedX = Math.max(minX, Math.min(maxX, x));
-      const clampedY = Math.max(minY, Math.min(maxY, y));
-      placed.push({ rec, x: clampedX, y: clampedY, ew, eh, minY, maxY });
+      const minY = eh * 0.5 + 10;
+      const maxY = Math.max(minY, h - eh * 0.5 - 10);
+      placed.push({ rec, x: Math.max(minX, Math.min(maxX, x)), y: Math.max(minY, Math.min(maxY, y)), ew, eh, minX, maxX, minY, maxY });
     }
 
-    // Gentle vertical collision avoidance so neighboring pins never cover each other
-    placed.sort((a, b) => a.y - b.y);
-    for (let i = 0; i < placed.length; i++) {
-      const cur = placed[i];
-      for (let j = 0; j < i; j++) {
-        const prev = placed[j];
-        const overlapX = Math.abs(cur.x - prev.x) < (cur.ew + prev.ew) * 0.48 + 6;
-        const minGapY = (cur.eh + prev.eh) * 0.5 + 6;
-        if (overlapX && cur.y - prev.y < minGapY) {
-          cur.y = Math.min(cur.maxY, prev.y + minGapY);
+    for (let pass = 0; pass < 6; pass++) {
+      let moved = false;
+      for (let i = 0; i < placed.length; i++) {
+        for (let j = i + 1; j < placed.length; j++) {
+          const a = placed[i];
+          const b = placed[j];
+          const overlapX = (a.ew + b.ew) / 2 + 8 - Math.abs(a.x - b.x);
+          const overlapY = (a.eh + b.eh) / 2 + 8 - Math.abs(a.y - b.y);
+          if (overlapX <= 0 || overlapY <= 0) continue;
+          if (overlapY <= overlapX) {
+            const shift = overlapY / 2;
+            const direction = b.y >= a.y ? 1 : -1;
+            a.y = Math.max(a.minY, Math.min(a.maxY, a.y - shift * direction));
+            b.y = Math.max(b.minY, Math.min(b.maxY, b.y + shift * direction));
+          } else {
+            const shift = Math.min(overlapX / 2, 14);
+            const direction = b.x >= a.x ? 1 : -1;
+            a.x = Math.max(a.minX, Math.min(a.maxX, a.x - shift * direction));
+            b.x = Math.max(b.minX, Math.min(b.maxX, b.x + shift * direction));
+          }
+          moved = true;
         }
       }
+      if (!moved) break;
     }
 
     for (let i = 0; i < placed.length; i++) {
       const p = placed[i];
       p.rec.el.style.opacity = '1';
       p.rec.el.style.pointerEvents = p.rec.el.tagName === 'BUTTON' ? 'auto' : 'none';
-      p.rec.el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0) translate(-50%, -100%)`;
+      p.rec.el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0) translate(-50%, -50%)`;
     }
   }
 
@@ -855,6 +905,7 @@ export function createStudioViewport(mountEl, opts = {}) {
       if (resizeObserver) resizeObserver.disconnect();
       window.removeEventListener('resize', resize);
       document.removeEventListener('mcq:labs-theme', applyTheme);
+      canvas.removeEventListener('keydown', onCanvasKeydown);
       controls.dispose();
       envRT.dispose();
       renderer.dispose();

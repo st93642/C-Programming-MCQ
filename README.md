@@ -1,40 +1,37 @@
 # C & C++ Study Compendium
 
-Plain static study site with no build step, no npm dependencies, and no external CDN or web font requests. Works directly over `file://` or from any static file server.
+A study site with five non-3D pages that work directly over `file://` or any static HTTP server. The 3D simulations in `labs.html` load Three.js from `/vendor/three/` served by the Express app in `server.js`.
 
 ## Pages
 
-- **C/C++ Quiz** (`cpp-questions.html`): Interactive multiple-choice quiz with 1,095 questions covering C and C++ fundamentals, pointers, memory management, data structures, preprocessor directives, standard library usage, and C vs C++ differences.
+- **C/C++ Quiz** (`cpp-questions.html`): Interactive multiple-choice quiz with 1,095 questions covering C and C++ fundamentals, pointers, memory management, data structures, preprocessor directives, standard library usage and C vs C++ differences.
 - **Computer Systems** (`computer-systems-structure-quiz.html`): Interactive multiple-choice quiz with 210 questions on computer systems structure.
-- **Exam Review** (`exam_answers_all_questions.html`): Annotated reference of 40 foundational C++ examination questions with verified correct answers, compiler-tested explanations, topic filters, keyword search, and an interactive Self-Test mode.
-- **SOC Guide** (`soc_analyst_guide.html`): SIEM and log analysis reference covering SOC roles and career preparation, Splunk, Elastic (ELK Stack), Microsoft Sentinel, cloud security, SOAR automation, AI workflows, Linux log forensics, intrusion detection, detection engineering, incident response, and threat hunting.
-- **Interactive Labs** (`labs.html`): Sixteen interactive offline practice labs and fourteen guided tutorial tracks covering C++ memory & RAII, OOP vtables, STL container internals, templates & move semantics, compilation & linking, multithreading, CPU pipelines, OS process scheduling, virtual memory paging, TCP/IP & TLS 1.3, graph & tree algorithms, SOC defense, pointer arithmetic, bitwise operations, logic gates, and expression tracing.
+- **Exam Review** (`exam_answers_all_questions.html`): Annotated reference of 40 foundational C++ examination questions with verified correct answers, compiler-tested explanations, topic filters, keyword search and an interactive Self-Test mode.
+- **SOC Guide** (`soc_analyst_guide.html`): SIEM and log analysis reference covering SOC roles and career preparation, Splunk, Elastic, Microsoft Sentinel, cloud security, SOAR automation, AI workflows, Linux log forensics, intrusion detection, detection engineering, incident response and threat hunting.
+- **Interactive Labs** (`labs.html`): Nineteen interactive labs and eighteen guided tutorial tracks covering C++ memory and RAII, OOP vtables, STL container internals, templates and move semantics, compilation and linking, multithreading, CPU pipelines, operating systems, virtual memory, TCP/IP and TLS, Graph Algorithms, Dynamic Programming, Trie & Segment Tree, Merge Sort, SOC defense, pointer arithmetic, bitwise operations, logic gates and expression tracing.
 
-`index.html` is the landing page linking to all five study modules. Shared styling, theme switching, and the favicon live in `assets/theme.css`, `assets/theme.js`, and `assets/favicon.svg`; lab styles and scripts live in `assets/labs.css`, `assets/labs.js`, `assets/lab-*.js`, and `assets/labs3d/*.mjs`.
+`index.html` is the landing page. Shared styling, theme switching and the favicon live in `assets/theme.css`, `assets/theme.js` and `assets/favicon.svg`. Lab styles and scripts live in `assets/labs.css`, `assets/labs.js`, `assets/lab-*.js` and `assets/labs3d/*.mjs`.
 
 ## Open or Serve Locally
 
-You can open `index.html` (or any page directly) in a modern browser using `file://`.
+Open one of the five non-3D study pages directly in a modern browser using `file://`, or serve them with any static HTTP server. The 3D simulations in `labs.html` need the Express server so the local `/vendor/three/` modules can load.
 
-To serve locally over HTTP instead:
+Install the dependencies and start the Express server:
 
 ```sh
-python -m http.server 8000
+npm install
+npm start
 ```
 
-Then visit `http://localhost:8000/`.
+The server defaults to `http://127.0.0.1:3000`. Set `HOST` or `PORT` to configure the bind address or port. `server.js` serves the site and the installed Three.js files. `bun.lock` records the Bun dependency lockfile.
 
-## Keyboard, Theme, and Progress Features
+## Keyboard, Theme and Progress Features
 
-- **Theme toggle**: The header button cycles through `System`, `Light`, and `Dark` modes. The choice is saved in browser `localStorage` under the key `mcq-theme` and applied before first paint.
-- **Progress and reset**: Quiz progress and preferences are saved locally in browser `localStorage` (nothing is sent to a server). Use the page's Reset button to clear saved progress and start over.
-- **Keyboard navigation**: All controls, navigation links, and quiz options support keyboard focus with visible focus outlines, and a skip link jumps straight to main content.
+- **Theme toggle**: The header button cycles through `System`, `Light` and `Dark` modes. The choice is saved in browser `localStorage` under the key `mcq-theme` and applied before first paint.
+- **Progress and reset**: Quiz progress and preferences are saved locally in browser `localStorage`. Use the page Reset button to clear saved progress and start over.
+- **Keyboard navigation**: Quiz controls and navigation links support keyboard focus with visible focus outlines. The 3D canvas supports arrow keys to orbit, plus and minus to zoom and `R` or `0` to reset the view.
 
-## Security
-
-All six HTML pages define a restrictive `Content-Security-Policy` meta tag (`default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'`) so no external resources, base URL overrides, or form submissions are allowed over `file://` or HTTP.
-
-## Validation
+## Validation and Tests
 
 Run the repository validator with:
 
@@ -42,7 +39,13 @@ Run the repository validator with:
 node scripts/validate.mjs
 ```
 
-GitHub Actions (`.github/workflows/validate.yml`) runs this validator automatically on every `push` and `pull_request` using Node 22 with read-only `contents: read` permissions.
+Run both test suites with:
+
+```sh
+npm test
+```
+
+`npm test` runs `scripts/server.test.mjs` and `scripts/labs3d.test.mjs`. GitHub Actions in `.github/workflows/validate.yml` installs dependencies with npm, runs both test suites and runs the validator on every `push` and `pull_request` using Node 22 with read-only `contents: read` permissions.
 
 ## License
 

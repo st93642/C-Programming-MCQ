@@ -113,7 +113,7 @@ const isDirectRun =
 
 if (isDirectRun) {
   const port = Number(process.env.PORT) || 3000;
-  const host = '0.0.0.0';
+  const host = process.env.HOST || '127.0.0.1';
   const app = createApp();
   app.listen(port, host, () => {
     console.log(`Static study compendium listening on http://${host}:${port}`);

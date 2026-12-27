@@ -1,0 +1,215 @@
+{
+  "lab": {
+    "1": {
+      "hash": "a99f3f6a6fe037590eaa7640b607d39f716924155eeef0199365971f2b451ce0",
+      "standard": "c++17",
+      "scope": "main",
+      "setup": "struct Texture { explicit Texture(int) {} };",
+      "close": ""
+    },
+    "2": {
+      "hash": "da6a5deb7ff3e4b65a2e2f2c82030417dd27f88691cb77ef573998b4ab6e6fef",
+      "standard": "c++17",
+      "scope": "namespace",
+      "setup": "",
+      "close": ""
+    },
+    "3": {
+      "hash": "88585396fc4463467eef00619290969dfba7fb29f230abd0ee9d78f9423e65fd",
+      "standard": "c++17",
+      "scope": "main",
+      "setup": "",
+      "close": "",
+      "headers": [
+        "unordered_map"
+      ]
+    },
+    "4": {
+      "hash": "5361792464d6b1d363860ef3c7b9b49574d4fbef05b8118ffdd4f7688752d1ed",
+      "standard": "c++17",
+      "scope": "namespace",
+      "setup": "struct Account { std::mutex mtx; int balance; };",
+      "close": ""
+    },
+    "5": {
+      "hash": "f1ee3ce954bc36f5436698da63cbc4717f2d0668bb7f9fd41bf71e03e5bba3c1",
+      "standard": "c++17",
+      "scope": "main",
+      "setup": "constexpr int N = 4; int mat[N][N] = {}; int sum = 0;",
+      "close": ""
+    },
+    "9": {
+      "hash": "549f915eadc08e45edc8065b66db4bdd0c5ec1daf876eac20195efc355bdee7c",
+      "standard": "c++17",
+      "scope": "main",
+      "setup": "",
+      "close": ""
+    },
+    "11": {
+      "hash": "ae7aec921a6bc4e5267747a60f8662c36a1e4e809b2dca8a7e44436855441283",
+      "standard": "c++17",
+      "scope": "member",
+      "setup": "int* data_; std::size_t n_;",
+      "close": "",
+      "className": "Buffer"
+    },
+    "12": {
+      "hash": "4dac053149f755a4aa019171b3d01b0ec53e1161d76434cb9b2ea7e755036c44",
+      "standard": "c++17",
+      "scope": "namespace",
+      "setup": "",
+      "close": ""
+    },
+    "15": {
+      "hash": "80d53b4497b47b42373204590ca0108b47822f0164a37db7bfdbe011c864599f",
+      "standard": "c++17",
+      "scope": "namespace",
+      "setup": "namespace Lab { std::vector<int> parent, rank;",
+      "close": "}"
+    },
+    "16": {
+      "hash": "3925692acadb2f99380385da551ceacba4222adb06664b5c1fcf83a03a968608",
+      "standard": "c++17",
+      "scope": "main",
+      "setup": "int W = 4, n = 2; std::vector<int> wt{1,2}, val{2,3};",
+      "close": ""
+    },
+    "17": {
+      "hash": "f1c73f71b88c8c2147767cfea020bb193cccfb744ba4244038ac72f5657fd223",
+      "standard": "c++17",
+      "scope": "namespace",
+      "setup": "std::vector<int> tree(32);",
+      "close": ""
+    },
+    "18": {
+      "hash": "6eaae0fe7172d6244f125b2ce5eed090dc7df2b908718e2d50f8deeec0e5fd1f",
+      "standard": "c++17",
+      "scope": "main",
+      "setup": "std::vector<int> arr{1,2}; int target = 2;",
+      "close": ""
+    },
+    "19": {
+      "hash": "71c50141b638f5404fd1ca2ca6af00bd308603f7d928d286372d6e1f004a10c2",
+      "standard": "c++20",
+      "scope": "main",
+      "setup": "std::vector<int> nums{1,2,3};",
+      "close": ""
+    },
+    "22": {
+      "hash": "750979f5dc8a0152f97f0d3fd68436786aa84478034b5756a2b893bc69561db0",
+      "standard": "c++17",
+      "scope": "main",
+      "setup": "int n = 2; std::vector<std::vector<int>> dist(n, std::vector<int>(n));",
+      "close": ""
+    }
+  },
+  "exam": {
+    "exam-07/1": {
+      "hash": "a8cb64cf46ffe41dd4cc0706e542d5c56c95c848871f8742dc7b8bfb919d8e53",
+      "standard": "c++20",
+      "scope": "main",
+      "setup": ""
+    },
+    "exam-16/1": {
+      "hash": "472d3063ea426bc78916feda10f7bfcfe7f2390f27265da52befb659e13792c9",
+      "standard": "c++20",
+      "scope": "main",
+      "setup": "int a = 0;"
+    },
+    "exam-16/2": {
+      "hash": "be8cb3e4325f6bbec18fb449f8b25fff7e98d7eae1b0d122bb9089cda01c9713",
+      "standard": "c++20",
+      "scope": "main",
+      "setup": "int a = 0; int i = 0;"
+    },
+    "exam-16/3": {
+      "hash": "2f5a9a2f21b8ae763f684fbe1402ff4935bd8f726ece5bc97d71a21ae3c5ae91",
+      "standard": "c++20",
+      "scope": "main",
+      "setup": "int a = 0;"
+    },
+    "exam-18/1": {
+      "hash": "95e34840ae50f5456651d1187f8643d7cd4006ff1835d4fcc0d53ab160fe239b",
+      "standard": "c++20",
+      "scope": "main",
+      "setup": "int a = 0;"
+    },
+    "exam-18/2": {
+      "hash": "07eee7791edd26a2dcc788d673b9215d49e06ed37f91d54f686b21ad99a08a76",
+      "standard": "c++20",
+      "scope": "main",
+      "setup": "int a = 0;"
+    },
+    "exam-20/1": {
+      "hash": "21fc66119c2d9003d56233c191bd03d00e46f11faa8f3a6a8a6aaabf9e4ab92a",
+      "standard": "c++20",
+      "scope": "main",
+      "setup": ""
+    },
+    "exam-20/2": {
+      "hash": "a679993736f44d9fb4b45a81d7b56c0261d70b9c117727b36cc200e4d723be07",
+      "standard": "c++20",
+      "scope": "main",
+      "setup": ""
+    },
+    "exam-20/3": {
+      "hash": "81f75729a284af495a0afc13ab24812b941104073ba26cc6de0a9a897c5e9536",
+      "standard": "c++20",
+      "scope": "main",
+      "setup": "",
+      "expectedError": "else.*(?:without|no matching|not associated)"
+    },
+    "exam-20/4": {
+      "hash": "feadcb7545dbebfccd1c61ff1d980401dc136f0d8c9c3c6d654c1edb8156811d",
+      "standard": "c++20",
+      "scope": "main",
+      "setup": ""
+    },
+    "exam-28/1": {
+      "hash": "1ccdbdfb40ade0e4785b5446205391e8fbfc078b01d9be0a93c7c9adeeb4076d",
+      "standard": "c++20",
+      "scope": "main",
+      "setup": ""
+    }
+  },
+  "runtime": {
+    "cpp-0001": {
+      "hash": "d0ac96b2739c42ddb679a9ec58746f8a961a304035d8b226f2d173ed4864604b",
+      "expected": "0"
+    },
+    "cpp-0003": {
+      "hash": "2c10387baa330b44b9f3c357dbc665791e5f73aba4d37373259556634554bec4",
+      "expected": "20"
+    },
+    "cpp-0004": {
+      "hash": "3cce3e7016a3001309f99ce12a935976106f8ac00cdb78544c9a3fd0ad3bdc34",
+      "expected": "4"
+    },
+    "cpp-0654": {
+      "hash": "cdd2cbd1df8aed41fe3f030744cd91936844825724aa653dd4d028cb71b9cd5f",
+      "expected": "25"
+    }
+  },
+  "invalidCpp": {
+    "cpp-0315": {
+      "hash": "efafa64f1129214ed2d03798d9ce6a74caa3077d12cb31084a974fe84f15bdf5",
+      "expectedErrors": [
+        "i.*(?:not declared|undeclared)",
+        "(?:cout.*(?:does not name a type|outside)|unknown type name.*cout)"
+      ]
+    }
+  },
+  "cppContext": {
+    "cpp-0316": {
+      "hash": "9e41d02b584968578926b968a607c2ccd99df3298d7c99aded1d45843122731c",
+      "setup": "int arr[3][4]{};"
+    },
+    "cpp-0670": {
+      "hash": "90d6e6f040ddb8da58b112c54245e1ee8dbdd0e65fefea8ecf4c5314b0ce4a33",
+      "setup": "",
+      "headers": [
+        "variant"
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+export const DSA_CONTEXTS = {
+    'cmp-1': ['int n = 4, sum = 0; vector<int> a(n);', ''],
+    'cmp-2': ['int n = 4;', ''],
+    'cmp-4': ['', 'namespace'],
+    'cmp-7': ['int n = 4; vector<int> divisors(n + 1);', ''],
+    'tr-4': ['', ''],
+    'srt-1': ['int lo = 0, hi = 4;', ''],
+    'dp-2': ['int n = 2, W = 4; vector<int> wt(n), val(n), dp(W + 1);', ''],
+    'dp-5': ['int n = 4; vector<int> a(n);', ''],
+    'str-5': ['string input;', ''],
+    'bit-1': ['', 'namespace'],
+    'bit-4': ['int n = 4;', ''],
+    'dsu-1': ['vector<int> parent;', 'member'],
+    'dsu-3': ['int n = 4; vector<int> bit = vector<int>(5);', 'member'],
+    'flw-1': ['int V = 2; const int INF = 100000; vector<int> dist(V); vector<tuple<int,int,int>> edges;', ''],
+    'flw-4': ['int n = 2; vector<vector<int>> d(n, vector<int>(n));', ''],
+  };

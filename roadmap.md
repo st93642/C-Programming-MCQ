@@ -48,7 +48,7 @@ The test cache is now local and ignored by Git. Its fingerprints include the run
 
 The source inventory and review workflow are implemented in [question review](docs/question-review.md). The first batch reviewed eight questions against language drafts. The inventory currently lists 1,328 pending questions and 89 with possible course source dependencies. The course flag uses a text search and needs individual confirmation. Continue reviewing the remaining questions by topic, including converted multi-select distractors and reconstructed diagrams. Compiler evidence is recorded separately from factual review.
 
-### 4. Extend the C++ example audit
+### 4. Extend the C++ example audit (implemented)
 
 1. Inventory examples in tutorial listings, quiz prompts, exam cards and lab explanations. Classify them as complete programs, contextual fragments, intentionally invalid examples or conceptual illustrations.
 2. Expand `scripts/compiler-audit.mjs` incrementally to record source location, language standard, supplied context and outcome for each example. Use explicit expected failures and distinguish compilation from output verification.
@@ -57,6 +57,8 @@ The source inventory and review workflow are implemented in [question review](do
 5. Produce a report of covered, excluded and unresolved examples and update it whenever source or harness assumptions change.
 
 **Acceptance** - The report accounts for every inventoried example and states what was actually checked. Intended errors pass only when they fail for the expected reason, and no syntax-only check is presented as proof of the answer.
+
+The [expanded audit](docs/example-audit.md) records 251 syntax passes, four matching outputs, two expected errors and 90 entries for manual review. The manual entries include inline lab references and fragments without a known context. The inventory uses text patterns for C++ quiz candidates, so unrecognized forms still need review. GCC checked C++17 and C++20 on the development machine. Clang and other platforms remain to be checked.
 
 ## Priority 3 - Make existing learning paths easier to use
 

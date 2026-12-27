@@ -72,12 +72,14 @@ Released into the public domain under the Unlicense. See [LICENSE](LICENSE).
 
 ### Compiler audit
 
-With GCC and its C++ standard library installed, run
+The expanded audit records source locations, language versions, supplied contexts and outcomes. Run `npm run audit:examples` with GCC or Clang and a C++20 library installed. Use `node scripts/compiler-audit.mjs --examples --check` to check the report fingerprints without a compiler. See [the example audit guide](docs/example-audit.md) for limitations and update instructions.
+
+The earlier audit can also be run with GCC and its C++ standard library installed.
 
 ```sh
 node scripts/compiler-audit.mjs
 ```
 
-Set `CXX` to a compatible compiler executable if needed. The audit can take several minutes. It writes `reports/compiler-audit.json`. Tutorial listings and extractable quiz snippets are syntax-checked. A restricted subset of straight-line snippets is executed and compared with the stored answer. Platform-dependent and undefined-behavior answers require language-level reasoning. Exam trace fragments are checked with their surrounding variables supplied. Some examples deliberately contain errors.
+Set `CXX` to a compatible compiler executable if needed. The audit can take several minutes. It writes `reports/compiler-audit.json`. Tutorial listings and extractable quiz snippets are syntax-checked. Execution is limited to the unchanged cases in the example case file. Platform-dependent and undefined-behavior answers require language-level reasoning. Exam trace fragments are checked with their surrounding variables supplied. Some examples deliberately contain errors.
 
 The optional `--review-only` mode reuses results for an unchanged question bank and compiler, and rechecks unresolved entries. Run the full audit after changing the bank or compiler.

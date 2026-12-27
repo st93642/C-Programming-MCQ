@@ -10,8 +10,14 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { DSA_QUIZ_BANK } from '../assets/dsa-quiz-data.mjs';
 import { bankDigest } from './provenance-lib.mjs';
+import { DSA_CONTEXTS } from './dsa-example-contexts.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+if (process.argv.includes('--examples')) {
+  const result = spawnSync(process.execPath, [path.join(root, 'scripts/example-audit.mjs'), ...process.argv.slice(2).filter(a => a !== '--examples')], { cwd: root, stdio: 'inherit' });
+  process.exit(result.status ?? 1);
+}
+
 const compiler = process.env.CXX || 'g++';
 const run = (args, options = {}) => spawnSync(compiler, args, {
   cwd: root, encoding: 'utf8', timeout: 30000, maxBuffer: 2 * 1024 * 1024, ...options,
@@ -53,22 +59,10 @@ function syntax(source, standard) {
   const result = run([`-std=${standard}`, '-pedantic-errors', '-fsyntax-only', '-x', 'c++', '-'], { input: source });
   return { ok: result.status === 0, diagnostics: (result.stderr || result.error?.message || '').slice(0, 3000) };
 }
-// Only run straight-line arithmetic snippets with a very small token vocabulary.
-// All other snippets receive syntax checking only.
-function safeToRun(fragment) {
-  // Avoid executing expressions with potentially unsequenced modifications.
-  if ((fragment.match(/\+\+|--/g) || []).length > 1 || /\([^)]*=\s*\d+\)\s*[+*\-]/.test(fragment)) return false;
-  if (/[#{};].*[#{}]/s.test(fragment) || /[\[\]{}&|?:.\\]/.test(fragment)) return false;
-  if (fragment.includes('//') || fragment.includes('/*')) return false;
-  const withoutFormats = fragment.replace(/"(?:%d|%u|%zu|%ld|%lld|[ 0-9+\\n])*"/g, '');
-  if (/["']/.test(withoutFormats)) return false;
-  const words = withoutFormats.match(/[A-Za-z_]\w*/g) || [];
-  const allowed = new Set(['int', 'long', 'short', 'unsigned', 'char', 'bool', 'const',
-    'auto', 'cout', 'endl', 'printf', 'sizeof', 'true', 'false', 'std', 'return']);
-  const names = new Set([...withoutFormats.matchAll(/\b(?:int|long|short|unsigned|char|bool|auto)\s+([a-zA-Z_]\w*)/g)].map(m => m[1]));
-  return words.every(w => allowed.has(w) || names.has(w)) &&
-    !/\b(?!sizeof\b|printf\b)[A-Za-z_]\w*\s*\(/.test(withoutFormats);
-}
+// Execute only the explicitly reviewed, unchanged examples in the case file.
+const cases = JSON.parse(fs.readFileSync(path.join(root, 'docs/example-audit-cases.json'), 'utf8'));
+const { sha256 } = await import('./example-utils.mjs');
+
 try {
   for (const chapter of chapterContext.chapters) {
     const standard = chapter.codeTitle.includes('C++20') ? 'c++20' : 'c++17';
@@ -76,23 +70,7 @@ try {
     report.tutorial.push({ id: chapter.id, standard, ...result });
   }
   // Supply the variables and class members assumed by the short quiz fragments.
-  const contexts = {
-    'cmp-1': ['int n = 4, sum = 0; vector<int> a(n);', ''],
-    'cmp-2': ['int n = 4;', ''],
-    'cmp-4': ['', 'namespace'],
-    'cmp-7': ['int n = 4; vector<int> divisors(n + 1);', ''],
-    'tr-4': ['', ''],
-    'srt-1': ['int lo = 0, hi = 4;', ''],
-    'dp-2': ['int n = 2, W = 4; vector<int> wt(n), val(n), dp(W + 1);', ''],
-    'dp-5': ['int n = 4; vector<int> a(n);', ''],
-    'str-5': ['string input;', ''],
-    'bit-1': ['', 'namespace'],
-    'bit-4': ['int n = 4;', ''],
-    'dsu-1': ['vector<int> parent;', 'member'],
-    'dsu-3': ['int n = 4; vector<int> bit = vector<int>(5);', 'member'],
-    'flw-1': ['int V = 2; const int INF = 100000; vector<int> dist(V); vector<tuple<int,int,int>> edges;', ''],
-    'flw-4': ['int n = 2; vector<vector<int>> d(n, vector<int>(n));', ''],
-  };
+  const contexts = DSA_CONTEXTS;
   report.dsaQuiz = [];
   for (const q of DSA_QUIZ_BANK.filter(q => q.code)) {
     const context = contexts[q.id];
@@ -169,7 +147,9 @@ try {
     const source = preamble + (hasMain ? body : `${declarations}\nint main() {\n${context}${statements}\n}\n`);
     const result = syntax(source, 'c++20');
     const entry = { number: i + 1, status: result.ok ? 'syntax-pass' : 'syntax-review' };
-    if (additionalCode && /which of the .*statements.*produce an error/i.test(q.question) && !result.ok) {
+    const invalid = cases.invalidCpp[q.id];
+    if (invalid && invalid.hash === sha256(q.question) && !result.ok &&
+        invalid.expectedErrors.every(pattern => new RegExp(pattern, 'i').test(result.diagnostics))) {
       entry.status = 'expected-invalid-program';
     }
     if (!result.ok) entry.diagnostics = result.diagnostics;
@@ -184,7 +164,8 @@ try {
       report.questions.push(entry);
       continue;
     }
-    if (result.ok && !hasMain && !includes.length && safeToRun(body)) {
+    const runtime = cases.runtime[q.id];
+    if (result.ok && runtime && runtime.hash === sha256(q.question) && !hasMain && !includes.length) {
       const build = run(['-std=c++20', '-O0', '-x', 'c++', '-', '-o', executable], { input: source });
       if (build.status === 0) {
         const output = spawnSync(executable, [], { cwd: temp, encoding: 'utf8', timeout: 1500, maxBuffer: 65536 });

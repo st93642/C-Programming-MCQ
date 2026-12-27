@@ -9,7 +9,7 @@ A study site with five static pages that work directly over `file://` and two in
 - **Exam Review** (`exam_answers_all_questions.html`): Annotated reference of 40 foundational C++ examination questions with annotated answers, explanations, topic filters, keyword search and an interactive Self-Test mode.
 - **SOC Guide** (`soc_analyst_guide.html`): SIEM and log analysis reference covering SOC roles and career preparation, Splunk, Elastic, Microsoft Sentinel, cloud security, SOAR automation, AI workflows, Linux log forensics, intrusion detection, detection engineering, incident response and threat hunting.
 - **DSA Tutorial** (`dsa.html`): Twelve-chapter tutorial with eight animations (including Union-Find DSU and Fenwick Tree BIT), five embedded 3D labs and an 80-question quiz across ten topics.
-- **Interactive Labs** (`labs.html`): Twenty-four interactive labs and twenty-three guided tutorial tracks covering C++ memory and RAII, OOP vtables, STL container internals, templates and move semantics, Modern C++20/23 (concepts, ranges, coroutines, span, expected), compilation and linking, multithreading, CPU pipelines, operating systems, virtual memory, Linux kernel internals (fork COW, pipes, epoll, namespaces), TCP/IP and TLS, CIDR routing and DNS, Graph Algorithms, Dynamic Programming, Trie & Segment Tree, Advanced DSA (DSU, Bellman-Ford, Floyd-Warshall, Max-Flow), SOC defense, pointer arithmetic, bitwise operations, logic gates and expression tracing.
+- **Interactive Labs** (`labs.html`): Twenty-five interactive labs and twenty-four guided tutorial tracks covering C++ memory and RAII, OOP vtables, STL container internals, templates and move semantics, Modern C++20/23 (concepts, ranges, coroutines, span, expected), compilation and linking, multithreading, CPU pipelines, operating systems, virtual memory, Linux kernel internals (fork COW, pipes, epoll, namespaces), TCP/IP and TLS, CIDR routing and DNS, Graph Algorithms, Dynamic Programming, Trie & Segment Tree, Advanced DSA (DSU, Bellman-Ford, Floyd-Warshall, Max-Flow), SOC defense, pointer arithmetic, bitwise operations, logic gates and expression tracing.
 
 `index.html` is the landing page. The five static pages `index.html`, `cpp-questions.html`, `computer-systems-structure-quiz.html`, `exam_answers_all_questions.html` and `soc_analyst_guide.html` work over `file://`. Both `labs.html` and `dsa.html` require `npm install` and `npm start` to run `server.js`, and do not work over `file://`.
 
@@ -26,6 +26,8 @@ The [guided KMP exercise](dsa.html#kmp-practice) connects custom pattern searche
 The [guided SOC investigation](soc_analyst_guide.html#soc-investigation) uses fictional logs to practice evidence assessment, escalation and the limits of an incident conclusion.
 
 The [A* pathfinding lab](labs.html#astar) adds an editable grid, search playback and a heuristic comparison. The [lab inventory](docs/interactive-lab-inventory.md) records the existing coverage and prototype selection.
+
+The [memory allocator lab](labs.html#allocator) lets learners allocate and free blocks, compare fit policies and inspect coalescing.
 
 ## Open or Serve Locally
 

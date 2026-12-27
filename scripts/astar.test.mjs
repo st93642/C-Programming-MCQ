@@ -76,8 +76,8 @@ test('lab and tutorial counts agree with the navigation', () => {
   const html = readFileSync(new URL('../labs.html', import.meta.url), 'utf8');
   const tabs = [...html.matchAll(/data-lab="([^"]+)"\s+data-category="([^"]+)"/g)];
   const tracks = [...html.matchAll(/data-track-lab="([^"]+)"\s+data-track-cat="([^"]+)"/g)];
-  assert.equal(new Set(tabs.map(match => match[1])).size, 24);
-  assert.equal(tracks.length, 23);
+  assert.equal(new Set(tabs.map(match => match[1])).size, 25);
+  assert.equal(tracks.length, 24);
   assert.ok(tabs.some(match => match[1] === 'astar' && match[2] === 'dsa'));
   assert.ok(tracks.some(match => match[1] === 'astar' && match[2] === 'dsa'));
   for (const [kind, matches] of [['lab', tabs], ['track', tracks]]) {

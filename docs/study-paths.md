@@ -11,7 +11,7 @@ The DSA tutorial also provides practice and lab links at the end of each chapter
 | Tutorial | Suggested prerequisite | Practice topic | Lab |
 | --- | --- | --- | --- |
 | [Complexity](../dsa.html#ch-complexity) | Loops and logarithms | Complexity | [AVL, heap and sorting](../labs.html#ds3d) |
-| [Arrays and lists](../dsa.html#ch-linear) | Arrays and pointers | Linear | [STL containers](../labs.html#stl3d) |
+| [Arrays and lists](../dsa.html#ch-linear) | Arrays and pointers | Linear | [STL containers](../labs.html#stl3d), [memory allocator](../labs.html#allocator) |
 | [Stacks and deques](../dsa.html#ch-stack-deque) | Arrays and container operations | Linear | [STL containers](../labs.html#stl3d) |
 | [Hash tables](../dsa.html#ch-hashing) | Arrays and modular arithmetic | Linear | [STL containers](../labs.html#stl3d) |
 | [Trees](../dsa.html#ch-trees) | Recursion and linked nodes | Trees | [AVL, heap and sorting](../labs.html#ds3d), [trie and segment tree](../labs.html#pat3d) |

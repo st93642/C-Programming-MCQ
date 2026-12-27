@@ -6,7 +6,7 @@ window.studyPaths = {
     prerequisite: 'Basic familiarity with variables and expressions helps.',
     steps: [
       { title: 'Read C++ syntax and type examples', links: [['Exam explanations', 'exam_answers_all_questions.html'], ['C/C++ practice', 'cpp-questions.html?category=Basics']] },
-      { title: 'Explore arrays and memory', links: [['Arrays and lists', 'dsa.html#ch-linear'], ['Memory lab', 'labs.html#memory3d'], ['Array practice', 'cpp-questions.html?category=Arrays']] },
+      { title: 'Explore arrays and memory', links: [['Arrays and lists', 'dsa.html#ch-linear'], ['Memory lab', 'labs.html#memory3d'], ['Memory allocator', 'labs.html#allocator'], ['Array practice', 'cpp-questions.html?category=Arrays']] },
       { title: 'Understand growth rates', links: [['Complexity tutorial', 'dsa.html#ch-complexity'], ['Complexity practice', 'dsa.html?topic=complexity#quizzes']] },
       { title: 'Connect logic to computer systems', links: [['Systems practice', 'computer-systems-structure-quiz.html'], ['Logic gates lab', 'labs.html#gates']] }
     ]

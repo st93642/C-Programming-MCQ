@@ -5,8 +5,8 @@
 (function () {
   'use strict';
 
-  var LAB_IDS = ['memory3d', 'oop3d', 'stl3d', 'templ3d', 'cpp203d', 'comp3d', 'conc3d', 'cpu3d', 'sched3d', 'os3d', 'linux3d', 'net3d', 'route3d', 'ds3d', 'graph3d', 'astar', 'dp3d', 'pat3d', 'advdsa3d', 'soc3d', 'pointers', 'bits', 'gates', 'trace'];
-  var LAZY_LABS = { memory3d: 1, oop3d: 1, stl3d: 1, templ3d: 1, cpp203d: 1, comp3d: 1, conc3d: 1, cpu3d: 1, sched3d: 1, os3d: 1, linux3d: 1, net3d: 1, route3d: 1, ds3d: 1, graph3d: 1, astar: 1, dp3d: 1, pat3d: 1, advdsa3d: 1, soc3d: 1 };
+  var LAB_IDS = ['memory3d', 'oop3d', 'stl3d', 'templ3d', 'cpp203d', 'comp3d', 'conc3d', 'cpu3d', 'sched3d', 'os3d', 'allocator', 'linux3d', 'net3d', 'route3d', 'ds3d', 'graph3d', 'astar', 'dp3d', 'pat3d', 'advdsa3d', 'soc3d', 'pointers', 'bits', 'gates', 'trace'];
+  var LAZY_LABS = { memory3d: 1, oop3d: 1, stl3d: 1, templ3d: 1, cpp203d: 1, comp3d: 1, conc3d: 1, cpu3d: 1, sched3d: 1, os3d: 1, allocator: 1, linux3d: 1, net3d: 1, route3d: 1, ds3d: 1, graph3d: 1, astar: 1, dp3d: 1, pat3d: 1, advdsa3d: 1, soc3d: 1 };
   var activeLab = 'memory3d';
   var mounted = {};
   var modules = {};

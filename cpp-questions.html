@@ -642,6 +642,7 @@ int main() {
               <p class="module-feedback" role="status"></p>
             </fieldset>
             <h2>Continue studying</h2>
+            <p><a href="#module-errors">Continue to error handling</a></p>
             <p><a href="cpp-questions.html?category=STL%20%26%20Standard%20Library#main" data-algorithm-link>Standard library practice</a> · <a href="labs.html#panel-stl3d" data-algorithm-link>Container lab</a> · <a href="dsa.html#dsa-view-tutorial" data-algorithm-link>DSA tutorial</a> · <a href="#module-templates">Templates module</a></p>
             <h2>References</h2>
             <ul>
@@ -651,6 +652,203 @@ int main() {
               <li><a href="https://timsong-cpp.github.io/cppwp/n4659/lower.bound">C++17 working draft · Lower bound</a></li>
               <li><a href="https://timsong-cpp.github.io/cppwp/n4659/alg.remove">C++17 working draft · Remove</a></li>
               <li><a href="https://timsong-cpp.github.io/cppwp/n4659/vector.modifiers">C++17 working draft · Vector modifiers</a></li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="card cpp-module" id="module-errors">
+          <summary>Study module · C++ error handling and exception safety</summary>
+          <div class="cpp-module-body">
+            <p><strong>C++17 · Suggested time 35–50 minutes.</strong> Familiarity with functions, destructors and containers helps.</p>
+            <h2>Learning objectives</h2>
+            <ul>
+              <li>Trace a thrown exception through handlers and automatic object destruction.</li>
+              <li>Choose an exception guarantee and preserve object invariants during failure.</li>
+              <li>Explain the effect of <code>noexcept</code> and handle C-style error results.</li>
+            </ul>
+            <h2>Propagation and stack unwinding</h2>
+            <p>A throw creates an exception object and searches for a matching handler. As control passes out of scopes on the way to the handler, constructed automatic objects are destroyed in reverse order of construction. This is stack unwinding. Resource-owning objects can release their resources in destructors.</p>
+            <pre data-error-example="unwind"><code>#include &lt;iostream&gt;
+#include &lt;stdexcept&gt;
+
+struct Guard {
+    const char* name;
+    explicit Guard(const char* n) : name(n) { std::cout &lt;&lt; "enter " &lt;&lt; name &lt;&lt; '\n'; }
+    ~Guard() { std::cout &lt;&lt; "leave " &lt;&lt; name &lt;&lt; '\n'; }
+};
+void inner() {
+    Guard guard("inner");
+    throw std::runtime_error("failure");
+}
+void outer() {
+    Guard guard("outer");
+    inner();
+}
+int main() {
+    try { outer(); }
+    catch (const std::exception&amp;) { std::cout &lt;&lt; "caught\n"; }
+}</code></pre>
+            <p>The output is <code>enter outer</code>, <code>enter inner</code>, <code>leave inner</code>, <code>leave outer</code>, then <code>caught</code>, each on its own line. The guards demonstrate scope cleanup. Real resource owners should perform non-throwing cleanup.</p>
+            <h2>Trace the call stack</h2>
+            <p>Step through a simplified call stack. The trace uses a simplified program with guards in outer and inner and shows the handler selected for each scenario.</p>
+            <div class="algorithm-lab" id="unwind-lab">
+              <label for="unwind-case">Scenario</label>
+              <select id="unwind-case">
+                <option value="caught">Exception caught in main</option>
+                <option value="rethrow">Catch and rethrow in outer</option>
+                <option value="normal">Normal return</option>
+              </select>
+              <div id="unwind-stack" class="unwind-stack" aria-label="Call stack"></div>
+              <p id="unwind-status" role="status" aria-live="polite"></p>
+              <label for="unwind-step">Trace position</label>
+              <input id="unwind-step" type="range" min="0" max="1" value="0">
+              <div class="deduction-controls">
+                <button type="button" class="btn btn-secondary" id="unwind-prev">Previous step</button>
+                <button type="button" class="btn btn-secondary" id="unwind-next">Next step</button>
+                <button type="button" class="btn btn-secondary" id="unwind-play">Play trace</button>
+                <button type="button" class="btn btn-secondary" id="unwind-reset">Reset trace</button>
+              </div>
+            </div>
+            <h2>Catch and rethrow</h2>
+            <p>Catch polymorphic exceptions by const reference to avoid slicing. Put a more specific handler before a base-class handler. Inside a handler, <code>throw;</code> rethrows the current exception. Throwing the caught base object by value can slice it.</p>
+            <pre data-error-example="rethrow"><code>#include &lt;iostream&gt;
+#include &lt;stdexcept&gt;
+
+void outer() {
+    try { throw std::runtime_error("bad input"); }
+    catch (const std::exception&amp;) {
+        std::cout &lt;&lt; "inner handler\n";
+        throw;
+    }
+}
+int main() {
+    try { outer(); }
+    catch (const std::runtime_error&amp; e) { std::cout &lt;&lt; e.what() &lt;&lt; '\n'; }
+}</code></pre>
+            <p>The output is <code>inner handler</code> then <code>bad input</code>. The outer handler in <code>main</code> still matches the original runtime error.</p>
+            <h2>Exception guarantees</h2>
+            <ul>
+              <li><strong>Basic guarantee</strong> preserves invariants and avoids resource leaks. The observable state may change.</li>
+              <li><strong>Strong guarantee</strong> leaves the operation’s observable state unchanged if it throws.</li>
+              <li><strong>No-throw guarantee</strong> means the operation does not throw an exception.</li>
+            </ul>
+            <p>One way to provide the strong guarantee is to prepare a replacement and commit it with an operation that cannot throw. The vector example uses the default allocator and swaps only after preparation succeeds.</p>
+            <pre data-error-example="strong"><code>#include &lt;cassert&gt;
+#include &lt;iostream&gt;
+#include &lt;stdexcept&gt;
+#include &lt;vector&gt;
+
+void append(std::vector&lt;int&gt;&amp; values, bool fail) {
+    auto next = values;
+    next.push_back(3);
+    if (fail) throw std::runtime_error("cancelled");
+    values.swap(next);
+}
+int main() {
+    std::vector&lt;int&gt; values{1, 2};
+    try { append(values, true); }
+    catch (const std::runtime_error&amp;) {
+        assert((values == std::vector&lt;int&gt;{1, 2}));
+        std::cout &lt;&lt; values.size() &lt;&lt; '\n';
+    }
+    append(values, false);
+    std::cout &lt;&lt; values.size() &lt;&lt; '\n';
+}</code></pre>
+            <p>The output is <code>2</code> then <code>3</code>. The failed operation leaves the original vector unchanged.</p>
+            <h2>Non-throwing boundaries</h2>
+            <p>A <code>noexcept</code> function promises that an exception will not escape it. If one does, <code>std::terminate</code> is called. Whether the stack is unwound before termination in this case is implementation-defined. If a destructor exits by throwing during stack unwinding, termination is called. Destructors should generally avoid throwing. A noexcept function can still throw and catch an exception internally.</p>
+            <pre data-error-example="noexcept"><code>#include &lt;cstdlib&gt;
+#include &lt;exception&gt;
+
+void fail() { throw 1; }
+void boundary() noexcept { fail(); }
+int main() {
+    std::set_terminate([] { std::_Exit(77); });
+    try { boundary(); }
+    catch (...) { return 1; }
+}</code></pre>
+            <p>This program installs a termination handler that exits with status 77. The catch in <code>main</code> is not reached. The audit runs this example in a separate process.</p>
+            <h2>C-style error results</h2>
+            <p>C has no C++ exceptions. APIs may return a status, a null pointer or a sentinel and sometimes set <code>errno</code>. Check the API’s documented failure indication first. For <code>strtol</code>, clear <code>errno</code> before the call, inspect the end pointer and check for <code>ERANGE</code>.</p>
+            <pre data-error-example="status"><code>#include &lt;cerrno&gt;
+#include &lt;cstdlib&gt;
+#include &lt;iostream&gt;
+#include &lt;limits&gt;
+#include &lt;string&gt;
+
+enum class Result { ok, invalid, range };
+Result parse(const std::string&amp; text, long&amp; value) {
+    const char* begin = text.c_str();
+    char* end = nullptr;
+    errno = 0;
+    long n = std::strtol(begin, &amp;end, 10);
+    if (end == begin || end != begin + text.size()) return Result::invalid;
+    if (errno == ERANGE) return Result::range;
+    value = n;
+    return Result::ok;
+}
+int main() {
+    long value = 0;
+    auto good = parse("42", value);
+    auto bad = parse("12x", value);
+    auto big = parse(std::to_string(std::numeric_limits&lt;long&gt;::max()) + "0", value);
+    if (good == Result::ok) std::cout &lt;&lt; value &lt;&lt; ' ';
+    if (bad == Result::invalid) std::cout &lt;&lt; "invalid ";
+    if (big == Result::range) std::cout &lt;&lt; "range\n";
+}</code></pre>
+            <p>The output is <code>42 invalid range</code>. The output argument changes only on success. This wrapper accepts the leading whitespace and optional sign supported by <code>strtol</code> and requires the entire string to be consumed.</p>
+            <h2>Practice the decisions</h2>
+            <fieldset class="module-exercise" data-error-exercise="unwind">
+              <legend>1. Which guard is destroyed first when inner throws in the first example?</legend>
+              <label><input type="radio" name="error-1" value="0"> Outer</label>
+              <label><input type="radio" name="error-1" value="1"> Inner</label>
+              <label><input type="radio" name="error-1" value="2"> Neither</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <fieldset class="module-exercise" data-error-exercise="rethrow">
+              <legend>2. How do you rethrow the current exception from a handler?</legend>
+              <label><input type="radio" name="error-2" value="0"> <code>throw;</code></label>
+              <label><input type="radio" name="error-2" value="1"> <code>throw e;</code> where e is a base reference.</label>
+              <label><input type="radio" name="error-2" value="2"> Return from the handler.</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <fieldset class="module-exercise" data-error-exercise="guarantee">
+              <legend>3. Which guarantee leaves observable state unchanged if the operation throws?</legend>
+              <label><input type="radio" name="error-3" value="0"> Basic</label>
+              <label><input type="radio" name="error-3" value="1"> Strong</label>
+              <label><input type="radio" name="error-3" value="2"> No guarantee</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <fieldset class="module-exercise" data-error-exercise="noexcept">
+              <legend>4. What happens when an exception escapes a noexcept function?</legend>
+              <label><input type="radio" name="error-4" value="0"> The caller always catches it.</label>
+              <label><input type="radio" name="error-4" value="1"> It is silently discarded.</label>
+              <label><input type="radio" name="error-4" value="2"> std::terminate is called.</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <fieldset class="module-exercise" data-error-exercise="errno">
+              <legend>5. Why clear errno before calling strtol in this wrapper?</legend>
+              <label><input type="radio" name="error-5" value="0"> To distinguish a new range error from a stale value.</label>
+              <label><input type="radio" name="error-5" value="1"> To force the conversion to succeed.</label>
+              <label><input type="radio" name="error-5" value="2"> To replace checking the end pointer.</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <h2>Continue studying</h2>
+            <p><a href="cpp-questions.html?category=Exception%20Handling#main" data-error-link>Exception handling practice</a> · <a href="labs.html#panel-memory3d" data-error-link>Memory lab</a> · <a href="#module-ownership">Ownership module</a></p>
+            <h2>References</h2>
+            <ul>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/except.throw">C++17 working draft · Throwing</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/except.ctor">C++17 working draft · Stack unwinding</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/except.handle">C++17 working draft · Handlers</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/except.spec">C++17 working draft · Exception specifications</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/except.terminate">C++17 working draft · Termination</a></li>
+              <li><a href="https://en.cppreference.com/c/error/errno">C reference · errno</a></li>
+              <li><a href="https://en.cppreference.com/c/string/byte/strtol">C reference · strtol</a></li>
             </ul>
           </div>
         </details>
@@ -833,6 +1031,8 @@ int main() {
   <script src="assets/cpp-templates.js"></script>
   <script src="assets/cpp-algorithm-traces.js"></script>
   <script src="assets/cpp-algorithms.js"></script>
+  <script src="assets/cpp-unwind-traces.js"></script>
+  <script src="assets/cpp-errors.js"></script>
   <script src="assets/cpp-quiz.js"></script>
 </body>
 </html>

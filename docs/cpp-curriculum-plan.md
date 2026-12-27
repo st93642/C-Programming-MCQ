@@ -12,7 +12,7 @@ A search for RAII, unique_ptr, shared_ptr, weak_ptr or lifetime in question prom
 | 2 | Const correctness | Pointer, OOP and template questions | Module delivered in [the C/C++ quiz](../cpp-questions.html#module-const) |
 | 3 | Templates and deduction | Template questions and template lab | Module delivered in [the C/C++ quiz](../cpp-questions.html#module-templates) |
 | 4 | Standard algorithms | STL questions and DSA sorting chapters | Module delivered in [the C/C++ quiz](../cpp-questions.html#module-algorithms) |
-| 5 | Error handling | Exception questions and the ownership module | Cover error propagation, invariants, exception guarantees and C error returns |
+| 5 | Error handling | Exception questions and the ownership module | Module delivered in [the C/C++ quiz](../cpp-questions.html#module-errors) |
 | 6 | Concurrency | Multithreading questions and concurrency lab | Cover data races, mutex ownership and thread lifetime with deterministic examples |
 | 7 | Language versions | Modern C++ questions and C++20/23 lab | Separate C++17, C++20 and C++23 features and record compiler support |
 
@@ -51,3 +51,11 @@ The C++17 lesson covers half-open ranges, iterator requirements, strict weak ord
 The lesson references the N4659 working draft sections on [iterators](https://timsong-cpp.github.io/cppwp/n4659/iterator.requirements), [ordering](https://timsong-cpp.github.io/cppwp/n4659/alg.sorting), [sort](https://timsong-cpp.github.io/cppwp/n4659/alg.sort), [lower bound](https://timsong-cpp.github.io/cppwp/n4659/lower.bound), [remove](https://timsong-cpp.github.io/cppwp/n4659/alg.remove) and [vector modifiers](https://timsong-cpp.github.io/cppwp/n4659/vector.modifiers).
 
 Run `npm run audit:cpp-algorithms` to compile and run the examples and check two expected compilation failures. The [algorithm audit report](../reports/cpp-algorithms-audit.json) records compiler results and source fingerprints. Node tests check the report and trace results.
+
+## Error handling and exception safety module
+
+The C++17 lesson covers propagation, stack unwinding, RAII cleanup, rethrowing, the basic and strong guarantees, `noexcept`, termination and C-style error results. Five programs and five exercises accompany three call-stack traces. The traces show a simplified program with guards in the outer and inner calls.
+
+The lesson references the N4659 working draft sections on [throwing](https://timsong-cpp.github.io/cppwp/n4659/except.throw), [unwinding](https://timsong-cpp.github.io/cppwp/n4659/except.ctor), [handlers](https://timsong-cpp.github.io/cppwp/n4659/except.handle), [exception specifications](https://timsong-cpp.github.io/cppwp/n4659/except.spec) and [termination](https://timsong-cpp.github.io/cppwp/n4659/except.terminate). The C references cover [errno](https://en.cppreference.com/c/error/errno) and [strtol](https://en.cppreference.com/c/string/byte/strtol).
+
+Run `npm run audit:cpp-errors` to compile and run the programs and check an expected compilation failure. The [error-handling audit report](../reports/cpp-errors-audit.json) records source fingerprints and results. The `noexcept` example runs in a child process with a custom termination handler and is expected to exit with status 77.

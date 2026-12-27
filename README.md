@@ -15,7 +15,7 @@ A study site with five static pages that work directly over `file://` and two in
 
 The home page includes guided study paths, a review queue and selective progress backup and restore. See the [study paths guide](docs/study-paths.md) for topic mappings and storage behavior. The full review queue requires the local server.
 
-The C/C++ quiz includes C++17 modules on [object lifetime and ownership](cpp-questions.html#module-ownership), [const correctness](cpp-questions.html#module-const), [templates and deduction](cpp-questions.html#module-templates) and [standard algorithms](cpp-questions.html#module-algorithms), with worked programs and practice. See the [curriculum plan](docs/cpp-curriculum-plan.md) for coverage and compiler verification.
+The C/C++ quiz includes C++17 modules on [object lifetime and ownership](cpp-questions.html#module-ownership), [const correctness](cpp-questions.html#module-const), [templates and deduction](cpp-questions.html#module-templates) [standard algorithms](cpp-questions.html#module-algorithms) and [error handling](cpp-questions.html#module-errors), with worked programs and practice. See the [curriculum plan](docs/cpp-curriculum-plan.md) for coverage and compiler verification.
 
 Shared styling, theme switching and the favicon live in `assets/theme.css`, `assets/theme.js` and `assets/favicon.svg`. Lab styles and scripts live in `assets/labs.css`, `assets/labs.js`, `assets/lab-*.js` and `assets/labs3d/*.mjs`. DSA modules include `assets/dsa-studio.mjs`, `assets/dsa-quiz-data.mjs` and `assets/dsa-page.css`. Home progress and SOC triage behavior live in `assets/home-progress.js` and `assets/soc-triage.mjs`.
 

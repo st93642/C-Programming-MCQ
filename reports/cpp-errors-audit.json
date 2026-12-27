@@ -1,0 +1,48 @@
+{
+  "standard": "c++17",
+  "compiler": "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r1) 16.2.0",
+  "examples": [
+    {
+      "id": "unwind",
+      "sha256": "ea54b612ae972713bd3c56197b2907a32022e5b45870514f278841d3bca9dc52",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "enter outer\nenter inner\nleave inner\nleave outer\ncaught\n"
+    },
+    {
+      "id": "rethrow",
+      "sha256": "819cce0ee10737768e6a9d9e13b455d130f6d174d8a017cbd51763e9d4e29e3c",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "inner handler\nbad input\n"
+    },
+    {
+      "id": "strong",
+      "sha256": "152d232e8793d6a36032fc8ef1fc22ac67f6109a54977b9f9c421183b47e52f7",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "2\n3\n"
+    },
+    {
+      "id": "noexcept",
+      "sha256": "1b5f35c61492bd280c931e0596cdda38deba523d43d6f411eeb06c4869b5bf0d",
+      "status": "passed",
+      "exitCode": 77,
+      "output": ""
+    },
+    {
+      "id": "status",
+      "sha256": "aeab3027f8a5f4e8fa4b03c227a1082b090a7a10d24e250cd85fbff8fc386393",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "42 invalid range\n"
+    }
+  ],
+  "rejections": [
+    {
+      "id": "looser-override",
+      "sha256": "6285dfbc85c7e7fb82732dbd66e46b80d60a8dbeccf3ec76ccbf386839df8a05",
+      "rejected": true
+    }
+  ]
+}

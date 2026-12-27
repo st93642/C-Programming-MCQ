@@ -549,10 +549,20 @@
     .algorithm-cell.is-active, .algorithm-cell.is-result { border: 2px solid currentColor; }
     .algorithm-cell.is-active { animation: algorithm-highlight 250ms ease-out; }
     .algorithm-cell.is-outside, .algorithm-cell.is-unknown { border-style: dashed; }
+    .unwind-stack { display: grid; gap: 0.4rem; margin: 1rem 0; max-width: 24rem; }
+    .unwind-frame {
+      padding: 0.6rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-control);
+    }
+    .unwind-frame.is-active {
+      border: 2px solid currentColor;
+      animation: algorithm-highlight 250ms ease-out;
+    }
     @keyframes algorithm-highlight {
       from { transform: translateY(0.3rem); }
       to { transform: translateY(0); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .algorithm-cell.is-active { animation: none; }
+      .algorithm-cell.is-active, .unwind-frame.is-active { animation: none; }
     }

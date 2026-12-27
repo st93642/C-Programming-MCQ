@@ -959,7 +959,44 @@ export function generateSortSteps(initialArr, algo = 'quicksort') {
   let comps = 0;
   let swaps = 0;
 
-  if (algo === 'bubble') {
+  if (algo === 'merge') {
+    const aux = arr.slice();
+    function ms(lo, hi) {
+      if (lo >= hi) return;
+      const mid = (lo + hi) >> 1;
+      ms(lo, mid);
+      ms(mid + 1, hi);
+      let i = lo;
+      let j = mid + 1;
+      let k = lo;
+      while (i <= mid && j <= hi) {
+        comps++;
+        if (arr[i] <= arr[j]) {
+          aux[k++] = arr[i++];
+        } else {
+          aux[k++] = arr[j++];
+        }
+      }
+      while (i <= mid) aux[k++] = arr[i++];
+      while (j <= hi) aux[k++] = arr[j++];
+      for (let p = lo; p <= hi; p++) {
+        arr[p] = aux[p];
+        swaps++;
+      }
+      const range = [];
+      for (let p = lo; p <= hi; p++) range.push(p);
+      steps.push({
+        array: arr.slice(),
+        compare: range,
+        pivot: mid,
+        sorted: lo === 0 && hi === arr.length - 1 ? range : [],
+        comps,
+        swaps,
+        desc: `Merged sorted halves [${lo}..${mid}] and [${mid + 1}..${hi}] -> [${arr.slice(lo, hi + 1).join(', ')}].`
+      });
+    }
+    ms(0, arr.length - 1);
+  } else if (algo === 'bubble') {
     const sorted = [];
     for (let i = 0; i < arr.length; i++) {
       let swapped = false;

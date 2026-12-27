@@ -5,11 +5,11 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Interactive Labs</title>
-  <meta name="description" content="Offline interactive C, C++, OOP, STL containers, templates, compilation, concurrency, computer architecture, operating systems, networking, algorithms, and SOC labs with sixteen hands-on simulations and fourteen guided tutorial tracks.">
+  <meta name="description" content="Offline interactive C, C++, DSA, OOP, STL containers, templates, compilation, concurrency, computer architecture, operating systems, networking, and SOC labs with nineteen hands-on simulations and eighteen guided tutorial tracks.">
   <link rel="canonical" href="labs.html">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <meta property="og:title" content="Interactive Labs">
-  <meta property="og:description" content="Explore 16 interactive C/C++, OOP, STL, templates, build pipeline, concurrency, CPU pipeline, OS scheduler, virtual memory, TCP/IP, algorithm, and SOC labs plus 14 guided tutorial tracks.">
+  <meta property="og:description" content="Explore 19 interactive C/C++, DSA (graphs, dynamic programming, tries, segment trees, AVL, sorting), OOP, STL, systems, networking, and SOC labs plus 18 guided tutorial tracks.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="assets/theme.css">
   <link rel="stylesheet" href="assets/labs.css">
@@ -57,7 +57,7 @@
         <div class="labs-mastery" aria-label="Concept check mastery progress">
           <div class="labs-mastery-row">
             <strong>Mastery Progress</strong>
-            <span id="labs-mastery-stat">0 / 16 labs verified (0%)</span>
+            <span id="labs-mastery-stat">0 / 19 labs verified (0%)</span>
           </div>
           <div class="labs-mastery-track" role="presentation">
             <div class="labs-mastery-fill" id="labs-mastery-fill"></div>
@@ -66,18 +66,19 @@
       </div>
 
       <p class="labs-lead">
-        Sixteen interactive simulations covering C++ memory, OOP vtables, STL containers, templates
-        and move semantics, compilation and linking, concurrency, CPU pipelines, OS scheduling,
-        virtual memory, TCP/IP and TLS 1.3, algorithms, digital logic, and SOC defense with guided
-        lessons and concept checks.
+        Nineteen interactive simulations covering C++ memory, OOP vtables, STL containers, templates,
+        compilation, concurrency, Data Structures &amp; Algorithms (AVL, heaps, Dijkstra, BFS/DFS,
+        Kruskal MST, topological sort, dynamic programming, tries, segment trees, sliding window,
+        binary search), CPU pipelines, OS scheduling, virtual memory, networking, and SOC defense.
       </p>
 
       <div class="labs-filter-bar">
         <div class="labs-filter-group" role="group" aria-label="Filter labs by subject">
-          <button type="button" class="lab-chip" data-lab-filter="all" aria-pressed="true">All Labs (16)</button>
+          <button type="button" class="lab-chip" data-lab-filter="all" aria-pressed="true">All Labs (19)</button>
+          <button type="button" class="lab-chip" data-lab-filter="dsa" aria-pressed="false">DSA &amp; Algorithms (4)</button>
           <button type="button" class="lab-chip" data-lab-filter="cpp" aria-pressed="false">C++ &amp; OOP (7)</button>
           <button type="button" class="lab-chip" data-lab-filter="systems" aria-pressed="false">Systems &amp; OS (6)</button>
-          <button type="button" class="lab-chip" data-lab-filter="algo-soc" aria-pressed="false">Algorithms &amp; Net (3)</button>
+          <button type="button" class="lab-chip" data-lab-filter="net-soc" aria-pressed="false">Net &amp; SOC (2)</button>
         </div>
         <span class="labs-hotkey-hint">Drag to orbit &middot; Click any component to inspect &middot; Press <kbd>H</kbd> to toggle controls</span>
       </div>
@@ -313,7 +314,7 @@
           role="tab"
           id="tab-net3d"
           data-lab="net3d"
-          data-category="algo-soc"
+          data-category="net-soc"
           aria-selected="false"
           aria-controls="panel-net3d"
           tabindex="-1"
@@ -338,7 +339,7 @@
           role="tab"
           id="tab-ds3d"
           data-lab="ds3d"
-          data-category="algo-soc"
+          data-category="dsa"
           aria-selected="false"
           aria-controls="panel-ds3d"
           tabindex="-1"
@@ -353,8 +354,85 @@
             </svg>
           </span>
           <span class="lab-tab-text">
-            <span class="lab-tab-title">Algorithms &amp; Graphs</span>
-            <span class="lab-tab-sub">AVL, Heap, Dijkstra &amp; Sort</span>
+            <span class="lab-tab-title">AVL, Heap &amp; Sorting</span>
+            <span class="lab-tab-sub">Trees, Dijkstra &amp; Merge/Quick</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="lab-tab"
+          role="tab"
+          id="tab-graph3d"
+          data-lab="graph3d"
+          data-category="dsa"
+          aria-selected="false"
+          aria-controls="panel-graph3d"
+          tabindex="-1"
+        >
+          <span class="lab-tab-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="5" cy="6" r="2.5"></circle>
+              <circle cx="19" cy="6" r="2.5"></circle>
+              <circle cx="12" cy="18" r="2.5"></circle>
+              <path d="M7.5 6h9"></path>
+              <path d="M6.5 8.2 10.6 15.8"></path>
+              <path d="M17.5 8.2 13.4 15.8"></path>
+            </svg>
+          </span>
+          <span class="lab-tab-text">
+            <span class="lab-tab-title">Graph Algorithms</span>
+            <span class="lab-tab-sub">BFS, DFS, Kruskal MST &amp; DAG</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="lab-tab"
+          role="tab"
+          id="tab-dp3d"
+          data-lab="dp3d"
+          data-category="dsa"
+          aria-selected="false"
+          aria-controls="panel-dp3d"
+          tabindex="-1"
+        >
+          <span class="lab-tab-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+          </span>
+          <span class="lab-tab-text">
+            <span class="lab-tab-title">Dynamic Programming</span>
+            <span class="lab-tab-sub">Knapsack, LCS, Coins &amp; Memo</span>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="lab-tab"
+          role="tab"
+          id="tab-pat3d"
+          data-lab="pat3d"
+          data-category="dsa"
+          aria-selected="false"
+          aria-controls="panel-pat3d"
+          tabindex="-1"
+        >
+          <span class="lab-tab-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v6"></path>
+              <path d="M6 15v-3a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v3"></path>
+              <rect x="3" y="15" width="6" height="5" rx="1"></rect>
+              <rect x="15" y="15" width="6" height="5" rx="1"></rect>
+            </svg>
+          </span>
+          <span class="lab-tab-text">
+            <span class="lab-tab-title">Trees &amp; Patterns</span>
+            <span class="lab-tab-sub">Trie, SegTree, Window &amp; BSearch</span>
           </span>
         </button>
 
@@ -364,7 +442,7 @@
           role="tab"
           id="tab-soc3d"
           data-lab="soc3d"
-          data-category="algo-soc"
+          data-category="net-soc"
           aria-selected="false"
           aria-controls="panel-soc3d"
           tabindex="-1"
@@ -572,6 +650,30 @@
     <section
       class="card lab-panel panel-enter"
       role="tabpanel"
+      id="panel-graph3d"
+      aria-labelledby="tab-graph3d"
+      hidden
+    ></section>
+
+    <section
+      class="card lab-panel panel-enter"
+      role="tabpanel"
+      id="panel-dp3d"
+      aria-labelledby="tab-dp3d"
+      hidden
+    ></section>
+
+    <section
+      class="card lab-panel panel-enter"
+      role="tabpanel"
+      id="panel-pat3d"
+      aria-labelledby="tab-pat3d"
+      hidden
+    ></section>
+
+    <section
+      class="card lab-panel panel-enter"
+      role="tabpanel"
       id="panel-soc3d"
       aria-labelledby="tab-soc3d"
       hidden
@@ -615,11 +717,21 @@
           <span class="kicker">Structured Learning Paths &amp; Deep-Dive Notes</span>
           <h2>Guided Tutorial Tracks</h2>
         </div>
-        <span class="lab-meta-inline">14 structured tracks &middot; Expandable C/C++ lessons &amp; exam traps</span>
+        <span class="lab-meta-inline">18 structured tracks &middot; Expandable C/C++ &amp; DSA lessons &amp; exam traps</span>
+      </div>
+
+      <div class="labs-filter-bar" style="margin-bottom:0.85rem">
+        <div class="labs-filter-group" role="group" aria-label="Filter tutorial tracks by topic">
+          <button type="button" class="lab-chip" data-track-filter="all" aria-pressed="true">All Tracks (18)</button>
+          <button type="button" class="lab-chip" data-track-filter="dsa" aria-pressed="false">DSA &amp; Algorithms (5)</button>
+          <button type="button" class="lab-chip" data-track-filter="cpp" aria-pressed="false">C++ &amp; OOP (6)</button>
+          <button type="button" class="lab-chip" data-track-filter="systems" aria-pressed="false">Systems &amp; OS (5)</button>
+          <button type="button" class="lab-chip" data-track-filter="net-soc" aria-pressed="false">Net &amp; SOC (2)</button>
+        </div>
       </div>
 
       <div class="tutorial-grid">
-        <article class="tutorial-card" data-track-lab="memory3d">
+        <article class="tutorial-card" data-track-lab="memory3d" data-track-cat="cpp">
           <div class="tutorial-card-meta">
             <span>Track 01 &middot; Memory &amp; Smart Pointers</span>
             <span class="tutorial-card-status">Interactive Lab</span>
@@ -649,7 +761,7 @@ b.reset();       // strong_count: 1 -&gt; 0 (~Texture + free)</pre>
           </div>
         </article>
 
-        <article class="tutorial-card" data-track-lab="oop3d">
+        <article class="tutorial-card" data-track-lab="oop3d" data-track-cat="cpp">
           <div class="tutorial-card-meta">
             <span>Track 02 &middot; C++ Object-Oriented Programming</span>
             <span class="tutorial-card-status">Interactive Lab</span>
@@ -682,7 +794,7 @@ void invoke(const Base&amp; b) { b.run(); } // Ref avoids slicing</pre>
           </div>
         </article>
 
-        <article class="tutorial-card" data-track-lab="stl3d">
+        <article class="tutorial-card" data-track-lab="stl3d" data-track-cat="cpp">
           <div class="tutorial-card-meta">
             <span>Track 03 &middot; C++ STL Containers</span>
             <span class="tutorial-card-status">Interactive Lab</span>
@@ -713,7 +825,7 @@ m.reserve(64);            // Pre-size buckets: avoids O(N) rehash pauses</pre>
           </div>
         </article>
 
-        <article class="tutorial-card" data-track-lab="conc3d">
+        <article class="tutorial-card" data-track-lab="conc3d" data-track-cat="cpp">
           <div class="tutorial-card-meta">
             <span>Track 04 &middot; C++20 Concurrency</span>
             <span class="tutorial-card-status">Interactive Lab</span>
@@ -744,7 +856,7 @@ void transfer(Account&amp; a, Account&amp; b, int amt) {
           </div>
         </article>
 
-        <article class="tutorial-card" data-track-lab="cpu3d">
+        <article class="tutorial-card" data-track-lab="cpu3d" data-track-cat="systems">
           <div class="tutorial-card-meta">
             <span>Track 05 &middot; CPU Architecture</span>
             <span class="tutorial-card-status">Interactive Lab</span>
@@ -772,7 +884,7 @@ for (int r = 0; r &lt; N; ++r)
           </div>
         </article>
 
-        <article class="tutorial-card" data-track-lab="os3d">
+        <article class="tutorial-card" data-track-lab="os3d" data-track-cat="systems">
           <div class="tutorial-card-meta">
             <span>Track 06 &middot; Operating Systems</span>
             <span class="tutorial-card-status">Interactive Lab</span>
@@ -801,16 +913,16 @@ Physical Addr: [ PFN = 0x1 | Offset = 0x124 ]</pre>
           </div>
         </article>
 
-        <article class="tutorial-card" data-track-lab="ds3d">
+        <article class="tutorial-card" data-track-lab="ds3d" data-track-cat="dsa">
           <div class="tutorial-card-meta">
-            <span>Track 07 &middot; Algorithms &amp; Graphs</span>
+            <span>Track 07 &middot; DSA Core Trees &amp; Sorting</span>
             <span class="tutorial-card-status">Interactive Lab</span>
           </div>
-          <h3>AVL Rotations, Binary Heaps, Dijkstra &amp; Sorting</h3>
+          <h3>AVL Rotations, Binary Heaps, Dijkstra &amp; Quicksort / Merge Sort</h3>
           <p>
             Trigger live AVL balance-factor rotations, map Min-Heap trees onto flat
             <code>std::vector</code> indices, inspect labeled edge weights in Dijkstra, and benchmark
-            Quicksort against Bubble Sort.
+            Quicksort, stable Merge Sort, and Bubble Sort.
           </p>
           <details class="tutorial-deep">
             <summary>Read Mini-Tutorial &amp; Exam Trap</summary>
@@ -826,12 +938,13 @@ right(i)  = 2 * i + 2;</pre>
             <div class="tutorial-card-btns">
               <button type="button" class="btn btn-secondary lab3d-btn-sm" data-jump-lab="ds3d" data-jump-scenario="dijkstra">Dijkstra Graph</button>
               <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="ds3d" data-jump-scenario="avl">AVL Tree</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="ds3d" data-jump-scenario="sort">Sorting</button>
             </div>
             <a class="tutorial-card-link" href="exam_answers_all_questions.html">Exam Review &rarr;</a>
           </div>
         </article>
 
-        <article class="tutorial-card" data-track-lab="soc3d">
+        <article class="tutorial-card" data-track-lab="soc3d" data-track-cat="net-soc">
           <div class="tutorial-card-meta">
             <span>Track 08 &middot; SOC &amp; Detection Engineering</span>
             <span class="tutorial-card-status">Interactive Lab</span>
@@ -861,7 +974,7 @@ right(i)  = 2 * i + 2;</pre>
           </div>
         </article>
 
-        <article class="tutorial-card" data-track-lab="pointers">
+        <article class="tutorial-card" data-track-lab="pointers" data-track-cat="systems">
           <div class="tutorial-card-meta">
             <span>Track 09 &middot; Core C/C++ Memory &amp; Bits</span>
             <span class="tutorial-card-status">Interactive Lab</span>
@@ -890,7 +1003,7 @@ int* p = a;                  // array decays to &amp;a[0]
           </div>
         </article>
 
-        <article class="tutorial-card" data-track-lab="gates">
+        <article class="tutorial-card" data-track-lab="gates" data-track-cat="systems">
           <div class="tutorial-card-meta">
             <span>Track 10 &middot; Digital Logic &amp; Evaluation Order</span>
             <span class="tutorial-card-status">Interactive Lab</span>
@@ -920,7 +1033,7 @@ Carry = A &amp; B;  // AND produces the carry-out bit
           </div>
         </article>
 
-        <article class="tutorial-card" data-track-lab="templ3d">
+        <article class="tutorial-card" data-track-lab="templ3d" data-track-cat="cpp">
           <div class="tutorial-card-meta">
             <span>Track 11 &middot; Modern C++ Value Categories</span>
             <span class="tutorial-card-status">Interactive Lab</span>
@@ -951,7 +1064,7 @@ Carry = A &amp; B;  // AND produces the carry-out bit
           </div>
         </article>
 
-        <article class="tutorial-card" data-track-lab="comp3d">
+        <article class="tutorial-card" data-track-lab="comp3d" data-track-cat="cpp">
           <div class="tutorial-card-meta">
             <span>Track 12 &middot; C++ Toolchain &amp; Linking</span>
             <span class="tutorial-card-status">Interactive Lab</span>
@@ -982,7 +1095,7 @@ extern "C" int legacy_sum(int a, int b); // Disables C++ mangling</pre>
           </div>
         </article>
 
-        <article class="tutorial-card" data-track-lab="sched3d">
+        <article class="tutorial-card" data-track-lab="sched3d" data-track-cat="systems">
           <div class="tutorial-card-meta">
             <span>Track 13 &middot; Operating System Scheduling</span>
             <span class="tutorial-card-status">Interactive Lab</span>
@@ -1012,7 +1125,7 @@ Waiting Time    = TurnaroundTime - BurstTime</pre>
           </div>
         </article>
 
-        <article class="tutorial-card" data-track-lab="net3d">
+        <article class="tutorial-card" data-track-lab="net3d" data-track-cat="net-soc">
           <div class="tutorial-card-meta">
             <span>Track 14 &middot; Networking &amp; Security Protocols</span>
             <span class="tutorial-card-status">Interactive Lab</span>
@@ -1040,6 +1153,140 @@ Client -&gt; Server: ACK     seq=101, ack=501  // ESTABLISHED</pre>
               <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="net3d" data-jump-scenario="congestion">Congestion</button>
             </div>
             <a class="tutorial-card-link" href="soc_analyst_guide.html">SOC Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="tutorial-card" data-track-lab="graph3d" data-track-cat="dsa">
+          <div class="tutorial-card-meta">
+            <span>Track 15 &middot; DSA Graph Algorithms</span>
+            <span class="tutorial-card-status">Interactive Lab</span>
+          </div>
+          <h3>BFS Shortest Hops, DFS Cycle Detection, Kruskal MST &amp; Kahn DAG</h3>
+          <p>
+            Master graph traversal invariants: level-order FIFO queues for unweighted shortest paths,
+            3-color DFS discovery/finish timestamps, Union-Find (DSU) path compression for Kruskal's
+            Minimum Spanning Tree, and Kahn's in-degree topological sort.
+          </p>
+          <details class="tutorial-deep">
+            <summary>Read Mini-Tutorial &amp; Exam Trap</summary>
+            <div class="tutorial-deep-body">
+              <pre>// Disjoint Set Union (Path Compression + Union by Rank)
+int find(int x) { return parent[x] == x ? x : parent[x] = find(parent[x]); }
+bool unite(int a, int b) {
+  a = find(a); b = find(b);
+  if (a == b) return false; // Cycle detected!
+  if (rank[a] &lt; rank[b]) std::swap(a, b);
+  parent[b] = a; if (rank[a] == rank[b]) ++rank[a];
+  return true;
+}</pre>
+              <p class="tutorial-trap"><strong>Exam Trap:</strong> BFS only guarantees shortest paths on unweighted graphs (all edge costs equal). On weighted graphs, use Dijkstra (non-negative weights) or Bellman-Ford (negative weights).</p>
+            </div>
+          </details>
+          <div class="tutorial-card-actions">
+            <div class="tutorial-card-btns">
+              <button type="button" class="btn btn-secondary lab3d-btn-sm" data-jump-lab="graph3d" data-jump-scenario="bfs">BFS Queue</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="graph3d" data-jump-scenario="mst">Kruskal MST</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="graph3d" data-jump-scenario="topo">Topo Sort</button>
+            </div>
+            <a class="tutorial-card-link" href="cpp-questions.html">C/C++ Quiz &rarr;</a>
+          </div>
+        </article>
+
+        <article class="tutorial-card" data-track-lab="dp3d" data-track-cat="dsa">
+          <div class="tutorial-card-meta">
+            <span>Track 16 &middot; DSA Dynamic Programming</span>
+            <span class="tutorial-card-status">Interactive Lab</span>
+          </div>
+          <h3>0/1 Knapsack, LCS, Coin Change vs Greedy &amp; Memoization</h3>
+          <p>
+            Identify optimal substructure and overlapping subproblems, trace 2D state transitions in
+            0/1 Knapsack and Longest Common Subsequence, see why Greedy fails on arbitrary coin sets,
+            and collapse exponential recursion into linear time with memoization.
+          </p>
+          <details class="tutorial-deep">
+            <summary>Read Mini-Tutorial &amp; Exam Trap</summary>
+            <div class="tutorial-deep-body">
+              <pre>// 1D Space-Optimized 0/1 Knapsack: iterate w BACKWARD!
+std::vector&lt;int&gt; dp(W + 1, 0);
+for (int i = 0; i &lt; n; ++i)
+  for (int w = W; w &gt;= wt[i]; --w)
+    dp[w] = std::max(dp[w], val[i] + dp[w - wt[i]]);</pre>
+              <p class="tutorial-trap"><strong>Exam Trap:</strong> Iterating <code>w</code> forward from <code>wt[i]</code> to <code>W</code> in a 1D DP array reuses item <code>i</code> multiple times (Unbounded Knapsack), silently violating the 0/1 rule.</p>
+            </div>
+          </details>
+          <div class="tutorial-card-actions">
+            <div class="tutorial-card-btns">
+              <button type="button" class="btn btn-secondary lab3d-btn-sm" data-jump-lab="dp3d" data-jump-scenario="knapsack">0/1 Knapsack</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="dp3d" data-jump-scenario="lcs">LCS Table</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="dp3d" data-jump-scenario="coins">Coin Change</button>
+            </div>
+            <a class="tutorial-card-link" href="exam_answers_all_questions.html">Exam Review &rarr;</a>
+          </div>
+        </article>
+
+        <article class="tutorial-card" data-track-lab="pat3d" data-track-cat="dsa">
+          <div class="tutorial-card-meta">
+            <span>Track 17 &middot; DSA Specialized Trees</span>
+            <span class="tutorial-card-status">Interactive Lab</span>
+          </div>
+          <h3>Prefix Tries (Autocomplete) &amp; Segment Trees (Range Queries)</h3>
+          <p>
+            Share string prefixes for O(L) dictionary lookup and autocomplete with Prefix Tries, and
+            answer dynamic range sum queries plus point updates in O(log n) using flat-array Segment Trees.
+          </p>
+          <details class="tutorial-deep">
+            <summary>Read Mini-Tutorial &amp; Exam Trap</summary>
+            <div class="tutorial-deep-body">
+              <pre>// Segment Tree point update (1-indexed flat array of size 4 * n)
+void update(int idx, int l, int r, int pos, int val) {
+  if (l == r) { tree[idx] = val; return; }
+  int mid = (l + r) / 2;
+  if (pos &lt;= mid) update(2 * idx, l, mid, pos, val);
+  else update(2 * idx + 1, mid + 1, r, pos, val);
+  tree[idx] = tree[2 * idx] + tree[2 * idx + 1];
+}</pre>
+              <p class="tutorial-trap"><strong>Exam Trap:</strong> Allocate <code>4 * n</code> slots (not <code>2 * n</code>) for a 1-indexed recursive Segment Tree because non-power-of-two array sizes push leaves into the next tree level.</p>
+            </div>
+          </details>
+          <div class="tutorial-card-actions">
+            <div class="tutorial-card-btns">
+              <button type="button" class="btn btn-secondary lab3d-btn-sm" data-jump-lab="pat3d" data-jump-scenario="trie">Prefix Trie</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="pat3d" data-jump-scenario="segtree">Segment Tree</button>
+            </div>
+            <a class="tutorial-card-link" href="cpp-questions.html">C/C++ Quiz &rarr;</a>
+          </div>
+        </article>
+
+        <article class="tutorial-card" data-track-lab="pat3d" data-track-cat="dsa">
+          <div class="tutorial-card-meta">
+            <span>Track 18 &middot; DSA Interview Patterns</span>
+            <span class="tutorial-card-status">Interactive Lab</span>
+          </div>
+          <h3>Sliding Window Two Pointers &amp; Overflow-Safe Binary Search</h3>
+          <p>
+            Turn O(n&sup2;) brute-force subarray loops into O(n) monotonic Sliding Window scans, and
+            write bug-free Binary Search loops with overflow-safe midpoint arithmetic and boundary
+            invariants.
+          </p>
+          <details class="tutorial-deep">
+            <summary>Read Mini-Tutorial &amp; Exam Trap</summary>
+            <div class="tutorial-deep-body">
+              <pre>// Overflow-safe lower_bound pattern: first index with arr[i] &gt;= target
+int lo = 0, hi = (int)arr.size(); // Half-open [lo, hi)
+while (lo &lt; hi) {
+  int mid = lo + (hi - lo) / 2;
+  if (arr[mid] &lt; target) lo = mid + 1;
+  else hi = mid;
+}</pre>
+              <p class="tutorial-trap"><strong>Exam Trap:</strong> Using <code>(lo + hi) / 2</code> overflows signed 32-bit <code>int</code> when <code>lo + hi &gt; INT_MAX</code>. Always write <code>lo + (hi - lo) / 2</code>.</p>
+            </div>
+          </details>
+          <div class="tutorial-card-actions">
+            <div class="tutorial-card-btns">
+              <button type="button" class="btn btn-secondary lab3d-btn-sm" data-jump-lab="pat3d" data-jump-scenario="window">Sliding Window</button>
+              <button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-lab="pat3d" data-jump-scenario="bsearch">Binary Search</button>
+            </div>
+            <a class="tutorial-card-link" href="exam_answers_all_questions.html">Exam Review &rarr;</a>
           </div>
         </article>
       </div>

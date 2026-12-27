@@ -85,12 +85,12 @@ const DS_LESSONS = {
     }
   },
   sort: {
-    title: 'Divide-and-Conquer Sorting: Quicksort vs Bubble Sort',
-    summary: 'Quicksort partitions around a pivot so smaller elements move left and larger elements move right, achieving O(n log n) average time in-place. Bubble Sort repeatedly swaps adjacent inversions in O(n^2).',
+    title: 'Sorting: Quicksort vs Merge Sort vs Bubble Sort',
+    summary: 'Quicksort partitions in-place around a pivot in O(n log n) average time; Merge Sort splits and merges sorted halves for guaranteed O(n log n) stable performance; Bubble Sort swaps adjacent inversions in O(n^2).',
     takeaways: [
-      'C++ std::sort uses Introsort (Quicksort + Heapsort fallback + Insertion Sort for small runs).',
-      'Partitioning keeps accesses sequential, giving Quicksort strong L1 cache locality.',
-      'Compare total comparisons and swaps between Quicksort and Bubble Sort on the exact same array.'
+      'C++ std::sort uses Introsort (Quicksort + Heapsort fallback + Insertion Sort); std::stable_sort uses Merge Sort.',
+      'Merge Sort guarantees O(n log n) worst-case time and stability, at the cost of O(n) auxiliary buffer space.',
+      'Compare total comparisons and swaps/writes across Quicksort, Merge Sort, and Bubble Sort on the exact same input.'
     ],
     check: {
       prompt: 'How does C++ std::sort (Introsort) avoid Quicksort O(n^2) worst-case performance?',
@@ -494,11 +494,16 @@ export function initDs3dLab(panel, helpers) {
       box.innerHTML = '<span class="card-meta">Use Prev / Play / Next in the dock to step through edge relaxations from S to T.</span>';
     } else if (mode === 'sort') {
       steppers.style.display = 'flex';
+      const algoLabel = sortAlgo === 'quicksort'
+        ? 'Quicksort O(n log n)'
+        : sortAlgo === 'merge'
+          ? 'Merge Sort O(n log n) Stable'
+          : 'Bubble Sort O(n^2)';
       box.innerHTML =
-        `<button type="button" class="btn btn-secondary" id="ds3d-sort-algo">Algorithm: ${sortAlgo === 'quicksort' ? 'Quicksort O(n log n)' : 'Bubble Sort O(n^2)'}</button>`;
+        `<button type="button" class="btn btn-secondary" id="ds3d-sort-algo">Algorithm: ${algoLabel}</button>`;
       box.querySelector('#ds3d-sort-algo').addEventListener('click', () => {
         stopPlay();
-        sortAlgo = sortAlgo === 'quicksort' ? 'bubble' : 'quicksort';
+        sortAlgo = sortAlgo === 'quicksort' ? 'merge' : sortAlgo === 'merge' ? 'bubble' : 'quicksort';
         sortSteps = generateSortSteps(SORT_SEED, sortAlgo);
         sortIdx = 0;
         renderModeActions();
@@ -556,9 +561,10 @@ export function initDs3dLab(panel, helpers) {
       panel.querySelector('#ds3d-next').disabled = graphStep >= dijkstra.steps.length - 1;
     } else if (mode === 'sort') {
       const st = sortSteps[sortIdx];
-      panel.querySelector('#ds3d-hud-title').textContent = sortAlgo === 'quicksort' ? '3D Quicksort Pillars' : '3D Bubble Sort Pillars';
+      panel.querySelector('#ds3d-hud-title').textContent =
+        sortAlgo === 'quicksort' ? 'Quicksort Partitioning' : sortAlgo === 'merge' ? 'Merge Sort (Stable)' : 'Bubble Sort';
       panel.querySelector('#ds3d-hud-stat').textContent = `Step ${sortIdx + 1} / ${sortSteps.length}`;
-      panel.querySelector('#ds3d-metric').textContent = `Comparisons: ${st.comps} | Swaps: ${st.swaps}`;
+      panel.querySelector('#ds3d-metric').textContent = `Comparisons: ${st.comps} | Writes/Swaps: ${st.swaps}`;
       statusEl.className = 'lab-status' + (sortIdx === sortSteps.length - 1 ? ' is-ok' : '');
       statusEl.innerHTML = `<strong>Sorting Trace:</strong> ${L.esc(st.desc)}`;
       detailTitle.textContent = 'Array Snapshot & Telemetry';

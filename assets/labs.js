@@ -5,8 +5,8 @@
 (function () {
   'use strict';
 
-  var LAB_IDS = ['memory3d', 'oop3d', 'stl3d', 'templ3d', 'comp3d', 'conc3d', 'cpu3d', 'sched3d', 'os3d', 'net3d', 'ds3d', 'soc3d', 'pointers', 'bits', 'gates', 'trace'];
-  var LAZY_LABS = { memory3d: 1, oop3d: 1, stl3d: 1, templ3d: 1, comp3d: 1, conc3d: 1, cpu3d: 1, sched3d: 1, os3d: 1, net3d: 1, ds3d: 1, soc3d: 1 };
+  var LAB_IDS = ['memory3d', 'oop3d', 'stl3d', 'templ3d', 'comp3d', 'conc3d', 'cpu3d', 'sched3d', 'os3d', 'net3d', 'ds3d', 'graph3d', 'dp3d', 'pat3d', 'soc3d', 'pointers', 'bits', 'gates', 'trace'];
+  var LAZY_LABS = { memory3d: 1, oop3d: 1, stl3d: 1, templ3d: 1, comp3d: 1, conc3d: 1, cpu3d: 1, sched3d: 1, os3d: 1, net3d: 1, ds3d: 1, graph3d: 1, dp3d: 1, pat3d: 1, soc3d: 1 };
   var activeLab = 'memory3d';
   var mounted = {};
   var modules = {};
@@ -35,14 +35,17 @@
     'uint8_t': 1, 'int8_t': 1, 'size_t': 1, 'std': 1, 'vector': 1,
     'list': 1, 'deque': 1, 'map': 1, 'unordered_map': 1, 'auto': 1,
     'mutex': 1, 'atomic': 1, 'lock_guard': 1, 'scoped_lock': 1, 'unique_lock': 1,
-    'condition_variable': 1, 'queue': 1, 'shared_ptr': 1, 'unique_ptr': 1,
-    'Buffer': 1, 'Box': 1, 'Proc': 1, 'ReadyQueue': 1
+    'condition_variable': 1, 'queue': 1, 'priority_queue': 1, 'stack': 1,
+    'string': 1, 'pair': 1, 'array': 1, 'shared_ptr': 1, 'unique_ptr': 1,
+    'Buffer': 1, 'Box': 1, 'Proc': 1, 'ReadyQueue': 1, 'TrieNode': 1, 'Edge': 1
   };
   var FUNCTIONS = {
     'malloc': 1, 'free': 1, 'printf': 1, 'swapVal': 1, 'swapPtr': 1,
     'expensive': 1, 'find': 1, 'insert': 1, 'push_front': 1, 'push_back': 1,
     'reserve': 1, 'erase': 1, 'main': 1, 'area': 1, 'speak': 1,
-    'move': 1, 'forward': 1, 'makeBuffer': 1, 'compute': 1, 'helper': 1, 'fact': 1
+    'move': 1, 'forward': 1, 'makeBuffer': 1, 'compute': 1, 'helper': 1, 'fact': 1,
+    'min': 1, 'max': 1, 'sort': 1, 'push': 1, 'pop': 1, 'front': 1, 'empty': 1,
+    'dfs': 1, 'unite': 1, 'query': 1, 'update': 1, 'fib_memo': 1, 'fib_naive': 1
   };
 
   var TOKEN_RE = /(\/\/.*$|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|#\s*\w+|\b0[xX][0-9a-fA-F]+\b|\b0[bB][01_]+\b|\b\d+\b|\b[A-Za-z_][A-Za-z0-9_]*\b)/g;

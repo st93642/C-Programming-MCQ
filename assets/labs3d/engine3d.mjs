@@ -78,47 +78,58 @@ export function playTone(freq = 440, duration = 0.06, type = 'sine', gainVal = 0
   }
 }
 
-/* Procedural CanvasTexture helpers (SRGBColorSpace + max anisotropy) */
+/* Procedural CanvasTexture helpers (2x supersampled SRGBColorSpace + high anisotropy) */
 export function createLabelTexture(title, subtitle, opts = {}) {
-  const w = opts.width || 512;
-  const h = opts.height || 160;
+  const baseW = opts.width || 512;
+  const baseH = opts.height || 160;
+  const scale = opts.scale || 2;
+  const w = Math.round(baseW * scale);
+  const h = Math.round(baseH * scale);
   const canvas = document.createElement('canvas');
   canvas.width = w;
   canvas.height = h;
   const ctx = canvas.getContext('2d');
 
-  const bg = opts.bg || '#0f172a';
-  const fg = opts.fg || '#f8fafc';
-  const subFg = opts.subFg || '#93c5fd';
+  const bg = opts.bg || '#070d1a';
+  const fg = opts.fg || '#ffffff';
+  const subFg = opts.subFg || '#e2e8f0';
   const accent = opts.accent || '#3b82f6';
 
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
 
-  // Clean precision hairline frame + top trim bar
+  // Clean precision frame + crisp top accent bar
+  const bw = Math.max(4, Math.round(4 * scale));
   ctx.strokeStyle = accent;
-  ctx.lineWidth = 6;
-  ctx.strokeRect(4, 4, w - 8, h - 8);
+  ctx.lineWidth = bw;
+  ctx.strokeRect(bw / 2, bw / 2, w - bw, h - bw);
 
   ctx.fillStyle = accent;
-  ctx.fillRect(4, 4, w - 8, 12);
+  ctx.fillRect(bw, bw, w - bw * 2, Math.round(10 * scale));
+
+  const titlePx = Math.round((opts.titleSize || 44) * scale);
+  const subPx = Math.round((opts.subSize || 30) * scale);
+  const padX = Math.round(24 * scale);
 
   ctx.fillStyle = fg;
-  ctx.font = `700 ${opts.titleSize || 42}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
+  ctx.font = `700 ${titlePx}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(String(title).slice(0, 28), w / 2, subtitle ? h * 0.41 : h * 0.54, w - 28);
+  ctx.fillText(String(title).slice(0, 30), w / 2, subtitle ? h * 0.40 : h * 0.54, w - padX);
 
   if (subtitle) {
     ctx.fillStyle = subFg;
-    ctx.font = `600 ${opts.subSize || 27}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
-    ctx.fillText(String(subtitle).slice(0, 36), w / 2, h * 0.74, w - 28);
+    ctx.font = `700 ${subPx}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+    ctx.fillText(String(subtitle).slice(0, 38), w / 2, h * 0.74, w - padX);
   }
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.generateMipmaps = true;
+  tex.anisotropy = Math.max(opts.anisotropy || 8, 8);
   tex.needsUpdate = true;
-  if (opts.anisotropy) tex.anisotropy = opts.anisotropy;
   return tex;
 }
 
@@ -226,13 +237,13 @@ export function createCompositeSlab(opts) {
   body.receiveShadow = true;
   group.add(body);
 
-  // 3. Top cap bevel trim (polished accent, roughness 0.18, metalness 0.65)
+  // 3. Top cap bevel trim (satin anodized accent - avoids specular glare washout)
   const trimMat = new THREE.MeshStandardMaterial({
     color: opts.accentColor || 0x60a5fa,
-    roughness: 0.18,
-    metalness: 0.65,
+    roughness: 0.44,
+    metalness: 0.32,
     emissive: new THREE.Color(opts.accentColor || 0x60a5fa),
-    emissiveIntensity: opts.glow ? 0.35 : 0.08
+    emissiveIntensity: opts.glow ? 0.22 : 0.04
   });
   const cap = new THREE.Mesh(new THREE.BoxGeometry(w - 0.1, 0.08, d - 0.1), trimMat);
   cap.position.y = h - 0.04;
@@ -253,27 +264,25 @@ export function createCompositeSlab(opts) {
     group.add(pin);
   }
 
-  // 5. Crisp front CanvasTexture nameplate (aspect-matched for narrow pillars & wide slabs)
+  // 5. Crisp unlit front CanvasTexture nameplate (2x supersampled, zero specular glare)
   if (opts.title) {
-    const plateW = Math.max(0.42, w - 0.16);
-    const plateH = Math.min(Math.max(0.32, h - 0.18), 0.56);
+    const plateW = Math.max(0.46, w - 0.14);
+    const plateH = Math.min(Math.max(0.38, h - 0.16), 0.68);
     const compact = plateW < 0.95;
     const tex = createLabelTexture(opts.title, opts.subtitle || '', {
       width: compact ? 256 : 512,
-      height: compact ? 220 : 160,
-      titleSize: compact ? 96 : 38,
-      subSize: compact ? 44 : 25,
-      bg: opts.labelBg || '#0f172a',
-      fg: opts.labelFg || '#f8fafc',
-      subFg: opts.labelSubFg || '#93c5fd',
+      height: compact ? 220 : 176,
+      titleSize: compact ? 96 : 45,
+      subSize: compact ? 46 : 31,
+      bg: opts.labelBg || '#070d1a',
+      fg: opts.labelFg || '#ffffff',
+      subFg: opts.labelSubFg || '#e2e8f0',
       accent: opts.labelAccent || '#3b82f6',
-      anisotropy: opts.anisotropy || 4
+      anisotropy: opts.anisotropy || 8
     });
-    const plateMat = new THREE.MeshStandardMaterial({
+    const plateMat = new THREE.MeshBasicMaterial({
       map: tex,
-      color: 0xffffff,
-      roughness: 0.35,
-      metalness: 0.05,
+      toneMapped: false,
       polygonOffset: true,
       polygonOffsetFactor: -1,
       polygonOffsetUnits: -1
@@ -329,19 +338,17 @@ export function createNodeBeacon(opts) {
   const tex = createLabelTexture(String(opts.label), opts.sub || '', {
     width: 256,
     height: 256,
-    titleSize: 82,
-    subSize: 34,
-    bg: opts.labelBg || '#0f172a',
-    fg: '#f8fafc',
-    subFg: '#93c5fd',
+    titleSize: 88,
+    subSize: 38,
+    bg: opts.labelBg || '#070d1a',
+    fg: '#ffffff',
+    subFg: '#e2e8f0',
     accent: opts.labelAccent || '#38bdf8',
-    anisotropy: opts.anisotropy || 4
+    anisotropy: opts.anisotropy || 8
   });
-  const capMat = new THREE.MeshStandardMaterial({
+  const capMat = new THREE.MeshBasicMaterial({
     map: tex,
-    color: 0xffffff,
-    roughness: 0.3,
-    metalness: 0.05
+    toneMapped: false
   });
   const cap = new THREE.Mesh(new THREE.CircleGeometry(r * 0.78, 24), capMat);
   cap.rotation.x = -Math.PI / 2;
@@ -498,10 +505,11 @@ export function createStudioViewport(mountEl, opts = {}) {
     const dark = isDarkTheme();
     const bgHex = dark ? 0x070d1a : 0xdde6f2;
     scene.background = new THREE.Color(bgHex);
-    scene.fog = new THREE.FogExp2(bgHex, dark ? 0.024 : 0.02);
-    renderer.toneMappingExposure = dark ? 1.12 : 0.94;
-    hemi.intensity = dark ? 0.95 : 0.72;
-    keyLight.intensity = dark ? 1.55 : 1.22;
+    scene.fog = new THREE.FogExp2(bgHex, dark ? 0.022 : 0.019);
+    scene.environmentIntensity = dark ? 0.45 : 0.72;
+    renderer.toneMappingExposure = dark ? 0.96 : 0.94;
+    hemi.intensity = dark ? 0.74 : 0.72;
+    keyLight.intensity = dark ? 1.2 : 1.18;
     hemi.color.setHex(dark ? 0xc7d2fe : 0xe2e8f0);
     hemi.groundColor.setHex(dark ? 0x1e293b : 0x64748b);
     if (floorMat.map) floorMat.map.dispose();
@@ -699,6 +707,8 @@ export function createStudioViewport(mountEl, opts = {}) {
     const h = mountEl.clientHeight;
     if (!w || !h) return;
     scene.updateMatrixWorld();
+
+    const placed = [];
     for (let i = 0; i < labelRecords.length; i++) {
       const rec = labelRecords[i];
       if (rec.object) {
@@ -714,14 +724,40 @@ export function createStudioViewport(mountEl, opts = {}) {
         rec.el.style.pointerEvents = 'none';
         continue;
       }
+      const ew = rec.el.offsetWidth || 140;
+      const eh = rec.el.offsetHeight || 42;
       const x = (_v3a.x * 0.5 + 0.5) * w;
       const y = (-_v3a.y * 0.5 + 0.5) * h;
-      // Keep crisp tags cleanly inside stage bounds away from top/bottom chrome
-      const clampedX = Math.max(46, Math.min(w - 46, x));
-      const clampedY = Math.max(48, Math.min(h - 68, y));
-      rec.el.style.opacity = '1';
-      rec.el.style.pointerEvents = rec.el.tagName === 'BUTTON' ? 'auto' : 'none';
-      rec.el.style.transform = `translate3d(${clampedX.toFixed(1)}px, ${clampedY.toFixed(1)}px, 0) translate(-50%, -100%)`;
+
+      // Clamp using actual rendered width/height so tags NEVER clip at top HUD, sides, or bottom dock
+      const minX = ew * 0.5 + 10;
+      const maxX = Math.max(minX, w - ew * 0.5 - 10);
+      const minY = eh + 52;
+      const maxY = Math.max(minY, h - 76);
+      const clampedX = Math.max(minX, Math.min(maxX, x));
+      const clampedY = Math.max(minY, Math.min(maxY, y));
+      placed.push({ rec, x: clampedX, y: clampedY, ew, eh, minY, maxY });
+    }
+
+    // Gentle vertical collision avoidance so neighboring pins never cover each other
+    placed.sort((a, b) => a.y - b.y);
+    for (let i = 0; i < placed.length; i++) {
+      const cur = placed[i];
+      for (let j = 0; j < i; j++) {
+        const prev = placed[j];
+        const overlapX = Math.abs(cur.x - prev.x) < (cur.ew + prev.ew) * 0.48 + 6;
+        const minGapY = (cur.eh + prev.eh) * 0.5 + 6;
+        if (overlapX && cur.y - prev.y < minGapY) {
+          cur.y = Math.min(cur.maxY, prev.y + minGapY);
+        }
+      }
+    }
+
+    for (let i = 0; i < placed.length; i++) {
+      const p = placed[i];
+      p.rec.el.style.opacity = '1';
+      p.rec.el.style.pointerEvents = p.rec.el.tagName === 'BUTTON' ? 'auto' : 'none';
+      p.rec.el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0) translate(-50%, -100%)`;
     }
   }
 

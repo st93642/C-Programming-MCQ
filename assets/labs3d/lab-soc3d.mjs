@@ -94,8 +94,8 @@ export function initSoc3dLab(panel, helpers) {
   const mountEl = panel.querySelector('#soc3d-canvas-mount');
   const viewport = createStudioViewport(mountEl, {
     ariaLabel: '3D SOC Network Topology and Packet Attack Simulator',
-    cameraPos: [0.2, 7.2, 11.2],
-    target: [0, 0.45, 0.65],
+    cameraPos: [0.2, 7.6, 12.6],
+    target: [0, 0.55, 0.45],
     minDistance: 4.5,
     maxDistance: 22
   });

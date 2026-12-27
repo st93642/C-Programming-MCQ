@@ -15,6 +15,9 @@ import { initComp3dLab } from './lab-comp3d.mjs';
 import { initTempl3dLab } from './lab-templ3d.mjs';
 import { initSched3dLab } from './lab-sched3d.mjs';
 import { initNet3dLab } from './lab-net3d.mjs';
+import { initGraph3dLab } from './lab-graph3d.mjs';
+import { initDp3dLab } from './lab-dp3d.mjs';
+import { initPat3dLab } from './lab-pat3d.mjs';
 
 const PROGRESS_KEY = 'mcq-labs-mastery-v1';
 
@@ -89,7 +92,7 @@ function saveMastery(state) {
 function updateMasteryUI() {
   const state = loadMastery();
   const solvedCount = Object.values(state).filter(Boolean).length;
-  const totalChecks = 16; // At least 1 verified check per lab
+  const totalChecks = 19; // At least 1 verified check per lab
   const pct = Math.min(100, Math.round((solvedCount / totalChecks) * 100));
 
   const statEl = document.getElementById('labs-mastery-stat');
@@ -198,6 +201,23 @@ function bindFilterBar() {
   });
 }
 
+function bindTutorialFilterBar() {
+  const filterBtns = document.querySelectorAll('[data-track-filter]');
+  const cards = document.querySelectorAll('.tutorial-card[data-track-cat]');
+  if (!filterBtns.length || !cards.length) return;
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const f = btn.getAttribute('data-track-filter');
+      filterBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      cards.forEach((c) => {
+        const cat = c.getAttribute('data-track-cat') || 'all';
+        c.hidden = !(f === 'all' || cat === f);
+      });
+    });
+  });
+}
+
 function bindCurriculumJumpLinks(controllers) {
   document.querySelectorAll('[data-jump-lab]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -248,6 +268,9 @@ function boot3d() {
   mount3d('os3d', initOs3dLab);
   mount3d('net3d', initNet3dLab);
   mount3d('ds3d', initDs3dLab);
+  mount3d('graph3d', initGraph3dLab);
+  mount3d('dp3d', initDp3dLab);
+  mount3d('pat3d', initPat3dLab);
   mount3d('soc3d', initSoc3dLab);
 
   function syncActive3d(activeId) {
@@ -277,6 +300,7 @@ function boot3d() {
   });
 
   bindFilterBar();
+  bindTutorialFilterBar();
   bindCurriculumJumpLinks(controllers);
   attachCoreLabChecks();
   updateMasteryUI();

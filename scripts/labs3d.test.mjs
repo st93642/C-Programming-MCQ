@@ -43,6 +43,26 @@ import {
   NETWORK_SCENARIOS,
   summarizeNetworkStep
 } from '../assets/labs3d/sim-logic.mjs';
+import {
+  DSA_DAG_GRAPH,
+  runBfsSteps,
+  runDfsSteps,
+  runKruskalMstSteps,
+  runTopoSortSteps,
+  runKnapsackDpSteps,
+  runLcsDpSteps,
+  runCoinChangeDpSteps,
+  buildFibTreeComparison,
+  createTrieRoot,
+  trieInsert,
+  trieSearchPrefix,
+  layoutTrieNodes,
+  buildSegmentTree,
+  querySegmentTree,
+  updateSegmentTree,
+  runSlidingWindowSteps,
+  runBinarySearchSteps
+} from '../assets/labs3d/dsa-logic.mjs';
 
 test('Memory 3D simulation tracks recursion depth, fragmentation, overflow hazards, and shared_ptr ref-counting', () => {
   const peak = summarizeMemoryStep('recursion', 4);
@@ -120,8 +140,10 @@ test('Dijkstra shortest path and sorting generators converge accurately', () => 
 
   const input = [42, 17, 89, 5, 63, 28, 12];
   const qs = generateSortSteps(input, 'quicksort');
+  const ms = generateSortSteps(input, 'merge');
   const bs = generateSortSteps(input, 'bubble');
   assert.deepEqual(qs[qs.length - 1].array, [5, 12, 17, 28, 42, 63, 89]);
+  assert.deepEqual(ms[ms.length - 1].array, [5, 12, 17, 28, 42, 63, 89]);
   assert.deepEqual(bs[bs.length - 1].array, [5, 12, 17, 28, 42, 63, 89]);
 });
 
@@ -329,6 +351,94 @@ test('TCP/IP & TLS 1.3 Network Stack simulator tracks handshake states, encapsul
   assert.equal(drop.hasHazard, true);
   assert.equal(recover.hasHazard, false);
 });
+
+test('DSA Graph simulator computes exact BFS shortest hops, DFS back edges, Kruskal MST, and Kahn topological order', () => {
+  const bfs = runBfsSteps('A', 'F');
+  assert.equal(bfs.shortestHops, 3);
+  assert.equal(bfs.path[0], 'A');
+  assert.equal(bfs.path[bfs.path.length - 1], 'F');
+
+  const dfs = runDfsSteps('A');
+  assert.equal(dfs.order.length, 6);
+  assert.ok(dfs.backEdges.length >= 1, 'Cyclic undirected graph should produce at least one DFS back edge');
+  for (const id of dfs.order) {
+    assert.ok(dfs.disc[id] > 0 && dfs.fin[id] > dfs.disc[id]);
+  }
+
+  const mst = runKruskalMstSteps();
+  assert.equal(mst.accepted.length, 5);
+  assert.equal(mst.totalWeight, 13);
+  assert.ok(mst.rejected.length >= 2, 'Kruskal should reject cycle-forming edges via DSU');
+
+  const topo = runTopoSortSteps();
+  assert.equal(topo.isDag, true);
+  assert.equal(topo.order.length, DSA_DAG_GRAPH.nodes.length);
+  for (const e of DSA_DAG_GRAPH.edges) {
+    assert.ok(
+      topo.order.indexOf(e.from) < topo.order.indexOf(e.to),
+      `Topological order must place ${e.from} before ${e.to}`
+    );
+  }
+});
+
+test('DSA Dynamic Programming simulator solves 0/1 Knapsack, LCS, Coin Change vs Greedy, and Fibonacci Memoization', () => {
+  const knap = runKnapsackDpSteps(5);
+  assert.equal(knap.optimalValue, 22);
+  const totalWt = knap.chosen.reduce((acc, it) => acc + it.wt, 0);
+  const totalVal = knap.chosen.reduce((acc, it) => acc + it.val, 0);
+  assert.ok(totalWt <= 5);
+  assert.equal(totalVal, 22);
+
+  const lcs = runLcsDpSteps('ACDBE', 'ABCDE');
+  assert.equal(lcs.length, 4);
+  assert.equal(lcs.lcs.length, 4);
+
+  const coins = runCoinChangeDpSteps([1, 5, 6, 8], 11);
+  assert.equal(coins.minCoins, 2);
+  assert.equal(coins.greedyCoins.length, 4);
+  assert.ok(coins.minCoins < coins.greedyCoins.length, 'DP must beat Greedy on {1,5,6,8} -> 11');
+
+  const fib = buildFibTreeComparison(5);
+  assert.equal(fib.result, 5);
+  assert.equal(fib.naiveCalls, 15);
+  assert.equal(fib.uniqueSubproblems, 6);
+  assert.equal(fib.redundantCalls, 9);
+});
+
+test('DSA Trees & Patterns simulator models Prefix Trie, Segment Tree range sum/update, Sliding Window, and Binary Search', () => {
+  const root = createTrieRoot();
+  for (const w of ['cat', 'car', 'card', 'dog']) trieInsert(root, w);
+  const pref = trieSearchPrefix(root, 'ca');
+  assert.equal(pref.prefixFound, true);
+  assert.equal(pref.exactWord, false);
+  assert.deepEqual(pref.completions, ['car', 'card', 'cat']);
+  const exact = trieSearchPrefix(root, 'card');
+  assert.equal(exact.exactWord, true);
+  assert.ok(layoutTrieNodes(root).nodes.length >= 9);
+
+  const arr = [3, 1, 4, 2, 6, 5, 1, 7];
+  const seg = buildSegmentTree(arr);
+  const q1 = querySegmentTree(seg, 1, 5);
+  assert.equal(q1.sum, 1 + 4 + 2 + 6 + 5);
+  assert.ok(q1.contributing.length <= 4);
+  const upd = updateSegmentTree(seg, 3, 12);
+  const q2 = querySegmentTree(upd.state, 1, 5);
+  assert.equal(q2.sum, 1 + 4 + 12 + 6 + 5);
+  assert.equal(upd.updatedNodes.length, 4);
+
+  const sw = runSlidingWindowSteps([2, 3, 1, 2, 4, 3, 1, 5], 7);
+  assert.equal(sw.bestLen, 2);
+  assert.deepEqual(sw.bestRange, [4, 5]);
+
+  const bsFound = runBinarySearchSteps([4, 9, 14, 19, 23, 28, 34, 41, 47, 55, 62, 71], 41);
+  assert.equal(bsFound.found, true);
+  assert.equal(bsFound.foundIndex, 7);
+  assert.ok(bsFound.comparisons <= 4);
+
+  const bsMiss = runBinarySearchSteps([4, 9, 14, 19, 23, 28, 34, 41, 47, 55, 62, 71], 50);
+  assert.equal(bsMiss.found, false);
+});
+
 
 
 

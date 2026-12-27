@@ -28,7 +28,15 @@ The exercise checks predictions with an independent direct search. The animation
 
 The [University of Texas KMP notes](https://www.cs.utexas.edu/~misra/Notes.dir/KMP.pdf) support the algorithm explanation. Run `node --test scripts/dsa-kmp-exercise.test.mjs` for the reference and trace checks.
 
+## Defensive SOC investigation
+
+The [guided investigation](../soc_analyst_guide.html#soc-investigation) presents eight fictional, normalized records in three stages. Learners distinguish failed authentication, a correlated successful session and evidence of possible unauthorized use. Each stage checks an evidence conclusion and a response decision.
+
+The scenario assumes synchronized UTC timestamps and reliable session identifiers. A user denial and document reads support escalation under the exercise policy. The records cannot identify the operator or establish that data left the environment. The final summary calls for preserving evidence, scoping activity and requesting authorized session containment. Progress lasts until the page is reloaded or the case is restarted.
+
+The guidance draws on [NIST SP 800-61 Rev. 3, April 2025](https://csrc.nist.gov/pubs/sp/800/61/r3/final) and [ASD ACSC and partners’ event logging guidance, August 2024](https://www.cyber.gov.au/publication/best-practices-for-event-logging-and-threat-detection). The exercise uses no vendor-specific event schema. Run `node --test scripts/soc-investigation.test.mjs` to check the timeline and decision logic.
+
 ## Follow-up sequence
 
-1. Add a defensive SOC scenario with fictional logs, a dated source for any vendor-specific behavior, and an explanation of what the evidence can establish.
-2. Review each new module for source accuracy, accessibility, mobile layout and navigation before expanding the next topic.
+1. Review each new module for source accuracy, accessibility, mobile layout and navigation before expanding the next topic.
+2. Begin roadmap step 9 by inventorying existing labs and selecting a prototype with a distinct learning objective.

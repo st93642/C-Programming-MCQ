@@ -30,7 +30,7 @@ window.studyPaths = {
       { title: 'Work through the annotated exam', links: [['Exam review', 'exam_answers_all_questions.html'], ['C/C++ practice', 'cpp-questions.html']] },
       { title: 'Review pointers and memory', links: [['Pointer lab', 'labs.html#pointers'], ['Memory lab', 'labs.html#memory3d'], ['C/C++ practice', 'cpp-questions.html?category=Pointers%20%26%20References']] },
       { title: 'Practice computer systems', links: [['Systems quiz', 'computer-systems-structure-quiz.html'], ['Pipeline hazards', 'computer-systems-structure-quiz.html#module-pipeline'], ['Virtual memory', 'computer-systems-structure-quiz.html#module-vm'], ['CPU pipeline lab', 'labs.html#cpu3d']] },
-      { title: 'Revisit missed and flagged questions', links: [['Local review queue', 'index.html#study-review'], ['DSA practice', 'dsa.html#quizzes'], ['Guided KMP exercise', 'dsa.html#kmp-practice']] }
+      { title: 'Revisit missed and flagged questions', links: [['Local review queue', 'index.html#study-review'], ['DSA practice', 'dsa.html#quizzes'], ['Guided KMP exercise', 'dsa.html#kmp-practice'], ['SOC investigation', 'soc_analyst_guide.html#soc-investigation']] }
     ]
   }
 };

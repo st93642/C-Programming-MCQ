@@ -23,6 +23,8 @@ The [CPU pipeline hazard lesson](computer-systems-structure-quiz.html#module-pip
 
 The [guided KMP exercise](dsa.html#kmp-practice) connects custom pattern searches to the existing animation, with prediction checks and a fallback inspector. Open it through the local server.
 
+The [guided SOC investigation](soc_analyst_guide.html#soc-investigation) uses fictional logs to practice evidence assessment, escalation and the limits of an incident conclusion.
+
 ## Open or Serve Locally
 
 Open any of the five static pages directly in a modern browser using `file://`, or serve them with any static HTTP server. Both `labs.html` and `dsa.html` need the Express server so the local `/vendor/three/` modules can load. Neither interactive page works over `file://`.

@@ -839,6 +839,7 @@ int main() {
               <p class="module-feedback" role="status"></p>
             </fieldset>
             <h2>Continue studying</h2>
+            <p><a href="#module-concurrency">Continue to concurrency</a></p>
             <p><a href="cpp-questions.html?category=Exception%20Handling#main" data-error-link>Exception handling practice</a> · <a href="labs.html#panel-memory3d" data-error-link>Memory lab</a> · <a href="#module-ownership">Ownership module</a></p>
             <h2>References</h2>
             <ul>
@@ -849,6 +850,214 @@ int main() {
               <li><a href="https://timsong-cpp.github.io/cppwp/n4659/except.terminate">C++17 working draft · Termination</a></li>
               <li><a href="https://en.cppreference.com/c/error/errno">C reference · errno</a></li>
               <li><a href="https://en.cppreference.com/c/string/byte/strtol">C reference · strtol</a></li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="card cpp-module" id="module-concurrency">
+          <summary>Study module · C++ concurrency and thread safety</summary>
+          <div class="cpp-module-body">
+            <p><strong>C++17 · Suggested time 40–55 minutes.</strong> Familiarity with functions, objects and exception cleanup helps.</p>
+            <h2>Learning objectives</h2>
+            <ul>
+              <li>Manage thread lifetime and identify the synchronization provided by join.</li>
+              <li>Protect shared state with mutexes or use an atomic operation for a single counter.</li>
+              <li>Use a condition variable with a predicate and acquire multiple mutexes safely.</li>
+            </ul>
+            <h2>Thread lifetime</h2>
+            <p>Constructing a <code>std::thread</code> starts a new thread of execution. A successful <code>join()</code> waits for completion and synchronizes with the end of that thread. A joinable thread object calls <code>std::terminate</code> when destroyed. Arrange for joining even if the surrounding operation can throw.</p>
+            <pre data-concurrency-example="join"><code>#include &lt;iostream&gt;
+#include &lt;thread&gt;
+
+int main() {
+    int result = 0;
+    std::thread worker([&amp;] { result = 42; });
+    worker.join();
+    std::cout &lt;&lt; result &lt;&lt; '\n';
+}</code></pre>
+            <p>The output is <code>42</code>. Reading the result after the successful join is safe in this example. The referenced object remains alive until the worker finishes.</p>
+            <h2>Data races and mutexes</h2>
+            <p>A data race involves potentially concurrent conflicting accesses to the same memory location, with at least one non-atomic access and no happens-before ordering between them. A data race has undefined behavior. A mutex can protect a shared invariant when every relevant access follows the same locking protocol.</p>
+            <p><code>std::lock_guard</code> acquires a mutex on construction and releases it on destruction. The joining guard below also waits for the worker when the scope exits.</p>
+            <pre data-concurrency-example="mutex"><code>#include &lt;iostream&gt;
+#include &lt;mutex&gt;
+#include &lt;thread&gt;
+
+struct Join {
+    std::thread&amp; thread;
+    ~Join() { if (thread.joinable()) thread.join(); }
+};
+int main() {
+    int count = 0;
+    std::mutex mutex;
+    auto add = [&amp;] {
+        for (int i = 0; i &lt; 1000; ++i) {
+            std::lock_guard&lt;std::mutex&gt; lock(mutex);
+            ++count;
+        }
+    };
+    {
+        std::thread worker(add);
+        Join join{worker};
+        add();
+    }
+    std::cout &lt;&lt; count &lt;&lt; '\n';
+}</code></pre>
+            <p>The output is <code>2000</code>. The lock covers each increment. The guard joins from the creating thread before the referenced state is destroyed.</p>
+            <h2>Explore shared-state access</h2>
+            <p>Step through a simplified two-thread schedule. The unsynchronized trace illustrates a possible read-modify-write interleaving. A C++ data race has undefined behavior, so the trace cannot predict a racy program’s result.</p>
+            <div class="algorithm-lab" id="concurrency-lab">
+              <label for="concurrency-case">Access pattern</label>
+              <select id="concurrency-case">
+                <option value="race">Unsynchronized read and write</option>
+                <option value="mutex">Mutex-protected increment</option>
+                <option value="atomic">Atomic fetch-add</option>
+              </select>
+              <div id="concurrency-state" class="concurrency-state"></div>
+              <p id="concurrency-status" role="status" aria-live="polite"></p>
+              <label for="concurrency-step">Trace position</label>
+              <input id="concurrency-step" type="range" min="0" max="1" value="0">
+              <div class="deduction-controls">
+                <button type="button" class="btn btn-secondary" id="concurrency-prev">Previous step</button>
+                <button type="button" class="btn btn-secondary" id="concurrency-next">Next step</button>
+                <button type="button" class="btn btn-secondary" id="concurrency-play">Play trace</button>
+                <button type="button" class="btn btn-secondary" id="concurrency-reset">Reset trace</button>
+              </div>
+            </div>
+            <h2>Atomic counters</h2>
+            <p>An atomic read-modify-write operation updates one atomic object indivisibly. Relaxed ordering is sufficient for this independent counter because the program only reads the final count after joining. Relaxed operations alone do not publish other data to another thread.</p>
+            <pre data-concurrency-example="atomic"><code>#include &lt;atomic&gt;
+#include &lt;iostream&gt;
+#include &lt;thread&gt;
+
+int main() {
+    std::atomic&lt;int&gt; count{0};
+    auto add = [&amp;] {
+        for (int i = 0; i &lt; 1000; ++i)
+            count.fetch_add(1, std::memory_order_relaxed);
+    };
+    std::thread worker(add);
+    add();
+    worker.join();
+    std::cout &lt;&lt; count.load(std::memory_order_relaxed) &lt;&lt; '\n';
+}</code></pre>
+            <p>The output is <code>2000</code>. An atomic counter alone cannot protect an invariant spanning several ordinary objects.</p>
+            <h2>Waiting for a condition</h2>
+            <p>A condition variable lets a thread wait for a state change. The predicate form of <code>wait</code> checks the condition while holding the mutex and handles spurious wakeups. Change the shared condition while holding the same mutex.</p>
+            <pre data-concurrency-example="condition"><code>#include &lt;condition_variable&gt;
+#include &lt;iostream&gt;
+#include &lt;mutex&gt;
+#include &lt;thread&gt;
+
+struct Join {
+    std::thread&amp; thread;
+    ~Join() { if (thread.joinable()) thread.join(); }
+};
+
+int main() {
+    std::mutex mutex;
+    std::condition_variable cv;
+    bool ready = false;
+    int value = 0;
+    {
+        std::thread worker([&amp;] {
+            {
+                std::lock_guard&lt;std::mutex&gt; lock(mutex);
+                value = 41;
+                ready = true;
+            }
+            cv.notify_one();
+        });
+        Join join{worker};
+        std::unique_lock&lt;std::mutex&gt; lock(mutex);
+        cv.wait(lock, [&amp;] { return ready; });
+        value += 1;
+    }
+    std::cout &lt;&lt; value &lt;&lt; '\n';
+}</code></pre>
+            <p>The output is <code>42</code>. The predicate also works when notification occurs before main begins waiting. The lock is destroyed before the joining guard, so the worker can finish. The join makes the final read safe.</p>
+            <h2>Acquiring multiple locks</h2>
+            <p>Two threads can deadlock if each holds a mutex the other needs. For multiple mutexes, <code>std::scoped_lock</code> uses a deadlock-avoiding acquisition procedure. Pass distinct mutexes and keep the protected operations within the lock’s scope.</p>
+            <pre data-concurrency-example="multilock"><code>#include &lt;iostream&gt;
+#include &lt;mutex&gt;
+#include &lt;thread&gt;
+
+struct Join {
+    std::thread&amp; thread;
+    ~Join() { if (thread.joinable()) thread.join(); }
+};
+
+int main() {
+    int a = 100, b = 100;
+    std::mutex ma, mb;
+    auto to_b = [&amp;] {
+        std::scoped_lock lock(ma, mb);
+        a -= 10;
+        b += 10;
+    };
+    auto to_a = [&amp;] {
+        std::scoped_lock lock(mb, ma);
+        b -= 10;
+        a += 10;
+    };
+    {
+        std::thread worker(to_b);
+        Join join{worker};
+        to_a();
+    }
+    std::cout &lt;&lt; a &lt;&lt; ' ' &lt;&lt; b &lt;&lt; '\n';
+}</code></pre>
+            <p>The output is <code>100 100</code>. Both transfers acquire both mutexes. Their execution order does not affect the final balances.</p>
+            <h2>Practice the decisions</h2>
+            <fieldset class="module-exercise" data-concurrency-exercise="join">
+              <legend>1. What happens when a joinable std::thread is destroyed?</legend>
+              <label><input type="radio" name="concurrency-1" value="0"> It automatically joins.</label>
+              <label><input type="radio" name="concurrency-1" value="1"> std::terminate is called.</label>
+              <label><input type="radio" name="concurrency-1" value="2"> It automatically detaches.</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <fieldset class="module-exercise" data-concurrency-exercise="race">
+              <legend>2. Two threads increment the same ordinary int without synchronization. What can happen?</legend>
+              <label><input type="radio" name="concurrency-2" value="0"> The program has undefined behavior from a data race.</label>
+              <label><input type="radio" name="concurrency-2" value="1"> The result is always one of two counts.</label>
+              <label><input type="radio" name="concurrency-2" value="2"> The increments are automatically atomic.</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <fieldset class="module-exercise" data-concurrency-exercise="guard">
+              <legend>3. When does a lock_guard release its mutex?</legend>
+              <label><input type="radio" name="concurrency-3" value="0"> When the next thread requests it.</label>
+              <label><input type="radio" name="concurrency-3" value="1"> Only when the function returns normally.</label>
+              <label><input type="radio" name="concurrency-3" value="2"> When the guard is destroyed.</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <fieldset class="module-exercise" data-concurrency-exercise="wait">
+              <legend>4. Why use a predicate with condition_variable::wait?</legend>
+              <label><input type="radio" name="concurrency-4" value="0"> To check the condition after wakeups and before waiting.</label>
+              <label><input type="radio" name="concurrency-4" value="1"> To prevent all spurious wakeups.</label>
+              <label><input type="radio" name="concurrency-4" value="2"> To eliminate the mutex.</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <fieldset class="module-exercise" data-concurrency-exercise="atomic">
+              <legend>5. Does a relaxed atomic counter publish unrelated ordinary data by itself?</legend>
+              <label><input type="radio" name="concurrency-5" value="0"> Yes, every atomic operation does.</label>
+              <label><input type="radio" name="concurrency-5" value="1"> No, relaxed ordering alone does not provide that synchronization.</label>
+              <label><input type="radio" name="concurrency-5" value="2"> Only if the counter is positive.</label>
+              <button type="button" class="btn btn-secondary">Check answer</button>
+              <p class="module-feedback" role="status"></p>
+            </fieldset>
+            <h2>Continue studying</h2>
+            <p><a href="cpp-questions.html?category=Multithreading#main" data-concurrency-link>Multithreading practice</a> · <a href="labs.html#panel-conc3d" data-concurrency-link>Concurrency lab</a> · <a href="#module-errors">Exception safety</a></p>
+            <h2>References</h2>
+            <ul>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/intro.races">C++17 working draft · Data races</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/thread.thread.class">C++17 working draft · Threads</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/thread.mutex.requirements">C++17 working draft · Mutexes</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/thread.condition.condvar">C++17 working draft · Condition variables</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/atomics.order">C++17 working draft · Atomic ordering</a></li>
             </ul>
           </div>
         </details>
@@ -1033,6 +1242,8 @@ int main() {
   <script src="assets/cpp-algorithms.js"></script>
   <script src="assets/cpp-unwind-traces.js"></script>
   <script src="assets/cpp-errors.js"></script>
+  <script src="assets/cpp-concurrency-traces.js"></script>
+  <script src="assets/cpp-concurrency.js"></script>
   <script src="assets/cpp-quiz.js"></script>
 </body>
 </html>

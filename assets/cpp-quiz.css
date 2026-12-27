@@ -559,10 +559,26 @@
       border: 2px solid currentColor;
       animation: algorithm-highlight 250ms ease-out;
     }
+    .concurrency-state {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+    .concurrency-cell {
+      display: grid;
+      gap: 0.4rem;
+      padding: 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-control);
+    }
+    .concurrency-cell span { font-size: 0.8rem; }
+    .concurrency-cell strong { font-size: 1.3rem; }
+    .concurrency-cell.is-active { border: 2px solid currentColor; animation: algorithm-highlight 250ms ease-out; }
     @keyframes algorithm-highlight {
       from { transform: translateY(0.3rem); }
       to { transform: translateY(0); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .algorithm-cell.is-active, .unwind-frame.is-active { animation: none; }
+      .algorithm-cell.is-active, .unwind-frame.is-active, .concurrency-cell.is-active { animation: none; }
     }

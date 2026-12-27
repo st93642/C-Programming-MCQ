@@ -12,6 +12,10 @@ const BASELINE = path.join(ROOT, '.test-baseline.json');
 
 // suite -> files/dirs whose content it depends on
 const SUITES = {
+  'scripts/cpp-concurrency.test.mjs': [
+    'scripts/cpp-concurrency.test.mjs', 'scripts/cpp-concurrency-audit.mjs', 'scripts/example-utils.mjs',
+    'assets/cpp-concurrency-traces.js', 'cpp-questions.html', 'reports/cpp-concurrency-audit.json',
+  ],
   'scripts/cpp-errors.test.mjs': [
     'scripts/cpp-errors.test.mjs', 'scripts/cpp-errors-audit.mjs', 'scripts/example-utils.mjs',
     'assets/cpp-unwind-traces.js', 'cpp-questions.html', 'reports/cpp-errors-audit.json',

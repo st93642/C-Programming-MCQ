@@ -1,0 +1,51 @@
+{
+  "standard": "c++17",
+  "flags": [
+    "-pthread"
+  ],
+  "compiler": "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r1) 16.2.0",
+  "examples": [
+    {
+      "id": "join",
+      "sha256": "a16e99fb5c15b051933f506e32dd67b53669deea503bd6729cfb437d63d268b6",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "42\n"
+    },
+    {
+      "id": "mutex",
+      "sha256": "56b55e9dba4a7baa925a7befa98385d24057951dc4654c5a208265fb1164bffe",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "2000\n"
+    },
+    {
+      "id": "atomic",
+      "sha256": "9f00eb0ff083a86f3eb665a476b437b686abac52c3940ee89fd844730bb300e3",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "2000\n"
+    },
+    {
+      "id": "condition",
+      "sha256": "7fe1f0bf66b8138f43d71e004367cac24687ce69a5088b05ffe6e5f9b5fa63f1",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "42\n"
+    },
+    {
+      "id": "multilock",
+      "sha256": "41ecb07cc52a45b4e61aca04cabd8b202a66472f36482de4f0a19d0effc33276",
+      "status": "passed",
+      "exitCode": 0,
+      "output": "100 100\n"
+    }
+  ],
+  "rejections": [
+    {
+      "id": "copy-thread",
+      "sha256": "ba72c8a0f47d53abd485873adf2a7a3735d5f67bd3c6cda2e9e37affe96b50a8",
+      "rejected": true
+    }
+  ]
+}

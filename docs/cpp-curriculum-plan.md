@@ -13,7 +13,7 @@ A search for RAII, unique_ptr, shared_ptr, weak_ptr or lifetime in question prom
 | 3 | Templates and deduction | Template questions and template lab | Module delivered in [the C/C++ quiz](../cpp-questions.html#module-templates) |
 | 4 | Standard algorithms | STL questions and DSA sorting chapters | Module delivered in [the C/C++ quiz](../cpp-questions.html#module-algorithms) |
 | 5 | Error handling | Exception questions and the ownership module | Module delivered in [the C/C++ quiz](../cpp-questions.html#module-errors) |
-| 6 | Concurrency | Multithreading questions and concurrency lab | Cover data races, mutex ownership and thread lifetime with deterministic examples |
+| 6 | Concurrency | Multithreading questions and concurrency lab | Module delivered in [the C/C++ quiz](../cpp-questions.html#module-concurrency) |
 | 7 | Language versions | Modern C++ questions and C++20/23 lab | Separate C++17, C++20 and C++23 features and record compiler support |
 
 Review the bank and existing labs again before each module. Priorities reflect the value of connecting concepts across modules and the availability of examples for practice.
@@ -59,3 +59,11 @@ The C++17 lesson covers propagation, stack unwinding, RAII cleanup, rethrowing, 
 The lesson references the N4659 working draft sections on [throwing](https://timsong-cpp.github.io/cppwp/n4659/except.throw), [unwinding](https://timsong-cpp.github.io/cppwp/n4659/except.ctor), [handlers](https://timsong-cpp.github.io/cppwp/n4659/except.handle), [exception specifications](https://timsong-cpp.github.io/cppwp/n4659/except.spec) and [termination](https://timsong-cpp.github.io/cppwp/n4659/except.terminate). The C references cover [errno](https://en.cppreference.com/c/error/errno) and [strtol](https://en.cppreference.com/c/string/byte/strtol).
 
 Run `npm run audit:cpp-errors` to compile and run the programs and check an expected compilation failure. The [error-handling audit report](../reports/cpp-errors-audit.json) records source fingerprints and results. The `noexcept` example runs in a child process with a custom termination handler and is expected to exit with status 77.
+
+## Concurrency and thread safety module
+
+The C++17 lesson covers thread lifetime, joining guards, data races, mutexes, relaxed atomic counters, condition-variable predicates and acquiring multiple locks. Five programs and five exercises accompany three shared-state traces. The unsynchronized trace illustrates a lost update and explicitly notes that a C++ data race has undefined behavior.
+
+The lesson references the N4659 working draft sections on [data races](https://timsong-cpp.github.io/cppwp/n4659/intro.races), [threads](https://timsong-cpp.github.io/cppwp/n4659/thread.thread.class), [mutexes](https://timsong-cpp.github.io/cppwp/n4659/thread.mutex.requirements), [condition variables](https://timsong-cpp.github.io/cppwp/n4659/thread.condition.condvar) and [atomic ordering](https://timsong-cpp.github.io/cppwp/n4659/atomics.order).
+
+Run `npm run audit:cpp-concurrency` with GCC or Clang and thread support. The audit uses `-pthread`, checks deterministic results after joining and verifies that copying a thread is rejected. The [concurrency audit report](../reports/cpp-concurrency-audit.json) records source fingerprints and results. The visual traces are illustrative schedules.

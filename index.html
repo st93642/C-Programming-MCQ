@@ -12,6 +12,7 @@
   <meta property="og:description" content="Offline static study hub featuring 12 DSA chapters, 8 live animations, 80 DSA quizzes, 23 interactive labs (Modern C++20/23, Linux kernel, CIDR routing/DNS, DSA, SOC), 1,095 C/C++ quiz questions, 210 computer systems questions, and a SOC analyst guide.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="assets/theme.css">
+  <link rel="stylesheet" href="assets/study-hub.css">
   <script src="assets/theme.js"></script>
   <style>
     .hero-about {
@@ -196,6 +197,44 @@
       <div class="home-progress-strip" id="home-progress-strip" aria-label="Saved local study progress"></div>
     </section>
 
+    <section class="card study-hub" id="study-paths" aria-labelledby="study-path-heading">
+      <h2 id="study-path-heading">Guided study paths</h2>
+      <p>Choose a path, open its lessons and mark sessions complete as you work. Progress stays in this browser.</p>
+      <label for="study-path-select">Study path</label>
+      <select id="study-path-select">
+        <option value="beginner">Beginner</option>
+        <option value="intermediate">Intermediate</option>
+        <option value="exam">Exam preparation</option>
+      </select>
+      <div id="study-path-content"></div>
+      <p id="study-path-status" role="status" aria-live="polite"></p>
+      <noscript>Enable JavaScript to save path progress. The tutorial, quiz and lab links remain available below.</noscript>
+    </section>
+
+    <section class="card study-hub" id="study-review" aria-labelledby="study-review-heading">
+      <h2 id="study-review-heading">Local review queue</h2>
+      <p>Review checked mistakes and questions you flagged in the C/C++, systems and DSA quizzes.</p>
+      <button type="button" class="btn btn-secondary" id="build-review">Load review queue</button>
+      <p id="review-status" role="status" aria-live="polite"></p>
+      <ul id="study-review-list"></ul>
+      <button type="button" class="btn btn-ghost" id="review-more" hidden>Show more</button>
+    </section>
+
+    <section class="card study-hub" id="study-backup" aria-labelledby="study-backup-heading">
+      <h2 id="study-backup-heading">Export and import progress</h2>
+      <p>Save a local backup of quiz, lab, SOC, path and review progress. Import lets you choose which sections to replace.</p>
+      <button type="button" class="btn btn-secondary" id="export-study">Export backup</button>
+      <label for="import-study">Choose a backup file</label>
+      <input type="file" id="import-study" accept=".json,application/json">
+      <div id="import-preview" hidden>
+        <p>Choose the sections to replace with the backup contents.</p>
+        <div id="import-sections"></div>
+        <button type="button" class="btn btn-primary" id="confirm-import">Replace selected progress</button>
+        <button type="button" class="btn btn-ghost" id="cancel-import">Cancel import</button>
+      </div>
+      <p id="backup-status" role="status" aria-live="polite"></p>
+    </section>
+
     <section aria-label="Featured practice hubs">
       <p class="section-eyebrow">Featured Interactive Hubs</p>
       <div class="featured-hub-grid">
@@ -323,5 +362,11 @@
     <a href="LICENSE">Public Domain (Unlicense)</a>
   </footer>
   <script src="assets/home-progress.js"></script>
+  <script src="assets/study-flags.js"></script>
+  <script src="assets/study-backup.js"></script>
+  <script src="assets/study-paths.js"></script>
+  <script src="assets/quiz-common.js"></script>
+  <script src="assets/quiz-progress.js"></script>
+  <script src="assets/study-hub.js"></script>
 </body>
 </html>

@@ -22,6 +22,7 @@ import {
   computeKmpLps,
   buildKmpMatchSteps
 } from './dsa-quiz-data.mjs';
+import './study-flags.js';
 import {
   runDsuSteps,
   createFenwickState,
@@ -36,6 +37,20 @@ import { initAdvDsa3dLab } from './labs3d/lab-advdsa3d.mjs';
 
 const QUIZ_STORAGE_KEY = 'dsa-quiz-progress-v1';
 const LAB_MASTERY_KEY = 'mcq-labs-mastery-v1';
+
+// These chapters have closer matches in the full lab workspace.
+const CHAPTER_LAB_LINKS = {
+  'ch-linear': 'labs.html#stl3d',
+  'ch-stack-deque': 'labs.html#stl3d',
+  'ch-hashing': 'labs.html#stl3d',
+  'ch-bits': 'labs.html#bits'
+};
+function chapterLabLink(href) {
+  const url = new URL(href, window.location.href);
+  const study = new URLSearchParams(window.location.search).get('study');
+  if (['beginner', 'intermediate', 'exam'].includes(study)) url.searchParams.set('study', study);
+  return url.href;
+}
 
 const COMPLEXITY_MATRIX = [
   { ds: 'std::vector<T>', access: 'O(1)', search: 'O(n)', insert: 'O(1)* back / O(n) mid', erase: 'O(1) back / O(n) mid', space: 'O(n) contiguous' },
@@ -423,7 +438,7 @@ const DSA_CHAPTERS = [
     ],
     trap: 'Returning `<=` instead of `<` in a `std::sort` comparator violates Strict Weak Ordering and can trigger out-of-bounds reads or infinite loops (Undefined Behavior).',
     animId: 'sort',
-    labId: 'pat3d',
+    labId: 'ds3d',
     quizTopic: 'sorting'
   },
   {
@@ -1114,7 +1129,9 @@ function initDsaStudio() {
             (ch.id === 'ch-flow-paths'
               ? '<button type="button" class="btn btn-primary lab3d-btn-sm" data-jump-flow-paths>Watch Animation</button>'
               : `<button type="button" class="btn btn-primary lab3d-btn-sm" data-jump-anim="${L.esc(ch.animId)}">Watch Animation</button>`) +
-            `<button type="button" class="btn btn-secondary lab3d-btn-sm" data-jump-embed-lab="${L.esc(ch.labId)}">Open Interactive Lab</button>` +
+            (CHAPTER_LAB_LINKS[ch.id]
+              ? `<a class="btn btn-secondary lab3d-btn-sm" href="${L.esc(chapterLabLink(CHAPTER_LAB_LINKS[ch.id]))}">Open Interactive Lab</a>`
+              : `<button type="button" class="btn btn-secondary lab3d-btn-sm" data-jump-embed-lab="${L.esc(ch.labId)}">Open Interactive Lab</button>`) +
             `<button type="button" class="btn btn-ghost lab3d-btn-sm" data-jump-quiz-topic="${L.esc(ch.quizTopic)}">Practice Quiz</button>` +
           '</div>' +
         '</article>'
@@ -2298,11 +2315,15 @@ function initDsaStudio() {
           `<p class="dsa-q-prompt">${L.esc(q.question)}</p>` +
           codeHtml +
           `<div class="dsa-q-opts">${optsHtml}</div>` +
-          expHtml +
+            '<div class="dsa-q-actions"></div>' +
+            expHtml +
         '</article>'
       );
     }).join('');
 
+    listEl.querySelectorAll('.dsa-q-card').forEach((card) => {
+      card.querySelector('.dsa-q-actions').appendChild(window.studyFlags.button('dsa', card.dataset.questionId));
+    });
     listEl.querySelectorAll('.dsa-q-opt').forEach((btn) => {
       btn.addEventListener('click', () => {
         const qid = btn.getAttribute('data-qid');
@@ -2358,8 +2379,25 @@ function initDsaStudio() {
   renderQuiz();
 
   const initialHash = (window.location.hash || '').replace(/^#(?:dsa-view-)?/, '');
-  if (['tutorial', 'animations', 'labs', 'quizzes'].includes(initialHash)) {
+  const requestedId = new URLSearchParams(window.location.search).get('question');
+  const requestedTopic = new URLSearchParams(window.location.search).get('topic');
+  if (requestedId && DSA_QUIZ_BANK.some((q) => q.id === requestedId)) {
+    quizTopic = 'all';
+    quizOnlyMistakes = false;
+    renderQuiz();
+    selectView('quizzes', { updateHash: false });
+    document.querySelectorAll('.dsa-q-card').forEach((card) => {
+      if (card.dataset.questionId === requestedId) card.scrollIntoView();
+    });
+  } else if (initialHash === 'quizzes' && requestedTopic && DSA_TOPICS.some((t) => t.id === requestedTopic)) {
+    quizTopic = requestedTopic;
+    renderQuiz();
+    selectView('quizzes', { updateHash: false });
+  } else if (['tutorial', 'animations', 'labs', 'quizzes'].includes(initialHash)) {
     selectView(initialHash, { updateHash: false });
+  } else if (initialHash.startsWith('ch-')) {
+    selectView('tutorial', { updateHash: false });
+    document.getElementById(initialHash)?.scrollIntoView();
   } else {
     selectView('tutorial', { updateHash: false });
   }

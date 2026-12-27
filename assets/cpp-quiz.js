@@ -118,6 +118,22 @@
       }
 
       var state = sanitizeState(window.quizProgress.decode(Q.safeStorageGet(STORAGE_KEY), quizData, 'cpp'));
+      var requestedId = new URLSearchParams(window.location.search).get('question');
+      var requestedCategory = new URLSearchParams(window.location.search).get('category');
+      if (requestedCategory && getCategories().includes(requestedCategory)) {
+        state.categoryFilter = requestedCategory;
+        state.statusFilter = 'all';
+        state.submitted = false;
+        var firstInCategory = quizData.findIndex(function (q) { return q.category === requestedCategory; });
+        if (firstInCategory >= 0) state.currentQuestion = firstInCategory;
+      }
+      var requestedIndex = quizData.findIndex(function (q) { return q.id === requestedId; });
+      if (requestedIndex >= 0) {
+        state.currentQuestion = requestedIndex;
+        state.categoryFilter = 'all';
+        state.statusFilter = 'all';
+        state.submitted = false;
+      }
       var shuffleCache = {};
       var isTimerRunning = state.isTimerRunning && !state.submitted;
       var timerInterval = null;
@@ -645,6 +661,7 @@
           checkBtn.className = 'btn btn-primary btn-check';
           checkBtn.textContent = isChecked(qIndex) ? 'Answer Checked' : 'Check Answer';
           checkRow.appendChild(checkBtn);
+          checkRow.appendChild(window.studyFlags.button('cpp', q.id));
           wrapper.appendChild(checkRow);
 
           var feedbackDiv = document.createElement('div');
@@ -1009,6 +1026,13 @@
           showResultsView();
         } else {
           renderQuestion();
+          if (requestedIndex >= 0 || firstInCategory >= 0) {
+            saveState();
+            var cleanUrl = new URL(window.location.href);
+            cleanUrl.searchParams.delete('question');
+            cleanUrl.searchParams.delete('category');
+            try { window.history.replaceState(null, '', cleanUrl); } catch (_) {}
+          }
         }
       });
     })();

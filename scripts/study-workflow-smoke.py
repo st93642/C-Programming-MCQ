@@ -1,0 +1,107 @@
+"""Exercise guided paths, review links and local backup in Chromium."""
+import json
+import os
+import socket
+import subprocess
+import time
+import urllib.request
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+
+root = Path(__file__).resolve().parents[1]
+with socket.socket() as sock:
+    sock.bind(("127.0.0.1", 0))
+    port = sock.getsockname()[1]
+base = f"http://127.0.0.1:{port}"
+server = subprocess.Popen(["node", "server.js"], cwd=root,
+                          env=dict(os.environ, PORT=str(port), HOST="127.0.0.1"),
+                          stdout=subprocess.DEVNULL)
+try:
+    for _ in range(60):
+        if server.poll() is not None:
+            raise RuntimeError("Server exited before startup")
+        try:
+            urllib.request.urlopen(base, timeout=1).close()
+            break
+        except OSError:
+            time.sleep(0.1)
+    else:
+        raise RuntimeError("Server did not start")
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE"))
+        page = browser.new_page(viewport={"width": 390, "height": 844}, accept_downloads=True)
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.goto(base)
+        page.locator("#study-path-select").select_option("intermediate")
+        page.locator("#study-path-content input[type=checkbox]").first.check()
+        page.reload()
+        expect(page.locator("#study-path-select")).to_have_value("intermediate")
+        expect(page.locator("#study-path-content input[type=checkbox]").first).to_be_checked()
+        page.get_by_role("link", name="Resume Trace graph algorithms").click()
+        expect(page.locator("#ch-graphs")).to_be_visible()
+        page.get_by_role("link", name="Return to study path").click()
+        expect(page.locator("#study-path-select")).to_have_value("intermediate")
+        print("PASS path selection, completion and return")
+
+        page.goto(f"{base}/cpp-questions.html?category=Arrays")
+        page.get_by_role("button", name="Flag for review").click()
+        expect(page.get_by_role("button", name="Flagged for review")).to_have_attribute("aria-pressed", "true")
+        page.locator(".option input").nth(1).check()
+        page.get_by_role("button", name="Check Answer").click()
+        page.goto(f"{base}/computer-systems-structure-quiz.html")
+        page.get_by_role("button", name="Flag for review").click()
+        page.locator("#options-mount input").first.check()
+        page.locator("#check-btn").click()
+        page.goto(f"{base}/dsa.html?topic=graphs#quizzes")
+        expect(page.locator("#dsa-view-quizzes")).to_be_visible()
+        page.locator(".dsa-q-card").first.get_by_role("button", name="Flag for review").click()
+        page.locator(".dsa-q-card").first.locator(".dsa-q-opt").first.click()
+        page.goto(base)
+        page.locator("#build-review").click()
+        expect(page.locator("#review-status")).to_contain_text("review questions")
+        assert page.locator("#study-review-list li").count() >= 3
+        expect(page.locator("#study-review-list li").first).to_contain_text("Missed")
+        page.locator("#study-review-list a").first.click()
+        expect(page.get_by_role("button", name="Flagged for review")).to_be_visible()
+        print("PASS flagged and missed review links")
+
+        page.goto(base)
+        with page.expect_download() as download:
+            page.locator("#export-study").click()
+        backup = json.loads(Path(download.value.path()).read_text(encoding="utf-8"))
+        assert backup["version"] == 1 and "mcq-study-flags-v1" in backup["entries"]
+        before = page.evaluate("localStorage.getItem('css-quiz-state-v1')")
+        page.locator("#import-study").set_input_files({
+            "name": "invalid.json", "mimeType": "application/json", "buffer": b'{"version":99}'})
+        expect(page.locator("#backup-status")).to_contain_text("Unrecognized")
+        page.locator("#import-study").set_input_files({
+            "name": "backup.json", "mimeType": "application/json",
+            "buffer": json.dumps(backup).encode()})
+        expect(page.locator("#import-preview")).to_be_visible()
+        checkbox = page.locator("#import-sections input[value='mcq-study-flags-v1']")
+        checkbox.check()
+        page.evaluate("localStorage.setItem('mcq-study-flags-v1', JSON.stringify({cpp:[],css:[],dsa:[]}))")
+        page.on("dialog", lambda dialog: dialog.accept())
+        page.locator("#confirm-import").click()
+        expect(page.locator("#backup-status")).to_contain_text("imported")
+        assert page.evaluate("localStorage.getItem('css-quiz-state-v1')") == before
+        assert json.loads(page.evaluate("localStorage.getItem('mcq-study-flags-v1')")) == backup["entries"]["mcq-study-flags-v1"]
+        print("PASS export, validation, selective import and confirmation")
+
+        page.goto(f"{base}/cpp-questions.html?question=cpp-0001")
+        page.locator("[data-sidebar-toggle]").click()
+        page.locator("#reset-btn").click()
+        page.locator("#confirm-reset-btn").click()
+        page.goto(base)
+        page.locator("#build-review").click()
+        expect(page.locator("#review-status")).to_contain_text("review questions")
+        first = page.locator("#study-review-list li").filter(has_text="C/C++").first
+        expect(first).to_contain_text("Flagged")
+        assert "Missed" not in first.inner_text()
+        assert not errors, errors
+        print("PASS quiz reset preserves flags and removes mistakes")
+        browser.close()
+finally:
+    server.terminate()
+    server.wait(timeout=10)

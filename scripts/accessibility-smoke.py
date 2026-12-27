@@ -126,7 +126,12 @@ try:
             for name in ("index.html", "cpp-questions.html", "computer-systems-structure-quiz.html",
                          "exam_answers_all_questions.html", "soc_analyst_guide.html", "dsa.html", "labs.html"):
                 page.goto(f"{base}/{name}", wait_until="domcontentloaded")
-                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (name, scheme)
+                if not page.evaluate("document.documentElement.scrollWidth <= innerWidth"):
+                    overflow = page.evaluate("""() => [...document.querySelectorAll('body *')].filter(el => {
+                      const r = el.getBoundingClientRect();
+                      return r.width && r.right > innerWidth + 1 && getComputedStyle(el).visibility !== 'hidden';
+                    }).slice(0, 8).map(el => [el.tagName, el.className, Math.round(el.getBoundingClientRect().right)])""")
+                    raise AssertionError((name, scheme, overflow))
             page.close()
             print(f"PASS 320px reflow in {scheme} theme")
         browser.close()

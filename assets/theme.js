@@ -4,6 +4,20 @@
 (function () {
   'use strict';
 
+  // Guided paths carry their origin through links to the existing study pages.
+  var studyPath = new URLSearchParams(window.location.search).get('study');
+  if (['beginner', 'intermediate', 'exam'].includes(studyPath)) {
+    document.addEventListener('DOMContentLoaded', function () {
+      var main = document.querySelector('main');
+      if (!main) return;
+      var link = document.createElement('a');
+      link.className = 'study-return-link';
+      link.href = 'index.html?path=' + encodeURIComponent(studyPath) + '#study-paths';
+      link.textContent = 'Return to study path';
+      main.insertBefore(link, main.firstChild);
+    });
+  }
+
   var STORAGE_KEY = 'mcq-theme';
   var VALID = ['system', 'light', 'dark'];
   var mql =

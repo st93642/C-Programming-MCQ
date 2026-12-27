@@ -13,6 +13,8 @@ A study site with five static pages that work directly over `file://` and two in
 
 `index.html` is the landing page. The five static pages `index.html`, `cpp-questions.html`, `computer-systems-structure-quiz.html`, `exam_answers_all_questions.html` and `soc_analyst_guide.html` work over `file://`. Both `labs.html` and `dsa.html` require `npm install` and `npm start` to run `server.js`, and do not work over `file://`.
 
+The home page includes guided study paths, a review queue and selective progress backup and restore. See the [study paths guide](docs/study-paths.md) for topic mappings and storage behavior. The full review queue requires the local server.
+
 Shared styling, theme switching and the favicon live in `assets/theme.css`, `assets/theme.js` and `assets/favicon.svg`. Lab styles and scripts live in `assets/labs.css`, `assets/labs.js`, `assets/lab-*.js` and `assets/labs3d/*.mjs`. DSA modules include `assets/dsa-studio.mjs`, `assets/dsa-quiz-data.mjs` and `assets/dsa-page.css`. Home progress and SOC triage behavior live in `assets/home-progress.js` and `assets/soc-triage.mjs`.
 
 ## Open or Serve Locally

@@ -1718,3 +1718,12 @@ div.quiz-action-row {
   justify-content: center;
   gap: 0.6rem;
 }
+/* Guided study navigation and review controls */
+.study-return-link {
+  display: inline-block;
+  margin: 0.6rem 0;
+  padding: 0.35rem 0;
+  color: var(--accent-text);
+}
+.study-flag { margin-inline-start: 0.4rem; }
+.dsa-q-actions { margin-top: 0.5rem; }

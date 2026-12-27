@@ -1,0 +1,243 @@
+(function () {
+  'use strict';
+  var pathKey = 'mcq-study-paths-v1';
+  var paths = window.studyPaths;
+  var select = document.getElementById('study-path-select');
+  var content = document.getElementById('study-path-content');
+  var pathStatus = document.getElementById('study-path-status');
+  function readPath() {
+    var state = { selected: 'beginner', completed: {}, last: {} };
+    Object.keys(paths).forEach(function (p) {
+      state.completed[p] = paths[p].steps.map(function () { return false; });
+      state.last[p] = 0;
+    });
+    try {
+      var saved = JSON.parse(localStorage.getItem(pathKey) || 'null');
+      if (saved && studyBackup.validValue(pathKey, saved)) state = saved;
+    } catch (_) {}
+    var requested = new URLSearchParams(location.search).get('path');
+    if (Object.hasOwn(paths, requested)) state.selected = requested;
+    return state;
+  }
+  var state = readPath();
+  function savePath() {
+    try { localStorage.setItem(pathKey, JSON.stringify(state)); return true; }
+    catch (_) { pathStatus.textContent = 'Browser storage is unavailable. Progress could not be saved.'; return false; }
+  }
+  function node(tag, text, cls) {
+    var el = document.createElement(tag);
+    if (text) el.textContent = text;
+    if (cls) el.className = cls;
+    return el;
+  }
+  function pathLink(href, path) {
+    if (href.startsWith('index.html')) return href;
+    var url = new URL(href, location.href);
+    url.searchParams.set('study', path);
+    return url.pathname.split('/').pop() + url.search + url.hash;
+  }
+  function renderPath() {
+    var p = state.selected, path = paths[p];
+    select.value = p;
+    content.replaceChildren();
+    content.appendChild(node('p', path.scope));
+    content.appendChild(node('p', path.prerequisite));
+    var done = state.completed[p].filter(Boolean).length;
+    content.appendChild(node('p', done + ' of ' + path.steps.length + ' sessions complete'));
+    var next = !state.completed[p][state.last[p]] ? state.last[p] : state.completed[p].indexOf(false);
+    if (next >= 0) {
+      var resume = node('a', 'Resume ' + path.steps[next].title, 'btn btn-secondary');
+      resume.href = pathLink(path.steps[next].links[0][1], p);
+      resume.addEventListener('click', function () { state.last[p] = next; savePath(); });
+      content.appendChild(resume);
+    }
+    var list = node('ol');
+    path.steps.forEach(function (step, i) {
+      var item = node('li');
+      var label = node('label', null, 'study-step');
+      var check = node('input');
+      check.type = 'checkbox';
+      check.checked = state.completed[p][i];
+      label.append(check, node('span', step.title));
+      item.appendChild(label);
+      check.addEventListener('change', function () {
+        state.completed[p][i] = check.checked;
+        state.last[p] = i;
+        if (savePath()) pathStatus.textContent = 'Session progress saved.';
+        renderPath();
+        content.querySelectorAll('input')[i].focus();
+      });
+      var links = node('div', null, 'study-links');
+      step.links.forEach(function (link) {
+        var a = node('a', link[0]);
+        a.href = pathLink(link[1], p);
+        a.addEventListener('click', function () { state.last[p] = i; savePath(); });
+        links.appendChild(a);
+      });
+      item.appendChild(links);
+      list.appendChild(item);
+    });
+    content.appendChild(list);
+  }
+  select.addEventListener('change', function () {
+    state.selected = select.value;
+    if (savePath()) pathStatus.textContent = 'Study path selected.';
+    renderPath();
+  });
+  renderPath();
+
+  var scriptLoads = {};
+  function loadScript(src) {
+    if (!scriptLoads[src]) scriptLoads[src] = new Promise(function (resolve, reject) {
+      var script = document.createElement('script');
+      script.src = src;
+      script.onload = resolve;
+      script.onerror = function () { delete scriptLoads[src]; script.remove(); reject(new Error('Could not load question banks.')); };
+      document.head.appendChild(script);
+    });
+    return scriptLoads[src];
+  }
+  function stored(key) {
+    try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (_) { return null; }
+  }
+  var reviewStatus = document.getElementById('review-status');
+  var reviewList = document.getElementById('study-review-list');
+  var more = document.getElementById('review-more');
+  var queue = [], shown = 0, banks = null;
+  function buildQueue() {
+    var flags = studyFlags.read(), result = [];
+    ['cpp', 'css'].forEach(function (bank) {
+      var questions = banks[bank];
+      var raw = stored(bank === 'cpp' ? 'mcq-cpp-quiz-state-v1' : 'css-quiz-state-v1');
+      var decoded = quizProgress.decode(raw, questions, bank);
+      questions.forEach(function (q, i) {
+        var flagged = flags[bank].includes(q.id);
+        var checked = decoded && (bank === 'cpp' ? decoded.checked[i] : decoded.checkedMap[i]);
+        var answer = decoded && decoded.userAnswers[i];
+        var missed = Boolean(checked && mcqQuiz.isAnswered(answer, q) && !mcqQuiz.evaluateAnswer(answer, q));
+        if (flagged || missed) result.push({ bank: bank, q: q, flagged: flagged, missed: missed });
+      });
+    });
+    var answers = stored('dsa-quiz-progress-v1') || {};
+    banks.dsa.forEach(function (q) {
+      var flagged = flags.dsa.includes(q.id);
+      var missed = Number.isInteger(answers[q.id]) && answers[q.id] !== q.correct;
+      if (flagged || missed) result.push({ bank: 'dsa', q: q, flagged: flagged, missed: missed });
+    });
+    queue = result;
+    shown = 0;
+    reviewList.replaceChildren();
+    showMore();
+  }
+  function showMore() {
+    var end = Math.min(shown + 50, queue.length);
+    for (; shown < end; shown++) {
+      var entry = queue[shown];
+      var item = node('li');
+      var a = node('a', (entry.bank === 'cpp' ? 'C/C++' : entry.bank === 'css' ? 'Systems' : 'DSA') + ' · ' + entry.q.question);
+      var page = entry.bank === 'cpp' ? 'cpp-questions.html' : entry.bank === 'css' ? 'computer-systems-structure-quiz.html' : 'dsa.html';
+      a.href = page + '?question=' + encodeURIComponent(entry.q.id) + (entry.bank === 'dsa' ? '#quizzes' : '');
+      item.appendChild(a);
+      item.appendChild(node('span', ' · ' + [entry.missed ? 'Missed' : '', entry.flagged ? 'Flagged' : ''].filter(Boolean).join(', ')));
+      if (entry.flagged) {
+        var remove = node('button', 'Remove flag', 'btn btn-ghost');
+        remove.type = 'button';
+        remove.addEventListener('click', function (e) {
+          var btn = e.currentTarget;
+          var bank = btn.dataset.bank, id = btn.dataset.id;
+          if (studyFlags.toggle(bank, id) === null) { reviewStatus.textContent = 'Could not save flag.'; return; }
+          buildQueue();
+          document.getElementById('build-review').focus();
+        });
+        remove.dataset.bank = entry.bank;
+        remove.dataset.id = entry.q.id;
+        item.appendChild(remove);
+      }
+      reviewList.appendChild(item);
+    }
+    more.hidden = shown >= queue.length;
+    reviewStatus.textContent = queue.length ? 'Showing ' + shown + ' of ' + queue.length + ' review questions.' : 'No checked mistakes or flagged questions yet.';
+  }
+  document.getElementById('build-review').addEventListener('click', async function () {
+    reviewStatus.textContent = 'Loading question banks…';
+    try {
+      if (!banks) {
+        await loadScript('assets/cpp-quiz-data.js');
+        await loadScript('assets/css-quiz-data.js');
+        var dsa = location.protocol === 'file:' ? { DSA_QUIZ_BANK: [] } : await import('./dsa-quiz-data.mjs');
+        banks = { cpp: window.__CPP_QUIZ_DATA__, css: quizData, dsa: dsa.DSA_QUIZ_BANK };
+      }
+      buildQueue();
+      if (location.protocol === 'file:') reviewStatus.textContent += ' Open the local server to include DSA questions.';
+    } catch (_) { reviewStatus.textContent = 'Could not load the review queue. Check the local server and try again.'; }
+  });
+  more.addEventListener('click', showMore);
+
+  var backupStatus = document.getElementById('backup-status');
+  var preview = document.getElementById('import-preview');
+  var sections = document.getElementById('import-sections');
+  var fileInput = document.getElementById('import-study');
+  var pending = null, importAttempt = 0;
+  function clearPreview() {
+    pending = null;
+    preview.hidden = true;
+    sections.replaceChildren();
+    fileInput.value = '';
+  }
+  document.getElementById('export-study').addEventListener('click', function () {
+    try {
+      var blob = new Blob([studyBackup.exportData(localStorage)], { type: 'application/json' });
+      var url = URL.createObjectURL(blob), a = node('a');
+      a.href = url;
+      a.download = 'c-cpp-study-backup.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      backupStatus.textContent = 'Backup prepared for download.';
+    } catch (e) { backupStatus.textContent = e.message; }
+  });
+  fileInput.addEventListener('change', async function () {
+    var attempt = ++importAttempt, file = fileInput.files[0];
+    pending = null;
+    preview.hidden = true;
+    sections.replaceChildren();
+    if (!file) return;
+    try {
+      if (file.size > 2000000) throw new Error('Backup exceeds the 2 MB limit.');
+      var entries = studyBackup.parse(await file.text());
+      if (attempt !== importAttempt) return;
+      pending = entries;
+      Object.keys(entries).forEach(function (key) {
+        var label = node('label'), check = node('input');
+        check.type = 'checkbox';
+        check.value = key;
+        var exists = localStorage.getItem(key) !== null;
+        check.checked = !exists;
+        label.append(check, document.createTextNode(' ' + studyBackup.labels[key] + ' · ' + studyBackup.describe(key, entries[key]) +
+          (exists ? ' · replaces existing progress' : ' · new progress')));
+        sections.appendChild(label);
+      });
+      preview.hidden = false;
+      backupStatus.textContent = 'Backup validated. Review the sections before importing.';
+    } catch (e) { if (attempt === importAttempt) { clearPreview(); backupStatus.textContent = e.message; } }
+  });
+  document.getElementById('cancel-import').addEventListener('click', function () {
+    importAttempt++;
+    clearPreview();
+    backupStatus.textContent = 'Import canceled.';
+  });
+  document.getElementById('confirm-import').addEventListener('click', function () {
+    var keys = Array.from(sections.querySelectorAll('input:checked')).map(function (el) { return el.value; });
+    if (!pending || !keys.length) { backupStatus.textContent = 'Select at least one section.'; return; }
+    if (!window.confirm('Replace the selected study progress with this backup?')) return;
+    try {
+      studyBackup.replaceSelected(localStorage, pending, keys);
+      clearPreview();
+      state = readPath();
+      renderPath();
+      if (banks) buildQueue();
+      backupStatus.textContent = 'Selected progress imported. Reload other open study tabs before continuing.';
+    } catch (e) { backupStatus.textContent = e.message; }
+  });
+})();

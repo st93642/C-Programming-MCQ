@@ -348,6 +348,14 @@
       }
 
       let state = loadState();
+      const requestedId = new URLSearchParams(window.location.search).get('question');
+      const requestedIndex = quizData.findIndex((q) => q.id === requestedId);
+      if (requestedIndex >= 0) {
+        state.currentQuestion = requestedIndex;
+        state.activeCategory = 'ALL';
+        state.searchQuery = '';
+        state.submitted = false;
+      }
       let timerInterval = null;
       let rovingNavIdx = state.currentQuestion;
       let lastTriggerEl = null;
@@ -719,6 +727,11 @@
         questionKicker.textContent = 'Question ' + (qIndex + 1) + ' of ' + TOTAL;
         questionCategory.textContent = q.category;
         questionText.innerHTML = formatTextWithCode(q.question, 'Question ' + (qIndex + 1) + ' code snippet');
+        const oldFlag = document.getElementById('systems-study-flag');
+        if (oldFlag) oldFlag.remove();
+        const flag = window.studyFlags.button('css', q.id);
+        flag.id = 'systems-study-flag';
+        clearAnswerBtn.parentElement.appendChild(flag);
         questionDiagram.innerHTML = renderDiagramHtml(q.diagram, 'Question ' + (qIndex + 1) + ' truth table');
 
         optionsMount.innerHTML = '';
@@ -1046,5 +1059,11 @@
         showResultsView();
       } else {
         showQuizView();
+        if (requestedIndex >= 0) {
+          saveState();
+          const cleanUrl = new URL(window.location.href);
+          cleanUrl.searchParams.delete('question');
+          try { window.history.replaceState(null, '', cleanUrl); } catch (_) {}
+        }
       }
     })();

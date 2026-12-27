@@ -84,6 +84,8 @@ The [expanded audit](docs/example-audit.md) records 251 syntax passes, four matc
 
 **Acceptance** - A learner can move from an explanation to relevant practice and back, resume a session and recover exported progress without silently overwriting unrelated data.
 
+**Progress** - The home page now provides three guided paths with local completion and resume, a review queue using stable question IDs, and versioned selective backup import and export. The [topic map and workflow guide](docs/study-paths.md) records prerequisites and lab coverage. Focused tests cover link targets, review flags, backup validation, selective replacement and browser navigation.
+
 ## Priority 4 - Expand the curriculum
 
 ### 7. Expand C and C++ in focused modules

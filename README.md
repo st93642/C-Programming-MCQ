@@ -55,7 +55,7 @@ Run only the tests affected by your changes with:
 npm test
 ```
 
-`npm test` runs `scripts/test-changed.mjs`. Each suite (`scripts/server.test.mjs`, `scripts/labs3d.test.mjs`, `scripts/quiz-common.test.mjs`, `scripts/question-audit.test.mjs`, `scripts/dsa-content.test.mjs`, `scripts/exam-content.test.mjs`) is frozen once it passes: a hash of the files it depends on is stored in `.test-baseline.json`, and a suite is skipped until one of those files changes. Use `npm run test:all` (`bun run test:all` also works) (or `node scripts/test-changed.mjs --force`) to run every suite regardless. The validator is fast and should run on every change. The static site has no compilation step. For an optional browser smoke test, install Python Playwright and its Chromium browser, then run
+`npm test` runs `scripts/test-changed.mjs`. Each suite (`scripts/server.test.mjs`, `scripts/labs3d.test.mjs`, `scripts/quiz-common.test.mjs`, `scripts/question-audit.test.mjs`, `scripts/dsa-content.test.mjs`, `scripts/exam-content.test.mjs`, `scripts/quiz-progress.test.mjs`, `scripts/test-cache.test.mjs`) is frozen once it passes: a hash of the files it depends on is stored in the local, ignored `.test-baseline.json`. A suite is skipped until an input changes. Missing inputs fail the run and failed suites are retried on the next run. The first run in a checkout runs every suite. Use `npm run test:all` (`bun run test:all` also works) (or `node scripts/test-changed.mjs --force`) to run every suite regardless. The validator is fast and should run on every change. The static site has no compilation step. For an optional browser smoke test, install Python Playwright and its Chromium browser, then run
 
 ```sh
 python -m pip install playwright
@@ -63,7 +63,7 @@ python -m playwright install chromium
 python scripts/browser-smoke.py
 ```
 
-Set `CHROMIUM_EXECUTABLE` to use an existing compatible Chromium executable. The smoke test checks mobile-width rendering, quiz persistence, exam filtering and self-test, SOC search, lab initialization, and the local-file warning. There is no CI service; run `npm test` and `node scripts/validate.mjs` locally before committing.
+Set `CHROMIUM_EXECUTABLE` to use an existing compatible Chromium executable. The smoke test checks mobile-width rendering, quiz persistence, answer feedback, navigation, submission, reset, unavailable storage, exam filtering and self-test, SOC search, lab initialization, and the local-file warning. There is no CI service; run `npm test` and `node scripts/validate.mjs` locally before committing.
 ## License
 
 Released into the public domain under the Unlicense. See [LICENSE](LICENSE).

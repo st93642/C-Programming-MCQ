@@ -117,6 +117,41 @@ try:
         page.goto(f"{base}/computer-systems-structure-quiz.html", wait_until="networkidle")
         assert page.locator("#options-mount input:checked").count() == 1
         page.close()
+        for name, options, check, feedback, results in [
+            ("cpp-questions.html", "#questions-container .option input", "#check-answer-btn",
+             ".answer-feedback.show", "#results-container"),
+            ("computer-systems-structure-quiz.html", "#options-mount input", "#check-btn",
+             "#answer-feedback .callout", "#results-section"),
+        ]:
+            page = browser.new_page(viewport={"width": 1280, "height": 900})
+            page.goto(f"{base}/{name}", wait_until="networkidle")
+            page.locator(options).first.check()
+            page.locator(check).click()
+            assert page.locator(feedback).first.is_visible(), name
+            page.locator("#next-btn").click()
+            page.locator("#prev-btn").click()
+            assert page.locator(options + ":checked").count() == 1, name
+            page.reload(wait_until="networkidle")
+            assert page.locator(options + ":checked").count() == 1, name
+            page.locator("#submit-btn").click()
+            page.locator("#confirm-submit-btn").click()
+            assert page.locator(results).is_visible(), name
+            page.locator("#review-back-btn").click()
+            page.locator("#reset-btn").click()
+            page.locator("#confirm-reset-btn").click()
+            assert page.locator(options + ":checked").count() == 0, name
+            page.close()
+
+            page = browser.new_page()
+            page.add_init_script("""(() => {
+              Storage.prototype.getItem = Storage.prototype.setItem =
+                function () { throw new Error('Storage unavailable'); };
+            })() """)
+            page.goto(f"{base}/{name}", wait_until="networkidle")
+            page.locator(options).first.check()
+            page.locator(check).click()
+            assert page.locator(feedback).first.is_visible(), name
+            page.close()
         for name in ["labs.html", "dsa.html"]:
             page = browser.new_page()
             page.goto((root / name).as_uri())

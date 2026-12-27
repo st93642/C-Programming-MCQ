@@ -22,7 +22,7 @@ This roadmap turns the project review into an ordered plan. Work within each mil
 
 **Acceptance** - Completed. Both banks have permanent IDs and save version 2 progress by ID. Tests cover reordering, insertion, removed questions, option changes and legacy migration. Chromium checks cover migration for both quizzes and the home progress display. The original positional saves assume the original bank and option order. See [quiz progress guidance](docs/quiz-progress.md) for editing rules and limitations.
 
-### 2. Strengthen repeatable validation
+### 2. Strengthen repeatable validation (implemented)
 
 1. Review the dependency lists in `scripts/test-changed.mjs` against actual imports and assets used by each suite. Include the runner configuration in cache invalidation or move to dependency discovery.
 2. Define cache behavior for missing inputs, changed dependencies and failed tests. Check whether a machine-specific baseline should remain tracked or be local, and document the chosen behavior.
@@ -31,6 +31,8 @@ This roadmap turns the project review into an ordered plan. Work within each mil
 5. Document exact local prerequisites and commands. Retain the current local workflow and Bun lockfile. The project currently has no CI service.
 
 **Acceptance** - A clean install can run the documented full suite, validator and browser checks. A change to a suite dependency cannot incorrectly reuse a prior passing result in the covered cases.
+
+The test cache is now local and ignored by Git. Its fingerprints include the runner and cache implementation, and missing inputs fail the run. A regression test covers changed inputs, failed runs, retries and missing files. Chromium checks cover both quizzes through feedback, navigation, reload, submission and reset, including operation with storage unavailable. The full suite, validator and browser smoke test passed on the development machine. A clean install on another platform remains to be verified.
 
 ## Priority 2 - Improve content reliability
 

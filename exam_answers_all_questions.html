@@ -13,338 +13,7 @@
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="assets/theme.css">
   <script src="assets/theme.js"></script>
-  <style>
-    .exam-hero {
-      margin-bottom: 1.25rem;
-    }
-
-    .exam-subtitle {
-      color: var(--text-muted);
-      font-size: 1rem;
-      margin-bottom: 0.75rem;
-      max-width: 72ch;
-    }
-
-    .exam-meta-line {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 1rem;
-    }
-
-    .exam-toolbar {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .exam-controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.65rem;
-    }
-
-    .exam-search-wrap {
-      flex: 1 1 16rem;
-      min-width: 12rem;
-      position: relative;
-    }
-
-    .exam-topic-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    .topic-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 2.35rem;
-      padding: 0.35rem 0.75rem;
-      border-radius: var(--radius-control);
-      border: 1px solid var(--border-input);
-      background-color: var(--surface);
-      color: var(--text-muted);
-      font-family: var(--font-sans);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .topic-btn:hover {
-      background-color: var(--surface-subtle);
-      color: var(--text);
-    }
-
-    .topic-btn[aria-pressed="true"] {
-      background-color: var(--accent-bg);
-      border-color: var(--accent);
-      color: var(--accent-text);
-    }
-
-    .exam-filter-status {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin: 0;
-    }
-
-    .questions-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1.15rem;
-    }
-
-    .question-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 0.4rem 0.75rem;
-      padding-bottom: 0.75rem;
-      margin-bottom: 0.9rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .question-number {
-      font-family: var(--font-mono);
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--accent-text);
-      margin: 0;
-    }
-
-    .question-topic {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .question-text {
-      font-size: 0.98rem;
-      line-height: 1.6;
-      padding: 0.85rem 1rem;
-      margin-bottom: 0.95rem;
-      border-radius: var(--radius-control);
-      border: 1px solid var(--border);
-      background-color: var(--surface-subtle);
-      color: var(--text);
-      white-space: pre-wrap;
-      overflow-x: auto;
-      overflow-wrap: break-word;
-    }
-
-    .answer-option {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      gap: 0.45rem 0.65rem;
-      padding: 0.7rem 0.95rem;
-      margin: 0.5rem 0;
-      border-radius: var(--radius-control);
-      background-color: var(--surface);
-      border: 1px solid var(--border-input);
-      color: var(--text);
-      min-width: 0;
-      overflow-wrap: break-word;
-    }
-
-    .answer-option::before {
-      content: "\25CB";
-      flex-shrink: 0;
-      color: var(--text-muted);
-      font-size: 1rem;
-      line-height: 1.5;
-    }
-
-    .answer-option.code-option {
-      align-items: flex-start;
-    }
-
-    .answer-option.code-option pre {
-      flex: 1 1 14rem;
-      min-width: 0;
-      margin: 0;
-      padding: 0.65rem 0.8rem;
-      font-size: 0.85rem;
-    }
-
-    .answer-option.is-correct {
-      background-color: var(--success-bg);
-      border-color: var(--success-border);
-      font-weight: 500;
-    }
-
-    .answer-option.is-correct::before {
-      content: "\2713";
-      color: var(--success-text);
-      font-weight: 700;
-    }
-
-    .answer-option.is-correct::after {
-      content: "Correct Answer";
-      margin-left: auto;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--success-text);
-      white-space: nowrap;
-    }
-
-    @media (max-width: 640px) {
-      .answer-option.is-correct::after {
-        flex-basis: 100%;
-        margin-left: 1.4rem;
-      }
-    }
-
-    .explanation {
-      background-color: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-control);
-      padding: 0.95rem 1.1rem;
-      margin-top: 1rem;
-      color: var(--text);
-      min-width: 0;
-    }
-
-    .explanation h3 {
-      font-family: var(--font-serif);
-      font-size: 1rem;
-      color: var(--accent-text);
-      margin: 0 0 0.55rem;
-    }
-
-    .explanation p:last-child,
-    .explanation ul:last-child,
-    .explanation ol:last-child {
-      margin-bottom: 0;
-    }
-
-    .explanation ul,
-    .explanation ol {
-      margin: 0.45rem 0 0.7rem 1.3rem;
-      padding: 0;
-    }
-
-    .explanation li {
-      margin-bottom: 0.28rem;
-    }
-
-    .numerical-answer {
-      padding: 0.8rem 1rem;
-      border-radius: var(--radius-control);
-      border: 1px solid var(--success-border);
-      background-color: var(--success-bg);
-      margin: 0.7rem 0;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .numerical-answer .value {
-      font-family: var(--font-mono);
-      font-size: 1.1rem;
-      font-weight: 700;
-      padding: 0.15rem 0.6rem;
-      border-radius: var(--radius-control);
-      background-color: var(--surface);
-      border: 1px solid var(--success-border);
-      color: var(--success-text);
-    }
-
-    /* Self-test Study Mode: hides answers until learner clicks Reveal */
-    .reveal-row {
-      display: none;
-      margin-top: 0.85rem;
-    }
-
-    body.study-mode .question-card:not(.is-revealed) .reveal-row {
-      display: flex;
-    }
-
-    body.study-mode .question-card:not(.is-revealed) .answer-option.is-correct {
-      background-color: var(--surface);
-      border-color: var(--border-input);
-      font-weight: 400;
-    }
-
-    body.study-mode .question-card:not(.is-revealed) .answer-option.is-correct::before {
-      content: "\25CB";
-      color: var(--text-muted);
-      font-weight: 400;
-    }
-
-    body.study-mode .question-card:not(.is-revealed) .answer-option.is-correct::after {
-      content: none;
-    }
-
-    body.study-mode .question-card:not(.is-revealed) .explanation,
-    body.study-mode .question-card:not(.is-revealed) .numerical-answer {
-      display: none;
-    }
-
-    body.study-mode .question-card:not(.is-revealed) .match-table td:last-child {
-      color: transparent;
-      user-select: none;
-      background-color: var(--surface-subtle);
-    }
-
-    body.study-mode .question-card:not(.is-revealed) .match-table td:last-child * {
-      visibility: hidden;
-    }
-
-    .summary-card {
-      margin-top: 1.5rem;
-    }
-
-    .summary-card h2 {
-      margin-bottom: 0.85rem;
-    }
-
-    .summary-card h3 {
-      color: var(--accent-text);
-      margin-top: 1.05rem;
-      margin-bottom: 0.45rem;
-    }
-
-    .summary-card ul {
-      margin: 0.4rem 0 0.8rem 1.3rem;
-      padding: 0;
-    }
-
-    .summary-card li {
-      margin-bottom: 0.35rem;
-    }
-
-    .lab-jump-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem 0.9rem;
-      margin-top: 0.85rem;
-      font-size: 0.92rem;
-    }
-
-    .empty-state {
-      text-align: center;
-      color: var(--text-muted);
-      padding: 2rem 1rem;
-    }
-
-    @media print {
-      .question-card {
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/exam-review.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -999,7 +668,7 @@ else
           <h2 class="question-number">Question 22</h2>
           <span class="question-topic">Types &amp; I/O &middot; Matching</span>
         </div>
-        <div class="question-text">On a common 64-bit Linux/macOS (LP64) system, how many bytes of memory are allocated for the following data types?</div>
+        <div class="question-text">On a typical LP64 system with 8-bit bytes, 2-byte short, 4-byte int and float, 8-byte long and double, and 1-byte bool, what are the sizes of these types?</div>
 
         <div class="table-wrap" tabindex="0" role="region" aria-label="Question 22 data type sizes table"><table class="match-table"><thead><tr><th scope="col">Data Type</th><th scope="col">Size (Bytes)</th></tr></thead><tbody>
           <tr><td><code>double</code></td><td>8</td></tr>
@@ -1015,7 +684,7 @@ else
         <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
         <div class="explanation">
           <h3>Explanation</h3>
-          <p>These sizes follow the standard 64-bit Linux/macOS LP64 data model. Note that on 64-bit Windows (LLP64), <code>long int</code> is 4 bytes while <code>long long</code> is 8 bytes; use <code>&lt;cstdint&gt;</code> fixed-width types (such as <code>int32_t</code>, <code>int64_t</code>) when exact byte widths are required.</p>
+          <p>These sizes use the assumptions in the question. LP64 describes the relative widths of int, long and pointers; it does not determine every type in the table. Note that on 64-bit Windows (LLP64), <code>long int</code> is 4 bytes while <code>long long</code> is 8 bytes; use <code>&lt;cstdint&gt;</code> fixed-width types (such as <code>int32_t</code>, <code>int64_t</code>) when exact byte widths are required.</p>
         </div>
       </article>
 
@@ -1032,12 +701,12 @@ else
         <div class="answer-option">The compiler can create an executable file without linking</div>
         <div class="answer-option is-correct">The compiler checks the program's syntax</div>
         <div class="answer-option">Compilation also includes running the program</div>
-        <div class="answer-option is-correct">During compilation, the source code is converted into machine code.</div>
+        <div class="answer-option is-correct">Compilation translates source code, often into object code or an intermediate representation.</div>
 
         <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
         <div class="explanation">
           <h3>Explanation</h3>
-          <p>Compilation checks syntax and types before execution, translates source code into machine code (object files), and aborts executable generation if syntax errors occur. Linking is still required to combine object files and libraries into a runnable executable, and compilation itself does not run the program.</p>
+          <p>Compilation checks syntax and types before execution, translates source code into a lower-level representation, and normally prevents a successful build when syntax errors occur. Linking is still required to combine object files and libraries into a runnable executable, and compilation itself does not run the program.</p>
         </div>
       </article>
 
@@ -1089,19 +758,19 @@ else
           <h2 class="question-number">Question 26</h2>
           <span class="question-topic">Syntax &amp; Compilation &middot; Multi-select</span>
         </div>
-        <div class="question-text">Which variable names are acceptable?</div>
+        <div class="question-text">Which variable names are suitable for portable user-defined C++ identifiers?</div>
 
         <div class="answer-option is-correct">hello_world_42</div>
         <div class="answer-option">a_20$_game</div>
         <div class="answer-option is-correct">helloWorld</div>
         <div class="answer-option">is even</div>
         <div class="answer-option">20_bucks_game</div>
-        <div class="answer-option is-correct">cRaZy__NAme_</div>
+        <div class="answer-option">cRaZy__NAme_</div>
 
         <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
         <div class="explanation">
           <h3>Explanation</h3>
-          <p>C++ identifiers may contain letters, digits, and underscores, and cannot start with a digit or contain spaces or punctuation like <code>$</code> (in portable standard C++). Therefore <code>hello_world_42</code>, <code>helloWorld</code>, and <code>cRaZy__NAme_</code> are valid.</p>
+          <p>C++ identifiers may contain letters, digits, and underscores, and cannot start with a digit or contain spaces or punctuation like <code>$</code> (in portable standard C++). Therefore <code>hello_world_42</code> and <code>helloWorld</code> are suitable. Names containing a double underscore anywhere are reserved for the implementation, so avoid <code>cRaZy__NAme_</code>.</p>
         </div>
       </article>
 
@@ -1225,7 +894,7 @@ else
         </div>
         <div class="question-text">Which of the following statements about mathematical functions (&lt;cmath&gt;) in C++ are correct?</div>
 
-        <div class="answer-option is-correct">To use mathematical functions, it is necessary to include #include &lt;cmath&gt;.</div>
+        <div class="answer-option is-correct">The standard declarations of these functions are provided by &lt;cmath&gt;.</div>
         <div class="answer-option">The function sin(x) takes its argument in degrees.</div>
         <div class="answer-option">The function sqrt(x) can calculate the square root of a negative number and the result will be a real number.</div>
         <div class="answer-option">Mathematical functions in C++ work only with variables of type float.</div>
@@ -1235,7 +904,7 @@ else
         <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
         <div class="explanation">
           <h3>Explanation</h3>
-          <p>Standard math helpers such as <code>pow</code>, <code>sqrt</code>, and <code>sin</code> live in <code>&lt;cmath&gt;</code> and are overloaded for <code>float</code>, <code>double</code>, and <code>long double</code>. Trigonometric functions take arguments in <strong>radians</strong> (not degrees), and <code>sqrt</code> of a negative real input yields a domain error (<code>NaN</code>), not a real number.</p>
+          <p>Standard math helpers such as <code>pow</code>, <code>sqrt</code>, and <code>sin</code> live in <code>&lt;cmath&gt;</code> and are overloaded for <code>float</code>, <code>double</code>, and <code>long double</code>. Trigonometric functions take arguments in <strong>radians</strong> (not degrees), and <code>sqrt</code> of a negative real input has a domain error. IEEE floating-point implementations commonly return <code>NaN</code> in this case.</p>
         </div>
       </article>
 
@@ -1259,7 +928,7 @@ else
         <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
         <div class="explanation">
           <h3>Explanation</h3>
-          <p>C++ variable identifiers allow only letters, digits (after the first character), and underscores (<code>_</code>). Operator symbols (<code>!</code>, <code>&amp;</code>, <code>%</code>, <code>.</code>) and whitespace are forbidden.</p>
+          <p>For the basic character set, identifiers use letters, digits and underscores (<code>_</code>), and cannot start with a digit. C++ also supports certain Unicode characters under version-specific rules. Operator symbols (<code>!</code>, <code>&amp;</code>, <code>%</code>, <code>.</code>) and whitespace are forbidden.</p>
         </div>
       </article>
 
@@ -1294,7 +963,7 @@ else
           <h2 class="question-number">Question 35</h2>
           <span class="question-topic">Types &amp; I/O &middot; Single choice</span>
         </div>
-        <div class="question-text">How much memory does an array occupy if it is declared as follows:
+        <div class="question-text">Assuming <code>sizeof(short int) == 2</code>, how many bytes does this array occupy?
     short int arr[2][3];</div>
 
         <div class="answer-option">4</div>
@@ -1306,7 +975,7 @@ else
         <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
         <div class="explanation">
           <h3>Explanation</h3>
-          <p><code>sizeof(short int)</code> is 2 bytes on standard desktop architectures, and <code>arr[2][3]</code> contains <code>2 * 3 = 6</code> elements, so total size is <code>6 * 2 = 12</code> bytes.</p>
+          <p>The array contains <code>2 * 3 = 6</code> elements. Its size is <code>6 * sizeof(short int)</code>, which is <code>12</code> bytes under the stated assumption.</p>
         </div>
       </article>
 
@@ -1482,91 +1151,6 @@ else
     <a href="LICENSE">Public Domain (Unlicense)</a>
   </footer>
 
-  <script>
-    (function () {
-      'use strict';
-      var activeTopic = 'all';
-      var query = '';
-      var studyMode = false;
-
-      var cards = Array.prototype.slice.call(document.querySelectorAll('.question-card'));
-      var topicBtns = Array.prototype.slice.call(document.querySelectorAll('[data-topic-filter]'));
-      var searchInput = document.getElementById('exam-search');
-      var studyBtn = document.getElementById('study-mode-btn');
-      var statusEl = document.getElementById('exam-filter-status');
-      var emptyEl = document.getElementById('exam-empty-state');
-
-      function applyFilters() {
-        var visible = 0;
-        var q = query.trim().toLowerCase();
-        for (var i = 0; i < cards.length; i++) {
-          var card = cards[i];
-          var topic = card.getAttribute('data-topic') || '';
-          var matchTopic = activeTopic === 'all' || topic === activeTopic;
-          var matchQuery = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
-          var show = matchTopic && matchQuery;
-          card.hidden = !show;
-          if (show) visible++;
-        }
-        if (statusEl) {
-          statusEl.textContent = 'Showing ' + visible + ' of ' + cards.length + ' questions';
-        }
-        if (emptyEl) {
-          emptyEl.hidden = visible > 0;
-        }
-      }
-
-      for (var t = 0; t < topicBtns.length; t++) {
-        topicBtns[t].addEventListener('click', function () {
-          activeTopic = this.getAttribute('data-topic-filter') || 'all';
-          for (var k = 0; k < topicBtns.length; k++) {
-            topicBtns[k].setAttribute('aria-pressed', topicBtns[k] === this ? 'true' : 'false');
-          }
-          applyFilters();
-        });
-      }
-
-      if (searchInput) {
-        searchInput.addEventListener('input', function () {
-          query = this.value || '';
-          applyFilters();
-        });
-      }
-
-      if (studyBtn) {
-        studyBtn.addEventListener('click', function () {
-          studyMode = !studyMode;
-          document.body.classList.toggle('study-mode', studyMode);
-          studyBtn.setAttribute('aria-pressed', studyMode ? 'true' : 'false');
-          studyBtn.textContent = studyMode ? 'Self-Test Mode: On' : 'Self-Test Mode: Off';
-          for (var i = 0; i < cards.length; i++) {
-            cards[i].classList.remove('is-revealed');
-          }
-        });
-      }
-
-      for (var c = 0; c < cards.length; c++) {
-        (function (card) {
-          var btn = card.querySelector('.reveal-btn');
-          if (!btn) return;
-          btn.addEventListener('click', function () {
-            card.classList.add('is-revealed');
-          });
-        })(cards[c]);
-      }
-
-      // Compute exact topic counts dynamically so buttons always stay in sync
-      var counts = { all: cards.length };
-      for (var j = 0; j < cards.length; j++) {
-        var tp = cards[j].getAttribute('data-topic') || '';
-        counts[tp] = (counts[tp] || 0) + 1;
-      }
-      for (var b = 0; b < topicBtns.length; b++) {
-        var key = topicBtns[b].getAttribute('data-topic-filter');
-        var label = topicBtns[b].textContent.replace(/\s*\(\d+\)$/, '');
-        topicBtns[b].textContent = label + ' (' + (counts[key] || 0) + ')';
-      }
-    })();
-  </script>
+  <script src="assets/exam-review.js"></script>
 </body>
 </html>

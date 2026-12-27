@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { DSA_QUIZ_BANK } from '../assets/dsa-quiz-data.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -638,6 +639,17 @@ function testEscapeFn(escapeFn, sourceLabel, formatOptionFn) {
   }
 }
 
+// Concatenated source of local classic <script src> files, so checks that used to
+// scan inline page code keep working after scripts moved into assets/.
+function externalClassicJs(absPath, parsed) {
+  return parsed.scripts
+    .filter((s) => s.attrs.get('src') && !/^(?:[a-z]+:)?\/\//i.test(s.attrs.get('src')) && (s.attrs.get('type') || '').toLowerCase() !== 'module')
+    .map((s) => {
+      const p = path.resolve(path.dirname(absPath), s.attrs.get('src'));
+      return fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : '';
+    })
+    .join('\n');
+}
 function checkEscaping(parsedPages) {
   // 1. Test assets/quiz-common.js escapeHtml + formatOptionText in isolated empty context
   const commonPath = path.join(ROOT, 'assets/quiz-common.js');
@@ -680,7 +692,7 @@ function checkEscaping(parsedPages) {
     const inlineCode = cpp.parsed.scripts
       .filter((s) => !s.attrs.has('src') && (s.attrs.get('type') || '').toLowerCase() !== 'application/json')
       .map((s) => s.content)
-      .join('\n');
+      .join('\n') + '\n' + cpp.extraJs;
     if (!/\b(?:Q|mcqQuiz)\.escapeHtml\s*\(/.test(inlineCode)) {
       addError('escaping', 'cpp-questions.html', 'Inline script does not apply Q.escapeHtml(...)');
     }
@@ -698,7 +710,7 @@ function checkEscaping(parsedPages) {
     const inlineCode = cssq.parsed.scripts
       .filter((s) => !s.attrs.has('src'))
       .map((s) => s.content)
-      .join('\n');
+      .join('\n') + '\n' + cssq.extraJs;
     const escSrc = extractFunctionSource(inlineCode, 'escapeHtml');
     if (!escSrc) {
       addError('escaping', 'computer-systems-structure-quiz.html', 'escapeHtml function not found in inline script');
@@ -767,7 +779,7 @@ function main() {
     const html = fs.readFileSync(absPath, 'utf8');
     const parsed = parseHtml(html);
     stats.htmlFiles++;
-    parsedPages.set(rel, { absPath, html, parsed });
+    parsedPages.set(rel, { absPath, html, parsed, extraJs: externalClassicJs(absPath, parsed) });
 
     // Doctype
     if (!parsed.hasDoctype || !parsed.doctypeValid) {
@@ -930,49 +942,43 @@ function main() {
   if (!cppPage) {
     addError('data', 'cpp-questions.html', 'Missing cpp-questions.html');
   } else {
-    const startMarker = '<!-- QUIZ_DATA_START -->';
-    const endMarker = '<!-- QUIZ_DATA_END -->';
-    const startIdx = cppPage.html.indexOf(startMarker);
-    const endIdx = cppPage.html.indexOf(endMarker);
-    if (startIdx === -1 || endIdx === -1 || endIdx <= startIdx) {
-      addError('data', 'cpp-questions.html', 'Missing or misordered QUIZ_DATA_START / QUIZ_DATA_END markers');
+    const dataPath = path.join(ROOT, 'assets', 'cpp-quiz-data.js');
+    if (!fs.existsSync(dataPath)) {
+      addError('data', 'cpp-questions.html', 'Missing assets/cpp-quiz-data.js');
+    } else if (!cppPage.parsed.scripts.some((s) => s.attrs.get('src') === 'assets/cpp-quiz-data.js')) {
+      addError('data', 'cpp-questions.html', 'Page does not load assets/cpp-quiz-data.js');
     } else {
-      const between = cppPage.html.slice(startIdx + startMarker.length, endIdx);
-      const scriptMatch = between.match(/<script[^>]*id=["']quiz-data["'][^>]*>([\s\S]*?)<\/script>/i);
-      if (!scriptMatch) {
-        addError('data', 'cpp-questions.html', 'Missing <script id="quiz-data"> between QUIZ_DATA markers');
-      } else {
-        try {
-          cppQuestions = JSON.parse(scriptMatch[1]);
-          validateQuestionBank(
-            'cpp-questions.html',
-            'quizData',
-            cppQuestions,
-            EXPECTED_COUNTS['cpp-questions.html'],
-          );
-          const missingExp = [];
-          for (let qi = 0; qi < cppQuestions.length; qi++) {
-            const exp = cppQuestions[qi]?.explanation;
-            if (typeof exp !== 'string' || exp.trim().length === 0) {
-              missingExp.push(qi);
-            }
+      try {
+        const ctx = vm.createContext({ window: {} });
+        vm.runInContext(fs.readFileSync(dataPath, 'utf8'), ctx, { timeout: 5000 });
+        cppQuestions = JSON.parse(JSON.stringify(ctx.window.__CPP_QUIZ_DATA__));
+        validateQuestionBank(
+          'cpp-questions.html',
+          'quizData',
+          cppQuestions,
+          EXPECTED_COUNTS['cpp-questions.html'],
+        );
+        const missingExp = [];
+        for (let qi = 0; qi < cppQuestions.length; qi++) {
+          const exp = cppQuestions[qi]?.explanation;
+          if (typeof exp !== 'string' || exp.trim().length === 0) {
+            missingExp.push(qi);
           }
-          if (missingExp.length > 0) {
-            const sample = missingExp.slice(0, 10).join(', ');
-            const suffix = missingExp.length > 10 ? ', ...' : '';
-            addError(
-              'data',
-              'cpp-questions.html',
-              `${missingExp.length} of ${cppQuestions.length} questions missing non-empty explanation (sample indices: ${sample}${suffix})`,
-            );
-          }
-        } catch (err) {
-          addError('data', 'cpp-questions.html', `Failed to parse #quiz-data JSON: ${err.message}`);
         }
+        if (missingExp.length > 0) {
+          const sample = missingExp.slice(0, 10).join(', ');
+          const suffix = missingExp.length > 10 ? ', ...' : '';
+          addError(
+            'data',
+            'cpp-questions.html',
+            `${missingExp.length} of ${cppQuestions.length} questions missing non-empty explanation (sample indices: ${sample}${suffix})`,
+          );
+        }
+      } catch (err) {
+        addError('data', 'cpp-questions.html', `Failed to load assets/cpp-quiz-data.js: ${err.message}`);
       }
     }
   }
-
   const cssPage = parsedPages.get('computer-systems-structure-quiz.html');
   if (!cssPage) {
     addError('data', 'computer-systems-structure-quiz.html', 'Missing computer-systems-structure-quiz.html');
@@ -980,7 +986,7 @@ function main() {
     const inlineJs = cssPage.parsed.scripts
       .filter((s) => !s.attrs.has('src'))
       .map((s) => s.content)
-      .join('\n');
+      .join('\n') + '\n' + cssPage.extraJs;
     const qLiteral = extractAssignedArrayLiteral(inlineJs, /\bconst\s+quizData\s*=/);
     if (!qLiteral) {
       addError('data', 'computer-systems-structure-quiz.html', 'Could not locate const quizData = [...]');
@@ -1011,6 +1017,29 @@ function main() {
     }
   }
 
+  // Check the home page's published counts against their owning content.
+  const home = parsedPages.get('index.html');
+  if (home && cppQuestions && cssQuestions) {
+    const studio = fs.readFileSync(path.join(ROOT, 'assets/dsa-studio.mjs'), 'utf8');
+    const chapterStart = studio.indexOf('const DSA_CHAPTERS =');
+    const chapterEnd = studio.indexOf('const EMBED_LAB_META =', chapterStart);
+    const chapters = chapterStart >= 0 && chapterEnd > chapterStart
+      ? (studio.slice(chapterStart, chapterEnd).match(/id:\s*'ch-/g) || []).length : 0;
+    const dsa = parsedPages.get('dsa.html')?.html || '';
+    const labs = parsedPages.get('labs.html')?.html || '';
+    const animations = new Set([...dsa.matchAll(/data-anim-tab="([^"]+)"/g)].map(m => m[1])).size;
+    const labCount = new Set([...labs.matchAll(/data-lab="([^"]+)"/g)].map(m => m[1])).size;
+    const labels = [
+      `${chapters} chapters`, `${animations} animations`,
+      `${DSA_QUIZ_BANK.length} Qs`, `${labCount} interactive labs`,
+      `${cppQuestions.length.toLocaleString('en-US')} C/C++ quiz questions`,
+      `${cssQuestions.length} computer systems questions`,
+    ];
+    for (const label of labels) {
+      if (!home.html.includes(label)) addError('counts', 'index.html', `Missing current count label: ${label}`);
+    }
+  }
+
   // ---- Check 4: Escaping ----
   const mcqQuizApi = checkEscaping(parsedPages);
   if (mcqQuizApi && typeof mcqQuizApi.escapeHtml === 'function' && cppQuestions) {
@@ -1025,7 +1054,7 @@ function main() {
     const inlineJs = cssPage.parsed.scripts
       .filter((s) => !s.attrs.has('src'))
       .map((s) => s.content)
-      .join('\n');
+      .join('\n') + '\n' + cssPage.extraJs;
     const escSrc = extractFunctionSource(inlineJs, 'escapeHtml');
     if (escSrc) {
       try {

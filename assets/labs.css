@@ -957,6 +957,11 @@ html:not(.dark) .lab3d-stage {
   cursor: grabbing;
 }
 
+.lab3d-canvas:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -3px;
+}
+
 .lab3d-fallback {
   position: absolute;
   inset: 0;

@@ -1,0 +1,1117 @@
+{
+  "compiler": "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r1) 16.2.0",
+  "questionFingerprint": "ef606279cb296ca5b2c3c8c08d99481adcc5aa7aed8e9382a727c750f1b6d4dd",
+  "tutorial": [
+    {
+      "id": "ch-complexity",
+      "standard": "c++17",
+      "ok": true,
+      "diagnostics": ""
+    },
+    {
+      "id": "ch-linear",
+      "standard": "c++17",
+      "ok": true,
+      "diagnostics": ""
+    },
+    {
+      "id": "ch-stack-deque",
+      "standard": "c++17",
+      "ok": true,
+      "diagnostics": ""
+    },
+    {
+      "id": "ch-hashing",
+      "standard": "c++17",
+      "ok": true,
+      "diagnostics": ""
+    },
+    {
+      "id": "ch-trees",
+      "standard": "c++17",
+      "ok": true,
+      "diagnostics": ""
+    },
+    {
+      "id": "ch-sorting",
+      "standard": "c++17",
+      "ok": true,
+      "diagnostics": ""
+    },
+    {
+      "id": "ch-graphs",
+      "standard": "c++17",
+      "ok": true,
+      "diagnostics": ""
+    },
+    {
+      "id": "ch-dp",
+      "standard": "c++17",
+      "ok": true,
+      "diagnostics": ""
+    },
+    {
+      "id": "ch-strings",
+      "standard": "c++17",
+      "ok": true,
+      "diagnostics": ""
+    },
+    {
+      "id": "ch-bits",
+      "standard": "c++20",
+      "ok": true,
+      "diagnostics": ""
+    },
+    {
+      "id": "ch-dsu-range",
+      "standard": "c++20",
+      "ok": true,
+      "diagnostics": ""
+    },
+    {
+      "id": "ch-flow-paths",
+      "standard": "c++20",
+      "ok": true,
+      "diagnostics": ""
+    }
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 2,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 3,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 4,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 5,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 6,
+      "status": "platform-dependent-answer",
+      "output": "4"
+    },
+    {
+      "number": 58,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 63,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 66,
+      "status": "platform-dependent-answer",
+      "output": "4"
+    },
+    {
+      "number": 90,
+      "status": "output-match",
+      "output": "10"
+    },
+    {
+      "number": 91,
+      "status": "output-match",
+      "output": "6"
+    },
+    {
+      "number": 92,
+      "status": "output-match",
+      "output": "2"
+    },
+    {
+      "number": 93,
+      "status": "output-match",
+      "output": "6"
+    },
+    {
+      "number": 94,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 95,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 110,
+      "status": "conceptual-or-not-extractable"
+    },
+    {
+      "number": 115,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 122,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 128,
+      "status": "output-match",
+      "output": "5 7"
+    },
+    {
+      "number": 129,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 164,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 166,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 171,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 175,
+      "status": "output-match",
+      "output": "20"
+    },
+    {
+      "number": 176,
+      "status": "output-match",
+      "output": "5"
+    },
+    {
+      "number": 177,
+      "status": "output-match",
+      "output": "2"
+    },
+    {
+      "number": 178,
+      "status": "output-match",
+      "output": "2"
+    },
+    {
+      "number": 179,
+      "status": "undefined-behavior-answer"
+    },
+    {
+      "number": 180,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 181,
+      "status": "output-match",
+      "output": "8"
+    },
+    {
+      "number": 182,
+      "status": "output-match",
+      "output": "7"
+    },
+    {
+      "number": 183,
+      "status": "output-match",
+      "output": "10"
+    },
+    {
+      "number": 184,
+      "status": "output-match",
+      "output": "3"
+    },
+    {
+      "number": 185,
+      "status": "output-match",
+      "output": "1"
+    },
+    {
+      "number": 186,
+      "status": "output-match",
+      "output": "10"
+    },
+    {
+      "number": 187,
+      "status": "output-match",
+      "output": "5"
+    },
+    {
+      "number": 188,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 189,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 190,
+      "status": "output-match",
+      "output": "6"
+    },
+    {
+      "number": 191,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 192,
+      "status": "output-match",
+      "output": "11"
+    },
+    {
+      "number": 193,
+      "status": "output-match",
+      "output": "9"
+    },
+    {
+      "number": 194,
+      "status": "output-match",
+      "output": "20"
+    },
+    {
+      "number": 195,
+      "status": "output-match",
+      "output": "5"
+    },
+    {
+      "number": 196,
+      "status": "output-match",
+      "output": "1"
+    },
+    {
+      "number": 197,
+      "status": "output-match",
+      "output": "10"
+    },
+    {
+      "number": 198,
+      "status": "output-match",
+      "output": "5"
+    },
+    {
+      "number": 199,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 200,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 201,
+      "status": "output-match",
+      "output": "6"
+    },
+    {
+      "number": 216,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 258,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 265,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 267,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 269,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 293,
+      "status": "platform-dependent-answer",
+      "output": "1"
+    },
+    {
+      "number": 294,
+      "status": "platform-dependent-answer",
+      "output": "1"
+    },
+    {
+      "number": 298,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 307,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 315,
+      "status": "expected-invalid-program",
+      "diagnostics": "<stdin>: In function 'int main()':\n<stdin>:5:13: error: 'i' was not declared in this scope\n<stdin>: At global scope:\n<stdin>:13:1: error: 'cout' does not name a type\n"
+    },
+    {
+      "number": 316,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 317,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 328,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 357,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 368,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 406,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 408,
+      "status": "output-match",
+      "output": "5 7"
+    },
+    {
+      "number": 409,
+      "status": "output-match",
+      "output": "0"
+    },
+    {
+      "number": 410,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 411,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 412,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 413,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 414,
+      "status": "output-match",
+      "output": "2"
+    },
+    {
+      "number": 415,
+      "status": "output-match",
+      "output": "20"
+    },
+    {
+      "number": 416,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 417,
+      "status": "undefined-behavior-answer",
+      "output": "40"
+    },
+    {
+      "number": 418,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 419,
+      "status": "undefined-behavior-answer",
+      "output": "8"
+    },
+    {
+      "number": 420,
+      "status": "output-match",
+      "output": "40"
+    },
+    {
+      "number": 421,
+      "status": "undefined-behavior-answer",
+      "output": "3 8"
+    },
+    {
+      "number": 422,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 423,
+      "status": "output-match",
+      "output": "5"
+    },
+    {
+      "number": 424,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 425,
+      "status": "output-match",
+      "output": "6"
+    },
+    {
+      "number": 426,
+      "status": "output-match",
+      "output": "4"
+    },
+    {
+      "number": 427,
+      "status": "output-match",
+      "output": "5"
+    },
+    {
+      "number": 429,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 430,
+      "status": "output-match",
+      "output": "2"
+    },
+    {
+      "number": 431,
+      "status": "output-match",
+      "output": "0"
+    },
+    {
+      "number": 433,
+      "status": "output-match",
+      "output": "15"
+    },
+    {
+      "number": 434,
+      "status": "output-match",
+      "output": "7"
+    },
+    {
+      "number": 435,
+      "status": "output-match",
+      "output": "7"
+    },
+    {
+      "number": 436,
+      "status": "output-match",
+      "output": "2"
+    },
+    {
+      "number": 437,
+      "status": "output-match",
+      "output": "1"
+    },
+    {
+      "number": 438,
+      "status": "output-match",
+      "output": "4"
+    },
+    {
+      "number": 439,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 440,
+      "status": "output-match",
+      "output": "3"
+    },
+    {
+      "number": 441,
+      "status": "output-match",
+      "output": "0"
+    },
+    {
+      "number": 442,
+      "status": "output-match",
+      "output": "2"
+    },
+    {
+      "number": 443,
+      "status": "output-match",
+      "output": "1"
+    },
+    {
+      "number": 444,
+      "status": "output-match",
+      "output": "2"
+    },
+    {
+      "number": 445,
+      "status": "output-match",
+      "output": "1"
+    },
+    {
+      "number": 446,
+      "status": "conceptual-or-not-extractable"
+    },
+    {
+      "number": 447,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 448,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 449,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 450,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 452,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 461,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 466,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 468,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 470,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 543,
+      "status": "conceptual-or-not-extractable"
+    },
+    {
+      "number": 578,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 602,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 603,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 604,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 605,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 606,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 607,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 608,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 609,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 610,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 611,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 612,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 613,
+      "status": "output-match",
+      "output": "12"
+    },
+    {
+      "number": 614,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 615,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 616,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 617,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 618,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 619,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 620,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 621,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 622,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 623,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 624,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 625,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 626,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 627,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 628,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 629,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 630,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 631,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 632,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 633,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 634,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 635,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 636,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 637,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 638,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 639,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 640,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 641,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 642,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 643,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 644,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 645,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 646,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 647,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 648,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 649,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 650,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 651,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 652,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 653,
+      "status": "output-match",
+      "output": "100"
+    },
+    {
+      "number": 654,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 655,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 656,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 657,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 658,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 659,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 660,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 661,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 662,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 663,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 664,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 665,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 666,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 667,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 668,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 669,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 670,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 936,
+      "status": "output-match",
+      "output": "12"
+    },
+    {
+      "number": 937,
+      "status": "output-match",
+      "output": "10"
+    },
+    {
+      "number": 950,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 951,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 955,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 971,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 1001,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 1002,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 1009,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 1010,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 1011,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 1015,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 1018,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 1019,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 1020,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 1021,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 1022,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 1029,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 1031,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 1040,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 1041,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 1047,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 1059,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 1060,
+      "status": "syntax-pass"
+    },
+    {
+      "number": 1061,
+      "status": "syntax-pass"
+    }
+  ],
+  "dsaQuiz": [
+    {
+      "id": "cmp-1",
+      "ok": true,
+      "diagnostics": ""
+    },
+    {
+      "id": "cmp-2",
+      "ok": true,
+      "diagnostics": ""
+    },
+    {
+      "id": "cmp-4",
+      "ok": true,
+      "diagnostics": ""
+    },
+    {
+      "id": "cmp-7",
+      "ok": true,
+      "diagnostics": ""
+    },
+    {
+      "id": "tr-4",
+      "ok": true,
+      "diagnostics": ""
+    },
+    {
+      "id": "srt-1",
+      "ok": true,
+      "diagnostics": ""
+    },
+    {
+      "id": "dp-2",
+      "ok": true,
+      "diagnostics": ""
+    },
+    {
+      "id": "dp-5",
+      "ok": true,
+      "diagnostics": ""
+    },
+    {
+      "id": "str-5",
+      "ok": true,
+      "diagnostics": ""
+    },
+    {
+      "id": "bit-1",
+      "ok": true,
+      "diagnostics": ""
+    },
+    {
+      "id": "bit-4",
+      "ok": true,
+      "diagnostics": ""
+    },
+    {
+      "id": "dsu-1",
+      "ok": true,
+      "diagnostics": ""
+    },
+    {
+      "id": "dsu-3",
+      "ok": true,
+      "diagnostics": ""
+    },
+    {
+      "id": "flw-1",
+      "ok": true,
+      "diagnostics": ""
+    },
+    {
+      "id": "flw-4",
+      "ok": true,
+      "diagnostics": ""
+    }
+  ],
+  "exam": [
+    {
+      "block": 1,
+      "ok": true,
+      "diagnostics": "",
+      "expectedInvalid": false
+    },
+    {
+      "block": 2,
+      "ok": true,
+      "diagnostics": "",
+      "expectedInvalid": false
+    },
+    {
+      "block": 3,
+      "ok": true,
+      "diagnostics": "",
+      "expectedInvalid": false
+    },
+    {
+      "block": 4,
+      "ok": true,
+      "diagnostics": "",
+      "expectedInvalid": false
+    },
+    {
+      "block": 5,
+      "ok": true,
+      "diagnostics": "",
+      "expectedInvalid": false
+    },
+    {
+      "block": 6,
+      "ok": true,
+      "diagnostics": "",
+      "expectedInvalid": false
+    },
+    {
+      "block": 7,
+      "ok": true,
+      "diagnostics": "",
+      "expectedInvalid": false
+    },
+    {
+      "block": 8,
+      "ok": true,
+      "diagnostics": "",
+      "expectedInvalid": false
+    },
+    {
+      "block": 9,
+      "ok": false,
+      "diagnostics": "<stdin>: In function 'int main()':\n<stdin>:8:1: error: 'else' without a previous 'if'\n",
+      "expectedInvalid": true
+    },
+    {
+      "block": 10,
+      "ok": true,
+      "diagnostics": "",
+      "expectedInvalid": false
+    },
+    {
+      "block": 11,
+      "ok": true,
+      "diagnostics": "",
+      "expectedInvalid": false
+    }
+  ]
+}

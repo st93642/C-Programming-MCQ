@@ -1,0 +1,86 @@
+import os
+import socket
+import subprocess
+import time
+import urllib.request
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+root = Path(__file__).resolve().parents[1]
+with socket.socket() as sock:
+    sock.bind(("127.0.0.1", 0))
+    port = sock.getsockname()[1]
+env = dict(os.environ, PORT=str(port), HOST="127.0.0.1")
+server = subprocess.Popen(["node", "server.js"], cwd=root, env=env, stdout=subprocess.DEVNULL)
+base = f"http://127.0.0.1:{port}"
+pages = ["index.html", "cpp-questions.html", "computer-systems-structure-quiz.html",
+         "exam_answers_all_questions.html", "soc_analyst_guide.html", "dsa.html", "labs.html"]
+try:
+    for _ in range(60):
+        if server.poll() is not None:
+            raise RuntimeError("Server exited before startup")
+        try:
+            urllib.request.urlopen(base, timeout=1).close()
+            break
+        except OSError:
+            time.sleep(0.1)
+    else:
+        raise RuntimeError("Server did not start")
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE"))
+        for name in pages:
+            page = browser.new_page(viewport={"width": 390, "height": 844})
+            errors = []
+            page.on("pageerror", lambda error: errors.append(str(error)))
+            page.on("response", lambda response: errors.append(f"HTTP {response.status}: {response.url}") if response.status >= 400 else None)
+            page.goto(f"{base}/{name}", wait_until="networkidle")
+            assert page.locator("main h1").count() == 1, name
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"Overflow: {name}"
+            if name == "cpp-questions.html":
+                page.locator("#questions-container .option input").first.check()
+                page.reload(wait_until="networkidle")
+                assert page.locator("#questions-container .option input:checked").count() == 1
+            if name == "computer-systems-structure-quiz.html":
+                page.locator("#options-mount input").first.check()
+                page.reload(wait_until="networkidle")
+                assert page.locator("#options-mount input:checked").count() == 1
+            if name == "soc_analyst_guide.html":
+                page.locator("#soc-guide-search").fill("4625")
+                assert "Showing all 19" not in page.locator("#soc-search-status").inner_text()
+            if name == "labs.html":
+                assert page.locator(".lab3d-canvas, .lab3d-fallback").count() > 0
+                status = page.locator("#mem3d-status")
+                assert status.get_attribute("aria-live") == "polite"
+                before = status.inner_text()
+                page.locator("#mem3d-next").click()
+                assert status.inner_text() != before
+                canvas = page.locator("#panel-memory3d .lab3d-canvas")
+                if canvas.count():
+                    page.keyboard.press("Tab")
+                    canvas.focus()
+                    assert canvas.evaluate("""el => el.matches(':focus-visible') &&
+                        getComputedStyle(el).outlineStyle !== 'none'""")
+            if name == "dsa.html":
+                assert page.get_by_role("heading", name="struct and class in C++").is_visible()
+            assert not errors, f"{name}: {errors}"
+            print(f"PASS {name}")
+            page.close()
+        page = browser.new_page()
+        page.add_init_script("""localStorage.setItem('mcq-cpp-quiz-state-v1', JSON.stringify({
+            version: 1, seed: 123, currentQuestion: 7, userAnswers: {7: 3},
+            checked: {7: true}, isTimerRunning: false
+        }))""")
+        page.goto(f"{base}/cpp-questions.html", wait_until="networkidle")
+        assert page.locator("#questions-container input[type=checkbox]:checked").count() == 3
+        assert page.locator("#questions-container input[type=checkbox]").count() == 4
+        page.close()
+        for name in ["labs.html", "dsa.html"]:
+            page = browser.new_page()
+            page.goto((root / name).as_uri())
+            assert page.locator("#lab-load-status").is_visible()
+            page.close()
+        browser.close()
+finally:
+    server.terminate()
+    server.wait(timeout=10)
+

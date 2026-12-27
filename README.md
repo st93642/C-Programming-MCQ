@@ -19,12 +19,17 @@ Shared styling, theme switching and the favicon live in `assets/theme.css`, `ass
 
 Open any of the five static pages directly in a modern browser using `file://`, or serve them with any static HTTP server. Both `labs.html` and `dsa.html` need the Express server so the local `/vendor/three/` modules can load. Neither interactive page works over `file://`.
 
-Install the dependencies and start the Express server:
+Install the dependencies and start the Express server. Both npm and Bun work, and `bun.lock` is kept for Bun and AI Studio users:
 
 ```sh
 npm install
 npm start
+# or
+bun install
+bun run start
 ```
+
+Node.js 20 or newer is required for the npm scripts.
 
 The server defaults to `http://127.0.0.1:3000`. Set `HOST` or `PORT` to configure the bind address or port. `server.js` serves the site and the installed Three.js files. `bun.lock` records the Bun dependency lockfile.
 
@@ -42,14 +47,33 @@ Run the repository validator with:
 node scripts/validate.mjs
 ```
 
-Run both test suites with:
+Run only the tests affected by your changes with:
 
 ```sh
 npm test
 ```
 
-`npm test` runs `scripts/server.test.mjs` and `scripts/labs3d.test.mjs`. GitHub Actions in `.github/workflows/validate.yml` installs dependencies with npm, runs both test suites and runs the validator on every `push` and `pull_request` using Node 22 with read-only `contents: read` permissions.
+`npm test` runs `scripts/test-changed.mjs`. Each suite (`scripts/server.test.mjs`, `scripts/labs3d.test.mjs`, `scripts/quiz-common.test.mjs`, `scripts/question-audit.test.mjs`, `scripts/dsa-content.test.mjs`) is frozen once it passes: a hash of the files it depends on is stored in `.test-baseline.json`, and a suite is skipped until one of those files changes. Use `npm run test:all` (`bun run test:all` also works) (or `node scripts/test-changed.mjs --force`) to run every suite regardless. The validator is fast and should run on every change. The static site has no compilation step. For an optional browser smoke test, install Python Playwright and its Chromium browser, then run
 
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python scripts/browser-smoke.py
+```
+
+Set `CHROMIUM_EXECUTABLE` to use an existing compatible Chromium executable. The smoke test checks mobile-width rendering, quiz persistence, SOC search, lab initialization, and the local-file warning. There is no CI service; run `npm test` and `node scripts/validate.mjs` locally before committing.
 ## License
 
 Released into the public domain under the Unlicense. See [LICENSE](LICENSE).
+
+### Compiler audit
+
+With GCC and its C++ standard library installed, run
+
+```sh
+node scripts/compiler-audit.mjs
+```
+
+Set `CXX` to a compatible compiler executable if needed. The audit can take several minutes. It writes `reports/compiler-audit.json`. Tutorial listings and extractable quiz snippets are syntax-checked. A restricted subset of straight-line snippets is executed and compared with the stored answer. Platform-dependent and undefined-behavior answers require language-level reasoning. Exam trace fragments are checked with their surrounding variables supplied. Some examples deliberately contain errors.
+
+The optional `--review-only` mode reuses results for an unchanged question bank and compiler, and rechecks unresolved entries. Run the full audit after changing the bank or compiler.

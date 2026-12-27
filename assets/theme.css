@@ -1689,3 +1689,32 @@ html.dark .card-featured {
     text-decoration: underline;
   }
 }
+
+/* Keep controls comfortable to use on touch screens. */
+@media (pointer: coarse) {
+  .option,
+  .btn,
+  .lab-chip,
+  .lab3d-btn-sm,
+  .question-nav button,
+  .question-nav-btn {
+    min-height: var(--tap-min, 2.75rem);
+  }
+  .question-nav button,
+  .question-nav-btn {
+    min-width: var(--tap-min, 2.75rem);
+  }
+}
+
+p.no-bottom-margin,
+div.no-bottom-margin { margin-bottom: 0; }
+div.review-toolbar-spacing { margin-bottom: 1rem; }
+h2.review-heading { margin: 0; font-size: 1.25rem; }
+p.grid-help-spacing { margin-bottom: 0.55rem; }
+div.quiz-action-row {
+  margin-top: 1.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}

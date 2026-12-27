@@ -12,7 +12,7 @@ export const DSA_TOPICS = [
   { id: 'linear', label: 'Linear & Hashing' },
   { id: 'trees', label: 'Trees, Heaps & Tries' },
   { id: 'sorting', label: 'Sorting & Searching' },
-  { id: 'graphs', label: 'Graphs & Shortest Paths' },
+  { id: 'graphs', label: 'Graph Algorithms' },
   { id: 'dp', label: 'Dynamic Programming' },
   { id: 'strings', label: 'String Algorithms' },
   { id: 'bits', label: 'Bits & Backtracking' },
@@ -30,7 +30,7 @@ export const DSA_QUIZ_BANK = [
     code: 'for (int i = 1; i < n; i *= 2) {\n  for (int j = 0; j < n; ++j) {\n    sum += a[j];\n  }\n}',
     options: ['O(n)', 'O(n log n)', 'O(n^2)', 'O(log n)'],
     correct: 1,
-    explanation: 'The outer loop doubles i on every iteration, running floor(log2 n) + 1 times. For each outer iteration, the inner loop performs n operations, giving O(n log n) total work.'
+    explanation: 'For n >= 1, the outer loop runs ceil(log2 n) times because its condition is i < n. The inner loop performs n operations per iteration, giving Theta(n log n) work as n grows. This analysis assumes the index does not overflow.'
   },
   {
     id: 'cmp-2',
@@ -46,7 +46,7 @@ export const DSA_QUIZ_BANK = [
     id: 'cmp-3',
     topic: 'complexity',
     difficulty: 'Intermediate',
-    question: 'Using the Master Theorem, what is the asymptotic bound for T(n) = 2T(n/2) + O(n)?',
+    question: 'Using the Master Theorem, what is the asymptotic bound for T(n) = 2T(n/2) + Theta(n), with constant base-case cost?',
     options: ['O(n)', 'O(n log n)', 'O(n^2)', 'O(log n)'],
     correct: 1,
     explanation: 'Here a = 2, b = 2, so n^(log_b a) = n^1, which matches the combine cost f(n) = Theta(n) (Case 2 of Master Theorem), yielding Theta(n log n) - the exact recurrence of Merge Sort.'
@@ -73,7 +73,7 @@ export const DSA_QUIZ_BANK = [
       'Column-major loops allocate temporary heap arrays'
     ],
     correct: 1,
-    explanation: 'C and C++ lay out 2D arrays row by row in contiguous memory. Sequential row traversal hits the 64-byte L1 cache line repeatedly, whereas strided column traversal triggers frequent cache misses.'
+    explanation: 'A built-in 2D array stores each row contiguously. Row traversal usually uses cache lines more efficiently than column traversal. Cache-line size and the actual speedup depend on the platform and matrix dimensions.'
   },
   {
     id: 'cmp-6',
@@ -154,7 +154,7 @@ export const DSA_QUIZ_BANK = [
     question: 'What is the worst-case lookup time complexity of std::unordered_map when all n keys collide into the same bucket?',
     options: ['O(1)', 'O(log n)', 'O(n)', 'O(n log n)'],
     correct: 2,
-    explanation: 'std::unordered_map uses separate chaining. A pathological hash function or adversarial collision attack places all n keys into one linked bucket list, degrading lookup to O(n).'
+    explanation: 'When all keys occupy one bucket, a lookup may need to examine all n elements. The standard permits linear worst-case lookup and does not require a particular internal representation.'
   },
   {
     id: 'lin-5',
@@ -191,7 +191,7 @@ export const DSA_QUIZ_BANK = [
       'To free unused stack frames'
     ],
     correct: 0,
-    explanation: 'Expected chain length in separate chaining equals the load factor alpha = n / buckets. Doubling the bucket array keeps alpha bounded by a constant, preserving O(1) average lookup.'
+    explanation: 'The load factor is the number of elements divided by the number of buckets. Rehashing helps keep it bounded, supporting constant average lookup under suitable hashing. The growth factor and collision strategy are implementation details.'
   },
   {
     id: 'lin-8',
@@ -278,10 +278,10 @@ export const DSA_QUIZ_BANK = [
     id: 'tr-7',
     topic: 'trees',
     difficulty: 'Core',
-    question: 'What is the standard underlying data structure of C++ std::map and std::set?',
+    question: 'Which data structure is commonly used to implement C++ std::map and std::set?',
     options: ['Hash Table', 'Self-balancing Red-Black Tree', 'Singly Linked List', 'B+ Tree on disk'],
     correct: 1,
-    explanation: 'All major C++ standard libraries implement std::map and std::set as Red-Black Trees, guaranteeing O(log n) worst-case insert, erase, find, and ordered iteration.'
+    explanation: 'Red-black trees are a common implementation. The standard specifies ordered iteration and logarithmic complexity for operations such as find and ordinary insertion. It does not mandate a tree representation; traversing the whole container takes linear time.'
   },
   {
     id: 'tr-8',
@@ -302,12 +302,12 @@ export const DSA_QUIZ_BANK = [
     code: 'int mid = lo + (hi - lo) / 2;',
     options: [
       'Because (lo + hi) / 2 rounds upward instead of downward',
-      'Because lo + hi can overflow a 32-bit signed int (Undefined Behavior) when both exceed INT_MAX / 2',
+      'Because lo + hi can overflow a signed int even when both indices are valid',
       'Because subtraction is faster than addition on x86-64',
       'Because C++ forbids adding two loop indices'
     ],
     correct: 1,
-    explanation: 'Signed integer overflow is Undefined Behavior in C++. Computing hi - lo first keeps the intermediate difference within [0, hi], eliminating overflow.'
+    explanation: 'Signed integer overflow is undefined behavior in C++. For 0 <= lo <= hi, computing hi - lo first keeps the intermediate difference within [0, hi], and the final midpoint is at most hi.'
   },
   {
     id: 'srt-2',
@@ -322,15 +322,15 @@ export const DSA_QUIZ_BANK = [
     id: 'srt-3',
     topic: 'sorting',
     difficulty: 'Intermediate',
-    question: 'How does C++ std::sort (Introsort) avoid Quicksort O(n^2) worst-case degradation?',
+    question: 'How does introsort, a common implementation strategy for C++ std::sort, avoid Quicksort O(n^2) worst-case degradation?',
     options: [
       'It switches to Bubble Sort if input exceeds 1,000 elements',
-      'It monitors recursion depth and falls back to Heapsort if depth exceeds 2 * log2(n), plus Insertion Sort for tiny partitions',
+      'It limits partition recursion depth and falls back to Heapsort, often using Insertion Sort for tiny partitions',
       'It always allocates an O(n) Merge Sort buffer first',
       'It refuses to sort already-sorted arrays'
     ],
     correct: 1,
-    explanation: 'Introsort combines Quicksort average-case speed with a recursion-depth cap that switches to Heapsort on adversarial pivots, guaranteeing O(n log n) worst-case complexity.'
+    explanation: 'Introsort combines quicksort with a depth cap and a heapsort fallback. std::sort requires O(n log n) comparisons in the worst case, but the standard does not mandate introsort or a particular depth threshold.'
   },
   {
     id: 'srt-4',
@@ -390,7 +390,7 @@ export const DSA_QUIZ_BANK = [
     question: 'In Quickselect (finding the k-th smallest element in an unsorted array), what is the expected time complexity with randomized pivot selection?',
     options: ['O(log n)', 'O(n)', 'O(n log n)', 'O(k log n)'],
     correct: 1,
-    explanation: 'Unlike Quicksort, Quickselect recurses into ONLY ONE side of the partition: n + n/2 + n/4 + ... = 2n = O(n) expected time (implemented in C++ as std::nth_element).'
+    explanation: 'Randomized Quickselect recurses into one partition and has O(n) expected time. The partition sizes vary with the pivots. Non-parallel std::nth_element requires linear comparisons on average.'
   },
 
   // ---- 5. Graphs & Shortest Paths (8) ----
@@ -629,7 +629,7 @@ export const DSA_QUIZ_BANK = [
       'C++ std::string cannot be hashed incrementally'
     ],
     correct: 1,
-    explanation: 'Hash equality is necessary but not sufficient for string equality. Checking exact characters on hash matches eliminates false positives while keeping expected time O(n + m).'
+    explanation: 'Hash equality is necessary but not sufficient for string equality. Checking characters on a hash match eliminates false positives. Verification adds work and can make worst-case time O(n*m).'
   },
   {
     id: 'str-4',
@@ -664,10 +664,10 @@ export const DSA_QUIZ_BANK = [
     id: 'str-6',
     topic: 'strings',
     difficulty: 'Intermediate',
-    question: 'Which algorithm finds ALL occurrences of k dictionary patterns simultaneously in a single O(n + total_pattern_len + matches) pass over text of length n?',
+    question: 'For a fixed alphabet, which algorithm finds all occurrences of dictionary patterns in O(n + total_pattern_len + matches) time?',
     options: ['Binary Search', 'Aho-Corasick Automaton', 'Merge Sort', 'Bellman-Ford'],
     correct: 1,
-    explanation: 'Aho-Corasick combines a Prefix Trie of all k patterns with KMP-style failure links, scanning the text once in linear time regardless of k (widely used in IDS/IPS signature engines).'
+    explanation: 'Aho-Corasick combines a trie with failure links. With a fixed alphabet and suitable transitions, construction is linear in total pattern length and scanning costs O(n + matches).'
   },
   {
     id: 'str-7',
@@ -756,15 +756,15 @@ export const DSA_QUIZ_BANK = [
     id: 'bit-5',
     topic: 'bits',
     difficulty: 'Core',
-    question: 'In C++, why is `1 << 31` risky or Undefined Behavior when building a 32-bit bitmask?',
+    question: 'On a platform with 32-bit unsigned int, which expression sets bit 31 using unsigned arithmetic?',
     options: [
-      'Because 1 is a signed 32-bit int and shifting into/past the sign bit overflows signed int; use `1U << 31` or `1ULL << k` instead',
-      'Because C++ forbids bit-shifting constants',
-      'Because << has higher precedence than ()',
-      'Because bitmasks only work on char types'
+      '`1U << 31`',
+      '`1U << 32`',
+      '`1U >> 31`',
+      '`1U << 30`'
     ],
     correct: 0,
-    explanation: 'Literal `1` has type signed `int`. Shifting a 1 into the sign bit (pre-C++20) or shifting by >= 32 is Undefined Behavior; always use unsigned literals like `1U << k` or `1ULL << k`.'
+    explanation: 'With a 32-bit unsigned int, `1U << 31` sets the highest bit. A shift count equal to or greater than the promoted left operand width is undefined behavior. Signed left-shift rules also vary by C++ version.'
   },
   {
     id: 'bit-6',
@@ -798,10 +798,10 @@ export const DSA_QUIZ_BANK = [
     id: 'bit-8',
     topic: 'bits',
     difficulty: 'Core',
-    question: 'Which C++20 standard header provides portable, hardware-accelerated bit operations like `std::popcount`, `std::countr_zero`, and `std::has_single_bit`?',
+    question: 'Which C++20 standard header provides bit operations like `std::popcount`, `std::countr_zero`, and `std::has_single_bit`?',
     options: ['<bitset_fast>', '<bit>', '<algorithm>', '<cmath>'],
     correct: 1,
-    explanation: 'C++20 introduced `<bit>` with zero-overhead constexpr functions (`std::popcount`, `std::has_single_bit`, `std::bit_width`, `std::rotl`) that compile directly to single CPU instructions like POPCNT and TZCNT.'
+    explanation: 'The <bit> header provides constexpr bit operations for unsigned integer types. A compiler may use hardware instructions when available.'
   },
 
   // ---- 9. DSU & Range Queries (8) ----
@@ -848,7 +848,7 @@ export const DSA_QUIZ_BANK = [
     id: 'dsu-4',
     topic: 'dsu_range',
     difficulty: 'Core',
-    question: 'Why MUST a standard Fenwick Tree (BIT) be 1-indexed rather than 0-indexed?',
+    question: 'Why does the usual 1-indexed Fenwick Tree update loop start at index 1 or greater?',
     options: [
       'Because C++ arrays cannot store index 0',
       'Because `0 & -0` equals 0, causing `for (i = 0; i <= n; i += i & -i)` to loop infinitely',
@@ -856,7 +856,7 @@ export const DSA_QUIZ_BANK = [
       'Because index 0 is reserved for the root of a binary heap'
     ],
     correct: 1,
-    explanation: 'At i = 0, the lowbit `0 & -0` is 0, so `i += i & -i` never advances and triggers an infinite loop. Starting at index 1 guarantees lowbit >= 1.'
+    explanation: 'At i = 0, the lowbit is 0, so `i += i & -i` never advances. This update formula uses positive indices. A zero-indexed Fenwick tree can use a different update formula.'
   },
   {
     id: 'dsu-5',

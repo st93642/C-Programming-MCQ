@@ -71,7 +71,7 @@ const DSA_CHAPTERS = [
       {
         heading: 'C++ Memory & Cache Locality',
         bullets: [
-          'L1 cache lines fetch 64 contiguous bytes at once (16 ints). Sequential scans exploit hardware prefetchers.',
+          'Many CPUs use 64-byte cache lines, which hold 16 four-byte ints. Sequential scans can benefit from hardware prefetching.',
           'Row-major traversal (a[r][c]) accesses adjacent memory; column-major traversal (a[c][r]) strides across cache lines.',
           'Call-stack space counts toward auxiliary space: recursive binary search uses O(log n) stack frames while iterative uses O(1).',
           'Pre-allocating capacity with v.reserve(n) avoids repeated reallocations and pointer invalidations.'
@@ -112,7 +112,7 @@ const DSA_CHAPTERS = [
     num: '02',
     title: 'Arrays, Dynamic Vectors & Linked Lists',
     subtitle: 'Contiguous buffers, iterator invalidation, in-place reversal & Floyd cycle detection',
-    keywords: 'array vector linked list pointer iterator invalidation floyd cycle reverse',
+    keywords: 'array vector linked list pointer iterator invalidation floyd cycle reverse struct class access inheritance',
     intro: 'Arrays and std::vector deliver O(1) random access and unbeatable cache locality, while linked lists offer O(1) node splicing given an iterator or predecessor pointer at the cost of extra pointer memory and cache misses.',
     concepts: [
       {
@@ -122,6 +122,14 @@ const DSA_CHAPTERS = [
           'Growing past capacity allocates a new contiguous heap block (usually 2x), moves elements, and frees the old block.',
           'Any reallocation invalidates ALL raw pointers, references, and iterators into the vector.',
           'Inserting or erasing at index i shifts (n - i) elements in O(n) time.'
+        ]
+      },
+      {
+        heading: 'struct and class in C++',
+        bullets: [
+          'Both class-keys define class types with the same capabilities, including constructors, member functions, inheritance, and virtual functions.',
+          'A struct defaults to public member access; a class defaults to private member access. Explicit public, protected, and private labels work in both.',
+          'The default base-class access also differs. struct Derived : Base uses public inheritance, while class Derived : Base uses private inheritance. Specify the access explicitly when it matters.'
         ]
       },
       {
@@ -136,6 +144,16 @@ const DSA_CHAPTERS = [
     ],
     codeTitle: 'linked_list_patterns.cpp (C++17)',
     code: [
+      '// struct and class differ in their default access.',
+      'struct PublicNode { int value = 0; };',
+      'class PrivateNode {',
+      'public:',
+      '  int value = 0; // explicit public access',
+      '};',
+      'struct Base {};',
+      'struct PublicDerived : Base {};  // public inheritance',
+      'class PrivateDerived : Base {};  // private inheritance',
+      '',
       'struct ListNode {',
       '  int val;',
       '  ListNode* next = nullptr;',
@@ -297,7 +315,7 @@ const DSA_CHAPTERS = [
           'In-order traversal (Left, Root, Right) of any BST visits keys in sorted order.',
           'Inserting sorted keys into an unbalanced BST creates a height-n chain (O(n) search).',
           'AVL trees enforce |height(L) - height(R)| <= 1 using four rotations: LL (Right), RR (Left), LR (Left-Right), RL (Right-Left).',
-          'C++ std::map and std::set use Red-Black Trees: O(log n) worst-case insert, erase, find, and lower_bound.'
+          'C++ std::map and std::set are commonly implemented with red-black trees. The standard requires logarithmic lookup and ordinary insertion, and does not specify the representation.'
         ]
       },
       {
@@ -366,7 +384,7 @@ const DSA_CHAPTERS = [
         bullets: [
           'Any comparison sort requires Omega(n log n) comparisons in the worst case (decision tree height >= log2(n!)).',
           'Merge Sort: guaranteed O(n log n), stable, O(n) extra buffer. std::stable_sort uses Merge Sort.',
-          'std::sort (Introsort): Quicksort with a 2*log2(n) depth cap that falls back to Heapsort (guarantees O(n log n) worst case) + Insertion Sort on tiny partitions.',
+          'std::sort requires O(n log n) comparisons in the worst case. A common implementation uses introsort with a depth cap, heapsort fallback, and insertion sort for small partitions.',
           'Counting Sort O(n + k) and Radix Sort O(d * (n + B)) beat O(n log n) by indexing integer digits directly.'
         ]
       },

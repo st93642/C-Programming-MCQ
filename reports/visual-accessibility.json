@@ -1,0 +1,257 @@
+{
+  "browser": "159.0.8154.6",
+  "results": [
+    {
+      "page": "index.html",
+      "theme": "light",
+      "width": 320,
+      "checked": 80,
+      "skipped": 24,
+      "contrast": [],
+      "smallTargets": []
+    },
+    {
+      "page": "cpp-questions.html",
+      "theme": "light",
+      "width": 320,
+      "checked": 715,
+      "skipped": 0,
+      "contrast": [],
+      "smallTargets": []
+    },
+    {
+      "page": "computer-systems-structure-quiz.html",
+      "theme": "light",
+      "width": 320,
+      "checked": 203,
+      "skipped": 0,
+      "contrast": [],
+      "smallTargets": []
+    },
+    {
+      "page": "exam_answers_all_questions.html",
+      "theme": "light",
+      "width": 320,
+      "checked": 813,
+      "skipped": 0,
+      "contrast": [],
+      "smallTargets": []
+    },
+    {
+      "page": "soc_analyst_guide.html",
+      "theme": "light",
+      "width": 320,
+      "checked": 3923,
+      "skipped": 0,
+      "contrast": [],
+      "smallTargets": []
+    },
+    {
+      "page": "dsa.html",
+      "theme": "light",
+      "width": 320,
+      "checked": 1233,
+      "skipped": 12,
+      "contrast": [],
+      "smallTargets": []
+    },
+    {
+      "page": "labs.html",
+      "theme": "light",
+      "width": 320,
+      "checked": 501,
+      "skipped": 0,
+      "contrast": [],
+      "smallTargets": []
+    },
+    {
+      "page": "index.html",
+      "theme": "light",
+      "width": 1280,
+      "checked": 80,
+      "skipped": 24,
+      "contrast": [],
+      "smallTargets": []
+    },
+    {
+      "page": "cpp-questions.html",
+      "theme": "light",
+      "width": 1280,
+      "checked": 832,
+      "skipped": 0,
+      "contrast": [],
+      "smallTargets": []
+    },
+    {
+      "page": "computer-systems-structure-quiz.html",
+      "theme": "light",
+      "width": 1280,
+      "checked": 427,
+      "skipped": 0,
+      "contrast": [],
+      "smallTargets": []
+    },
+    {
+      "page": "exam_answers_all_questions.html",
+      "theme": "light",
+      "width": 1280,
+      "checked": 813,
+      "skipped": 0,
+      "contrast": [],
+      "smallTargets": []
+    },
+    {
+      "page": "soc_analyst_guide.html",
+      "theme": "light",
+      "width": 1280,
+      "checked": 3944,
+      "skipped": 0,
+      "contrast": [],
+      "smallTargets": []
+    },
+    {
+      "page": "dsa.html",
+      "theme": "light",
+      "width": 1280,
+      "checked": 1233,
+      "skipped": 12,
+      "contrast": [],
+      "smallTargets": []
+    },
+    {
+      "page": "labs.html",
+      "theme": "light",
+      "width": 1280,
+      "checked": 501,
+      "skipped": 0,
+      "contrast": [],
+      "smallTargets": []
+    },
+    {
+      "page": "index.html",
+      "theme": "dark",
+      "width": 320,
+      "checked": 80,
+      "skipped": 24,
+      "contrast": [],
+      "smallTargets": []
+    },
+    {
+      "page": "cpp-questions.html",
+      "theme": "dark",
+      "width": 320,
+      "checked": 715,
+      "skipped": 0,
+      "contrast": [],
+      "smallTargets": []
+    },
+    {
+      "page": "computer-systems-structure-quiz.html",
+      "theme": "dark",
+      "width": 320,
+      "checked": 203,
+      "skipped": 0,
+      "contrast": [],
+      "smallTargets": []
+    },
+    {
+      "page": "exam_answers_all_questions.html",
+      "theme": "dark",
+      "width": 320,
+      "checked": 813,
+      "skipped": 0,
+      "contrast": [],
+      "smallTargets": []
+    },
+    {
+      "page": "soc_analyst_guide.html",
+      "theme": "dark",
+      "width": 320,
+      "checked": 3923,
+      "skipped": 0,
+      "contrast": [],
+      "smallTargets": []
+    },
+    {
+      "page": "dsa.html",
+      "theme": "dark",
+      "width": 320,
+      "checked": 1233,
+      "skipped": 12,
+      "contrast": [],
+      "smallTargets": []
+    },
+    {
+      "page": "labs.html",
+      "theme": "dark",
+      "width": 320,
+      "checked": 501,
+      "skipped": 0,
+      "contrast": [],
+      "smallTargets": []
+    },
+    {
+      "page": "index.html",
+      "theme": "dark",
+      "width": 1280,
+      "checked": 80,
+      "skipped": 24,
+      "contrast": [],
+      "smallTargets": []
+    },
+    {
+      "page": "cpp-questions.html",
+      "theme": "dark",
+      "width": 1280,
+      "checked": 832,
+      "skipped": 0,
+      "contrast": [],
+      "smallTargets": []
+    },
+    {
+      "page": "computer-systems-structure-quiz.html",
+      "theme": "dark",
+      "width": 1280,
+      "checked": 427,
+      "skipped": 0,
+      "contrast": [],
+      "smallTargets": []
+    },
+    {
+      "page": "exam_answers_all_questions.html",
+      "theme": "dark",
+      "width": 1280,
+      "checked": 813,
+      "skipped": 0,
+      "contrast": [],
+      "smallTargets": []
+    },
+    {
+      "page": "soc_analyst_guide.html",
+      "theme": "dark",
+      "width": 1280,
+      "checked": 3944,
+      "skipped": 0,
+      "contrast": [],
+      "smallTargets": []
+    },
+    {
+      "page": "dsa.html",
+      "theme": "dark",
+      "width": 1280,
+      "checked": 1233,
+      "skipped": 12,
+      "contrast": [],
+      "smallTargets": []
+    },
+    {
+      "page": "labs.html",
+      "theme": "dark",
+      "width": 1280,
+      "checked": 501,
+      "skipped": 0,
+      "contrast": [],
+      "smallTargets": []
+    }
+  ]
+}

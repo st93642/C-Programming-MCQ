@@ -316,6 +316,22 @@
       font-size: 0.92rem;
     }
 
+    .lab-jump-list span {
+      display: none;
+    }
+
+    .lab-jump-list a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2rem;
+    }
+
+    @media (pointer: coarse) {
+      .lab-jump-list a {
+        min-height: var(--tap-min);
+      }
+    }
+
     .empty-state {
       text-align: center;
       color: var(--text-muted);

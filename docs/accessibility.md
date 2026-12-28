@@ -8,6 +8,12 @@ The checks cover keyboard access to both quiz drawers and reset dialogs at 390 a
 
 The accessibility tree provides evidence about Chromium's exposed semantics. It does not replace testing with a screen reader.
 
+Run `npm run test:visual-accessibility` to check solid-color text contrast, small control dimensions, focus indicators on the theme toggle, and hover contrast on a representative primary button. Add `-- --output reports/visual-accessibility-local.json` to save the findings. The [recorded scan](../reports/visual-accessibility.json) covers the initial states of all seven pages in both themes at 320 and 1280 CSS pixels. Reflow is also checked at 640 pixels. A coarse-pointer emulation checks the home, lab and exam navigation links.
+
+The scan uses the [WCAG 2.2 contrast thresholds](https://www.w3.org/TR/WCAG22/#contrast-minimum) for text and flags non-inline controls smaller than 24 by 24 CSS pixels. It skips native radio buttons, checkboxes and inline links. The [target size criterion](https://www.w3.org/TR/WCAG22/#target-size-minimum) also has spacing and other exceptions, so the dimension check is a project regression rule. The script skips backgrounds with images or gradients and cannot reliably assess overlapping layers, icons, graphics, every interaction state or all focus indicators. A test fixture checks that the scanner detects known low contrast and a small target.
+
+The 320 and 640 pixel viewports exercise layouts corresponding to 400% and 200% zoom from a 1280 pixel viewport. They do not operate the browser's zoom setting. The [reflow guidance](https://www.w3.org/WAI/WCAG22/Understanding/reflow) explains the viewport approach. Real browser zoom and physical touch testing remain on the manual checklist.
+
 ## Manual checklist
 
 Record the date, operating system, browser and version, viewport or zoom, theme, and assistive technology and version for each session.
@@ -21,4 +27,4 @@ Record the date, operating system, browser and version, viewport or zoom, theme,
 
 ## Review status
 
-Chromium keyboard and accessibility-tree regression checks are automated. Screen-reader sessions, full contrast measurement, touch-device testing and browser zoom review remain outstanding.
+Chromium keyboard, accessibility-tree, reflow and heuristic visual checks are automated. Screen-reader sessions, full contrast measurement across states, physical touch-device testing and browser zoom review remain outstanding.

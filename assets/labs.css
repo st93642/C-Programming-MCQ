@@ -1702,9 +1702,19 @@ html:not(.dark) .lab3d-dock {
 }
 
 .tutorial-card-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding-inline: 0.25rem;
   font-size: 0.8rem;
   color: var(--text-muted);
   text-decoration: none;
+}
+
+@media (pointer: coarse) {
+  .tutorial-card-link {
+    min-height: var(--tap-min);
+  }
 }
 
 .tutorial-card-link:hover {

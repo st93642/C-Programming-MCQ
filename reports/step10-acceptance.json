@@ -7,19 +7,19 @@
       "name": "validation",
       "status": "pass",
       "exitCode": 0,
-      "seconds": 0.44
+      "seconds": 0.42
     },
     {
       "name": "node tests",
       "status": "pass",
       "exitCode": 0,
-      "seconds": 2.01
+      "seconds": 1.94
     },
     {
       "name": "question provenance",
       "status": "pass",
       "exitCode": 0,
-      "seconds": 0.67
+      "seconds": 0.64
     },
     {
       "name": "example audit fingerprints",
@@ -31,67 +31,73 @@
       "name": "browser-smoke.py",
       "status": "pass",
       "exitCode": 0,
-      "seconds": 18.94
+      "seconds": 18.44
     },
     {
       "name": "static-file-smoke.py",
       "status": "pass",
       "exitCode": 0,
-      "seconds": 2.05
+      "seconds": 2.19
     },
     {
       "name": "accessibility-smoke.py",
       "status": "pass",
       "exitCode": 0,
-      "seconds": 9.03
+      "seconds": 9.41
+    },
+    {
+      "name": "visual-accessibility-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 48.33
     },
     {
       "name": "study-workflow-smoke.py",
       "status": "pass",
       "exitCode": 0,
-      "seconds": 21.86
+      "seconds": 25.66
     },
     {
       "name": "cpp-grid-browser-smoke.py",
       "status": "pass",
       "exitCode": 0,
-      "seconds": 4.08
+      "seconds": 4.06
     },
     {
       "name": "soc-guide-browser-smoke.py",
       "status": "pass",
       "exitCode": 0,
-      "seconds": 3.38
+      "seconds": 3.47
     },
     {
       "name": "dsa-lazy-browser-smoke.py",
       "status": "pass",
       "exitCode": 0,
-      "seconds": 3.06
+      "seconds": 2.72
     },
     {
       "name": "labs-lazy-browser-smoke.py",
       "status": "pass",
       "exitCode": 0,
-      "seconds": 9.2
+      "seconds": 8.48
     },
     {
       "name": "astar-browser-smoke.py",
       "status": "pass",
       "exitCode": 0,
-      "seconds": 5.16
+      "seconds": 5.0
     },
     {
       "name": "allocator-browser-smoke.py",
       "status": "pass",
       "exitCode": 0,
-      "seconds": 6.19
+      "seconds": 5.92
     },
     {
       "name": "optimizer-browser-smoke.py",
       "status": "pass",
       "exitCode": 0,
-      "seconds": 5.19
+      "seconds": 5.34
     }
   ]
 }

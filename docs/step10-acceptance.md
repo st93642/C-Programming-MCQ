@@ -22,7 +22,7 @@ Use `npm run test:acceptance -- --skip-browser` for the core checks alone. A par
 | DSA | Explains server requirement | Tutorial, deferred lab loading and recovery |
 | Interactive labs | Explains server requirement | Lab links, deferred loading, recovery and focused lab controls |
 
-The browser suite also checks narrow layouts, focus and selected accessibility behavior, reduced motion and unavailable WebGL. It uses Chromium. The manual screen-reader, contrast, zoom and touch checks in the [accessibility checklist](accessibility.md) remain separate.
+The browser suite also checks narrow layouts, focus and selected accessibility behavior, reduced motion and unavailable WebGL. The visual scan checks solid text colors and control dimensions, including selected coarse-pointer links. It uses Chromium. The manual screen-reader, full contrast, zoom and touch checks in the [accessibility checklist](accessibility.md) remain separate.
 
 ## Results and limits
 

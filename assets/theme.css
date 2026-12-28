@@ -1502,6 +1502,18 @@ dialog::backdrop {
   gap: 0.5rem 1rem;
 }
 
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+}
+
+@media (pointer: coarse) {
+  .site-footer a {
+    min-height: var(--tap-min);
+  }
+}
+
 /* ==========================================================================
    Motion, Signal Glow & Syntax Highlighting Helpers (shared by Interactive Labs)
    ========================================================================== */

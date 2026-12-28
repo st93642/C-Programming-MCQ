@@ -74,6 +74,8 @@ The [expanded audit](docs/example-audit.md) records 251 syntax passes, four matc
 
 **Progress** - The quiz drawers share keyboard focus handling, exam self-test hides matching answers from the accessibility tree and search, and the 3D viewport supports reduced-motion camera changes and a context-loss message. The focused Chromium checks in `scripts/accessibility-smoke.py` cover these quiz and exam flows plus lab failure states. The [visual scan](reports/visual-accessibility.json) checks solid text colors, control dimensions, selected focus and hover states, and narrow layouts in both themes. Home quick links, lab tutorial links, exam lab links and footer links now have larger targets. The [manual checklist](docs/accessibility.md) records the remaining screen-reader, full contrast, browser zoom and physical touch review. Keep this milestone open until those checks are complete.
 
+The [lab keyboard scan](reports/lab-keyboard.json) traverses all 26 panels at narrow and desktop widths with WebGL disabled. It checks accessible names, sequential focus, a status-changing action and focus retention. The pointer, expression trace and STL labs now preserve focus through simulation updates. The first two also retain the live status element across redraws.
+
 ### 6. Learning and navigation improvements
 
 1. Map existing topics across tutorials, questions and labs. Identify missing prerequisites and link each tutorial section to relevant practice and a lab when one exists.

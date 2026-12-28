@@ -14,6 +14,10 @@ The scan uses the [WCAG 2.2 contrast thresholds](https://www.w3.org/TR/WCAG22/#c
 
 The 320 and 640 pixel viewports exercise layouts corresponding to 400% and 200% zoom from a 1280 pixel viewport. They do not operate the browser's zoom setting. The [reflow guidance](https://www.w3.org/WAI/WCAG22/Understanding/reflow) explains the viewport approach. Real browser zoom and physical touch testing remain on the manual checklist.
 
+Run `npm run test:lab-keyboard` to traverse all lab tabs and controls with the keyboard at 390 and 1280 pixels. The [recorded results](../reports/lab-keyboard.json) cover accessible control names, sequential focus, a status-changing action in each panel, and the WebGL fallback where applicable. Add `-- --output reports/lab-keyboard-local.json` to save a new report.
+
+The pointer and expression trace labs retain their live status element and restore focus across redraws. The STL lab keeps its action buttons mounted while a container mode remains selected. These checks use Chromium's accessible role queries and keyboard events. They cannot establish how a screen reader announces updates during playback.
+
 ## Manual checklist
 
 Record the date, operating system, browser and version, viewport or zoom, theme, and assistive technology and version for each session.

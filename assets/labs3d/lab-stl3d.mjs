@@ -55,6 +55,7 @@ export function initStl3dLab(panel, helpers) {
   let listState = createListState();
   let listNextVal = 70;
   let dockCollapsed = false;
+  let renderedActionMode = null;
 
   panel.innerHTML =
     '<div class="lab-panel-head">' +
@@ -570,6 +571,15 @@ export function initStl3dLab(panel, helpers) {
 
   function renderDockActions() {
     const box = panel.querySelector('#stl3d-actions');
+    // Keep the focused action button in the DOM while the simulation advances.
+    if (renderedActionMode === mode) {
+      if (mode === 'unordered_map') {
+        const nextPair = HASH_KEY_SEQUENCE[hmKeyIdx % HASH_KEY_SEQUENCE.length];
+        box.querySelector('[data-act="hm-insert"]').textContent = 'insert("' + nextPair[0] + '")';
+      }
+      return;
+    }
+    renderedActionMode = mode;
     if (mode === 'vector') {
       box.innerHTML =
         '<button type="button" class="btn btn-primary lab3d-btn-sm" data-act="vec-push">push_back()</button>' +

@@ -574,7 +574,7 @@
       var statusCls = step.ub ? 'lab-status is-ub' : (state.stepIdx === total - 1 ? 'lab-status is-ok' : 'lab-status');
       var statusHead = step.ub ? 'UNDEFINED BEHAVIOR: ' : 'Step ' + (state.stepIdx + 1) + ' of ' + total + ': ';
 
-      root.innerHTML =
+      L.renderLabContent(root,
         '<div class="lab-panel-head">' +
           '<div>' +
             '<span class="kicker">Lab A</span>' +
@@ -615,7 +615,7 @@
             '<thead><tr><th>Step</th><th>Action</th><th>Explanation</th></tr></thead>' +
             '<tbody>' + traceRows + '</tbody>' +
           '</table>' +
-        '</div>';
+        '</div>');
     }
 
     root.addEventListener('click', function (ev) {

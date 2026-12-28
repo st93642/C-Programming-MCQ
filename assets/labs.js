@@ -362,10 +362,55 @@
     }
   }
 
+  // Keep the live status connected and restore focus after a trace redraw.
+  function renderLabContent(root, html) {
+    var active = root.contains(document.activeElement) ? document.activeElement : null;
+    var selector = null;
+    var attrs = ['data-ptr-action', 'data-ptr-preset', 'data-ptr-jump', 'data-d-mode',
+      'data-tr-action', 'data-tr-preset', 'data-tr-toggle', 'data-tr-jump', 'data-stl-select', 'data-stl-op'];
+    if (active) {
+      for (var i = 0; i < attrs.length; i++) {
+        if (active.hasAttribute(attrs[i])) {
+          selector = 'button[' + attrs[i] + '="' + CSS.escape(active.getAttribute(attrs[i])) + '"]';
+          break;
+        }
+      }
+      if (!selector && active.getAttribute('aria-label')) {
+        selector = '[tabindex][aria-label="' + CSS.escape(active.getAttribute('aria-label')) + '"]';
+      }
+    }
+    var template = document.createElement('template');
+    template.innerHTML = html;
+    var oldStatus = Array.from(root.children).find(function (el) { return el.getAttribute('role') === 'status'; });
+    var newStatus = Array.from(template.content.children).find(function (el) { return el.getAttribute('role') === 'status'; });
+    if (oldStatus && newStatus) {
+      var nodes = Array.from(template.content.childNodes);
+      var passedStatus = false;
+      Array.from(root.childNodes).forEach(function (node) { if (node !== oldStatus) node.remove(); });
+      nodes.forEach(function (node) {
+        if (node === newStatus) { passedStatus = true; return; }
+        if (passedStatus) root.appendChild(node);
+        else root.insertBefore(node, oldStatus);
+      });
+      oldStatus.className = newStatus.className;
+      if (oldStatus.innerHTML !== newStatus.innerHTML) oldStatus.innerHTML = newStatus.innerHTML;
+    } else {
+      root.replaceChildren(template.content);
+    }
+    if (active) {
+      var target = selector && root.querySelector(selector);
+      if (!target || target.disabled) {
+        target = root.querySelector('[data-ptr-action="reset"], [data-tr-action="reset"], [data-d-mode][aria-pressed="true"]');
+      }
+      if (target) target.focus({ preventScroll: true });
+    }
+  }
+
   window.mcqLabs = {
     esc: esc,
     highlightCpp: highlightCpp,
     renderCodeListing: renderCodeListing,
+    renderLabContent: renderLabContent,
     isDark: isDark,
     svgPalette: svgPalette,
     svgGridDefs: svgGridDefs,

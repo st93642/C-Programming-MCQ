@@ -20,6 +20,7 @@
     "measure:pages": "python scripts/page-performance.py",
     "test:static-files": "python scripts/static-file-smoke.py",
     "test:dsa-lazy-browser": "python scripts/dsa-lazy-browser-smoke.py",
+    "test:lab-keyboard": "python scripts/lab-keyboard-smoke.py",
     "test:visual-accessibility": "python scripts/visual-accessibility-smoke.py",
     "test:accessibility": "python scripts/accessibility-smoke.py",
     "test:astar-browser": "python scripts/astar-browser-smoke.py",

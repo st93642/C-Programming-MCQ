@@ -645,7 +645,7 @@
     }
 
     function render() {
-      root.innerHTML =
+      L.renderLabContent(root,
         '<div class="lab-panel-head">' +
           '<div>' +
             '<span class="kicker">Lab D</span>' +
@@ -657,7 +657,7 @@
           '</div>' +
         '</div>' +
         '<p class="lab-guide"><strong>What to do:</strong> switch between <b>Expression Traces</b> (evaluation order, increments, short-circuiting, loops) and <b>STL Complexity</b> (contiguous vs node/block/tree/hash-bucket layouts and exact Big-O costs).</p>' +
-        (state.mode === 'expr' ? renderExprPart() : renderStlPart());
+        (state.mode === 'expr' ? renderExprPart() : renderStlPart()));
     }
 
     root.addEventListener('click', function (ev) {

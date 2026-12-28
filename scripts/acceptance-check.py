@@ -26,7 +26,8 @@ checks = [
 ]
 browser_scripts = [
     "browser-smoke.py", "static-file-smoke.py", "accessibility-smoke.py",
-    "visual-accessibility-smoke.py", "study-workflow-smoke.py", "cpp-grid-browser-smoke.py", "soc-guide-browser-smoke.py",
+    "visual-accessibility-smoke.py", "lab-keyboard-smoke.py", "study-workflow-smoke.py",
+    "cpp-grid-browser-smoke.py", "soc-guide-browser-smoke.py",
     "dsa-lazy-browser-smoke.py", "labs-lazy-browser-smoke.py", "astar-browser-smoke.py",
     "allocator-browser-smoke.py", "optimizer-browser-smoke.py",
 ]

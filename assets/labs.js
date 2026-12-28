@@ -253,9 +253,28 @@
     document.dispatchEvent(new CustomEvent('mcq:labs-theme'));
   }
 
+  function setLabFilter(filter, selectVisible) {
+    var buttons = document.querySelectorAll('[data-lab-filter]');
+    var first = null;
+    buttons.forEach(function (button) {
+      button.setAttribute('aria-pressed', button.getAttribute('data-lab-filter') === filter ? 'true' : 'false');
+    });
+    document.querySelectorAll('.lab-tab[role="tab"]').forEach(function (tab) {
+      var show = filter === 'all' || (tab.getAttribute('data-category') || 'core') === filter;
+      tab.hidden = !show;
+      if (show && !first) first = tab.getAttribute('data-lab');
+    });
+    var activeTab = document.getElementById('tab-' + activeLab);
+    if (selectVisible && first && (!activeTab || activeTab.hidden)) {
+      selectLab(first, { updateHash: true });
+    }
+  }
+
   function selectLab(id, opts) {
     if (LAB_IDS.indexOf(id) === -1) id = 'memory3d';
     opts = opts || {};
+    var requestedTab = document.getElementById('tab-' + id);
+    if (requestedTab && requestedTab.hidden) setLabFilter('all', false);
     activeLab = id;
 
     var tabs = document.querySelectorAll('.lab-tab[role="tab"]');
@@ -291,7 +310,7 @@
       var nextHash = '#' + id;
       if (window.location.hash !== nextHash) {
         try {
-          window.history.replaceState(null, '', nextHash);
+          window.history.pushState(null, '', nextHash);
         } catch (e) {
           window.location.hash = nextHash;
         }
@@ -337,12 +356,31 @@
       }
     });
 
-    window.addEventListener('hashchange', function () {
-      var h = parseHash();
-      if (h && h !== activeLab) {
-        selectLab(h, { updateHash: false });
-      }
+    var lastFocusInLab = false;
+    document.addEventListener('focusin', function (ev) {
+      var panel = document.getElementById('panel-' + activeLab);
+      lastFocusInLab = !!(ev.target.closest('.lab-tab[role="tab"]') || (panel && panel.contains(ev.target)));
     });
+    function syncLocation(ev) {
+      var h = parseHash() || (!window.location.hash ? 'memory3d' : null);
+      if (!h || h === activeLab) return;
+      var focused = document.activeElement;
+      var restore = focused && (focused.matches('.lab-tab[role="tab"]') ||
+        (document.getElementById('panel-' + activeLab) || {}).contains?.(focused));
+      if (ev.type === 'popstate' && lastFocusInLab) restore = true;
+      selectLab(h, { updateHash: false, focusTab: !!restore });
+      if (restore && ev.type === 'popstate') {
+        window.requestAnimationFrame(function () {
+          if (activeLab === h) document.getElementById('tab-' + h)?.focus({ preventScroll: true });
+        });
+      }
+      if (window.location.hash.indexOf('#panel-') === 0) {
+        var panel = document.getElementById('panel-' + h);
+        if (panel) panel.scrollIntoView();
+      }
+    }
+    window.addEventListener('hashchange', syncLocation);
+    window.addEventListener('popstate', syncLocation);
   }
 
   function observeThemeClass() {
@@ -415,6 +453,7 @@
   }
 
   window.mcqLabs = {
+    setLabFilter: setLabFilter,
     esc: esc,
     highlightCpp: highlightCpp,
     renderCodeListing: renderCodeListing,

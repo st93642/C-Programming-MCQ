@@ -2319,6 +2319,25 @@ function initDsaStudio() {
     const listEl = document.getElementById('dsa-quiz-list');
     if (!filterBar || !listEl) return;
 
+    // Both the topic bar and question cards are replaced on each render.
+    const active = document.activeElement;
+    const focusedTopic = filterBar.contains(active) ? active.closest('[data-quiz-topic]')?.dataset.quizTopic : null;
+    const focusedOption = listEl.contains(active) ? active.closest('.dsa-q-opt') : null;
+    const oldCards = Array.from(listEl.querySelectorAll('.dsa-q-card'));
+    const oldIndex = focusedOption ? oldCards.findIndex(card => card.dataset.questionId === focusedOption.dataset.qid) : -1;
+    function restoreQuizFocus() {
+      if (focusedTopic) {
+        Array.from(filterBar.querySelectorAll('[data-quiz-topic]'))
+          .find(btn => btn.dataset.quizTopic === focusedTopic)?.focus({ preventScroll: true });
+      } else if (focusedOption) {
+        const cards = Array.from(listEl.querySelectorAll('.dsa-q-card'));
+        const sameCard = cards.find(card => card.dataset.questionId === focusedOption.dataset.qid);
+        const target = sameCard?.querySelector('[data-opt="' + focusedOption.dataset.opt + '"]') ||
+          cards[oldIndex < cards.length ? Math.max(oldIndex, 0) : 0]?.querySelector('.dsa-q-opt') || mistakesBtn;
+        if (target) target.focus({ preventScroll: !!sameCard });
+      }
+    }
+
     const orderedBank = quizOrder.map((idx) => DSA_QUIZ_BANK[idx]);
     const score = scoreDsaAttempt(DSA_QUIZ_BANK, quizAnswers);
     const breakdown = computeTopicBreakdown(DSA_QUIZ_BANK, quizAnswers);
@@ -2360,6 +2379,7 @@ function initDsaStudio() {
         '<div class="dsa-empty-state">' +
           '<p>' + (quizOnlyMistakes ? 'Zero mistakes in this topic! Switch off Review Mistakes to practice all questions.' : 'No questions match this filter.') + '</p>' +
         '</div>';
+      restoreQuizFocus();
       return;
     }
 
@@ -2422,6 +2442,7 @@ function initDsaStudio() {
         renderQuiz();
       });
     });
+    restoreQuizFocus();
   }
 
   const mistakesBtn = document.getElementById('dsa-quiz-mistakes-btn');

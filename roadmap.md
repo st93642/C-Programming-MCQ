@@ -4,14 +4,6 @@ Keep only open work here. When a task passes its acceptance check, record the ev
 
 ## Interaction and accessibility
 
-### A1 · Keep keyboard navigation usable after a view changes
-
-- [ ] In [Labs](assets/labs.js), selecting the C++ filter and navigating to `#panel-astar` leaves no visible tab in the Tab order. Reveal the target and synchronize the filter, selected panel and URL. Test history navigation and arrow keys.
-- [ ] In [DSA](assets/dsa-studio.mjs), preserve focus after choosing an answer or topic. When correcting a mistake removes its card, move to the next question or the empty-state controls.
-- [ ] In the [SOC guide](assets/soc-guide.js), move focus into the mobile drawer on open. Keep Tab inside while open, return focus on Escape and focus the destination on selection.
-
-**Accept when** keyboard-only tests at 390 and 1280 pixels find one visible selected lab tab, retain a useful focus target and reach the next action without restarting at the header.
-
 ### A2 · Control motion and verify announcements
 
 - [ ] Audit continuous effects in the [3D engine](assets/labs3d/engine3d.mjs), automatic playback, smooth jumps and live updates. Start with SOC packets and CPU activity. Honor reduced motion at startup and when preferences change. Keep manual stepping available.

@@ -13,16 +13,33 @@
       sidebarClose: null
     };
 
-    function setSidebarOpen(isOpen) {
+    function setSidebarOpen(isOpen, restoreFocus = false) {
       if (!state.sidebar) return;
       state.sidebar.classList.toggle('is-open', isOpen);
       state.sidebar.classList.toggle('open', isOpen);
+      if (isOpen) {
+        state.sidebar.setAttribute('role', 'dialog');
+        state.sidebar.setAttribute('aria-modal', 'true');
+      } else {
+        state.sidebar.removeAttribute('role');
+        state.sidebar.removeAttribute('aria-modal');
+      }
       if (state.sidebarBackdrop) {
         state.sidebarBackdrop.classList.toggle('is-open', isOpen);
       }
       if (state.sidebarToggle) {
         state.sidebarToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
       }
+      if (isOpen) {
+        const deadline = performance.now() + 500;
+        const focusClose = function () {
+          if (!state.sidebar.classList.contains('is-open')) return;
+          if (state.sidebarClose && getComputedStyle(state.sidebarClose).visibility === 'visible') state.sidebarClose.focus();
+          else if (performance.now() < deadline) window.requestAnimationFrame(focusClose);
+        };
+        window.requestAnimationFrame(focusClose);
+      }
+      else if (restoreFocus) state.sidebarToggle?.focus();
     }
 
     let activeSection = null;
@@ -107,17 +124,6 @@
       }
     }
 
-    // Mobile menu auto-close on link click
-    function setupMobileMenuClose() {
-      state.navLinks.forEach(function (link) {
-        link.addEventListener('click', function () {
-          if (window.innerWidth <= MOBILE_BREAKPOINT) {
-            setSidebarOpen(false);
-          }
-        });
-      });
-    }
-
     // Update URL hash and smooth scroll to section
     function setupNavigationClick() {
       state.navLinks.forEach(function (link) {
@@ -127,6 +133,10 @@
             e.preventDefault();
             const targetSection = document.querySelector(targetId);
             if (targetSection) {
+              if (window.innerWidth <= MOBILE_BREAKPOINT) setSidebarOpen(false);
+              targetSection.setAttribute('tabindex', '-1');
+              targetSection.focus({ preventScroll: true });
+              setActiveSection(targetSection.id);
               targetSection.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
               history.pushState(null, null, targetId);
             }
@@ -144,19 +154,28 @@
       }
       if (state.sidebarClose) {
         state.sidebarClose.addEventListener('click', function () {
-          setSidebarOpen(false);
-          if (state.sidebarToggle) state.sidebarToggle.focus();
+          setSidebarOpen(false, true);
         });
       }
       if (state.sidebarBackdrop) {
         state.sidebarBackdrop.addEventListener('click', function () {
-          setSidebarOpen(false);
+          setSidebarOpen(false, true);
         });
       }
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && state.sidebar && state.sidebar.classList.contains('is-open')) {
-          setSidebarOpen(false);
-          if (state.sidebarToggle) state.sidebarToggle.focus();
+        if (!state.sidebar?.classList.contains('is-open')) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          setSidebarOpen(false, true);
+        } else if (e.key === 'Tab') {
+          const controls = Array.from(state.sidebar.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+            .filter(el => el.getClientRects().length && !el.closest('[hidden]'));
+          if (!controls.length) { e.preventDefault(); return; }
+          const index = controls.indexOf(document.activeElement);
+          if (e.shiftKey && index <= 0) { e.preventDefault(); controls[controls.length - 1].focus(); }
+          else if (!e.shiftKey && (index === -1 || index === controls.length - 1)) {
+            e.preventDefault(); controls[0].focus();
+          }
         }
       });
       window.addEventListener('resize', function () {
@@ -178,7 +197,6 @@
       observeSections();
       document.addEventListener('soc:guide-filter', observeSections);
       window.addEventListener('resize', observeSections);
-      setupMobileMenuClose();
       setupNavigationClick();
       setupSidebarDrawer();
 

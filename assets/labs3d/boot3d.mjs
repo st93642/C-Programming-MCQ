@@ -187,28 +187,9 @@ function attachCoreLabChecks() {
 
 function bindFilterBar() {
   const filterBtns = document.querySelectorAll('[data-lab-filter]');
-  const tabs = document.querySelectorAll('.lab-tab[role="tab"]');
-  if (!filterBtns.length) return;
-
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const f = btn.getAttribute('data-lab-filter');
-      filterBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
-      let firstVisibleId = null;
-      let activeStillVisible = false;
-      tabs.forEach((t) => {
-        const cat = t.getAttribute('data-category') || 'core';
-        const show = f === 'all' || cat === f;
-        t.hidden = !show;
-        if (show) {
-          const lid = t.getAttribute('data-lab');
-          if (!firstVisibleId) firstVisibleId = lid;
-          if (t.getAttribute('aria-selected') === 'true') activeStillVisible = true;
-        }
-      });
-      if (!activeStillVisible && firstVisibleId && window.mcqLabs) {
-        window.mcqLabs.selectLab(firstVisibleId, { updateHash: true });
-      }
+      window.mcqLabs.setLabFilter(btn.getAttribute('data-lab-filter'), true);
     });
   });
 }

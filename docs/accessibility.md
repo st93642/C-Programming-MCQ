@@ -18,6 +18,8 @@ Run `npm run test:lab-keyboard` to traverse all lab tabs and controls with the k
 
 The pointer and expression trace labs retain their live status element and restore focus across redraws. The STL lab keeps its action buttons mounted while a container mode remains selected. These checks use Chromium's accessible role queries and keyboard events. They cannot establish how a screen reader announces updates during playback.
 
+Run `npm run test:view-focus` to check view changes at 390 and 1280 pixels. The Chromium test covers the Labs filter, deep links, history and arrow keys, DSA topic and answer redraws, the empty mistakes view, and the SOC drawer's focus trap, Escape and destination focus. The existing lab keyboard and SOC navigation checks cover their broader flows.
+
 ## Manual checklist
 
 Record the date, operating system, browser and version, viewport or zoom, theme, and assistive technology and version for each session.

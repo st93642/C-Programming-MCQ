@@ -4,7 +4,7 @@
   "fingerprints": {
     "docs/historical-output-mapping.json": "2b67e9b79bcaf6084d8d5a7d4a2cc64814f7fa959f1e229a70df94244b452d3f",
     "assets/cpp-quiz-data.js": "b6843fcf5dae5d906bf895307e28f4352b1f19a1ddcaef475bf28a495e6f2913",
-    "reports/example-audit.json": "fec04363ed69f09136f8b4d7e8ef499ae73e2a3626b641fbe982d4c2e0ed41fd",
+    "reports/example-audit.json": "d701cac891bba94b71e96403145096f578202841cf3bfb06d84aeb6d079da707",
     "scripts/example-history.mjs": "21d2aa37ef3f1b1e0066f09922fb05dbfc4644e8c2d1d8a6fe3869af911c2cf4",
     "scripts/example-utils.mjs": "46ae905a3ab722182ec7a509361f1f737beef997812d2c26f9bb87181af8ffaf"
   },

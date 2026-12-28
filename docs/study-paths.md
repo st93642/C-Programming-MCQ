@@ -35,3 +35,5 @@ The [backup controls](../index.html#study-backup) export only the study storage 
 Run `npm run test:study` with Playwright for Python and Chromium installed to check the workflow. Set `CHROMIUM_EXECUTABLE` to use an existing browser. Use `npm start` for the full experience, including DSA and labs.
 
 Cross-tab restore and reset protection is covered by the Chromium study workflow test for both quizzes with timers running and paused. The storage guard compares the last saved value before writing. Browser local storage does not provide an atomic compare-and-set operation, so simultaneous writes can still race.
+
+Import checks quiz IDs, answer types, option bounds and saved option orders before replacing progress. The preview reports retained, remapped and dropped answers for the two main quizzes. Older backups can contain retired questions. The 2 MB limit is measured in UTF-8 bytes on import and export. The generated bank manifest is checked by `npm run test:all` and can be rebuilt with `node scripts/backup-bank-manifest.mjs`.

@@ -1,17 +1,8 @@
 # Study compendium roadmap
 
-Start with **R2** to validate imported progress. **Q1** can proceed independently. Keep only open work here. When a task passes its acceptance check, record the evidence in the linked guide or report and remove the task.
+Start with **R3** to align legacy grading. **Q1** can proceed independently. Keep only open work here. When a task passes its acceptance check, record the evidence in the linked guide or report and remove the task.
 
 ## First priority · Protect saved work
-
-### R2 · Reject invalid progress before replacement
-
-[Backup validation](assets/study-backup.js) accepts answer index 999 for a one-option record and DSA choice 99. The preview can promise a successful restore even when the quiz will discard an answer.
-
-- [ ] Validate IDs, option indices, answer types, revisions and saved option orders. Distinguish invalid data from a valid older backup containing retired questions.
-- [ ] Preview how many answers will be retained, remapped or dropped. Check that exported files fit the same byte limit used on import.
-
-**Accept when** malformed data leaves existing progress untouched, valid legacy and current backups round-trip, and interrupted imports preserve unrelated sections. Extend [the backup fixtures](scripts/study-workflow.test.mjs).
 
 ### R3 · Give the review queue and quiz the same grading rules
 

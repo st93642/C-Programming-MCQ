@@ -214,7 +214,10 @@
         check.value = key;
         var exists = localStorage.getItem(key) !== null;
         check.checked = !exists;
-        label.append(check, document.createTextNode(' ' + studyBackup.labels[key] + ' · ' + studyBackup.describe(key, entries[key]) +
+        var previewCounts = studyBackup.preview(key, entries[key]);
+        var summary = previewCounts ? ' · ' + previewCounts.retained + ' retained, ' + previewCounts.remapped +
+          ' remapped, ' + previewCounts.dropped + ' dropped' : '';
+        label.append(check, document.createTextNode(' ' + studyBackup.labels[key] + ' · ' + studyBackup.describe(key, entries[key]) + summary +
           (exists ? ' · replaces existing progress' : ' · new progress')));
         sections.appendChild(label);
       });

@@ -11,8 +11,8 @@ function setup() {
     setItem: (key, value) => data.set(key, value),
     removeItem: (key) => data.delete(key),
   };
-  const context = vm.createContext({ window: { localStorage: storage }, URL });
-  for (const file of ['study-flags.js', 'study-backup.js', 'study-paths.js'])
+  const context = vm.createContext({ window: { localStorage: storage }, URL, TextEncoder });
+  for (const file of ['study-flags.js', 'study-backup-banks.js', 'study-backup.js', 'study-paths.js'])
     vm.runInContext(fs.readFileSync(new URL('../assets/' + file, import.meta.url), 'utf8'), context);
   return { ...context.window, storage };
 }
@@ -71,4 +71,42 @@ test('selective import preserves other storage and rolls back failed writes', ()
   assert.equal(storage.getItem('dsa-quiz-progress-v1'), '{"cmp-1":1}');
   assert.equal(storage.getItem('soc-triage-progress-v1'), null);
   assert.equal(storage.getItem('unrelated'), 'keep');
+});
+
+test('backup validates answer ranges, revisions, IDs and option orders', () => {
+  const { studyBackup, studyBackupBanks } = setup();
+  const key = 'mcq-cpp-quiz-state-v1';
+  const id = 'cpp-0001';
+  const q = studyBackupBanks.cpp[id];
+  const saved = { version: 2, currentId: id, bankIds: [id], meta: {},
+    records: { [id]: { options: [...q.options], revision: q.revision, answer: 0, checked: true, order: null } } };
+  assert.equal(studyBackup.validValue(key, saved), true);
+  const change = (patch) => ({ ...saved, records: { [id]: { ...saved.records[id], ...patch } } });
+  for (const patch of [{ answer: 999 }, { answer: '0' }, { answer: [0] }, { revision: 0 }, { order: [0, 0] }])
+    assert.equal(studyBackup.validValue(key, change(patch)), false);
+  assert.equal(studyBackup.validValue(key, { ...saved, bankIds: [id, id] }), false);
+  assert.equal(studyBackup.validValue(key, { ...saved, currentId: 'cpp-9999' }), false);
+  assert.equal(studyBackup.validValue('dsa-quiz-progress-v1', { 'cmp-1': 99 }), false);
+  assert.equal(studyBackup.validValue(key, { version: 1, userAnswers: { 0: 999 } }), false);
+  assert.equal(studyBackup.validValue(key, { version: 1, userAnswers: { 7: 3 } }), true);
+  const old = change({ options: [...q.options].reverse(), answer: 0 });
+  assert.equal(studyBackup.validValue(key, old), true);
+  assert.equal(studyBackup.preview(key, old).remapped, 1);
+  assert.equal(studyBackup.preview(key, change({ revision: q.revision + 1 })).dropped, 1);
+  const sys = { version: 2, currentId: 'sys-0001', bankIds: ['sys-0001'], meta: {},
+    records: { 'sys-0001': { options: [...studyBackupBanks.css['sys-0001'].options],
+      revision: 1, answer: 0, checked: true, order: [0, 0] } } };
+  assert.equal(studyBackup.validValue('css-quiz-state-v1', sys), false);
+});
+
+test('backup size limit applies to UTF-8 bytes on import and export', () => {
+  const { studyBackup, storage } = setup();
+  assert.throws(() => studyBackup.parse('é'.repeat(1000001)), /2 MB/);
+  storage.setItem('mcq-cpp-quiz-state-v1', JSON.stringify({
+    version: 1, userAnswers: { 99999: 'é'.repeat(20000) }
+  }));
+  // A large set of individually valid legacy answers exceeds the export limit.
+  const answers = Object.fromEntries(Array.from({ length: 60 }, (_, i) => [5000 + i, 'é'.repeat(20000)]));
+  storage.setItem('mcq-cpp-quiz-state-v1', JSON.stringify({ version: 1, userAnswers: answers }));
+  assert.throws(() => studyBackup.exportData(storage), /2 MB/);
 });

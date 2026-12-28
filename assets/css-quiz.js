@@ -349,7 +349,19 @@
         return fallback;
       }
 
-      const storageGuard = window.quizStorageGuard.create(STORAGE_KEY);
+      const storageGuard = window.quizStorageGuard.create(STORAGE_KEY, { label: 'full-bank progress' });
+      let pendingSessionClear = false;
+      const sessionGuard = S ? window.quizStorageGuard.create(S.storageKey('css'), {
+        label: 'practice session',
+        onResolve: () => {
+          if (activeSession) {
+            saveSession();
+          } else if (pendingSessionClear) {
+            pendingSessionClear = false;
+            clearSavedSession();
+          }
+        }
+      }) : null;
       let state = loadState();
       const urlParams = new URLSearchParams(window.location.search);
       const requestedId = urlParams.get('question');
@@ -363,12 +375,14 @@
         state.submitted = false;
       }
 
+      const savedSessionOnLoad = S ? S.load(window.localStorage, 'css', quizData) : null;
       let activeSession = null;
-      if (S) {
+      let pausedSession = null;
+      if (savedSessionOnLoad) {
         if (requestedIndex >= 0) {
-          S.clear(window.localStorage, 'css');
-        } else if (!requestedSession) {
-          activeSession = S.load(window.localStorage, 'css', quizData);
+          if (S.hasUnfinishedSession(savedSessionOnLoad)) pausedSession = savedSessionOnLoad;
+        } else {
+          activeSession = savedSessionOnLoad;
         }
       }
 
@@ -390,8 +404,18 @@
 
       function saveSession() {
         if (S && activeSession) {
-          S.save(window.localStorage, 'css', activeSession);
+          return S.save(window.localStorage, 'css', activeSession, quizData, sessionGuard);
         }
+        return false;
+      }
+
+      function clearSavedSession() {
+        if (!S) return true;
+        const ok = S.clear(window.localStorage, 'css', sessionGuard);
+        if (!ok && sessionGuard && sessionGuard.isConflicted()) {
+          pendingSessionClear = true;
+        }
+        return ok;
       }
 
       function saveActive() {
@@ -485,6 +509,8 @@
       const toggleTimerBtn = document.getElementById('toggle-timer');
 
       const sessionLauncher = document.getElementById('session-launcher');
+      const resumeSessionBtn = document.getElementById('resume-session-btn');
+      const discardSavedSessionBtn = document.getElementById('discard-saved-session-btn');
       const startTopicSessionBtn = document.getElementById('start-topic-session-btn');
       const startReviewSessionBtn = document.getElementById('start-review-session-btn');
       const startPathSessionBtn = document.getElementById('start-path-session-btn');
@@ -492,6 +518,10 @@
       const sessionBannerText = document.getElementById('session-banner-text');
       const sessionProgressFill = document.getElementById('session-progress-fill');
       const exitSessionBtn = document.getElementById('exit-session-btn');
+      const discardSessionBtn = document.getElementById('discard-session-btn');
+      const sessionPrompt = document.getElementById('session-prompt');
+      const sessionPromptText = document.getElementById('session-prompt-text');
+      const sessionPromptActions = document.getElementById('session-prompt-actions');
       const sessionStatusNote = document.getElementById('session-status-note');
 
       const quizCard = document.getElementById('quiz-card');
@@ -775,6 +805,31 @@
         submitBtn.textContent = isFiltered ? ('Submit Full Bank (' + TOTAL + ')') : 'Submit Quiz';
       }
 
+      function hideSessionPrompt() {
+        if (!sessionPrompt) return;
+        sessionPrompt.hidden = true;
+        if (sessionPromptText) sessionPromptText.textContent = '';
+        if (sessionPromptActions) sessionPromptActions.replaceChildren();
+      }
+
+      function showSessionPrompt(message, actions) {
+        if (!sessionPrompt || !sessionPromptText || !sessionPromptActions) {
+          showSessionNote(message);
+          return;
+        }
+        sessionPromptText.textContent = message;
+        sessionPromptActions.replaceChildren();
+        actions.forEach((act) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn ' + (act.cls || 'btn-secondary');
+          btn.textContent = act.label;
+          btn.addEventListener('click', act.onClick);
+          sessionPromptActions.appendChild(btn);
+        });
+        sessionPrompt.hidden = false;
+      }
+
       function updateSessionBarUI() {
         if (!sessionLauncher || !sessionBanner) return;
         if (activeSession) {
@@ -794,6 +849,17 @@
         } else {
           sessionLauncher.hidden = false;
           sessionBanner.hidden = true;
+          const hasPaused = Boolean(S && S.hasUnfinishedSession(pausedSession));
+          if (resumeSessionBtn) {
+            resumeSessionBtn.hidden = !hasPaused;
+            if (hasPaused) {
+              const pAns = S.countSessionAnswered(pausedSession);
+              resumeSessionBtn.textContent = 'Resume: ' + pausedSession.label + ' (' + pAns + '/' + pausedSession.questionIds.length + ')';
+            }
+          }
+          if (discardSavedSessionBtn) {
+            discardSavedSessionBtn.hidden = !hasPaused;
+          }
           if (startTopicSessionBtn) {
             startTopicSessionBtn.textContent = state.activeCategory !== 'ALL'
               ? ('10-Q Session: ' + state.activeCategory)
@@ -1120,8 +1186,7 @@
         }
       }
 
-      function startShortSession(source, extraOpts) {
-        if (!S) return false;
+      function buildSessionOptions(source, extraOpts) {
         const opts = Object.assign({
           kind: 'css',
           questions: quizData,
@@ -1129,50 +1194,182 @@
           size: S.DEFAULT_SESSION_SIZE,
           priorityIds: collectUnansweredIds()
         }, extraOpts || {});
+        delete opts.forceReplace;
+        delete opts.ignoreFilters;
+
+        const isFiltered = !(extraOpts && extraOpts.ignoreFilters) && (
+          state.activeCategory !== 'ALL' || Boolean((state.searchQuery || '').trim())
+        );
 
         if (source === 'topic') {
-          if (state.activeCategory !== 'ALL') {
-            opts.category = state.activeCategory;
-          }
-          const filtered = getFilteredIndices();
-          if (filtered.length > 0 && (state.activeCategory !== 'ALL' || (state.searchQuery || '').trim())) {
+          if (isFiltered) {
+            const filtered = getFilteredIndices();
             opts.candidateIds = filtered.map((i) => quizData[i].id);
+            const filteredCount = Math.min(S.DEFAULT_SESSION_SIZE, filtered.length);
+            if ((state.searchQuery || '').trim()) {
+              opts.label = 'Filtered Practice (' + filteredCount + '-question session)';
+            } else {
+              opts.category = state.activeCategory;
+              opts.label = state.activeCategory + ' (' + filteredCount + '-question session)';
+            }
           }
         } else if (source === 'review') {
           opts.reviewIds = collectReviewIds();
-          if (!opts.reviewIds.length) {
-            showSessionNote('No flagged questions or checked mistakes yet. Flag a question or check an answer to build your review queue.');
-            return false;
-          }
         } else if (source === 'path') {
           const validPaths = ['beginner', 'intermediate', 'exam'];
-          opts.pathId = validPaths.indexOf(requestedStudyPath) !== -1
+          opts.pathId = (extraOpts && extraOpts.pathId) || (validPaths.indexOf(requestedStudyPath) !== -1
             ? requestedStudyPath
-            : S.readSelectedPath(window.localStorage);
+            : S.readSelectedPath(window.localStorage));
         }
+        return { opts: opts, isFiltered: isFiltered };
+      }
 
-        const created = S.createSession(opts);
+      function resumeSavedSession() {
+        const target = activeSession || pausedSession;
+        if (!target) return false;
+        activeSession = target;
+        pausedSession = null;
+        hideSessionPrompt();
+        showSessionNote('');
+        sessionTimerRunning = !activeSession.submitted;
+        updateTimerUI();
+        if (activeSession.submitted) {
+          showResultsView();
+        } else {
+          showQuizView();
+        }
+        return true;
+      }
+
+      function startShortSession(source, extraOpts) {
+        if (!S) return false;
+        const built = buildSessionOptions(source, extraOpts);
+        const created = S.createSession(built.opts);
         if (!created) {
-          showSessionNote('No matching questions were available for that session.');
+          if (source === 'topic' && built.isFiltered) {
+            const emptyMsg = 'No questions match your current filter (0 matches). Clear filters or deliberately start a 10-question full-bank session.';
+            showSessionNote(emptyMsg);
+            showSessionPrompt(emptyMsg, [
+              {
+                label: 'Clear filters',
+                cls: 'btn-secondary',
+                onClick: () => {
+                  state.activeCategory = 'ALL';
+                  state.searchQuery = '';
+                  categoryFilter.value = 'ALL';
+                  searchInput.value = '';
+                  hideSessionPrompt();
+                  showSessionNote('');
+                  saveState();
+                  updateProgressAndNav();
+                  if (!activeSession) {
+                    renderQuestion();
+                  }
+                }
+              },
+              {
+                label: 'Start 10-Question Full-Bank Session',
+                cls: 'btn-primary',
+                onClick: () => {
+                  hideSessionPrompt();
+                  startShortSession('topic', { ignoreFilters: true });
+                }
+              }
+            ]);
+            return false;
+          }
+          hideSessionPrompt();
+          showSessionNote(source === 'review'
+            ? 'No flagged questions or checked mistakes yet. Flag a question or check an answer to build your review queue.'
+            : 'No matching questions were available for that session.');
           return false;
         }
+
+        const existingUnfinished = S.hasUnfinishedSession(activeSession)
+          ? activeSession
+          : (S.hasUnfinishedSession(pausedSession) ? pausedSession : null);
+
+        if (existingUnfinished && !(extraOpts && extraOpts.forceReplace)) {
+          const ansCount = S.countSessionAnswered(existingUnfinished);
+          const totalCount = existingUnfinished.questionIds.length;
+          const posNum = existingUnfinished.currentPos + 1;
+          const msg = 'You already have an unfinished session: ' + existingUnfinished.label +
+            ' (' + ansCount + ' of ' + totalCount + ' answered, Question ' + posNum +
+            '). Resume it or replace it with ' + created.label + '?';
+          showSessionNote('Existing unfinished session kept until you choose to replace it.');
+          showSessionPrompt(msg, [
+            {
+              label: 'Resume ' + existingUnfinished.label,
+              cls: 'btn-primary',
+              onClick: () => {
+                resumeSavedSession();
+              }
+            },
+            {
+              label: 'Start New: ' + created.label,
+              cls: 'btn-secondary',
+              onClick: () => {
+                hideSessionPrompt();
+                startShortSession(source, Object.assign({}, extraOpts || {}, { forceReplace: true }));
+              }
+            }
+          ]);
+          return false;
+        }
+
+        const savedOk = S.save(window.localStorage, 'css', created, quizData, sessionGuard);
+        if (!savedOk && sessionGuard && sessionGuard.isConflicted()) {
+          showSessionNote('Another tab updated the saved practice session. Review the conflict banner before replacing it.');
+          return false;
+        }
+
         activeSession = created;
+        pausedSession = null;
         sessionTimerRunning = true;
         state.resultFilter = 'all';
+        hideSessionPrompt();
         showSessionNote('');
-        saveSession();
         updateTimerUI();
         showQuizView();
         window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
         return true;
       }
 
-      function exitShortSession() {
+      function pauseShortSession() {
         if (!activeSession) return;
-        if (S) S.clear(window.localStorage, 'css');
+        if (activeSession.submitted) {
+          discardShortSession();
+          return;
+        }
+        const savedOk = saveSession();
+        if (!savedOk && sessionGuard && sessionGuard.isConflicted()) {
+          showSessionNote('Another tab changed the saved practice session. Review the conflict banner above.');
+          return;
+        }
+        pausedSession = activeSession;
         activeSession = null;
         sessionTimerRunning = false;
-        showSessionNote('');
+        hideSessionPrompt();
+        showSessionNote('Session exited and kept saved in this browser. Click Resume to continue where you left off.');
+        updateTimerUI();
+        if (state.submitted) {
+          showResultsView();
+        } else {
+          showQuizView();
+        }
+      }
+
+      function discardShortSession() {
+        const cleared = clearSavedSession();
+        if (!cleared && sessionGuard && sessionGuard.isConflicted()) {
+          showSessionNote('Another tab updated the saved practice session. Review the conflict banner before discarding it.');
+          return;
+        }
+        activeSession = null;
+        pausedSession = null;
+        sessionTimerRunning = false;
+        hideSessionPrompt();
+        showSessionNote('Saved practice session discarded.');
         updateTimerUI();
         if (state.submitted) {
           showResultsView();
@@ -1447,6 +1644,12 @@
       });
 
       // ---------- Session launcher listeners ----------
+      if (resumeSessionBtn) {
+        resumeSessionBtn.addEventListener('click', resumeSavedSession);
+      }
+      if (discardSavedSessionBtn) {
+        discardSavedSessionBtn.addEventListener('click', discardShortSession);
+      }
       if (startTopicSessionBtn) {
         startTopicSessionBtn.addEventListener('click', () => {
           startShortSession('topic');
@@ -1463,16 +1666,19 @@
         });
       }
       if (exitSessionBtn) {
-        exitSessionBtn.addEventListener('click', exitShortSession);
+        exitSessionBtn.addEventListener('click', pauseShortSession);
+      }
+      if (discardSessionBtn) {
+        discardSessionBtn.addEventListener('click', discardShortSession);
       }
       if (exitSessionResultsBtn) {
-        exitSessionResultsBtn.addEventListener('click', exitShortSession);
+        exitSessionResultsBtn.addEventListener('click', discardShortSession);
       }
       if (newSessionBtn) {
         newSessionBtn.addEventListener('click', () => {
           let prevSource = activeSession ? activeSession.source : 'topic';
           if (prevSource === 'retry') prevSource = 'topic';
-          startShortSession(prevSource);
+          startShortSession(prevSource, { forceReplace: Boolean(activeSession && activeSession.submitted) });
         });
       }
       if (retryMissedBtn) {
@@ -1482,7 +1688,8 @@
             retryIds: lastResultMissedIds.slice(),
             size: activeSession
               ? lastResultMissedIds.length
-              : Math.min(S ? S.DEFAULT_SESSION_SIZE : 10, lastResultMissedIds.length)
+              : Math.min(S ? S.DEFAULT_SESSION_SIZE : 10, lastResultMissedIds.length),
+            forceReplace: Boolean(activeSession && activeSession.submitted)
           });
         });
       }
@@ -1661,7 +1868,11 @@
         if (!activeSession) updatePrevNext();
       });
 
-      window.addEventListener('quiz-storage-resolved', saveState);
+      window.addEventListener('quiz-storage-resolved', (ev) => {
+        if (!ev || !ev.detail || ev.detail.key === STORAGE_KEY) {
+          saveState();
+        }
+      });
       window.addEventListener('beforeunload', () => {
         saveActive();
       });
@@ -1672,7 +1883,8 @@
 
       let launchedFromQuery = false;
       if (requestedSession && S) {
-        if (requestedSession === 'review') launchedFromQuery = startShortSession('review');
+        if (requestedSession === 'resume') launchedFromQuery = resumeSavedSession();
+        else if (requestedSession === 'review') launchedFromQuery = startShortSession('review');
         else if (requestedSession === 'path') launchedFromQuery = startShortSession('path');
         else if (requestedSession === '10' || requestedSession === 'topic') launchedFromQuery = startShortSession('topic');
       }

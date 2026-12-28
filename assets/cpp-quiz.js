@@ -118,7 +118,19 @@
         return list;
       }
 
-      var storageGuard = window.quizStorageGuard.create(STORAGE_KEY);
+      var storageGuard = window.quizStorageGuard.create(STORAGE_KEY, { label: 'full-bank progress' });
+      var pendingSessionClear = false;
+      var sessionGuard = S ? window.quizStorageGuard.create(S.storageKey('cpp'), {
+        label: 'practice session',
+        onResolve: function () {
+          if (activeSession) {
+            saveSession();
+          } else if (pendingSessionClear) {
+            pendingSessionClear = false;
+            clearSavedSession();
+          }
+        }
+      }) : null;
       var state = sanitizeState(window.quizProgress.decode(Q.safeStorageGet(STORAGE_KEY), quizData, 'cpp'));
       var urlParams = new URLSearchParams(window.location.search);
       var requestedId = urlParams.get('question');
@@ -141,12 +153,14 @@
         state.submitted = false;
       }
 
+      var savedSessionOnLoad = S ? S.load(window.localStorage, 'cpp', quizData) : null;
       var activeSession = null;
-      if (S) {
+      var pausedSession = null;
+      if (savedSessionOnLoad) {
         if (requestedIndex >= 0) {
-          S.clear(window.localStorage, 'cpp');
-        } else if (!requestedSession) {
-          activeSession = S.load(window.localStorage, 'cpp', quizData);
+          if (S.hasUnfinishedSession(savedSessionOnLoad)) pausedSession = savedSessionOnLoad;
+        } else {
+          activeSession = savedSessionOnLoad;
         }
       }
 
@@ -185,8 +199,18 @@
 
       function saveSession() {
         if (S && activeSession) {
-          S.save(window.localStorage, 'cpp', activeSession);
+          return S.save(window.localStorage, 'cpp', activeSession, quizData, sessionGuard);
         }
+        return false;
+      }
+
+      function clearSavedSession() {
+        if (!S) return true;
+        var ok = S.clear(window.localStorage, 'cpp', sessionGuard);
+        if (!ok && sessionGuard && sessionGuard.isConflicted()) {
+          pendingSessionClear = true;
+        }
+        return ok;
       }
 
       function saveActive() {
@@ -451,10 +475,16 @@
         var sessionBannerText = document.getElementById('session-banner-text');
         var sessionProgressFill = document.getElementById('session-progress-fill');
         var sessionStatusNote = document.getElementById('session-status-note');
+        var sessionPrompt = document.getElementById('session-prompt');
+        var sessionPromptText = document.getElementById('session-prompt-text');
+        var sessionPromptActions = document.getElementById('session-prompt-actions');
+        var resumeSessionBtn = document.getElementById('resume-session-btn');
+        var discardSavedSessionBtn = document.getElementById('discard-saved-session-btn');
         var startTopicSessionBtn = document.getElementById('start-topic-session-btn');
         var startReviewSessionBtn = document.getElementById('start-review-session-btn');
         var startPathSessionBtn = document.getElementById('start-path-session-btn');
         var exitSessionBtn = document.getElementById('exit-session-btn');
+        var discardSessionBtn = document.getElementById('discard-session-btn');
 
         var drawer = Q.initSidebarDrawer({
           sidebarId: 'sidebar',
@@ -560,6 +590,32 @@
           sessionStatusNote.hidden = false;
         }
 
+        function hideSessionPrompt() {
+          if (!sessionPrompt) return;
+          sessionPrompt.hidden = true;
+          if (sessionPromptText) sessionPromptText.textContent = '';
+          if (sessionPromptActions) sessionPromptActions.replaceChildren();
+        }
+
+        function showSessionPrompt(message, actions) {
+          if (!sessionPrompt || !sessionPromptText || !sessionPromptActions) {
+            showSessionNote(message);
+            return;
+          }
+          sessionPromptText.textContent = message;
+          sessionPromptActions.replaceChildren();
+          for (var i = 0; i < actions.length; i++) {
+            var act = actions[i];
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'btn ' + (act.cls || 'btn-secondary');
+            btn.textContent = act.label;
+            btn.addEventListener('click', act.onClick);
+            sessionPromptActions.appendChild(btn);
+          }
+          sessionPrompt.hidden = false;
+        }
+
         function updateSubmitButtonLabel() {
           if (activeSession) {
             submitBtn.textContent = 'Submit Session (' + activeSession.questionIds.length + ')';
@@ -592,6 +648,17 @@
           } else {
             sessionLauncher.hidden = false;
             sessionBanner.hidden = true;
+            var hasPaused = Boolean(S && S.hasUnfinishedSession(pausedSession));
+            if (resumeSessionBtn) {
+              resumeSessionBtn.hidden = !hasPaused;
+              if (hasPaused) {
+                var pAns = S.countSessionAnswered(pausedSession);
+                resumeSessionBtn.textContent = 'Resume: ' + pausedSession.label + ' (' + pAns + '/' + pausedSession.questionIds.length + ')';
+              }
+            }
+            if (discardSavedSessionBtn) {
+              discardSavedSessionBtn.hidden = !hasPaused;
+            }
             if (jumpInput) {
               jumpInput.max = String(total);
               jumpInput.placeholder = '1 - ' + total;
@@ -1074,8 +1141,7 @@
           saveState();
         }
 
-        function startShortSession(source, extra) {
-          if (!S) return false;
+        function buildSessionOptions(source, extra) {
           var opts = Object.assign({
             kind: 'cpp',
             questions: quizData,
@@ -1083,13 +1149,26 @@
             size: S.DEFAULT_SESSION_SIZE,
             priorityIds: collectUnansweredIds()
           }, extra || {});
+          delete opts.forceReplace;
+          delete opts.ignoreFilters;
+
+          var isFiltered = !extra?.ignoreFilters && (
+            Boolean(searchQuery && searchQuery.trim()) ||
+            state.statusFilter !== 'all' ||
+            state.categoryFilter !== 'all'
+          );
 
           if (source === 'topic') {
-            if (searchQuery || state.statusFilter !== 'all') {
-              opts.candidateIds = getFilteredIndices().map(function (idx) { return quizData[idx].id; });
-              opts.label = 'Filtered Practice (' + Math.min(S.DEFAULT_SESSION_SIZE, opts.candidateIds.length) + '-question session)';
-            } else if (state.categoryFilter !== 'all') {
-              opts.category = state.categoryFilter;
+            if (isFiltered) {
+              var filteredIds = getFilteredIndices().map(function (idx) { return quizData[idx].id; });
+              opts.candidateIds = filteredIds;
+              var filteredCount = Math.min(S.DEFAULT_SESSION_SIZE, filteredIds.length);
+              if (searchQuery && searchQuery.trim() || state.statusFilter !== 'all') {
+                opts.label = 'Filtered Practice (' + filteredCount + '-question session)';
+              } else {
+                opts.category = state.categoryFilter;
+                opts.label = state.categoryFilter + ' (' + filteredCount + '-question session)';
+              }
             }
           } else if (source === 'review') {
             opts.reviewIds = collectReviewIds();
@@ -1097,20 +1176,117 @@
             opts.pathId = (extra && extra.pathId) || requestedStudyPath || S.readSelectedPath(window.localStorage);
           }
 
-          var created = S.createSession(opts);
+          return { opts: opts, isFiltered: isFiltered };
+        }
+
+        function resumeSavedSession() {
+          var target = activeSession || pausedSession;
+          if (!target) return false;
+          activeSession = target;
+          pausedSession = null;
+          hideSessionPrompt();
+          showSessionNote('');
+          isTimerRunning = !activeSession.submitted;
+          updateTimerDisplay();
+          updateTimerButton();
+          if (activeSession.submitted) {
+            updateProgressUI();
+            updateAllNavStates();
+            showResultsView();
+          } else {
+            showQuizView();
+            renderQuestion();
+          }
+          return true;
+        }
+
+        function startShortSession(source, extra) {
+          if (!S) return false;
+          var built = buildSessionOptions(source, extra);
+          var created = S.createSession(built.opts);
           if (!created) {
+            if (source === 'topic' && built.isFiltered) {
+              var emptyMsg = 'No questions match your current filter (0 matches). Clear filters or deliberately start a 10-question full-bank session.';
+              showSessionNote(emptyMsg);
+              showSessionPrompt(emptyMsg, [
+                {
+                  label: 'Clear filters',
+                  cls: 'btn-secondary',
+                  onClick: function () {
+                    categoryFilter.value = 'all';
+                    statusFilter.value = 'all';
+                    if (searchInput) searchInput.value = '';
+                    searchQuery = '';
+                    state.categoryFilter = 'all';
+                    state.statusFilter = 'all';
+                    hideSessionPrompt();
+                    showSessionNote('');
+                    onFilterChange();
+                  }
+                },
+                {
+                  label: 'Start 10-Question Full-Bank Session',
+                  cls: 'btn-primary',
+                  onClick: function () {
+                    hideSessionPrompt();
+                    startShortSession('topic', { ignoreFilters: true });
+                  }
+                }
+              ]);
+              return false;
+            }
+            hideSessionPrompt();
             showSessionNote(source === 'review'
               ? 'No flagged or checked-incorrect questions yet. Flag questions or check answers to build a review session.'
               : 'No matching questions are available for this short session.');
             return false;
           }
 
+          var existingUnfinished = S.hasUnfinishedSession(activeSession)
+            ? activeSession
+            : (S.hasUnfinishedSession(pausedSession) ? pausedSession : null);
+
+          if (existingUnfinished && !(extra && extra.forceReplace)) {
+            var ansCount = S.countSessionAnswered(existingUnfinished);
+            var totalCount = existingUnfinished.questionIds.length;
+            var posNum = existingUnfinished.currentPos + 1;
+            var msg = 'You already have an unfinished session: ' + existingUnfinished.label +
+              ' (' + ansCount + ' of ' + totalCount + ' answered, Question ' + posNum +
+              '). Resume it or replace it with ' + created.label + '?';
+            showSessionNote('Existing unfinished session kept until you choose to replace it.');
+            showSessionPrompt(msg, [
+              {
+                label: 'Resume ' + existingUnfinished.label,
+                cls: 'btn-primary',
+                onClick: function () {
+                  resumeSavedSession();
+                }
+              },
+              {
+                label: 'Start New: ' + created.label,
+                cls: 'btn-secondary',
+                onClick: function () {
+                  hideSessionPrompt();
+                  startShortSession(source, Object.assign({}, extra || {}, { forceReplace: true }));
+                }
+              }
+            ]);
+            return false;
+          }
+
+          var savedOk = S.save(window.localStorage, 'cpp', created, quizData, sessionGuard);
+          if (!savedOk && sessionGuard && sessionGuard.isConflicted()) {
+            showSessionNote('Another tab updated the saved practice session. Review the conflict banner before replacing it.');
+            return false;
+          }
+
           activeSession = created;
+          pausedSession = null;
           resultFilter = 'all';
           resultsShownCount = RESULTS_PAGE_SIZE;
           isTimerRunning = true;
+          hideSessionPrompt();
           showSessionNote('');
-          saveSession();
           updateTimerDisplay();
           updateTimerButton();
           showQuizView();
@@ -1119,13 +1295,24 @@
           return true;
         }
 
-        function exitShortSession() {
-          if (S) S.clear(window.localStorage, 'cpp');
+        function pauseShortSession() {
+          if (!activeSession) return;
+          if (activeSession.submitted) {
+            discardShortSession();
+            return;
+          }
+          var savedOk = saveSession();
+          if (!savedOk && sessionGuard && sessionGuard.isConflicted()) {
+            showSessionNote('Another tab changed the saved practice session. Review the conflict banner above.');
+            return;
+          }
+          pausedSession = activeSession;
           activeSession = null;
           resultFilter = 'all';
           resultsShownCount = RESULTS_PAGE_SIZE;
           isTimerRunning = state.isTimerRunning && !state.submitted;
-          showSessionNote('');
+          hideSessionPrompt();
+          showSessionNote('Session exited and kept saved in this browser. Click Resume to continue where you left off.');
           updateTimerDisplay();
           updateTimerButton();
           if (state.submitted) {
@@ -1138,6 +1325,37 @@
           }
         }
 
+        function discardShortSession() {
+          var cleared = clearSavedSession();
+          if (!cleared && sessionGuard && sessionGuard.isConflicted()) {
+            showSessionNote('Another tab updated the saved practice session. Review the conflict banner before discarding it.');
+            return;
+          }
+          activeSession = null;
+          pausedSession = null;
+          resultFilter = 'all';
+          resultsShownCount = RESULTS_PAGE_SIZE;
+          isTimerRunning = state.isTimerRunning && !state.submitted;
+          hideSessionPrompt();
+          showSessionNote('Saved practice session discarded.');
+          updateTimerDisplay();
+          updateTimerButton();
+          if (state.submitted) {
+            updateProgressUI();
+            updateAllNavStates();
+            showResultsView();
+          } else {
+            showQuizView();
+            renderQuestion();
+          }
+        }
+
+        if (resumeSessionBtn) {
+          resumeSessionBtn.addEventListener('click', resumeSavedSession);
+        }
+        if (discardSavedSessionBtn) {
+          discardSavedSessionBtn.addEventListener('click', discardShortSession);
+        }
         if (startTopicSessionBtn) {
           startTopicSessionBtn.addEventListener('click', function () {
             startShortSession('topic');
@@ -1154,16 +1372,19 @@
           });
         }
         if (exitSessionBtn) {
-          exitSessionBtn.addEventListener('click', exitShortSession);
+          exitSessionBtn.addEventListener('click', pauseShortSession);
+        }
+        if (discardSessionBtn) {
+          discardSessionBtn.addEventListener('click', discardShortSession);
         }
         if (exitSessionResultsBtn) {
-          exitSessionResultsBtn.addEventListener('click', exitShortSession);
+          exitSessionResultsBtn.addEventListener('click', discardShortSession);
         }
         if (newSessionBtn) {
           newSessionBtn.addEventListener('click', function () {
             var prevSource = activeSession ? activeSession.source : 'topic';
             if (prevSource === 'retry') prevSource = 'topic';
-            startShortSession(prevSource);
+            startShortSession(prevSource, { forceReplace: Boolean(activeSession && activeSession.submitted) });
           });
         }
         if (retryMissedBtn) {
@@ -1171,7 +1392,8 @@
             if (!lastResultMissedIds.length) return;
             startShortSession('retry', {
               retryIds: lastResultMissedIds.slice(),
-              size: activeSession ? lastResultMissedIds.length : Math.min(S.DEFAULT_SESSION_SIZE, lastResultMissedIds.length)
+              size: activeSession ? lastResultMissedIds.length : Math.min(S.DEFAULT_SESSION_SIZE, lastResultMissedIds.length),
+              forceReplace: Boolean(activeSession && activeSession.submitted)
             });
           });
         }
@@ -1693,7 +1915,11 @@
           saveActive();
         });
 
-        window.addEventListener('quiz-storage-resolved', saveState);
+        window.addEventListener('quiz-storage-resolved', function (ev) {
+          if (!ev || !ev.detail || ev.detail.key === STORAGE_KEY) {
+            saveState();
+          }
+        });
         window.addEventListener('beforeunload', function () {
           saveActive();
         });
@@ -1720,9 +1946,15 @@
 
         var launchedFromQuery = false;
         if (requestedSession && S) {
-          if (requestedSession === 'review') launchedFromQuery = startShortSession('review');
-          else if (requestedSession === 'path') launchedFromQuery = startShortSession('path');
-          else if (requestedSession === '10' || requestedSession === 'topic') launchedFromQuery = startShortSession('topic');
+          if (requestedSession === 'resume') {
+            launchedFromQuery = resumeSavedSession();
+          } else if (requestedSession === 'review') {
+            launchedFromQuery = startShortSession('review');
+          } else if (requestedSession === 'path') {
+            launchedFromQuery = startShortSession('path');
+          } else if (requestedSession === '10' || requestedSession === 'topic') {
+            launchedFromQuery = startShortSession('topic');
+          }
         }
 
         if (!launchedFromQuery) {

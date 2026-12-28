@@ -169,3 +169,84 @@ test('all HTML pages forbid unsafe-inline in script-src and index.html defers ba
     'index.html should lazy-load study-backup-banks.js on demand instead of eagerly',
   );
 });
+
+test('importmap CSP hash normalizes LF and CRLF identically for dsa.html and labs.html', async () => {
+  const { computeImportMapHash, buildExpectedCsp } = await import('./validate.mjs');
+  for (const file of ['dsa.html', 'labs.html']) {
+    const html = readText(file);
+    const scriptMatch = html.match(/<script\s+type="importmap">([\s\S]*?)<\/script>/i);
+    assert.ok(scriptMatch, `${file} must contain an inline importmap`);
+    const lfContent = scriptMatch[1].replace(/\r\n?/g, '\n');
+    const crlfContent = lfContent.replace(/\n/g, '\r\n');
+    const crContent = lfContent.replace(/\n/g, '\r');
+
+    const lfHash = computeImportMapHash(lfContent);
+    const crlfHash = computeImportMapHash(crlfContent);
+    const crHash = computeImportMapHash(crContent);
+    assert.equal(crlfHash, lfHash, `${file} CRLF importmap hash must match LF hash`);
+    assert.equal(crHash, lfHash, `${file} CR importmap hash must match LF hash`);
+
+    const cspMatch = html.match(/http-equiv="Content-Security-Policy"\s+content="([^"]+)"/i);
+    assert.ok(cspMatch, `${file} must declare CSP meta`);
+    const expectedLf = buildExpectedCsp({
+      scripts: [{ attrs: new Map([['type', 'importmap']]), content: lfContent }]
+    });
+    const expectedCrlf = buildExpectedCsp({
+      scripts: [{ attrs: new Map([['type', 'importmap']]), content: crlfContent }]
+    });
+    assert.equal(expectedCrlf, expectedLf);
+    assert.equal(cspMatch[1], expectedLf, `${file} CSP must match LF/CRLF normalized importmap hash`);
+  }
+});
+
+test('study-hub reads unfinished v1 and v2 quiz sessions for Home resume action and ignores submitted sessions', () => {
+  const studyHubSrc = readText('assets/study-hub.js');
+  const fnStart = studyHubSrc.indexOf('function hasSessionAnswer(');
+  const fnEnd = studyHubSrc.indexOf('function hasActiveSession(');
+  assert.ok(fnStart > 0 && fnEnd > fnStart, 'readUnfinishedSession helper should exist');
+
+  function evalReadUnfinished(storageObj, bank) {
+    const ctx = {
+      localStorage: {
+        getItem(k) {
+          return Object.prototype.hasOwnProperty.call(storageObj, k) ? storageObj[k] : null;
+        },
+      },
+      JSON,
+      Array,
+      Number,
+      Object,
+    };
+    return vm.runInNewContext(`${studyHubSrc.slice(fnStart, fnEnd)}\nreadUnfinishedSession(${JSON.stringify(bank)});`, ctx);
+  }
+
+  const v2Session = JSON.stringify({
+    version: 2,
+    label: 'Arrays (10-question session)',
+    questionIds: ['cpp-0001', 'cpp-0002', 'cpp-0003'],
+    currentPos: 2,
+    records: {
+      'cpp-0001': { answer: 1, checked: true },
+      'cpp-0002': { answer: [0, 2], checked: false }
+    },
+    submitted: false
+  });
+  const resCpp = evalReadUnfinished({ 'mcq-cpp-session-v1': v2Session }, 'cpp');
+  assert.equal(resCpp.bankName, 'C/C++ Quiz');
+  assert.equal(resCpp.label, 'Arrays (10-question session)');
+  assert.equal(resCpp.answered, 2);
+  assert.equal(resCpp.total, 3);
+  assert.equal(resCpp.questionNumber, 3);
+  assert.equal(resCpp.href, 'cpp-questions.html?session=resume');
+
+  // Submitted session must not appear as unfinished
+  const doneSession = JSON.stringify({
+    version: 2,
+    label: 'Done',
+    questionIds: ['sys-0001'],
+    currentPos: 0,
+    records: { 'sys-0001': { answer: 0, checked: true } },
+    submitted: true
+  });
+  assert.equal(evalReadUnfinished({ 'css-session-v1': doneSession }, 'css'), null);
+});

@@ -15,6 +15,12 @@ async def check(base):
     async with async_playwright() as playwright:
         browser = await playwright.chromium.launch(executable_path=os.environ.get("CHROMIUM_EXECUTABLE"),
                                                    args=["--disable-webgl"])
+        async def ensure_catalog_open(page):
+            body = page.locator("#labs-catalog-body")
+            if await body.is_hidden():
+                await page.locator("#labs-picker-toggle").click()
+                await expect(body).to_be_visible()
+
         for lab in ["astar", "allocator", "optimizer"]:
             page = await browser.new_page(viewport={"width": 320, "height": 844})
             requests, errors = [], []
@@ -24,9 +30,11 @@ async def check(base):
             await expect(page.locator("#panel-" + lab + " h2")).to_be_visible()
             assert not any("/vendor/three/" in url for url in requests), requests
             assert await page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            await ensure_catalog_open(page)
             await page.locator("#tab-memory3d").click()
             await expect(page.locator("#panel-memory3d h2")).to_be_visible()
             assert any("/vendor/three/" in url for url in requests), requests
+            await ensure_catalog_open(page)
             await page.locator("#tab-" + lab).click()
             await expect(page.locator("#panel-" + lab + " h2")).to_be_visible()
             assert not errors, errors

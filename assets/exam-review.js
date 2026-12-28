@@ -104,7 +104,14 @@
         })(cards[c]);
       }
 
-      // Compute exact topic counts dynamically so buttons always stay in sync
+      // Compute exact topic counts dynamically and align labels with the shared catalog
+      var catalogLabels = { all: 'All' };
+      var sharedTopics = window.compendiumSearch && Array.isArray(window.compendiumSearch.EXAM_TOPICS)
+        ? window.compendiumSearch.EXAM_TOPICS
+        : [];
+      for (var st = 0; st < sharedTopics.length; st++) {
+        catalogLabels[sharedTopics[st].id] = sharedTopics[st].label;
+      }
       var counts = { all: cards.length };
       for (var j = 0; j < cards.length; j++) {
         var tp = cards[j].getAttribute('data-topic') || '';
@@ -112,7 +119,7 @@
       }
       for (var b = 0; b < topicBtns.length; b++) {
         var key = topicBtns[b].getAttribute('data-topic-filter');
-        var label = topicBtns[b].textContent.replace(/\s*\(\d+\)$/, '');
+        var label = catalogLabels[key] || topicBtns[b].textContent.replace(/\s*\(\d+\)$/, '');
         topicBtns[b].textContent = label + ' (' + (counts[key] || 0) + ')';
       }
 

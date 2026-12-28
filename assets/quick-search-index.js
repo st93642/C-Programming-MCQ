@@ -20,6 +20,48 @@
     return page === 'labs.html' || page === 'dsa.html';
   }
 
+  var EXAM_TOPICS = [
+    {
+      id: 'syntax',
+      label: 'Syntax & Compilation',
+      count: 8,
+      sub: 'Compiler vs interpreter, preprocessor, headers, build stages',
+      keywords: 'exam review syntax compilation compiler interpreter preprocessor'
+    },
+    {
+      id: 'types',
+      label: 'Types & I/O',
+      count: 5,
+      sub: 'printf format specifiers, types, promotions, I/O streams',
+      keywords: 'exam review types printf scanf io streams'
+    },
+    {
+      id: 'control',
+      label: 'Control Flow & Loops',
+      count: 13,
+      sub: 'switch fallthrough, short-circuiting, for/while loops, break/continue',
+      keywords: 'exam review control flow loops switch if else'
+    },
+    {
+      id: 'arrays',
+      label: 'Arrays & Scope',
+      count: 8,
+      sub: 'Array indexing, storage duration, shadowing, static locals',
+      keywords: 'exam review arrays scope static shadowing lifetime'
+    },
+    {
+      id: 'pointers',
+      label: 'Pointers & References',
+      count: 6,
+      sub: 'Dereferencing, pass-by-reference, const pointers, addresses',
+      keywords: 'exam review pointers references address dereference'
+    }
+  ];
+
+  var EXAM_TOTAL_COUNT = EXAM_TOPICS.reduce(function (sum, topic) {
+    return sum + topic.count;
+  }, 0);
+
   var RAW_ITEMS = [
     /* Core Hubs */
     { title: 'Study Compendium Home', sub: 'Progress dashboard, featured hubs, guided paths, review queue, backup', href: 'index.html', category: 'hubs', catLabel: 'Hub', keywords: 'home dashboard study paths review queue backup export import' },
@@ -48,7 +90,7 @@
     { title: 'Routing, CIDR & DNS Lab', sub: 'Longest-prefix match, subnet masks, recursive DNS resolution', href: 'labs.html#panel-route3d', category: 'labs', catLabel: 'Lab', keywords: 'cidr subnet routing lpm dns resolver ip' },
     { title: 'Trees & Heaps Lab', sub: 'BST, AVL rotations, binary heap sift-up/sift-down', href: 'labs.html#panel-ds3d', category: 'labs', catLabel: 'Lab', keywords: 'bst avl tree rotation heap priority queue' },
     { title: 'Graph Algorithms Lab', sub: 'BFS, DFS, Dijkstra shortest paths, Kruskal MST, topo sort', href: 'labs.html#panel-graph3d', category: 'labs', catLabel: 'Lab', keywords: 'graph bfs dfs dijkstra kruskal mst topological sort' },
-    { title: 'A* Pathfinding Lab', sub: 'Editable 2D grid, Manhattan heuristic vs Dijkstra, frontier queue', href: 'labs.html#panel-astar', category: 'labs', catLabel: 'Lab', keywords: 'a* astar pathfinding heuristic manhattan dijkstra grid' },
+    { title: 'A* Pathfinding Lab', sub: 'Editable 2D weighted grid comparing BFS, Dijkstra (h = 0), and A* (Manhattan)', href: 'labs.html#panel-astar', category: 'labs', catLabel: 'Lab', keywords: 'a* astar pathfinding heuristic manhattan dijkstra bfs weighted grid comparison' },
     { title: 'Dynamic Programming Lab', sub: 'Memoization vs tabulation, 0/1 knapsack, LCS, Fibonacci DAG', href: 'labs.html#panel-dp3d', category: 'labs', catLabel: 'Lab', keywords: 'dp dynamic programming knapsack lcs memoization tabulation' },
     { title: 'Tries & Segment Trees Lab', sub: 'Prefix trie lookup, segment tree range sums and updates', href: 'labs.html#panel-pat3d', category: 'labs', catLabel: 'Lab', keywords: 'trie prefix tree segment tree range query' },
     { title: 'Advanced DSA: DSU & Max-Flow Lab', sub: 'Union-Find path compression, Bellman-Ford, Floyd-Warshall, Edmonds-Karp', href: 'labs.html#panel-advdsa3d', category: 'labs', catLabel: 'Lab', keywords: 'dsu union find bellman ford floyd warshall max flow edmonds karp' },
@@ -92,13 +134,18 @@
     { title: 'C/C++ 10-Question Practice Session', sub: 'Focused 10-question drill with separate session score & topic breakdown', href: 'cpp-questions.html?session=10', category: 'cpp', catLabel: 'C++', keywords: 'cpp 10 question short session drill practice quiz' },
     { title: 'C/C++ Review Queue Session', sub: 'Retry your flagged and missed C/C++ questions in a short session', href: 'cpp-questions.html?session=review', category: 'cpp', catLabel: 'C++', keywords: 'cpp review queue mistakes flagged retry session' },
 
-    /* Exam Review Topic Sections & Self-Test */
-    { title: 'Exam Review: Syntax & Compilation (8 Qs)', sub: 'Compiler vs interpreter, preprocessor, headers, build stages', href: 'exam_answers_all_questions.html?topic=syntax', category: 'cpp', catLabel: 'Exam', keywords: 'exam review syntax compilation compiler interpreter preprocessor' },
-    { title: 'Exam Review: Types & I/O (6 Qs)', sub: 'printf format specifiers, types, promotions, I/O streams', href: 'exam_answers_all_questions.html?topic=types', category: 'cpp', catLabel: 'Exam', keywords: 'exam review types printf scanf io streams' },
-    { title: 'Exam Review: Control Flow & Loops (12 Qs)', sub: 'switch fallthrough, short-circuiting, for/while loops, break/continue', href: 'exam_answers_all_questions.html?topic=control', category: 'cpp', catLabel: 'Exam', keywords: 'exam review control flow loops switch if else' },
-    { title: 'Exam Review: Arrays & Scope (7 Qs)', sub: 'Array indexing, storage duration, shadowing, static locals', href: 'exam_answers_all_questions.html?topic=arrays', category: 'cpp', catLabel: 'Exam', keywords: 'exam review arrays scope static shadowing lifetime' },
-    { title: 'Exam Review: Pointers & References (7 Qs)', sub: 'Dereferencing, pass-by-reference, const pointers, addresses', href: 'exam_answers_all_questions.html?topic=pointers', category: 'cpp', catLabel: 'Exam', keywords: 'exam review pointers references address dereference' },
-    { title: 'Exam Review: Self-Test Mode (40 Qs)', sub: 'Hide answers and test yourself across all 40 worked exam questions', href: 'exam_answers_all_questions.html?mode=selftest', category: 'cpp', catLabel: 'Exam', keywords: 'exam review self test mode flashcards quiz' },
+    /* Exam Review Topic Sections & Self-Test (derived from EXAM_TOPICS) */
+  ].concat(EXAM_TOPICS.map(function (topic) {
+    return {
+      title: 'Exam Review: ' + topic.label + ' (' + topic.count + ' Qs)',
+      sub: topic.sub,
+      href: 'exam_answers_all_questions.html?topic=' + topic.id,
+      category: 'cpp',
+      catLabel: 'Exam',
+      keywords: topic.keywords
+    };
+  })).concat([
+    { title: 'Exam Review: Self-Test Mode (' + EXAM_TOTAL_COUNT + ' Qs)', sub: 'Hide answers and test yourself across all ' + EXAM_TOTAL_COUNT + ' worked exam questions', href: 'exam_answers_all_questions.html?mode=selftest', category: 'cpp', catLabel: 'Exam', keywords: 'exam review self test mode flashcards quiz' },
 
     /* 2 Computer Systems Study Modules & Short Sessions */
     { title: 'Systems Module: Five-Stage Pipeline Data Hazards', sub: 'RAW dependencies, forwarding paths, load-use stalls, cycle schedule', href: 'computer-systems-structure-quiz.html#module-pipeline', category: 'systems', catLabel: 'Systems', keywords: 'pipeline data hazards raw forwarding load use stall risc-v' },
@@ -127,7 +174,7 @@
     { title: 'SOC: Best Practices', sub: 'Alert hygiene, shift handoffs, documentation standards', href: 'soc_analyst_guide.html#best-practices', category: 'soc', catLabel: 'SOC', keywords: 'best practices shift handoff playbook' },
     { title: 'SOC: Interactive Alert Triage Drills (6 Scenarios)', sub: 'Hands-on alert classification and escalation exercises', href: 'soc_analyst_guide.html#triage-drills', category: 'soc', catLabel: 'SOC', keywords: 'triage drills interactive alerts scenarios' },
     { title: 'SOC: Guided Investigation Exercise', sub: 'Correlate auth logs, document audits, and user verification', href: 'soc_analyst_guide.html#soc-investigation', category: 'soc', catLabel: 'SOC', keywords: 'guided investigation session evidence timeline' }
-  ];
+  ]);
 
   var ITEMS = RAW_ITEMS.map(function (item) {
     return Object.assign({}, item, {
@@ -224,6 +271,7 @@
 
   root.compendiumSearch = {
     CATEGORIES: CATEGORIES,
+    EXAM_TOPICS: EXAM_TOPICS,
     ITEMS: ITEMS,
     isServerRequiredHref: isServerRequiredHref,
     normalize: normalize,

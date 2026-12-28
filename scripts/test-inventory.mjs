@@ -6,7 +6,7 @@ export const TEST_SUITES = {
   ],
   'scripts/quick-search.test.mjs': [
     'scripts/quick-search.test.mjs', 'assets/quick-search-index.js', 'assets/quick-search.js',
-    'assets/guided-labs.js', 'assets/dsa-studio.mjs',
+    'assets/exam-review.js', 'assets/guided-labs.js', 'assets/dsa-studio.mjs',
     'index.html', 'cpp-questions.html', 'computer-systems-structure-quiz.html',
     'exam_answers_all_questions.html', 'soc_analyst_guide.html', 'dsa.html', 'labs.html',
   ],
@@ -91,8 +91,8 @@ export const TEST_SUITES = {
   'scripts/test-cache.test.mjs': ['scripts/test-cache.test.mjs', 'scripts/test-cache.mjs', 'scripts/test-inventory.mjs'],
   'scripts/quiz-progress.test.mjs': ['scripts/quiz-progress.test.mjs', 'assets/quiz-progress.js', 'assets/cpp-quiz-data.js', 'assets/css-quiz-data.js'],
   'scripts/quiz-session.test.mjs': [
-    'scripts/quiz-session.test.mjs', 'assets/quiz-session.js', 'assets/cpp-quiz.js',
-    'assets/css-quiz.js', 'cpp-questions.html', 'computer-systems-structure-quiz.html',
+    'scripts/quiz-session.test.mjs', 'assets/quiz-session.js', 'assets/quiz-storage-guard.js',
+    'assets/cpp-quiz.js', 'assets/css-quiz.js', 'cpp-questions.html', 'computer-systems-structure-quiz.html',
   ],
   'scripts/exam-content.test.mjs': ['scripts/exam-content.test.mjs', 'exam_answers_all_questions.html'],
   'scripts/dsa-content.test.mjs': ['scripts/dsa-content.test.mjs', 'assets/dsa-quiz-data.mjs'],
@@ -114,7 +114,7 @@ export const TEST_SUITES = {
     'assets/soc-triage.mjs', 'assets/soc-triage.js',
   ],
   'scripts/review-waves.test.mjs': [
-    'scripts/review-waves.test.mjs',
+    'scripts/review-waves.test.mjs', 'scripts/validate.mjs',
     'assets/quiz-session.js', 'assets/study-hub.js', 'assets/theme.js',
     'assets/cpp-quiz.js', 'assets/exam-review.js', 'assets/labs.js',
     'assets/labs3d/boot3d.mjs', 'assets/dsa-studio.mjs',

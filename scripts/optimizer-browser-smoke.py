@@ -81,7 +81,11 @@ try:
             page.emulate_media(reduced_motion="no-preference")
             page.locator("#optimizer-reset").click()
             page.locator("#optimizer-play").click()
+            if page.locator("#labs-catalog-body").is_hidden():
+                page.locator("#labs-picker-toggle").click()
             page.locator("#tab-pointers").click()
+            if page.locator("#labs-catalog-body").is_hidden():
+                page.locator("#labs-picker-toggle").click()
             page.locator("#tab-optimizer").click()
             expect(page.locator("#optimizer-play")).to_have_text("Play passes")
             metrics = page.evaluate("""async () => {

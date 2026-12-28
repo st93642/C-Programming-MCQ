@@ -1206,6 +1206,8 @@ function initDsaStudio() {
               : `<button type="button" class="btn btn-primary lab3d-btn-sm" data-jump-anim="${L.esc(ch.animId)}">Watch Animation</button>`) +
             (ch.id === 'ch-strings'
               ? '<a class="btn btn-secondary lab3d-btn-sm" href="#kmp-practice">Guided KMP exercise</a>' : '') +
+            (ch.id === 'ch-graphs'
+              ? `<a class="btn btn-secondary lab3d-btn-sm" href="${L.esc(chapterLabLink('labs.html#panel-astar'))}">Compare BFS, Dijkstra &amp; A*</a>` : '') +
             (CHAPTER_LAB_LINKS[ch.id]
               ? `<a class="btn btn-secondary lab3d-btn-sm" href="${L.esc(chapterLabLink(CHAPTER_LAB_LINKS[ch.id]))}">Open Interactive Lab</a>`
               : `<button type="button" class="btn btn-secondary lab3d-btn-sm" data-jump-embed-lab="${L.esc(ch.labId)}">Open Interactive Lab</button>`) +
@@ -2467,9 +2469,12 @@ function initDsaStudio() {
         );
       }).join('');
 
+      const graphLabFollowup = (q.topic === 'graphs' || q.topic === 'flow_paths')
+        ? ` <a href="${L.esc(chapterLabLink('labs.html#panel-astar'))}">Compare BFS, Dijkstra, and A* on a weighted grid</a>.`
+        : '';
       const expHtml = hasAnswered
         ? `<div class="dsa-q-exp ${isRight ? 'is-ok' : 'is-err'}" role="status">` +
-            `<strong>${isRight ? 'Correct!' : 'Incorrect.'}</strong> ${L.esc(q.explanation)}` +
+            `<strong>${isRight ? 'Correct!' : 'Incorrect.'}</strong> ${L.esc(q.explanation)}${graphLabFollowup}` +
           '</div>'
         : '';
 

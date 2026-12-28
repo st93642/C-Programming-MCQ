@@ -326,7 +326,7 @@
       }
     } else {
       var pool;
-      if (Array.isArray(opts.candidateIds) && opts.candidateIds.length > 0) {
+      if (Array.isArray(opts.candidateIds)) {
         pool = uniqueValidIds(opts.candidateIds, byId);
       } else if (opts.category && opts.category !== 'all' && opts.category !== 'ALL') {
         pool = questions
@@ -347,7 +347,7 @@
     if (pickedIds.length === 0) return null;
 
     return {
-      version: 1,
+      version: 2,
       kind: kind,
       source: source,
       label: label,
@@ -360,33 +360,169 @@
     };
   }
 
+  function normalizeLegacyCppAnswer(val, q, kind) {
+    if (kind === 'cpp' && q.type === 'multiple' && q.legacyAllAbove && Number.isInteger(val) &&
+        Array.isArray(q.options) && val >= 0 && val < q.options.length) {
+      var legacyCorrect = q.legacyCorrect !== undefined ? q.legacyCorrect : 3;
+      return val === legacyCorrect ? q.correct.slice() : [val];
+    }
+    return val;
+  }
+
+  function encodeSession(session, questions) {
+    if (!session || typeof session !== 'object') return null;
+    var byId = Array.isArray(questions) ? indexById(questions) : new Map();
+    var records = {};
+    var ids = Array.isArray(session.questionIds) ? session.questionIds : [];
+    for (var i = 0; i < ids.length; i++) {
+      var id = ids[i];
+      var hasAns = session.answers && Object.prototype.hasOwnProperty.call(session.answers, id);
+      var isChk = Boolean(session.checked && session.checked[id] === true);
+      if (!hasAns && !isChk) continue;
+      var idx = byId.get(id);
+      var q = idx !== undefined ? questions[idx] : null;
+      var ans = hasAns ? session.answers[id] : null;
+      records[id] = {
+        options: q && Array.isArray(q.options) ? q.options.slice() : [],
+        revision: q ? (q.revision || 1) : 1,
+        answer: Array.isArray(ans) ? ans.slice() : (ans === undefined ? null : ans),
+        checked: isChk
+      };
+    }
+    return {
+      version: 2,
+      kind: session.kind === 'css' ? 'css' : 'cpp',
+      source: typeof session.source === 'string' ? session.source : 'topic',
+      label: typeof session.label === 'string' ? session.label : '',
+      questionIds: ids.slice(),
+      currentPos: Number.isInteger(session.currentPos) ? session.currentPos : 0,
+      records: records,
+      submitted: Boolean(session.submitted),
+      timeElapsed: typeof session.timeElapsed === 'number' && isFinite(session.timeElapsed) && session.timeElapsed >= 0
+        ? Math.floor(session.timeElapsed)
+        : 0
+    };
+  }
+
   function sanitizeSession(raw, questions, kind) {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
-    if (raw.version !== 1 || !Array.isArray(raw.questionIds)) return null;
+    if ((raw.version !== 1 && raw.version !== 2) || !Array.isArray(raw.questionIds)) return null;
+    var resolvedKind = kind === 'css' ? 'css' : 'cpp';
     var byId = indexById(questions);
     var validIds = uniqueValidIds(raw.questionIds, byId);
     if (validIds.length === 0) return null;
 
     var idSet = new Set(validIds);
     var cleanAnswers = {};
-    if (raw.answers && typeof raw.answers === 'object' && !Array.isArray(raw.answers)) {
-      Object.keys(raw.answers).forEach(function (id) {
-        if (!idSet.has(id)) return;
-        var q = questions[byId.get(id)];
-        var val = raw.answers[id];
-        if (isValidAnswerForQuestion(val, q)) {
-          cleanAnswers[id] = Array.isArray(val) ? val.slice() : val;
-        }
-      });
-    }
-
     var cleanChecked = {};
-    if (raw.checked && typeof raw.checked === 'object' && !Array.isArray(raw.checked)) {
-      Object.keys(raw.checked).forEach(function (id) {
-        if (idSet.has(id) && raw.checked[id] === true) {
+    var changed = validIds.length !== raw.questionIds.length;
+
+    if (raw.version === 2 && raw.records && typeof raw.records === 'object' && !Array.isArray(raw.records)) {
+      Object.keys(raw.records).forEach(function (id) {
+        if (!idSet.has(id)) {
+          changed = true;
+          return;
+        }
+        var q = questions[byId.get(id)];
+        var record = raw.records[id];
+        if (!record || typeof record !== 'object' || (record.revision || 1) !== (q.revision || 1)) {
+          changed = true;
+          return;
+        }
+        var isShort = q.type === 'shortanswer' || !Array.isArray(q.options) || q.options.length === 0;
+        if (isShort) {
+          var saValid = record.answer === null || record.answer === undefined ||
+            (typeof record.answer === 'string' && record.answer.trim().length > 0);
+          if (saValid && typeof record.answer === 'string' && record.answer.trim().length > 0) {
+            cleanAnswers[id] = record.answer;
+          } else if (!saValid) {
+            changed = true;
+          }
+          if (record.checked === true && saValid) cleanChecked[id] = true;
+          else if (record.checked === true) changed = true;
+          return;
+        }
+        if (!Array.isArray(record.options)) {
+          changed = true;
+          return;
+        }
+        function mapOption(oldIndex) {
+          if (!Number.isInteger(oldIndex) || oldIndex < 0 || oldIndex >= record.options.length) return null;
+          var text = record.options[oldIndex];
+          if (record.options.indexOf(text) !== record.options.lastIndexOf(text)) return null;
+          var target = q.options.indexOf(text);
+          return target >= 0 && target === q.options.lastIndexOf(text) ? target : null;
+        }
+        var answer = record.answer;
+        var valid = true;
+        if (typeof answer === 'number') {
+          var mappedSingle = mapOption(answer);
+          if (mappedSingle === null) {
+            valid = false;
+            answer = null;
+          } else {
+            answer = normalizeLegacyCppAnswer(mappedSingle, q, resolvedKind);
+          }
+        } else if (Array.isArray(answer)) {
+          var mappedList = answer.map(mapOption);
+          if (mappedList.length === 0 || mappedList.some(function (v) { return v === null; }) ||
+              new Set(mappedList).size !== mappedList.length) {
+            valid = false;
+            answer = null;
+          } else {
+            answer = mappedList.sort(function (a, b) { return a - b; });
+          }
+        } else if (answer !== null && answer !== undefined) {
+          valid = false;
+          answer = null;
+        }
+        if (valid && answer !== null && answer !== undefined && isValidAnswerForQuestion(answer, q)) {
+          cleanAnswers[id] = Array.isArray(answer) ? answer.slice() : answer;
+        } else if (answer !== null && answer !== undefined) {
+          valid = false;
+        }
+        if (!valid) changed = true;
+        var sameOptions = record.options.length === q.options.length &&
+          record.options.every(function (_, n) { return mapOption(n) !== null; });
+        if (!sameOptions) changed = true;
+        if (record.checked === true && valid && sameOptions) {
           cleanChecked[id] = true;
+        } else if (record.checked === true) {
+          changed = true;
         }
       });
+    } else {
+      var invalidatedIds = new Set();
+      if (raw.answers && typeof raw.answers === 'object' && !Array.isArray(raw.answers)) {
+        Object.keys(raw.answers).forEach(function (id) {
+          if (!idSet.has(id)) return;
+          var q = questions[byId.get(id)];
+          if ((q.revision || 1) > 1) {
+            changed = true;
+            invalidatedIds.add(id);
+            return;
+          }
+          var val = normalizeLegacyCppAnswer(raw.answers[id], q, resolvedKind);
+          if (isValidAnswerForQuestion(val, q)) {
+            cleanAnswers[id] = Array.isArray(val) ? val.slice() : val;
+          } else {
+            changed = true;
+            invalidatedIds.add(id);
+          }
+        });
+      }
+
+      if (raw.checked && typeof raw.checked === 'object' && !Array.isArray(raw.checked)) {
+        Object.keys(raw.checked).forEach(function (id) {
+          if (!idSet.has(id) || raw.checked[id] !== true) return;
+          var q = questions[byId.get(id)];
+          if ((q.revision || 1) > 1 || invalidatedIds.has(id)) {
+            changed = true;
+            return;
+          }
+          cleanChecked[id] = true;
+        });
+      }
     }
 
     var pos = Number.isInteger(raw.currentPos) ? raw.currentPos : 0;
@@ -396,27 +532,50 @@
       : 0;
 
     return {
-      version: 1,
-      kind: kind === 'css' ? 'css' : 'cpp',
+      version: 2,
+      kind: resolvedKind,
       source: typeof raw.source === 'string' ? raw.source : 'topic',
       label: typeof raw.label === 'string' && raw.label.trim() ? raw.label : ('Quick Practice (' + validIds.length + '-question session)'),
       questionIds: validIds,
       currentPos: pos,
       answers: cleanAnswers,
       checked: cleanChecked,
-      submitted: Boolean(raw.submitted),
+      submitted: changed ? false : Boolean(raw.submitted),
       timeElapsed: elapsed
     };
   }
 
-  function save(storage, kind, session) {
+  function hasUnfinishedSession(session) {
+    return Boolean(session && !session.submitted && Array.isArray(session.questionIds) && session.questionIds.length > 0);
+  }
+
+  function countSessionAnswered(session) {
+    if (!session || !Array.isArray(session.questionIds)) return 0;
+    var ans = session.answers || {};
+    var count = 0;
+    for (var i = 0; i < session.questionIds.length; i++) {
+      var id = session.questionIds[i];
+      if (!Object.prototype.hasOwnProperty.call(ans, id)) continue;
+      var val = ans[id];
+      if (val === null || val === undefined) continue;
+      if (typeof val === 'string' && !val.trim()) continue;
+      if (Array.isArray(val) && val.length === 0) continue;
+      count++;
+    }
+    return count;
+  }
+
+  function save(storage, kind, session, questions, guard) {
+    if (!session) {
+      return clear(storage, kind, guard);
+    }
+    var payload = Array.isArray(questions) ? encodeSession(session, questions) : session;
+    if (guard && typeof guard.save === 'function') {
+      return guard.save(payload);
+    }
     if (!storage || typeof storage.setItem !== 'function') return false;
     try {
-      if (!session) {
-        storage.removeItem(storageKey(kind));
-      } else {
-        storage.setItem(storageKey(kind), JSON.stringify(session));
-      }
+      storage.setItem(storageKey(kind), JSON.stringify(payload));
       return true;
     } catch (_) {
       return false;
@@ -434,7 +593,10 @@
     }
   }
 
-  function clear(storage, kind) {
+  function clear(storage, kind, guard) {
+    if (guard && typeof guard.remove === 'function') {
+      return guard.remove();
+    }
     if (!storage || typeof storage.removeItem !== 'function') return false;
     try {
       storage.removeItem(storageKey(kind));
@@ -566,7 +728,10 @@
     readSelectedPath: readSelectedPath,
     pathDisplayName: pathDisplayName,
     createSession: createSession,
+    encodeSession: encodeSession,
     sanitizeSession: sanitizeSession,
+    hasUnfinishedSession: hasUnfinishedSession,
+    countSessionAnswered: countSessionAnswered,
     save: save,
     load: load,
     clear: clear,

@@ -50,6 +50,14 @@ try:
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.goto(base + "/labs.html", wait_until="networkidle")
+            picker_toggle = page.locator("#labs-picker-toggle")
+            catalog_body = page.locator("#labs-catalog-body")
+            if width <= 960:
+                expect(picker_toggle).to_have_attribute("aria-expanded", "false")
+                expect(catalog_body).to_be_hidden()
+                activate(page, picker_toggle)
+                expect(picker_toggle).to_have_attribute("aria-expanded", "true")
+                expect(catalog_body).to_be_visible()
             activate(page, page.locator('[data-lab-filter="cpp"]'))
             selected_lab(page, "memory3d")
             page.evaluate("location.hash = 'panel-astar'")
@@ -65,6 +73,16 @@ try:
             expect(page.locator("#tab-astar")).to_be_focused()
             page.keyboard.press("Tab")
             assert page.locator("#panel-astar").evaluate("el => el.contains(document.activeElement)")
+            if width <= 960:
+                activate(page, picker_toggle)
+                expect(picker_toggle).to_have_attribute("aria-expanded", "false")
+                expect(catalog_body).to_be_hidden()
+                expect(picker_toggle).to_be_focused()
+                page.go_forward()
+                expect(page.locator("#panel-astar")).to_be_hidden()
+                page.go_back()
+                expect(page.locator("#panel-astar")).to_be_visible()
+                assert page.locator("#panel-astar").evaluate("el => el === document.activeElement || el.contains(document.activeElement)")
 
             page.goto(base + "/dsa.html#quizzes", wait_until="networkidle")
             topic = page.locator("[data-quiz-topic]").nth(1)

@@ -114,3 +114,24 @@ test('quick search indexes Exam Review topic filters and short session launchers
   assert.ok(cppShort.some(item => item.href === 'cpp-questions.html?session=10'));
   assert.ok(cppShort.some(item => item.href === 'computer-systems-structure-quiz.html?session=10'));
 });
+
+test('shared Exam Review topic catalog agrees with exam_answers_all_questions.html cards and filter buttons', () => {
+  const html = fs.readFileSync(new URL('../exam_answers_all_questions.html', import.meta.url), 'utf8');
+  const cardCounts = {};
+  for (const m of html.matchAll(/<article[^>]*class="[^"]*question-card[^"]*"[^>]*data-topic="([^"]+)"/g)) {
+    cardCounts[m[1]] = (cardCounts[m[1]] || 0) + 1;
+  }
+  const totalCards = Object.values(cardCounts).reduce((a, b) => a + b, 0);
+  assert.equal(totalCards, 40);
+  assert.ok(Array.isArray(search.EXAM_TOPICS) && search.EXAM_TOPICS.length === Object.keys(cardCounts).length);
+
+  for (const topic of search.EXAM_TOPICS) {
+    assert.equal(topic.count, cardCounts[topic.id], `EXAM_TOPICS count for ${topic.id} must match HTML cards`);
+    const entry = search.ITEMS.find(item => item.href === `exam_answers_all_questions.html?topic=${topic.id}`);
+    assert.ok(entry, `Quick Search entry missing for topic ${topic.id}`);
+    assert.equal(entry.title, `Exam Review: ${topic.label} (${cardCounts[topic.id]} Qs)`);
+    const escapedLabel = topic.label.replace(/&/g, '&amp;');
+    const btnRe = new RegExp(`data-topic-filter="${topic.id}"[^>]*>${escapedLabel} \\(${cardCounts[topic.id]}\\)<`);
+    assert.match(html, btnRe, `Static Exam Review button for ${topic.id} must match shared catalog`);
+  }
+});

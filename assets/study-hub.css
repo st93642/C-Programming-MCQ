@@ -525,12 +525,59 @@
   max-width: 100%;
 }
 
+.home-resume-bar {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.home-resume-bar[hidden] {
+  display: none;
+}
+
+.home-resume-item {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--accent-border);
+  background-color: var(--accent-bg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+}
+
+.home-resume-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+.home-resume-eyebrow {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.home-resume-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
 .study-backup-secondary {
   margin-top: 1.75rem;
 }
 
 @media (max-width: 540px) {
-  .home-next-action {
+  .home-next-action,
+  .home-resume-item {
     padding: 0.75rem 0.85rem;
   }
 
@@ -538,7 +585,9 @@
     width: 100%;
   }
 
-  .home-next-action-buttons .btn-primary {
+  .home-next-action-buttons .btn-primary,
+  .home-resume-item .btn-primary {
     flex: 1 1 100%;
+    text-align: center;
   }
 }

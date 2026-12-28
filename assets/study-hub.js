@@ -75,6 +75,51 @@
     return false;
   }
 
+  function hasSessionAnswer(val) {
+    if (val === null || val === undefined || val === '') return false;
+    return Array.isArray(val) ? val.length > 0 : true;
+  }
+
+  function readUnfinishedSession(bank) {
+    var key = bank === 'cpp' ? 'mcq-cpp-session-v1' : 'css-session-v1';
+    try {
+      var parsed = JSON.parse(localStorage.getItem(key) || 'null');
+      if (!parsed || typeof parsed !== 'object' || parsed.submitted) return null;
+      if (!Array.isArray(parsed.questionIds) || !parsed.questionIds.length) return null;
+      var total = parsed.questionIds.length;
+      var answered = 0;
+      if (parsed.version === 2 && parsed.records && typeof parsed.records === 'object') {
+        parsed.questionIds.forEach(function (id) {
+          var rec = parsed.records[String(id)];
+          if (rec && typeof rec === 'object' && hasSessionAnswer(rec.answer)) answered += 1;
+        });
+      } else if (parsed.answers && typeof parsed.answers === 'object') {
+        parsed.questionIds.forEach(function (id) {
+          if (hasSessionAnswer(parsed.answers[String(id)])) answered += 1;
+        });
+      }
+      var idx = Number.isInteger(parsed.currentPos)
+        ? parsed.currentPos
+        : (Number.isInteger(parsed.currentIndex) ? parsed.currentIndex : 0);
+      if (idx < 0) idx = 0;
+      if (idx >= total) idx = total - 1;
+      var label = typeof parsed.label === 'string' && parsed.label.trim()
+        ? parsed.label.trim()
+        : (total + '-Question Practice');
+      return {
+        bank: bank,
+        bankName: bank === 'cpp' ? 'C/C++ Quiz' : 'Computer Systems Quiz',
+        href: (bank === 'cpp' ? 'cpp-questions.html' : 'computer-systems-structure-quiz.html') + '?session=resume',
+        label: label,
+        answered: answered,
+        total: total,
+        questionNumber: idx + 1
+      };
+    } catch (_) {
+      return null;
+    }
+  }
+
   function hasActiveSession(key) {
     try {
       var parsed = JSON.parse(localStorage.getItem(key) || 'null');
@@ -110,12 +155,41 @@
     }
   }
 
+  var resumeBar = document.getElementById('home-resume-bar');
   var heroEyebrow = document.getElementById('home-next-eyebrow');
   var heroDesc = document.getElementById('home-next-desc');
   var heroPrimaryCta = document.getElementById('home-primary-cta');
   var heroReviewCta = document.getElementById('home-review-cta');
 
+  function renderResumeBar() {
+    if (!resumeBar) return;
+    var sessions = [readUnfinishedSession('cpp'), readUnfinishedSession('css')].filter(Boolean);
+    resumeBar.replaceChildren();
+    if (!sessions.length) {
+      resumeBar.hidden = true;
+      return;
+    }
+    sessions.forEach(function (info) {
+      var item = node('div', null, 'home-resume-item');
+      item.dataset.resumeBank = info.bank;
+      var copy = node('div', null, 'home-resume-copy');
+      copy.appendChild(node('p', 'Unfinished Practice · ' + info.bankName, 'home-resume-eyebrow'));
+      copy.appendChild(node(
+        'p',
+        info.label + ' · ' + info.answered + ' of ' + info.total + ' answered · Question ' + info.questionNumber + ' of ' + info.total,
+        'home-resume-desc'
+      ));
+      var cta = node('a', sessions.length > 1 ? 'Resume ' + info.bankName : 'Resume practice', 'btn btn-primary');
+      cta.href = info.href;
+      cta.setAttribute('aria-label', 'Resume ' + info.bankName + ' practice: ' + info.label + ', ' + info.answered + ' of ' + info.total + ' answered');
+      item.append(copy, cta);
+      resumeBar.appendChild(item);
+    });
+    resumeBar.hidden = false;
+  }
+
   function syncHeroAction(pathId, path, done, nextIdx) {
+    renderResumeBar();
     if (!heroPrimaryCta) return;
     var returning = done > 0 || hasReturningProgress();
     var stepIdx = nextIdx >= 0 ? nextIdx : 0;
@@ -188,6 +262,12 @@
         state.last[p] = i;
         if (savePath()) pathStatus.textContent = 'Session progress saved.';
         renderPath();
+  window.addEventListener('storage', function () {
+    renderResumeBar();
+  });
+  window.addEventListener('study-progress-changed', function () {
+    renderResumeBar();
+  });
         content.querySelectorAll('input')[i].focus();
       });
       var links = node('div', null, 'study-links');

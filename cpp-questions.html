@@ -68,9 +68,11 @@
         <div class="session-bar no-print" aria-label="Short practice sessions">
           <div id="session-launcher" class="session-launcher">
             <span class="session-bar-label">Quick Session</span>
+            <button type="button" class="btn btn-primary" id="resume-session-btn" hidden>Resume Session</button>
             <button type="button" class="btn btn-secondary" id="start-topic-session-btn">10-Question Session</button>
             <button type="button" class="btn btn-ghost" id="start-review-session-btn">Review Queue</button>
             <button type="button" class="btn btn-ghost" id="start-path-session-btn">Path Session</button>
+            <button type="button" class="btn btn-ghost" id="discard-saved-session-btn" hidden>Discard Saved Session</button>
           </div>
           <div id="session-banner" class="session-banner" hidden>
             <div class="session-banner-main">
@@ -80,7 +82,14 @@
                 <span class="session-banner-progress-fill" id="session-progress-fill"></span>
               </div>
             </div>
-            <button type="button" class="btn btn-secondary" id="exit-session-btn">Exit Session</button>
+            <div class="session-banner-actions">
+              <button type="button" class="btn btn-secondary" id="exit-session-btn">Exit Session (Keep Saved)</button>
+              <button type="button" class="btn btn-ghost" id="discard-session-btn">Discard Session</button>
+            </div>
+          </div>
+          <div id="session-prompt" class="session-prompt" role="region" aria-label="Practice session confirmation" hidden>
+            <span class="session-prompt-text" id="session-prompt-text"></span>
+            <div class="session-prompt-actions" id="session-prompt-actions"></div>
           </div>
           <p id="session-status-note" class="session-status-note" role="status" aria-live="polite" hidden></p>
         </div>

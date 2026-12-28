@@ -411,15 +411,23 @@
 
   var updateRailButtons = null;
 
-  function setCatalogCollapsed(collapsed) {
+  function setCatalogCollapsed(collapsed, opts) {
     var pickerToggle = document.getElementById('labs-picker-toggle');
     var catalogBody = document.getElementById('labs-catalog-body');
     if (!pickerToggle || !catalogBody) return;
+    var hadFocusInside = !!(collapsed && document.activeElement && catalogBody.contains(document.activeElement));
     catalogBody.hidden = collapsed;
     pickerToggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
     pickerToggle.textContent = collapsed ? 'Switch lab' : 'Hide catalog';
     if (!collapsed && typeof updateRailButtons === 'function') {
       window.requestAnimationFrame(updateRailButtons);
+    }
+    if (hadFocusInside) {
+      if (opts && opts.focusLab) {
+        focusLabDestination(opts.focusLab);
+      } else {
+        pickerToggle.focus({ preventScroll: true });
+      }
     }
   }
 
@@ -507,9 +515,10 @@
     tablist.addEventListener('click', function (ev) {
       var btn = ev.target && ev.target.closest ? ev.target.closest('.lab-tab[role="tab"]') : null;
       if (!btn) return;
-      selectLab(btn.getAttribute('data-lab'), { updateHash: true });
+      var chosenLab = btn.getAttribute('data-lab');
+      selectLab(chosenLab, { updateHash: true });
       if (window.innerWidth <= 768) {
-        setCatalogCollapsed(true);
+        setCatalogCollapsed(true, { focusLab: chosenLab });
       }
     });
 
@@ -554,11 +563,16 @@
       var restore = focused && (focused.matches('.lab-tab[role="tab"]') ||
         (document.getElementById('panel-' + activeLab) || {}).contains?.(focused));
       if (ev.type === 'popstate' && lastFocusInLab) restore = true;
+      var catalogHidden = !!(catalogBody && catalogBody.hidden);
       var changed = h !== activeLab;
       if (changed) {
-        selectLab(h, { updateHash: false, focusTab: !!restore });
+        selectLab(h, { updateHash: false, focusTab: !!(restore && !catalogHidden) });
       }
       if (restore && ev.type === 'popstate') {
+        if (catalogHidden) {
+          focusLabDestination(h, info.subTarget);
+          return;
+        }
         window.requestAnimationFrame(function () {
           if (activeLab === h) document.getElementById('tab-' + h)?.focus({ preventScroll: true });
         });

@@ -115,7 +115,11 @@ try:
             panel.locator(".concept-opt-btn").nth(0).click()
             expect(panel.locator(".concept-check-fb")).to_contain_text("Correct!")
             page.locator("#allocator-play").click()
+            if page.locator("#labs-catalog-body").is_hidden():
+                page.locator("#labs-picker-toggle").click()
             page.locator("#tab-pointers").click()
+            if page.locator("#labs-catalog-body").is_hidden():
+                page.locator("#labs-picker-toggle").click()
             page.locator("#tab-allocator").click()
             expect(page.locator("#allocator-play")).to_have_text("Play trace")
             assert not errors, errors

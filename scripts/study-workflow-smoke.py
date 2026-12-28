@@ -246,11 +246,19 @@ try:
         expect(page.locator("#panel-cpp203d")).to_be_visible()
         print("PASS version exercises, feature explorer and lab navigation")
         page.goto(f"{base}/cpp-questions.html?study=intermediate#module-ownership")
-        memory_link = module.locator('a[href="labs.html#panel-memory3d"]').first
-        expect(memory_link).to_have_accessible_name("Explore the memory and RAII lab")
+        memory_link = module.get_by_role("link", name="Explore the memory and RAII lab").first
+        expect(memory_link).to_be_visible()
+        resolved = memory_link.evaluate("""el => {
+          const u = new URL(el.href, location.href);
+          return { pathname: u.pathname, study: u.searchParams.get('study'), hash: u.hash };
+        }""")
+        assert resolved["pathname"].endswith("/labs.html"), resolved
+        assert resolved["study"] == "intermediate", resolved
+        assert resolved["hash"] == "#panel-memory3d", resolved
         memory_link.click()
         expect(page.locator("#panel-memory3d")).to_be_visible()
         page.get_by_role("link", name="Return to study path").click()
+        expect(page.locator("#study-path-select")).to_have_value("intermediate")
         print("PASS ownership module exercises and lab navigation")
         page.locator("#study-path-select").select_option("intermediate")
         page.locator("#study-path-content input[type=checkbox]").first.check()

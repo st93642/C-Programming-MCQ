@@ -36,6 +36,37 @@ browser_scripts = [
 if not args.skip_browser:
     checks.extend((name, [sys.executable, "scripts/" + name]) for name in browser_scripts)
 
+def summarize_failure(detail):
+    """Extract the first failing assertion or error lines so long snapshots never bury the cause."""
+    lines = [line.rstrip() for line in (detail or "").splitlines()]
+    markers = (
+        "AssertionError",
+        "playwright._impl._errors.",
+        "TimeoutError:",
+        "Error:",
+        "FAIL:",
+        "FAIL ",
+        "not ok ",
+        "Call log:",
+    )
+    first_idx = None
+    for idx, line in enumerate(lines):
+        if any(marker in line for marker in markers):
+            first_idx = idx
+            break
+    if first_idx is None:
+        non_empty = [line for line in lines if line.strip()]
+        return "\n".join(non_empty[:20])
+    start = max(0, first_idx - 4)
+    excerpt = []
+    for line in lines[start:first_idx + 12]:
+        if len(line) > 300:
+            excerpt.append(line[:297] + "...")
+        else:
+            excerpt.append(line)
+    return "\n".join(excerpt)
+
+
 results = []
 for name, command in checks:
     print(f"RUN {name}", flush=True)
@@ -53,10 +84,17 @@ for name, command in checks:
     except OSError as error:
         status, code, detail = "error", None, str(error)
     elapsed = round(time.monotonic() - start, 2)
-    results.append({"name": name, "status": status, "exitCode": code, "seconds": elapsed})
+    entry = {"name": name, "status": status, "exitCode": code, "seconds": elapsed}
     print(f"{status.upper()} {name} ({elapsed}s)", flush=True)
     if status != "pass":
-        print(detail[-12000:], flush=True)
+        summary = summarize_failure(detail)
+        entry["failureSummary"] = summary
+        if summary:
+            print("--- FIRST FAILURE SUMMARY ---", flush=True)
+            print(summary, flush=True)
+            print("--- END SUMMARY (tail follows) ---", flush=True)
+        print(detail[-4000:], flush=True)
+    results.append(entry)
 
 passed = all(result["status"] == "pass" for result in results)
 report = {"platform": platform.platform(), "browserChecksIncluded": not args.skip_browser,

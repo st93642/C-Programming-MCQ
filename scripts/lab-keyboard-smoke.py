@@ -49,6 +49,22 @@ try:
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.goto(base + "/labs.html", wait_until="networkidle")
+            picker_toggle = page.locator("#labs-picker-toggle")
+            catalog_body = page.locator("#labs-catalog-body")
+            if width <= 960:
+                expect(picker_toggle).to_be_visible()
+                expect(picker_toggle).to_have_attribute("aria-expanded", "false")
+                expect(catalog_body).to_be_hidden()
+                picker_toggle.focus()
+                page.keyboard.press("Enter")
+                expect(picker_toggle).to_have_attribute("aria-expanded", "true")
+                expect(catalog_body).to_be_visible()
+                picker_toggle.focus()
+                page.keyboard.press("Enter")
+                expect(picker_toggle).to_have_attribute("aria-expanded", "false")
+                expect(catalog_body).to_be_hidden()
+                picker_toggle.click()
+                expect(catalog_body).to_be_visible()
             tabs = page.locator(".lab-tab[role=tab]")
             ids = [tab.get_attribute("data-lab") for tab in tabs.all()]
             assert len(ids) == len(set(ids)) and len(ids) > 0

@@ -41,12 +41,21 @@ const EXPECTED_NAV_HREFS = [
   'labs.html',
 ];
 
-function buildExpectedCsp(parsed) {
+export function normalizeLineEndings(text) {
+  return String(text ?? '').replace(/\r\n?/g, '\n');
+}
+
+export function computeImportMapHash(content) {
+  const normalized = normalizeLineEndings(content);
+  const digest = crypto.createHash('sha256').update(normalized, 'utf8').digest('base64');
+  return `'sha256-${digest}'`;
+}
+
+export function buildExpectedCsp(parsed) {
   const importMapHashes = [];
   for (const sc of parsed.scripts) {
     if (!sc.attrs.has('src') && (sc.attrs.get('type') || '').trim().toLowerCase() === 'importmap') {
-      const digest = crypto.createHash('sha256').update(sc.content, 'utf8').digest('base64');
-      importMapHashes.push(`'sha256-${digest}'`);
+      importMapHashes.push(computeImportMapHash(sc.content));
     }
   }
   const scriptSrc = importMapHashes.length
@@ -1305,4 +1314,6 @@ function main() {
   process.exit(1);
 }
 
-main();
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  main();
+}

@@ -2296,6 +2296,60 @@ a[target="_blank"]::after {
   transition: width 0.2s ease;
 }
 
+.session-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.session-banner-actions .btn-ghost {
+  border-color: var(--border);
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+.session-banner-actions .btn-ghost:hover {
+  border-color: var(--danger-border, #dc2626);
+  color: var(--danger-text, #b91c1c);
+}
+
+.session-prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--accent-border);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.session-prompt[hidden] {
+  display: none;
+}
+
+.session-prompt-text {
+  font-size: 0.88rem;
+  color: var(--text);
+  flex: 1 1 16rem;
+}
+
+.session-prompt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.session-prompt-actions .btn {
+  min-height: var(--tap-min);
+  padding: 0.35rem 0.75rem;
+  font-size: 0.84rem;
+}
+
 .session-status-note {
   margin: 0;
   font-size: 0.84rem;

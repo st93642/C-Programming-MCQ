@@ -682,12 +682,20 @@
 
   window.mcqLabs = {
     showMotionNotice: function (button) {
-      if (button.nextElementSibling?.hasAttribute('data-motion-notice')) return;
-      var notice = document.createElement('span');
-      notice.setAttribute('data-motion-notice', '');
-      notice.setAttribute('role', 'status');
-      notice.textContent = ' Automatic playback is off while reduced motion is enabled. Use the step controls.';
-      button.insertAdjacentElement('afterend', notice);
+      var existing = button.nextElementSibling && button.nextElementSibling.hasAttribute('data-motion-notice')
+        ? button.nextElementSibling
+        : null;
+      var notice = existing || document.createElement('span');
+      if (!existing) {
+        notice.setAttribute('data-motion-notice', '');
+        notice.setAttribute('role', 'status');
+        button.insertAdjacentElement('afterend', notice);
+      }
+      if (window.mcqMotion && typeof window.mcqMotion.populateNotice === 'function') {
+        window.mcqMotion.populateNotice(notice, button);
+      } else {
+        notice.textContent = ' Automatic playback is off while reduced motion is enabled. Use the step controls.';
+      }
     },
     setLabFilter: setLabFilter,
     esc: esc,

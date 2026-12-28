@@ -124,7 +124,17 @@
       q('[data-action="next"]').disabled = !unlocked || index >= frames.length - 1;
       q('[data-action="play"]').disabled = !unlocked || media.matches || frames.length < 2;
       q('[data-action="reset"]').disabled = !unlocked;
-      q('[data-motion]').textContent = media.matches ? 'Automatic playback is off with reduced motion. Use Next step.' : '';
+      var motionEl = q('[data-motion]');
+      if (media.matches) {
+        if (window.mcqMotion && typeof window.mcqMotion.populateNotice === 'function') {
+          window.mcqMotion.populateNotice(motionEl, null);
+        } else {
+          motionEl.textContent = 'Automatic playback is off with reduced motion. Use Next step.';
+        }
+      } else {
+        motionEl.textContent = '';
+        motionEl.classList.remove('motion-notice-inline');
+      }
     }
     function tick() {
       if (index >= frames.length - 1) { stop(); render(); return; }

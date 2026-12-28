@@ -410,13 +410,13 @@ hr {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem 1rem;
+  gap: 0.5rem 0.75rem;
 }
 
 .brand {
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 1.15rem;
+  font-size: 1.06rem;
   line-height: var(--tap-min);
   color: var(--text);
   text-decoration: none;
@@ -437,8 +437,8 @@ hr {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.25rem;
+  flex-wrap: nowrap;
+  gap: 0.15rem;
   min-width: 0;
 }
 
@@ -447,9 +447,9 @@ hr {
   align-items: center;
   justify-content: center;
   min-height: var(--tap-min);
-  padding: 0.45rem 0.9rem;
+  padding: 0.45rem 0.65rem;
   border-radius: var(--radius-control);
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--text-muted);
   text-decoration: none;
@@ -640,6 +640,7 @@ html.dark .site-nav a[aria-current="page"] {
 
   .site-header .icon-btn,
   .site-header .search-trigger-btn,
+  .site-header .motion-toggle-btn,
   .site-nav-toggle {
     min-height: var(--tap-min);
     min-width: var(--tap-min);
@@ -1747,32 +1748,58 @@ html.dark .card-featured {
   background: linear-gradient(180deg, rgba(23, 37, 84, 0.48) 0%, var(--surface) 48%);
 }
 
-/* Respect prefers-reduced-motion: disable decorative transitions and animations */
+/* Respect prefers-reduced-motion unless learner explicitly enables full motion in-app,
+   and also honor manual Reduced mode from the header Motion switch. */
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html:not([data-motion="full"]) {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
+  html:not([data-motion="full"]) *,
+  html:not([data-motion="full"]) *::before,
+  html:not([data-motion="full"]) *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 
-  .card-link:hover {
+  html:not([data-motion="full"]) .card-link:hover {
     transform: none;
   }
 
-  .wire-active {
+  html:not([data-motion="full"]) .wire-active {
     filter: none;
   }
 
-  .progress-fill.is-animated {
+  html:not([data-motion="full"]) .progress-fill.is-animated {
     background-image: none;
     animation: none;
   }
+}
+
+html[data-motion="reduce"] {
+  scroll-behavior: auto;
+}
+
+html[data-motion="reduce"] *,
+html[data-motion="reduce"] *::before,
+html[data-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+html[data-motion="reduce"] .card-link:hover {
+  transform: none;
+}
+
+html[data-motion="reduce"] .wire-active {
+  filter: none;
+}
+
+html[data-motion="reduce"] .progress-fill.is-animated {
+  background-image: none;
+  animation: none;
 }
 
 /* ==========================================================================
@@ -1913,6 +1940,12 @@ a[target="_blank"]::after {
   color: var(--text-muted);
 }
 
+@media (max-width: 1380px) {
+  .search-trigger-kbd {
+    display: none;
+  }
+}
+
 @media (max-width: 720px) {
   .search-trigger-btn {
     padding: 0;
@@ -1924,6 +1957,81 @@ a[target="_blank"]::after {
   .search-trigger-kbd {
     display: none;
   }
+}
+
+/* Header Motion Switch & Inline Reduced-Motion Notice */
+.motion-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: var(--tap-min);
+  min-width: var(--tap-min);
+  padding: 0.35rem 0.58rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-input);
+  background-color: var(--surface);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.motion-toggle-btn:hover {
+  background-color: var(--surface-subtle);
+  color: var(--text);
+  border-color: var(--accent-border);
+}
+
+.motion-toggle-btn[data-reduced="true"] {
+  background-color: var(--note-bg);
+  border-color: var(--note-border);
+  color: var(--note-text);
+}
+
+.motion-toggle-btn[data-reduced="true"]:hover {
+  border-color: var(--note-text);
+  color: var(--note-text);
+}
+
+.motion-toggle-btn[data-motion-state="full"] {
+  border-color: var(--accent-border);
+  color: var(--accent-text);
+}
+
+@media (max-width: 1120px) {
+  .motion-toggle-btn {
+    padding: 0;
+    width: var(--tap-min);
+    height: var(--tap-min);
+  }
+
+  .motion-toggle-label {
+    display: none;
+  }
+}
+
+.motion-notice-inline {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.65rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--note-border);
+  background-color: var(--note-bg);
+  color: var(--note-text);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.motion-enable-btn {
+  min-height: var(--tap-min);
+  padding: 0.35rem 0.75rem;
+  font-size: 0.84rem;
 }
 
 .quick-search-dialog {

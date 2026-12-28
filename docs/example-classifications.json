@@ -1,0 +1,520 @@
+{
+  "cpp": {
+    "cpp-0025": {
+      "kind": "conceptual",
+      "reason": "sizeof is an operator returning a size in bytes; no concrete operand is supplied.",
+      "hash": "e4327a24181f57fbc13adeded257b250af5aae250340c2b7bf7e7be7b0ad0d43",
+      "answerHash": "cf5dca28b2bae85a4e4fb9d88d0a0c4ed754b5a86c8d7eb9d994c6bbd1813809"
+    },
+    "cpp-0045": {
+      "kind": "conceptual",
+      "reason": "The language defines sizeof(char) as 1; the number of bits in a byte is implementation-dependent.",
+      "hash": "a7098c4eff49d2bfd800d8ae1feea3fd88351325da68fa20940b4b6453534ea0",
+      "answerHash": "fd3638d2d5beef3a172d4d75f6feb60c1a06a87da1760aeb20913520bd6c8a8b"
+    },
+    "cpp-0047": {
+      "kind": "conceptual",
+      "reason": "A namespace-scope definition has static storage duration and is zero-initialized.",
+      "hash": "08e07f3e41cb013d9d5910d083804721e8a7a97e1fb5ff5df2879e1cb61bf944",
+      "answerHash": "15779634afaeb30e0c1b9fd463aec62ec106254d36d9ea576136f5e28e788ba5"
+    },
+    "cpp-0110": {
+      "kind": "conceptual",
+      "reason": "The question asks for the C standard I/O header, <stdio.h>.",
+      "hash": "99e5ed44ff71e145eeb1dfdc56b460580146451df779b5d04c778badb422c795",
+      "answerHash": "b45f9a16d7dd65fc55fd41ba7258d0584453c9aeda6938d42579d16ae852755f"
+    },
+    "cpp-0218": {
+      "kind": "compile",
+      "scope": "namespace",
+      "code": "struct Base { virtual void f(double); }; struct Derived : Base { void f(int) override; };",
+      "errors": [
+        "override"
+      ],
+      "reason": "The displayed override has no matching base virtual; rejection is required.",
+      "hash": "2a101d789f6cd25a6ae7077df2aa5f924e3b3957636abd15445efd960a722189",
+      "answerHash": "4b37f40d06e2f508fe2177574d3c7b3700243cabad40f314d6a3e0ed4f62bf67"
+    },
+    "cpp-0227": {
+      "kind": "compile",
+      "scope": "namespace",
+      "code": "alignas(32) int x;",
+      "reason": "Check the displayed alignment declaration on a target supporting 32-byte alignment.",
+      "hash": "55863c8ae86153cf0479a5909f5d60a47b411098b23719293d4e3cd66f9a9db9",
+      "answerHash": "7238c9893589916781ed45e42793c14a71d99210a414d78d49a8c5d56a49b11d"
+    },
+    "cpp-0230": {
+      "kind": "conceptual",
+      "reason": "sizeof and alignof are compared for an unspecified complete object type.",
+      "hash": "ee1681742db14f22f87e7136c1a8079915bab2f6abdcc75b023fe6fe7e1e5e3b",
+      "answerHash": "ebb3f0ce9d8931ef7251e07b9f6a1ad125fa7b724dc1ed87d258ad97b912fe73"
+    },
+    "cpp-0231": {
+      "kind": "compile",
+      "scope": "namespace",
+      "code": "template<class... Ts> struct Pack {};",
+      "reason": "The template declares a type parameter pack.",
+      "hash": "30575ca33a6a88d38b678971deefa5c9e2d0da04118f22b256ba045bf5299a8c",
+      "answerHash": "415b4cd7b8330a506f9d7c6cff5bda05545fb9614b618673d332a8aed8982a87"
+    },
+    "cpp-0297": {
+      "kind": "compile",
+      "scope": "main",
+      "extract": "fence",
+      "after": "std::cout << a;",
+      "output": "2",
+      "reason": "Instrument the displayed fragment to observe a after integer division and the false branch.",
+      "hash": "caee4beb709e548b40e0e4fb326e9a8845e57dbbcc98e95f6bc231339d96a246",
+      "answerHash": "b8b02c9ae2ddd051e0505ff1654858f8a5dacb9d2615b4196ef94e5a7c6f67d7"
+    },
+    "cpp-0301": {
+      "kind": "compile",
+      "scope": "main",
+      "extract": "fence",
+      "after": "std::cout << *pa; delete pa;",
+      "output": "11",
+      "reason": "Observe the pointee after increment and release the allocation.",
+      "hash": "bee1443dd33f1ac1d337ec2bbaa908603ebe418d7b3ce95f112a29da2de19ed1",
+      "answerHash": "88177db3812f23eb9a1973c6f81010dcb8db5efb890c768ae159af9c48c41de6"
+    },
+    "cpp-0304": {
+      "kind": "compile",
+      "scope": "main",
+      "extract": "fence",
+      "after": "std::cout << a;",
+      "output": "19",
+      "reason": "Observe the loop result after the values 16, 17 and 19.",
+      "hash": "ac4280d78b1417c1b87c8916eda6f6c73dc76d0e91fc071192440df609452905",
+      "answerHash": "2081dbe891fea8a87d35c3cfd6ca13ee63b6712967b9f640898228a295a9ec76"
+    },
+    "cpp-0315": {
+      "kind": "compile",
+      "scope": "complete",
+      "extract": "lines",
+      "errors": [
+        "(?:not declared|undeclared identifier|does not name a type)"
+      ],
+      "reason": "The displayed program uses i outside its scope at statements 1 and 4.",
+      "hash": "bc6163494fcab167d01f2fee758b5ace37000897da321a48790eb36bcfb11090",
+      "answerHash": "d705649cda431c849dadbd8f51c7a93ac3a8ead2b69f0030ac421482563baed6"
+    },
+    "cpp-0345": {
+      "kind": "conceptual",
+      "reason": "The question asks about the linkage and definition of an extern declaration.",
+      "hash": "d01dfe46ce0c39a3282cdac82b0c9cf9d56047e63835cebc27e1470afa7551ca",
+      "answerHash": "db2fcc3eab5d94060c2c958caf7e0e542eff96ceb53e83bf49af665122ed6881"
+    },
+    "cpp-0377": {
+      "kind": "conceptual",
+      "reason": "The question tests thread storage duration; it does not supply a complete execution.",
+      "hash": "40d74ae2652ee0e8a794313d44f1c551f35328eb2589fff0ae256d4c7aa3d2a9",
+      "answerHash": "86852e2b85df2d63a6d85d9648d47600a2d4e6cda52efd4b2f1872a07e9ad7a0"
+    },
+    "cpp-0380": {
+      "kind": "compile",
+      "scope": "namespace",
+      "code": "namespace N { int x; } namespace Alias = N;",
+      "reason": "The alias names the existing namespace.",
+      "hash": "3c5d7b68cacdae378ff741468e0f91727c5b48e04f780f3a2a0e45742e81b803",
+      "answerHash": "7f47d02d9ae58d9ef267821ed7926cee01f479672da08fb13e09495043b6ecf9"
+    },
+    "cpp-0385": {
+      "kind": "compile",
+      "scope": "namespace",
+      "code": "struct T { friend void inspect(const T&); };",
+      "reason": "Supply the enclosing class for the displayed friend declaration.",
+      "hash": "bf23f2f627cc135272e2ae668c9ff503ffccaf14c2a0046f2d77e2f912288fb6",
+      "answerHash": "462e3ed71b064876f0d612a47b330bbba5c527259e617917cbb749ab31006ed0"
+    },
+    "cpp-0392": {
+      "kind": "compile",
+      "scope": "namespace",
+      "code": "struct T { int get() const; };",
+      "reason": "Supply the enclosing class for the const member declaration.",
+      "hash": "541e473b9ea79913790fcb7395d330bc41019b3520420015e53514a9bd2e5c5e",
+      "answerHash": "8ed063ab14fbf288b2e4f98a704a2bb5d5cd72776dfcf5b1fbad96ad9df36c06"
+    },
+    "cpp-0446": {
+      "kind": "compile",
+      "scope": "main",
+      "code": "static_assert(sizeof(nullptr) == sizeof(void*));",
+      "reason": "The standard requires the sizes to match; their numeric value depends on the target.",
+      "hash": "f8c103de486945a9703f1f8bc504d765e5d773672b4897450bf0f5a613e04050",
+      "answerHash": "2147cd645f05f11b5e5578c9893c18f63449923b27b020f828c78ac976e7b4f6"
+    },
+    "cpp-0543": {
+      "kind": "conceptual",
+      "reason": "The question asks for the standard stream header, <iostream>.",
+      "hash": "5f431101bcbc2ce73d9ad1be98bc5c09d3704afad5fdceb1290a66002f5758f0",
+      "answerHash": "d150f896b64e817141ccf7d2a9d06982b990faa4b8c051fa1a6fb9026a5df3b2"
+    },
+    "cpp-1003": {
+      "kind": "compile",
+      "scope": "main",
+      "code": "char s[16]{}; scanf(\"%s\", s); std::cout << s;",
+      "input": "red blue\n",
+      "output": "red",
+      "reason": "The supplied input fits the buffer and %s stops at whitespace.",
+      "hash": "db73f89780c3f1639372e737c9e7ec7815adfa5925270e493420b930afe088b6",
+      "answerHash": "f282b1d6a65bd5f4e31d718f74b020b1854b5ab4061bde6ed3a6b6458a2ac38e"
+    }
+  },
+  "lab": {
+    "6": {
+      "kind": "illustration",
+      "reason": "Address translation diagram using hexadecimal VPN/PFN and an unchanged 12-bit offset; not C++ source.",
+      "hash": "3c6b770065cba7111d11a2975a035ac6cac49236acc1fb3675b013cfe1b9cb3e"
+    },
+    "7": {
+      "kind": "illustration",
+      "reason": "Mathematical index formulas, not declarations. Parent is defined only for non-root indices.",
+      "hash": "a667bc79a441b8bc221d92f473d3e6a84128129014151f9074bd41fa00206f15"
+    },
+    "8": {
+      "kind": "other-language",
+      "reason": "Kusto Query Language pipeline for SecurityEvent records; requires a Kusto environment.",
+      "hash": "06c37195499dc5da7acd59eaa44676932463f52e0b3ac9d71f33ceb6db1fec58"
+    },
+    "10": {
+      "kind": "illustration",
+      "reason": "Boolean equations and an explicitly labeled C++ precedence example; Sum and Carry are mathematical labels.",
+      "hash": "519bd8da007c75d89e1c12b92f8cd5ba98b0fec62c6a60bfd8c3b7e7e834edee"
+    },
+    "13": {
+      "kind": "illustration",
+      "reason": "Scheduling equations in words. Waiting time formula assumes a single CPU burst without I/O.",
+      "hash": "3fa9c1a5a8d1f204b3043089fe06a270037750a76341ba3edd616b65356d43a1"
+    },
+    "14": {
+      "kind": "illustration",
+      "reason": "TCP sequence-number trace, not source. SYN consumes one sequence number.",
+      "hash": "0ecc4302786cd8842df49403bc7522ad02fda31d1f44bae7b42d578f79042f53"
+    },
+    "20": {
+      "kind": "compile",
+      "scope": "complete",
+      "platform": "posix",
+      "reason": "Complete POSIX process and pipe example; requires fork, dup2, execvp and waitpid.",
+      "hash": "2fc358a10da485473239ede4c4e4ba65cde3949300d2bb0d95690f78de10df39"
+    },
+    "21": {
+      "kind": "illustration",
+      "reason": "Routing-table longest-prefix example; the /24 route is most specific.",
+      "hash": "79f7c97651b36f5bc8097b425e8ad8fdd0ae8068abc3e37555fa7737aaccd5b0"
+    }
+  },
+  "inline": [
+    {
+      "reason": "Unique ownership type, declared in <memory>.",
+      "hash": "3a50142f7ef1b1f8b7a06eaa04a034bc8d389ce1cb222d235499aa1813f123d9"
+    },
+    {
+      "reason": "Shared ownership type, declared in <memory>; separate owners can share a control block.",
+      "hash": "4e906268d4ccd00a03b239e5e0a8a56b0a8ba1ef96929e05c9170ece7730b6d1"
+    },
+    {
+      "reason": "Shared ownership cycles keep the managed objects alive.",
+      "hash": "4e906268d4ccd00a03b239e5e0a8a56b0a8ba1ef96929e05c9170ece7730b6d1"
+    },
+    {
+      "reason": "A weak observer can break a strong ownership cycle.",
+      "hash": "4cdad5c3585c6b8deeaad9171311f63e0072b5302e7558f167c37932900ad431"
+    },
+    {
+      "reason": "Common implementation term for a virtual-table pointer; not required by C++.",
+      "hash": "098c5a23b34022238e5eee6a25a7a537446516996e6fcbf54ac476cd768a8584"
+    },
+    {
+      "reason": "ELF read-only data section name; placement of virtual tables is implementation-specific.",
+      "hash": "c59119908f06c0461e02078226165038a1ab59ae9e35659f464a6a44ff9d338e"
+    },
+    {
+      "reason": "The virtual specifier enables dynamic dispatch.",
+      "hash": "e2efdd7db924f31dc81b659db07e6eba303497f110acbe8dddb8c13f2e3786d7"
+    },
+    {
+      "reason": "C++ class-key with public default access and inheritance.",
+      "hash": "04b84ba1d4f1d361b3c997cde2a41d0b6bc74b60bcda9e7651f4c9b4dd6e1e70"
+    },
+    {
+      "reason": "C++ class-key with private default access and inheritance.",
+      "hash": "0889113e04d3203f0c401c17c0fd8b352b740dc607433779d3edcaa13320b001"
+    },
+    {
+      "reason": "The struct keyword has the same class features as class.",
+      "hash": "04b84ba1d4f1d361b3c997cde2a41d0b6bc74b60bcda9e7651f4c9b4dd6e1e70"
+    },
+    {
+      "reason": "The class keyword changes default access and base access.",
+      "hash": "0889113e04d3203f0c401c17c0fd8b352b740dc607433779d3edcaa13320b001"
+    },
+    {
+      "reason": "Derived is a type name in the example, not a complete declaration.",
+      "hash": "10809b749b011aa2a177063274171f83fe5f4b5653b39d357a0232a0d639b9e6"
+    },
+    {
+      "reason": "Base* denotes a pointer type; deletion through it requires an appropriate virtual destructor.",
+      "hash": "cd4d1352405bc2dcc71962639329382b8197899461c3b59998b77de02be66eae"
+    },
+    {
+      "reason": "A destructor declaration form; virtuality matters for polymorphic deletion.",
+      "hash": "c3c222a78eaf25eafbcbc923d4c7db4e019ff9dfed0b4090507bcac57ecb8b3a"
+    },
+    {
+      "reason": "The derived destructor is invoked during valid polymorphic deletion.",
+      "hash": "8e467077a0675eb54a5b7990ad7d065ac55888596c1aa5bbb139ffd7fa732f9b"
+    },
+    {
+      "reason": "Vector is a contiguous, dynamically sized sequence.",
+      "hash": "32a82c5d3c24b57b620329ef29e07c1d2bc564c051806d15658ec99470b468df"
+    },
+    {
+      "reason": "Deque supports constant-time end operations and random access.",
+      "hash": "43111a891a851a7de9d6c64d1479206349355920643a6501474b724483da7708"
+    },
+    {
+      "reason": "Unordered map uses hashing; rehash invalidates iterators.",
+      "hash": "b972a90f57252f473482916d351810afcb7762a5cae595185b0b04a95a1bd006"
+    },
+    {
+      "reason": "List supports stable references and iterators except to erased elements.",
+      "hash": "997133e77120a463e81c68b064e740566ac5aeed73e7772799d0a7afba95f0a1"
+    },
+    {
+      "reason": "Taking &v[0] requires a nonempty vector; the pointer can be invalidated by reallocation.",
+      "hash": "0e59789786dde4566696ee6d00acc1614ba65b8389ced7339221b885b02e682b"
+    },
+    {
+      "reason": "push_back may reallocate a vector and invalidate pointers.",
+      "hash": "bbbcc5ad979bbee382880bb75df119db066e42fba8b4013a5df17e2c51d1b8dc"
+    },
+    {
+      "reason": "At size equal to capacity, another successful push_back requires reallocation.",
+      "hash": "066de2a6d61f4f935dc7ffb52c4149580a189812f0c979e0070592ad40616b4a"
+    },
+    {
+      "reason": "An unsynchronized increment of shared non-atomic data can race.",
+      "hash": "06fc3cd3aad6b4a31a591b43fd8a0f0d67cc00d4a0592629fba355d9a3ba7261"
+    },
+    {
+      "reason": "scoped_lock manages multiple mutexes with deadlock avoidance.",
+      "hash": "f3780b5dac3df0e9f80fc17206ed2cd98de8a276dcdbcec18f22cf1a45482e32"
+    },
+    {
+      "reason": "The predicate overload rechecks the condition after waking; requires a locked unique_lock.",
+      "hash": "07bd0193423e119dc53fcf45a6bfbd65d22384f062f01dbc3ef2e9af133f8765"
+    },
+    {
+      "reason": "LW is a load mnemonic in the illustrated instruction set.",
+      "hash": "ff0e1e1f9b78d34115115f529ef01cbda52ade7ee0bd637f9c7f0c79e77465cd"
+    },
+    {
+      "reason": "ADD is an arithmetic mnemonic; latency depends on the modeled pipeline.",
+      "hash": "0ecba1370ba1753f1ec67acb1e297f01ea8f8bfb984636436f6c4576771b0f28"
+    },
+    {
+      "reason": "Vector is a standard sequence container, unrelated to the pipeline timing.",
+      "hash": "32a82c5d3c24b57b620329ef29e07c1d2bc564c051806d15658ec99470b468df"
+    },
+    {
+      "reason": "int8_t x = -128 is representable when int8_t is available.",
+      "hash": "75dd2dbd1b719929d667cfbc38cd3f7d3d5d20afbafed6876387d3bdc398ba8d"
+    },
+    {
+      "reason": "The operand undergoes integer promotion in ~x + 1.",
+      "hash": "95a2bea2566cab056d99c33f064845c8fd76e3cb071be6ccee67c9c37f9cd4b0"
+    },
+    {
+      "reason": "128 is outside the int8_t range, though it fits in int.",
+      "hash": "2747b7c718564ba5f066f0523b03e17f6a496b06851333d2d59ab6d863225848"
+    },
+    {
+      "reason": "int8_t, when provided, is an exact-width signed integer type.",
+      "hash": "5713cb131243ab67db3f7cbf8f9156c620422bc2b09aed26505a43d9cdc9852a"
+    },
+    {
+      "reason": "== compares equality and produces bool.",
+      "hash": "f16474a9900a44186e87098f5fcb153a1fab2e401e1a6db587168b204761b276"
+    },
+    {
+      "reason": "< is a relational operator.",
+      "hash": "dabd3aff769f07eb2965401eb029974ebba3407afd02b26ddb564ea5f8efae72"
+    },
+    {
+      "reason": "The conjunction explicitly compares both operands with 10.",
+      "hash": "47cc521c5214b81dfdac7cc93a4cae625a78276da5b6e8b7e20cda01862be0cf"
+    },
+    {
+      "reason": "std::move casts to an rvalue reference; ownership transfer depends on the receiving operation.",
+      "hash": "7cecd5838ed4eed55f20cadd1b6dea344ec39bf970d787685d8857164477b665"
+    },
+    {
+      "reason": "T&& is a forwarding reference only in the relevant deduction context.",
+      "hash": "22fd1f4e8c4527d7c600ec5689f594f2e13fa500cde01e1825855102e08a7664"
+    },
+    {
+      "reason": "constexpr permits constant evaluation when requirements are met.",
+      "hash": "c87a350f95347a0755cb05a9f441f3b419225bbf2c8583ef72ec91a2a1af7bc4"
+    },
+    {
+      "reason": "A noexcept specification controls whether exceptions may escape.",
+      "hash": "c3b70ff117d497c33cab4988b40434009a9b03ce7b74f0a57cdc5b43dcc131b3"
+    },
+    {
+      "reason": "Vector may copy on reallocation when moving could throw and copying is available.",
+      "hash": "32a82c5d3c24b57b620329ef29e07c1d2bc564c051806d15658ec99470b468df"
+    },
+    {
+      "reason": "-E requests preprocessing in GCC and Clang driver conventions.",
+      "hash": "c3a3df4282e568cee9c2c2e49aa141da3de69631a31a201b99838faf1a7f0d29"
+    },
+    {
+      "reason": "-S requests assembly output in GCC and Clang driver conventions.",
+      "hash": "eab6b8b065131cab9718da4fc7c26d8f7c9e7c1e327a603e6f37aef921750a3d"
+    },
+    {
+      "reason": "-c compiles to an object file without linking.",
+      "hash": "0c3603e13e24a40b4bf215e3795a9a40d60a8456fb7b63c2d11e81701a231e85"
+    },
+    {
+      "reason": ".a is a conventional Unix static archive suffix.",
+      "hash": "36797c3aba1ef6ae33ece2e5a184ba8061d29c4fb479a4ef2ddedad1b4ca1200"
+    },
+    {
+      "reason": ".so is a conventional ELF shared-object suffix.",
+      "hash": "37be546fe3ceef1abb0ba2da0ea389eb6d224c3b74e1db8b2fa506637b9e6b8f"
+    },
+    {
+      "reason": "#pragma once is a widely supported nonstandard header guard mechanism.",
+      "hash": "6a221112d7fd41cf3950158643c579b4548c047d28be1bb8086a245b2607f49c"
+    },
+    {
+      "reason": ".cpp is a conventional C++ source extension; separate translation units can violate the ODR.",
+      "hash": "48a21cbaff94ab95396818e58e78019fdefe3b5867b3a94b618b292a556d4ba7"
+    },
+    {
+      "reason": "A second .cpp file is a separate translation unit.",
+      "hash": "48a21cbaff94ab95396818e58e78019fdefe3b5867b3a94b618b292a556d4ba7"
+    },
+    {
+      "reason": "q denotes the round-robin time quantum in the illustration.",
+      "hash": "8e35c2cd3bf6641bdb0e2050b76932cbb2e6034a0ddacc1d9bea82a6ba57f7cf"
+    },
+    {
+      "reason": "q is the scheduling quantum, not a C++ keyword.",
+      "hash": "8e35c2cd3bf6641bdb0e2050b76932cbb2e6034a0ddacc1d9bea82a6ba57f7cf"
+    },
+    {
+      "reason": "w is the current knapsack capacity index.",
+      "hash": "50e721e49c013f00c62cf59f2163542a9d8df02464efeb615d31051b0fddc326"
+    },
+    {
+      "reason": "wt[i] is the current item's weight in the illustrated recurrence.",
+      "hash": "d2fbf6340c0f700fa4cb5c8ed8808a5faae8b65940dd4e2c2628edfe6c3cd7b7"
+    },
+    {
+      "reason": "W is the capacity bound.",
+      "hash": "fcb5f40df9be6bae66c1d77a6c15968866a9e6cbd7314ca432b019d17392f6f4"
+    },
+    {
+      "reason": "i indexes the item in the 0/1 recurrence.",
+      "hash": "de7d1b721a1e0632b7cf04edf5032c8ecffa9f9a08492152b926f1a5a7e765d7"
+    },
+    {
+      "reason": "4*n is a sufficient conventional allocation for a recursive segment tree with n positive.",
+      "hash": "0b4317b0b6efe7835fdf5ac65236f800af9f884f710ed8011df8313fd53e1dbe"
+    },
+    {
+      "reason": "2*n is not generally sufficient for the illustrated recursive indexing.",
+      "hash": "1497f389a83680bc58a6c9da8be7bb8e16332370e525316d01cc1f71e064ec68"
+    },
+    {
+      "reason": "(lo+hi)/2 can overflow signed integers before division.",
+      "hash": "339dfa7c81a25824ac6c1b65ed9c00941eb3430c2c06de07ee3465c50ca48c78"
+    },
+    {
+      "reason": "int has implementation-dependent width; the example discusses a 32-bit int.",
+      "hash": "6da88c34ba124c41f977db66a4fc5c1a951708d285c81bb0d47c3206f4c27ca8"
+    },
+    {
+      "reason": "The expression illustrates a mathematical sum; evaluating it in int may itself overflow.",
+      "hash": "de1fcd17e263dcebd7cba5a3af71097fb1b61b2cb7a83e41a6b4592540088eae"
+    },
+    {
+      "reason": "lo+(hi-lo)/2 is safe for ordered nonnegative indices within int range.",
+      "hash": "5e9682cafe8a59271f7697e2a27621f2b39bf82a24a89281fad3253ad6955fe3"
+    },
+    {
+      "reason": "requires introduces constraints or a requires-expression in C++20.",
+      "hash": "b9014eaab626647d8cbb266e1e87c18be0ddd847def16bfbd4e25f7097555d88"
+    },
+    {
+      "reason": "std::views contains range adaptor objects.",
+      "hash": "0f8e8b4de018c4d629c3bd60d039203b150a29a0a61214a6f1d84f0e7639bab7"
+    },
+    {
+      "reason": "co_yield invokes the coroutine promise's yield_value protocol.",
+      "hash": "4b7db87825be7e04246685c4577be9172f0f72ed04dbfbeb984943cc61cd82cf"
+    },
+    {
+      "reason": "span is a non-owning contiguous view.",
+      "hash": "e5d0057b220aec68f8020ab8385818dfb3dd0d0eef94c032e538db157339c8e6"
+    },
+    {
+      "reason": "expected represents either a value or an error; introduced in C++23.",
+      "hash": "1440546228b0ff1b3df4757ae8055d00e879387067477d69c3dc9f26e5160629"
+    },
+    {
+      "reason": "A span can dangle when its underlying storage expires.",
+      "hash": "b069b77ae96b0f6c34bc35f5531e0c217006541bcbdcab54732ddc037fd11d84"
+    },
+    {
+      "reason": "A span view does not extend the lifetime of its source.",
+      "hash": "e5d0057b220aec68f8020ab8385818dfb3dd0d0eef94c032e538db157339c8e6"
+    },
+    {
+      "reason": "A vector owns its elements; destruction invalidates views into them.",
+      "hash": "32a82c5d3c24b57b620329ef29e07c1d2bc564c051806d15658ec99470b468df"
+    },
+    {
+      "reason": "fork duplicates a process on POSIX; Linux commonly uses copy-on-write.",
+      "hash": "e5faf783b8c90bca292f2d37461b8a8882843b4bef6f6d703f54469e1265f3e0"
+    },
+    {
+      "reason": "dup2 duplicates a file descriptor onto a specified descriptor.",
+      "hash": "8bfcf988d95dcbb7aeae930757aac31af7baf2ce394d772e52da211f38329910"
+    },
+    {
+      "reason": "epoll_wait returns ready events on Linux; its cost depends on the returned events.",
+      "hash": "942f5bf3043b53ffb49bf4e639dc46a85f343f5fb1f81ee9b0d02f0a235e29f5"
+    },
+    {
+      "reason": "p[1] is the write end of a successfully created pipe.",
+      "hash": "91e29002bb6e9d28e02243fe16e20f5e9bd50a64da2b88bb8aa451176ee7e01c"
+    },
+    {
+      "reason": "read can return zero at EOF after all write ends are closed.",
+      "hash": "f7e54b900917927b87915df697e1119162e255a436466fad62a9d38625880001"
+    },
+    {
+      "reason": "Alpha denotes inverse Ackermann in the DSU complexity bound.",
+      "hash": "a7cce3db9038e1a694aaf06a1473d86c74539b8f443f67fa4c0d69648b9ea0da"
+    },
+    {
+      "reason": "k is the outer intermediate-vertex index in standard Floyd-Warshall.",
+      "hash": "8254c329a92850f6d539dd376f4816ee2764517da5e0235514af433164480d7a"
+    },
+    {
+      "reason": "i and j index the source and destination matrix entries.",
+      "hash": "e34b3fba762854e4e0405c1b7dce50ada5ac61ea05583bc1e803c1a66df96664"
+    },
+    {
+      "reason": "f=g+h is the A* priority in the illustrated model.",
+      "hash": "078d7ecd6ebaf5d6bb33fd8224533697c7421f0c840f6ed48fd65d69976f0205"
+    },
+    {
+      "reason": "h=0 makes the priority equal to accumulated path cost.",
+      "hash": "e8cced31ae9bdcb08bb1bdc4745712027251c623c6447f2fd9bcc0c084b904d4"
+    }
+  ]
+}

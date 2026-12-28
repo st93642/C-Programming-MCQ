@@ -1,0 +1,421 @@
+{
+  "expansion-logic.mjs#1": {
+    "kind": "compile",
+    "scope": "namespace",
+    "setup": "",
+    "errors": [
+      "(?:constraints|no matching|no viable)"
+    ],
+    "reason": "The displayed square(\"hello\") deliberately fails its Numeric constraint.",
+    "hash": "0e77f9f0bbdcc2c22c15789d9f3fb1b04f2b41bbdd2fa7e48a587908613ecb23"
+  },
+  "expansion-logic.mjs#2": {
+    "kind": "compile",
+    "scope": "main",
+    "setup": "auto use = [](int) {};",
+    "standard": "c++20",
+    "reason": "The view pipeline is consumed in the loop; use is a supplied sink.",
+    "hash": "79b2c2dc728e13210af21eda30186c24236574b324cad69e8d972386c0611673"
+  },
+  "expansion-logic.mjs#3": {
+    "kind": "compile",
+    "scope": "namespace",
+    "setup": "#include <coroutine>\n#include <utility>\ntemplate<class T> struct Generator {\n  struct promise_type {\n    Generator get_return_object();\n    std::suspend_never initial_suspend() noexcept { return {}; }\n    std::suspend_never final_suspend() noexcept { return {}; }\n    std::suspend_always yield_value(T) noexcept { return {}; }\n    void return_void() {}\n    void unhandled_exception() { std::terminate(); }\n  };\n};\ntemplate<class T> Generator<T> Generator<T>::promise_type::get_return_object() { return {}; }",
+    "standard": "c++20",
+    "reason": "Supply a minimal coroutine promise for syntax checking; this scaffold does not own or resume the frame.",
+    "hash": "2c02605c9a84282a8ae5888fe8f2a43b2534d1d0cb5ad8357b336c4a473217c7"
+  },
+  "expansion-logic.mjs#4": {
+    "kind": "compile",
+    "scope": "namespace",
+    "setup": "enum class ParseErr { Empty };",
+    "standard": "c++23",
+    "hash": "7d968ba9924b9038fae0bdfdac9a213f34ac32688a24a880cdc14c3bd98696cb"
+  },
+  "expansion-logic.mjs#5": {
+    "kind": "compile",
+    "scope": "main",
+    "setup": "",
+    "platform": "posix",
+    "headers": [
+      "unistd.h",
+      "sys/types.h"
+    ],
+    "reason": "POSIX fork example; syntax only, no process created.",
+    "hash": "33ee2084321410a07667d61b56bdc64dfb2dd745b9fdd8f33dffe5b6f2dad0f0"
+  },
+  "expansion-logic.mjs#6": {
+    "kind": "compile",
+    "scope": "main",
+    "setup": "char buf[3];",
+    "platform": "posix",
+    "headers": [
+      "unistd.h"
+    ],
+    "reason": "POSIX pipe and descriptor operations; syntax only.",
+    "hash": "5a026a885ecd66982b368958eaa16a63a85f6b5588b75cab6e84de15a6e3bd55"
+  },
+  "expansion-logic.mjs#7": {
+    "kind": "compile",
+    "scope": "main",
+    "setup": "int sock = -1; epoll_event ev{}, events[64]{};",
+    "platform": "linux",
+    "headers": [
+      "sys/epoll.h"
+    ],
+    "reason": "Linux epoll API; syntax only, no sockets created.",
+    "hash": "d87fa4a9967c73d66d1d861bb81d505740eebbc36391a098ce0992325ac1d8d5"
+  },
+  "expansion-logic.mjs#8": {
+    "kind": "compile",
+    "scope": "main",
+    "setup": "",
+    "platform": "linux",
+    "headers": [
+      "sched.h"
+    ],
+    "reason": "Linux namespace flags and unshare require Linux headers; no namespace is created.",
+    "hash": "bf0139561b616be133d40b86970303d6b0ad71456f5716b3bb2728e338b52c68"
+  },
+  "expansion-logic.mjs#9": {
+    "kind": "illustration",
+    "reason": "Longest-prefix routing table, not C++.",
+    "hash": "1d75ae83c84f2f81551ee33de38df8e21b0635e8e56db9cf0013f5ffe6bec5af"
+  },
+  "expansion-logic.mjs#10": {
+    "kind": "illustration",
+    "reason": "ARP and routing frame trace, not C++.",
+    "hash": "6a7de3046500aecb3369d5299337341e163e47b5a13585324fb1094c658a5de7"
+  },
+  "expansion-logic.mjs#11": {
+    "kind": "illustration",
+    "reason": "DNS message sequence, not C++.",
+    "hash": "5b2e17fb7821e3a9b726a84e02fd1ea314ab6f486a71b220f3190fa5fe15599c"
+  },
+  "expansion-logic.mjs#12": {
+    "kind": "illustration",
+    "reason": "NAT mapping and packet trace, not C++.",
+    "hash": "6166a3dbc3cef0ce9f353fc395a150bc63d77e623d04313e037cb8576a11a375"
+  },
+  "lab-advdsa3d.mjs#1": {
+    "kind": "compile",
+    "scope": "namespace",
+    "setup": "std::vector<int> parent, ranks;",
+    "hash": "8b40dcc843a554397985fb548e9c8830f2569346d6e83076eb5df71f35a5be76"
+  },
+  "lab-advdsa3d.mjs#2": {
+    "kind": "compile",
+    "scope": "main",
+    "setup": "constexpr int V=2, INF=1000000, NEG_CYCLE=-2; int src=0; std::vector<std::tuple<int,int,int>> edges;",
+    "reason": "Supply the graph and sentinel values for the relaxation fragment.",
+    "hash": "8375b04b5d2ef0bfdd11b322809b8e9e102d029a2a5b582108d7ede2ae8c0f42"
+  },
+  "lab-advdsa3d.mjs#3": {
+    "kind": "compile",
+    "scope": "main",
+    "setup": "constexpr int V=2; int dist[V][V]{};",
+    "hash": "da95b6f88742448b1ac868367f379493dba99bde83b31ad2307901e0206d37d2"
+  },
+  "lab-advdsa3d.mjs#4": {
+    "kind": "compile",
+    "scope": "main",
+    "setup": "constexpr int S=0,T=1,INF=100; int parent[2]{},cap[2][2]{},flow[2][2]{},maxFlow=0; auto bfs_find_augmenting_path=[](int,int,int*){return false;};",
+    "reason": "Supply residual matrices and a BFS declaration substitute for syntax checking only.",
+    "hash": "792c6a842ec34317dde28e4b15e293498dc0c77e10f32ba6b98cf0cc7cbcf504"
+  },
+  "lab-dp3d.mjs#1": {
+    "kind": "compile",
+    "scope": "main",
+    "setup": "int n=2,W=4; std::vector<int> wt{0,1,2}, val{0,2,3};",
+    "reason": "One-indexed item arrays match the recurrence.",
+    "hash": "a4ca51a97b47b794eccdf7d0928fd94ce7b4df1694898b82c90a320875a89957"
+  },
+  "lab-dp3d.mjs#2": {
+    "kind": "compile",
+    "scope": "main",
+    "setup": "int m=2,n=2; std::string s1=\"ab\",s2=\"ab\";",
+    "hash": "7911d672aa3848e8ba3e79a643856cf379556082fd20160ea5585ec008244302"
+  },
+  "lab-dp3d.mjs#3": {
+    "kind": "compile",
+    "scope": "main",
+    "setup": "int amount=11, INF=100000; std::vector<int> coins{1,5,6,8};",
+    "hash": "bb041a395e85e6094980709e7a03b650337fd356b5ede55f36337cbfbd4d8ab2"
+  },
+  "lab-dp3d.mjs#4": {
+    "kind": "compile",
+    "scope": "namespace",
+    "setup": "",
+    "reason": "Check both recursive function definitions; inputs must avoid integer overflow.",
+    "hash": "30096e1e40246f604c0368fb89e1273b1f1cc53f60076ec23fad3ab52473c906"
+  },
+  "lab-graph3d.mjs#1": {
+    "kind": "compile",
+    "scope": "main",
+    "setup": "int start=0; std::vector<int> dist(2); std::vector<bool> visited(2); std::vector<std::vector<int>> adj(2);",
+    "hash": "b0846b8144cb6d1f89a208fd278bc26db56b252ba454b8091b52e1e8468f694d"
+  },
+  "lab-graph3d.mjs#2": {
+    "kind": "compile",
+    "scope": "namespace",
+    "setup": "enum { UNVISITED, VISITING, DONE }; int timer; bool hasCycle; std::vector<int> color,disc,fin; std::vector<std::vector<int>> adj;",
+    "reason": "Undirected graph DFS; skipping the parent assumes a simple undirected graph.",
+    "hash": "13371ce6813acb095709e575582ffba47bcb0f9ff6e152c85e3fa07c525b72dc"
+  },
+  "lab-graph3d.mjs#3": {
+    "kind": "compile",
+    "scope": "main",
+    "setup": "int V=2; std::vector<std::tuple<int,int,int>> edges; struct DSU { explicit DSU(int); int find(int); bool unite(int,int); };",
+    "hash": "737ad7585eedf2f5c95a532280fe9d483e78b73a30c5ff841786b2e5e9e17187"
+  },
+  "lab-graph3d.mjs#4": {
+    "kind": "compile",
+    "scope": "main",
+    "setup": "int V=2; std::vector<int> indeg(V),order; std::vector<std::vector<int>> adj(V);",
+    "hash": "48413554b75ae625871ffbc1f17eada9261c2770e2aa91d6fda25a126bb82550"
+  },
+  "lab-pat3d.mjs#1": {
+    "kind": "compile",
+    "scope": "namespace",
+    "setup": "",
+    "reason": "Trie insertion expects lowercase ASCII letters and a valid root.",
+    "hash": "4496a3990a24ffb94752ce43f4a7d53ea4a800bd7106af8784f0e51ba29f8980"
+  },
+  "lab-pat3d.mjs#2": {
+    "kind": "compile",
+    "scope": "namespace",
+    "setup": "std::vector<int> tree(32);",
+    "hash": "2234c7591084963fb94e6d3bdfe8544384c25115307f21b50e6f1db4a4ece3a8"
+  },
+  "lab-pat3d.mjs#3": {
+    "kind": "compile",
+    "scope": "main",
+    "setup": "int n=3,target=3; std::vector<int> nums{1,2,3};",
+    "reason": "The sliding window requires nonnegative inputs and a positive target.",
+    "hash": "3833203a5aa0b4f178cda75d2bd0dd2cedb224d8dac71357b5bac51814b66803"
+  },
+  "lab-pat3d.mjs#4": {
+    "kind": "compile",
+    "scope": "namespace-function",
+    "setup": "std::vector<int> arr; int target;",
+    "reason": "Supply an enclosing int-returning function for the search fragment.",
+    "hash": "8c77795ce004546533f8ce382ec00293b509690d079fcc97df7f138803cbbd0e"
+  },
+  "sim-compiler.mjs#1": {
+    "kind": "illustration",
+    "reason": "Build-stage illustration combines a header, source and shell commands; separate files are required.",
+    "hash": "91105bb5afc5983bb3e44d411199d7b711f4f6bcd140b907ac51bd63bb4f5c47"
+  },
+  "sim-compiler.mjs#2": {
+    "kind": "illustration",
+    "reason": "The example shows two translation units, with and without the definition; linking must be checked separately.",
+    "hash": "43575321db7239307e662578a068b4703a741a4bfccd08a0709a8cff704d75eb"
+  },
+  "sim-compiler.mjs#3": {
+    "kind": "illustration",
+    "reason": "The two definitions are alternatives in a header; compiling them together would redefine helper.",
+    "hash": "bacbb5b3155b62b632095b0e4c774dcdbd66e2085c442890de4794f30660dd5d"
+  },
+  "sim-compiler.mjs#4": {
+    "kind": "illustration",
+    "reason": "Shell commands illustrate ELF static and dynamic linking; libcrypto and a platform linker are required.",
+    "hash": "920c9c23bac842dd4ace2b517240eba82cdea7a8c9ed85ce7fd0725abb04d01d"
+  },
+  "sim-concurrency.mjs#1/unsafe": {
+    "kind": "compile",
+    "scope": "namespace",
+    "setup": "",
+    "standard": "c++17",
+    "reason": "Syntax only: concurrent unsynchronized access has undefined behavior.",
+    "hash": "4a7bde06622b73a4c69221f654fbe048c507303c6ce65425ea3998940d384399"
+  },
+  "sim-concurrency.mjs#1/mutex": {
+    "kind": "compile",
+    "scope": "namespace",
+    "setup": "",
+    "standard": "c++17",
+    "reason": "Check the displayed synchronization declarations.",
+    "hash": "d9e22da0fc6e0ce4d57fbfabbd6945028e7dd47761cbf0e618f5d818a78e5094"
+  },
+  "sim-concurrency.mjs#1/atomic": {
+    "kind": "compile",
+    "scope": "namespace",
+    "setup": "",
+    "standard": "c++17",
+    "reason": "Check the displayed synchronization declarations.",
+    "hash": "e6b55b4ef00aa0e1aac693b28b26b47ae4d4c1af3f6bf0b3e26b39b0fbc94547"
+  },
+  "sim-concurrency.mjs#2/unsafe": {
+    "kind": "illustration",
+    "reason": "Two interleaved thread actions are a timeline, not a single compilable translation unit.",
+    "hash": "4a1c68110965ae4d1dc053961a8818b36303d0d7cbc7e92fd59dc589300f8598"
+  },
+  "sim-concurrency.mjs#2/scoped_lock": {
+    "kind": "compile",
+    "scope": "namespace",
+    "setup": "struct Account {}; std::mutex mtxA,mtxB;",
+    "standard": "c++17",
+    "hash": "6c988f856d0b476c615157144338990211da8e6a056363d70fe0f7e4136929f6"
+  },
+  "sim-concurrency.mjs#3/sync": {
+    "kind": "compile",
+    "scope": "namespace",
+    "setup": "struct Job {};",
+    "headers": [
+      "condition_variable"
+    ],
+    "standard": "c++17",
+    "hash": "45b6c4565f57a851b017c826b3e0b5f4ff558c56196e0d56ede90522226dfbb8"
+  },
+  "sim-memory.mjs#1": {
+    "kind": "compile",
+    "scope": "complete",
+    "setup": "",
+    "standard": "c++17",
+    "hash": "15ad86e41a62d4ac8af76b4967afcce285ed83e39201d14466652427ddde0701"
+  },
+  "sim-memory.mjs#2": {
+    "kind": "compile",
+    "scope": "main",
+    "setup": "",
+    "headers": [
+      "cstdlib"
+    ],
+    "reason": "Allocator illustration; allocation placement and coalescing are implementation-dependent.",
+    "hash": "2ab01ec8ff006150d52fbd20c38f152d247cb87564fc5ea790ca402541a6c2f2"
+  },
+  "sim-memory.mjs#3": {
+    "kind": "compile",
+    "scope": "main",
+    "setup": "struct Mesh { explicit Mesh(int); void render(); };",
+    "standard": "c++17",
+    "hash": "e435901c4eb32ad264deabb72436c4ba154451b5462cc71182031f5dfb27e601"
+  },
+  "sim-memory.mjs#4": {
+    "kind": "compile",
+    "scope": "namespace",
+    "setup": "",
+    "headers": [
+      "cstring"
+    ],
+    "reason": "Intentionally unsafe unbounded copy; syntax only, never executed.",
+    "hash": "d78b57b2c1373ef5c5375edf34d6708893d55667188806b003a0a594a951a7b0"
+  },
+  "sim-memory.mjs#5": {
+    "kind": "compile",
+    "scope": "main",
+    "setup": "struct Texture { explicit Texture(int); };",
+    "standard": "c++17",
+    "hash": "68f938b8c3a2ed62d1db962f896720bcdef33960bc34259e496342c7cad1a8f8"
+  },
+  "sim-network.mjs#1": {
+    "kind": "illustration",
+    "reason": "TCP packet sequence diagram, not C++.",
+    "hash": "bff0139e6ea2196d3a0bad77022bcc9ab5054e29cbcb0d0b2787d11afc0dae67"
+  },
+  "sim-network.mjs#2": {
+    "kind": "illustration",
+    "reason": "Protocol encapsulation diagram, not C++.",
+    "hash": "24a5678f63499c1517a22dd98ab048ab90ac4bb6749c8a4ac4892ff7b2611556"
+  },
+  "sim-network.mjs#3": {
+    "kind": "illustration",
+    "reason": "TLS message sequence diagram, not C++.",
+    "hash": "bc1ef2ec014ecf260e99fed6a903588bd6e0758d3c66e2f15c97e25ece680463"
+  },
+  "sim-network.mjs#4": {
+    "kind": "illustration",
+    "reason": "Congestion-window pseudocode; behavior depends on the TCP congestion algorithm.",
+    "hash": "65afc2ea8785520ffe3e5e56a0eeef1c254a1c6b0992a6915ec232a2796c674c"
+  },
+  "sim-oop.mjs#1": {
+    "kind": "compile",
+    "scope": "split",
+    "setup": "",
+    "split": 5,
+    "standard": "c++17",
+    "hash": "61b73f7d0683b5330ec0756603d1346dd1ce19495be2b3d9d219bcbdf26ff6c9"
+  },
+  "sim-oop.mjs#2": {
+    "kind": "compile",
+    "scope": "split",
+    "setup": "",
+    "split": 2,
+    "standard": "c++17",
+    "reason": "Member definitions are omitted; syntax only.",
+    "hash": "c779b0a2a1fdfd23b14c4a690af5ed30510de7855043ff9ecb07c5719686467e"
+  },
+  "sim-oop.mjs#3": {
+    "kind": "compile",
+    "scope": "split",
+    "setup": "",
+    "split": 5,
+    "standard": "c++17",
+    "hash": "1fb1b360fb1714897cbb75d70f4eb89fafd1422c25159eb3c63f4ac07c65453c"
+  },
+  "sim-oop.mjs#4": {
+    "kind": "compile",
+    "scope": "split",
+    "setup": "",
+    "split": 5,
+    "standard": "c++17",
+    "hash": "578332c6665c0903bb4db138c16b2614a68625ade09eab8d4846a93744836d0f"
+  },
+  "sim-scheduler.mjs#1": {
+    "kind": "compile",
+    "scope": "main",
+    "setup": "struct Proc {}; struct Queue { bool empty(); Proc pop_front(); } readyQueue; void runToCompletion(Proc);",
+    "reason": "Queue and scheduler operations are illustrative declarations.",
+    "hash": "648a79a2c17f5e35e34bc736c775c9f88fd5da89fe165d697dd5a13110b0c838"
+  },
+  "sim-scheduler.mjs#2": {
+    "kind": "compile",
+    "scope": "namespace",
+    "setup": "struct Proc { int burst; }; struct ReadyQueue { template<class F> Proc popMinBy(F) { return {}; } };",
+    "standard": "c++17",
+    "hash": "af610527717c1b5946e1debd298250202d995dc0fdc4e6b1a52e99a7b66900e1"
+  },
+  "sim-scheduler.mjs#3": {
+    "kind": "compile",
+    "scope": "main",
+    "setup": "struct Proc { int remaining; }; struct Queue { Proc pop_front(); void push_back(Proc); } readyQueue; int quantum=2; void execute(Proc&,int);",
+    "standard": "c++17",
+    "hash": "20cd9142c25abecc3b7654cfb9a652dadb5a0142e32570509c14350e0f842a71"
+  },
+  "sim-scheduler.mjs#4": {
+    "kind": "compile",
+    "scope": "main",
+    "setup": "struct Proc { int priority; } candidate{}, running{}; void preempt(Proc&,Proc&);",
+    "reason": "The scheduler operations are illustrative declarations.",
+    "hash": "642c5170f4ace283f5a385ead7bda30a8f975c4d247493fe9ba28cb872f6baf0"
+  },
+  "sim-templates.mjs#1": {
+    "kind": "compile",
+    "scope": "main",
+    "setup": "struct Buffer { explicit Buffer(int); Buffer(const Buffer&); Buffer(Buffer&&); };",
+    "standard": "c++17",
+    "hash": "a5f2633d68e1c5be081664ecb412623df3deb94e42b380e77a2ceca4afbb01da"
+  },
+  "sim-templates.mjs#2": {
+    "kind": "compile",
+    "scope": "split",
+    "setup": "struct Buffer { explicit Buffer(int); };",
+    "split": 3,
+    "standard": "c++17",
+    "hash": "280cfdb3a14cdd3967a9e3f54acd136d6b4dbaeb201dc476f017295d1caa572c"
+  },
+  "sim-templates.mjs#3": {
+    "kind": "compile",
+    "scope": "namespace",
+    "setup": "template<class T> void sink(T&&);",
+    "standard": "c++17",
+    "hash": "f911b0c436205e035039c9d2a84d41407998f0ede5b4057eaa7a92b422d9b79c"
+  },
+  "sim-templates.mjs#4": {
+    "kind": "compile",
+    "scope": "namespace",
+    "setup": "int runtime_n;",
+    "standard": "c++17",
+    "hash": "14d48f0d9fe7f6593da1bf1bf595b423b061480f9fbb439edcc16a88cd2bd801"
+  }
+}

@@ -1,0 +1,1267 @@
+{
+  "compiler": "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r1) 16.2.0",
+  "toolchain": {
+    "compiler": "g++",
+    "distro": null,
+    "targetOS": "win32"
+  },
+  "fingerprints": {
+    "cpp-questions.html": "5569a06debae71938ff873948aa52dcc8120ef3c9e3d85ca526cb80b2ac1f9b9",
+    "docs/lab-example-cases.json": "5f85ecc96929c94df200ddd7ee736981c20fb0076d5ae58bdbd40a86d967230f",
+    "scripts/lab-module-audit.mjs": "5468ebefc4d83b96fa7e6abfb0854bb6dae99aec4d45ef6dec9aeb0d3556f20d",
+    "scripts/lab-example-inventory.mjs": "b1aa4d60b8a97261b433af83b454108c78fe8b05e69cfb0211e735a5b959f91d",
+    "scripts/compiler-toolchain.mjs": "ec299766ad0d97049510270c7eef52c8f74c9bb065c9468f25326d6377391035",
+    "scripts/example-context.mjs": "0a1b3774e6af242e0f0f0ab07d2bf98ec47eaadd174ec664cabfbf026530ce49",
+    "scripts/example-utils.mjs": "46ae905a3ab722182ec7a509361f1f737beef997812d2c26f9bb87181af8ffaf",
+    "reports/cpp-ownership-audit.json": "2e11590327cf7df1e8031ab05c911cddb0463d008c60af02b8373580e55b3be2",
+    "reports/cpp-const-audit.json": "2e9fb4ad9878fe5ccf4ea33b64a33909cf1019fecc0aea76423bc81124eb4ee7",
+    "reports/cpp-templates-audit.json": "3ff41695a1b479283acb3834f47db8a491061ce06c2831a484142cb418235e61",
+    "reports/cpp-algorithms-audit.json": "b2306f2a91528613a45443f977de4da27b43ded009159922d3fa545685a094a6",
+    "reports/cpp-errors-audit.json": "9a1044afad325c437c009f03d0c040de15f9042a2e7cb7eacf4d321f7b229f60",
+    "reports/cpp-concurrency-audit.json": "0e84472b6e0335d5973f023879181a274dd9fcf81cbbf23efc5752104f7b3000",
+    "reports/cpp-versions-audit.json": "19b53d6f70d01cbdf9a47d9298d1dd637ce0446ac236cd683167739a93e8aa5e",
+    "assets/labs3d/expansion-logic.mjs": "ef72c1d949ff0d72d90ee375943cb496f4657afe9e01ac5c618486072d0a5681",
+    "assets/labs3d/lab-advdsa3d.mjs": "6306aea1526cc7acf34ea861c8a7f1bbc40efece423ce54631ffee38d8666f22",
+    "assets/labs3d/lab-dp3d.mjs": "74a24de2b52ce2d3654f22c9d2d1c5eba5d31926d234594e9a9625c6bfe1ece9",
+    "assets/labs3d/lab-graph3d.mjs": "6ce064d57a7cbb1dd24e79baffa5276121ff2c1de636c064005fc6c84e4315d7",
+    "assets/labs3d/lab-pat3d.mjs": "493c22c7cfcc765ba23b63853ef3706eaf51333edb939e21dad6c2ec8fc4ea58",
+    "assets/labs3d/sim-compiler.mjs": "6299db8a577f8b002ffb8db393ea2c4a023e8487761e3b39b5c5b26b0ff6bbf7",
+    "assets/labs3d/sim-concurrency.mjs": "eb490cc7038d0211eae925afcd96373abeb07255e32b129eef7959d991526b6a",
+    "assets/labs3d/sim-memory.mjs": "2015faabacfe0485871be65e3ceb269da80765be228b50004f6f70b718733f34",
+    "assets/labs3d/sim-network.mjs": "e08173d90658085284ec4598fbdbcccd37f9375ab2ff65592a481502f5055737",
+    "assets/labs3d/sim-oop.mjs": "a75def4858c561d2e6c6cdfaa396d9ef11407c0f55c9464c1101023474193544",
+    "assets/labs3d/sim-scheduler.mjs": "5465b097ae1d3a3edf9af6ce33e6bf4b60a7d1ffe5ba51ea02cde1366ac37735",
+    "assets/labs3d/sim-templates.mjs": "9c4569626cee4ef93acf6cd0fe9c857b2133ba430c4e52195fa657516aeaaabd"
+  },
+  "counts": {
+    "output-match": 29,
+    "expected-error": 1,
+    "syntax-pass": 41,
+    "classified-platform-limitation": 4,
+    "classified-illustration": 13
+  },
+  "failures": [],
+  "entries": [
+    {
+      "group": "module",
+      "id": "cpp/value-lifetime",
+      "hash": "46d2de16cf1171ba9a89654233935ac5128391610395178c061a7f52a1a7ff30",
+      "standard": "c++17",
+      "outcome": "output-match",
+      "output": "Ada\n",
+      "exitCode": 0
+    },
+    {
+      "group": "module",
+      "id": "cpp/exception-cleanup",
+      "hash": "19d806a8ef991676210a0a1776f97734745e28181f6aa5175318931fcf3861bf",
+      "standard": "c++17",
+      "outcome": "output-match",
+      "output": "inside 1\nafter 0\n",
+      "exitCode": 0
+    },
+    {
+      "group": "module",
+      "id": "cpp/unique-transfer",
+      "hash": "ddfb1302088a3903c1bf8300f6f2befc6c13c0b077c6f35d278252ceb2038f33",
+      "standard": "c++17",
+      "outcome": "output-match",
+      "output": "source empty\nvalue 7\nreleased\n",
+      "exitCode": 0
+    },
+    {
+      "group": "module",
+      "id": "const/pointer-qualification",
+      "hash": "7c319783b8147923c8eb9a9b518ac6e397ed192edac48774e7967469a0f3b729",
+      "standard": "c++17",
+      "outcome": "output-match",
+      "output": "9 9\n4\n",
+      "exitCode": 0
+    },
+    {
+      "group": "module",
+      "id": "const/const-api",
+      "hash": "f62c45a73e5e15b399a6ed6d68f969d6071d1c0af2ea76a5bd7aa13268d8fce4",
+      "standard": "c++17",
+      "outcome": "output-match",
+      "output": "8\n",
+      "exitCode": 0
+    },
+    {
+      "group": "module",
+      "id": "const/constant-values",
+      "hash": "2aace941babd88bdd70e2ef85debea29042388ab30209798afaabf02709b5bf7",
+      "standard": "c++17",
+      "outcome": "output-match",
+      "output": "9 7\n",
+      "exitCode": 0
+    },
+    {
+      "group": "module",
+      "id": "template/function",
+      "hash": "10a67eda9f12d93ced2d91009d3f1e5b77c69363c44bf5a35c945060a6273194",
+      "standard": "c++17",
+      "outcome": "output-match",
+      "output": "8\n4.5\n",
+      "exitCode": 0
+    },
+    {
+      "group": "module",
+      "id": "template/deduction",
+      "hash": "11186d35757b492f97b59a6d0ae20618cedbf3c398d47ee9f305086afeca7410",
+      "standard": "c++17",
+      "outcome": "output-match",
+      "output": "6 6\n",
+      "exitCode": 0
+    },
+    {
+      "group": "module",
+      "id": "template/class",
+      "hash": "7ae73a8ce754e83548a7d443695afd3e74a21e783a90d27cd2ed24ec6a6c9ce7",
+      "standard": "c++17",
+      "outcome": "output-match",
+      "output": "7 3.5 hello\n",
+      "exitCode": 0
+    },
+    {
+      "group": "module",
+      "id": "template/forwarding",
+      "hash": "67217c69b2c4c286c71f4971b0c3efbaba19d7d5b2ce6b794df16b5114680dc0",
+      "standard": "c++17",
+      "outcome": "output-match",
+      "output": "int template\nL R\n",
+      "exitCode": 0
+    },
+    {
+      "group": "module",
+      "id": "algorithm/stable-sort",
+      "hash": "882eb4a9c1d859e633b45306b67364143156ab29b6028c776665ceb1054604e3",
+      "standard": "c++17",
+      "outcome": "output-match",
+      "output": "BAC\n",
+      "exitCode": 0
+    },
+    {
+      "group": "module",
+      "id": "algorithm/lower-bound",
+      "hash": "70190b85ed08472cf7a1cc4c65e71edbe57ece5ba2e69e7b1986081ed2bb96c5",
+      "standard": "c++17",
+      "outcome": "output-match",
+      "output": "3:found\n4:missing\n12:missing\n",
+      "exitCode": 0
+    },
+    {
+      "group": "module",
+      "id": "algorithm/erase-remove",
+      "hash": "a87e4dedba8695a571b84b526b817a921ea03b8763d0b98c07d51a273fa1f6a2",
+      "standard": "c++17",
+      "outcome": "output-match",
+      "output": "5 2: 1 3\n",
+      "exitCode": 0
+    },
+    {
+      "group": "module",
+      "id": "algorithm/invalidation",
+      "hash": "0ca099b893958e5ce112a65b7ffbcbd6dd3d988e2b9b12c995618fd92cb41a4d",
+      "standard": "c++17",
+      "outcome": "output-match",
+      "output": "1 3 \n",
+      "exitCode": 0
+    },
+    {
+      "group": "module",
+      "id": "error/unwind",
+      "hash": "ea54b612ae972713bd3c56197b2907a32022e5b45870514f278841d3bca9dc52",
+      "standard": "c++17",
+      "outcome": "output-match",
+      "output": "enter outer\nenter inner\nleave inner\nleave outer\ncaught\n",
+      "exitCode": 0
+    },
+    {
+      "group": "module",
+      "id": "error/rethrow",
+      "hash": "819cce0ee10737768e6a9d9e13b455d130f6d174d8a017cbd51763e9d4e29e3c",
+      "standard": "c++17",
+      "outcome": "output-match",
+      "output": "inner handler\nbad input\n",
+      "exitCode": 0
+    },
+    {
+      "group": "module",
+      "id": "error/strong",
+      "hash": "152d232e8793d6a36032fc8ef1fc22ac67f6109a54977b9f9c421183b47e52f7",
+      "standard": "c++17",
+      "outcome": "output-match",
+      "output": "2\n3\n",
+      "exitCode": 0
+    },
+    {
+      "group": "module",
+      "id": "error/noexcept",
+      "hash": "1b5f35c61492bd280c931e0596cdda38deba523d43d6f411eeb06c4869b5bf0d",
+      "standard": "c++17",
+      "outcome": "output-match",
+      "output": "",
+      "exitCode": 77
+    },
+    {
+      "group": "module",
+      "id": "error/status",
+      "hash": "aeab3027f8a5f4e8fa4b03c227a1082b090a7a10d24e250cd85fbff8fc386393",
+      "standard": "c++17",
+      "outcome": "output-match",
+      "output": "42 invalid range\n",
+      "exitCode": 0
+    },
+    {
+      "group": "module",
+      "id": "concurrency/join",
+      "hash": "a16e99fb5c15b051933f506e32dd67b53669deea503bd6729cfb437d63d268b6",
+      "standard": "c++17",
+      "outcome": "output-match",
+      "output": "42\n",
+      "exitCode": 0
+    },
+    {
+      "group": "module",
+      "id": "concurrency/mutex",
+      "hash": "56b55e9dba4a7baa925a7befa98385d24057951dc4654c5a208265fb1164bffe",
+      "standard": "c++17",
+      "outcome": "output-match",
+      "output": "2000\n",
+      "exitCode": 0
+    },
+    {
+      "group": "module",
+      "id": "concurrency/atomic",
+      "hash": "9f00eb0ff083a86f3eb665a476b437b686abac52c3940ee89fd844730bb300e3",
+      "standard": "c++17",
+      "outcome": "output-match",
+      "output": "2000\n",
+      "exitCode": 0
+    },
+    {
+      "group": "module",
+      "id": "concurrency/condition",
+      "hash": "7fe1f0bf66b8138f43d71e004367cac24687ce69a5088b05ffe6e5f9b5fa63f1",
+      "standard": "c++17",
+      "outcome": "output-match",
+      "output": "42\n",
+      "exitCode": 0
+    },
+    {
+      "group": "module",
+      "id": "concurrency/multilock",
+      "hash": "41ecb07cc52a45b4e61aca04cabd8b202a66472f36482de4f0a19d0effc33276",
+      "standard": "c++17",
+      "outcome": "output-match",
+      "output": "100 100\n",
+      "exitCode": 0
+    },
+    {
+      "group": "module",
+      "id": "version/cpp17",
+      "hash": "a9ad98981c851ef8f8ce73b328f8fa78bdc32f78f28bfec4b15161a9768bb71b",
+      "standard": "c++17",
+      "outcome": "output-match",
+      "output": "42 2 -1\n",
+      "exitCode": 0
+    },
+    {
+      "group": "module",
+      "id": "version/ranges",
+      "hash": "663079690faa0c385d98d64ac396794783114850748638a83f9c4c1cecb9ca8a",
+      "standard": "c++20",
+      "outcome": "output-match",
+      "output": "1 6\n",
+      "exitCode": 0
+    },
+    {
+      "group": "module",
+      "id": "version/jthread",
+      "hash": "0970beac29db99bb6eda564ef67eefeb213c7772df515669a490fa2743abf503",
+      "standard": "c++20",
+      "outcome": "output-match",
+      "output": "stopped\n",
+      "exitCode": 0
+    },
+    {
+      "group": "module",
+      "id": "version/coroutine",
+      "hash": "bd90fcad1a83b238893aa2ac7c1d4a8f86d473fbe2b96d408e4ae0adb49f44d8",
+      "standard": "c++20",
+      "outcome": "output-match",
+      "output": "1 2 \n",
+      "exitCode": 0
+    },
+    {
+      "group": "module",
+      "id": "version/expected",
+      "hash": "808ab49616c1769bfab2464f57bfa4290738693691fe7cc345b16bb7b4d5282f",
+      "standard": "c++23",
+      "outcome": "output-match",
+      "output": "4 zero overflow\n",
+      "exitCode": 0
+    },
+    {
+      "group": "lab-script",
+      "id": "expansion-logic.mjs#1",
+      "file": "assets/labs3d/expansion-logic.mjs",
+      "line": 19,
+      "hash": "0e77f9f0bbdcc2c22c15789d9f3fb1b04f2b41bbdd2fa7e48a587908613ecb23",
+      "reason": "The displayed square(\"hello\") deliberately fails its Numeric constraint.",
+      "kind": "compile",
+      "standard": "c++20",
+      "context": {
+        "kind": "compile",
+        "scope": "namespace",
+        "setup": "",
+        "errors": [
+          "(?:constraints|no matching|no viable)"
+        ],
+        "reason": "The displayed square(\"hello\") deliberately fails its Numeric constraint.",
+        "hash": "0e77f9f0bbdcc2c22c15789d9f3fb1b04f2b41bbdd2fa7e48a587908613ecb23"
+      },
+      "sourceHash": "1b9eb907dfecc0ce4c9235300cbb26862375a6f182d40a13a77467f5ff1c3637",
+      "outcome": "expected-error"
+    },
+    {
+      "group": "lab-script",
+      "id": "expansion-logic.mjs#2",
+      "file": "assets/labs3d/expansion-logic.mjs",
+      "line": 94,
+      "hash": "79b2c2dc728e13210af21eda30186c24236574b324cad69e8d972386c0611673",
+      "reason": "The view pipeline is consumed in the loop; use is a supplied sink.",
+      "kind": "compile",
+      "standard": "c++20",
+      "context": {
+        "kind": "compile",
+        "scope": "main",
+        "setup": "auto use = [](int) {};",
+        "standard": "c++20",
+        "reason": "The view pipeline is consumed in the loop; use is a supplied sink.",
+        "hash": "79b2c2dc728e13210af21eda30186c24236574b324cad69e8d972386c0611673"
+      },
+      "sourceHash": "a1577407027a7a71764d5c5aef7c99311b53f2baac6136f07fc79d84b25e8f74",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "expansion-logic.mjs#3",
+      "file": "assets/labs3d/expansion-logic.mjs",
+      "line": 169,
+      "hash": "2c02605c9a84282a8ae5888fe8f2a43b2534d1d0cb5ad8357b336c4a473217c7",
+      "reason": "Supply a minimal coroutine promise for syntax checking; this scaffold does not own or resume the frame.",
+      "kind": "compile",
+      "standard": "c++20",
+      "context": {
+        "kind": "compile",
+        "scope": "namespace",
+        "setup": "#include <coroutine>\n#include <utility>\ntemplate<class T> struct Generator {\n  struct promise_type {\n    Generator get_return_object();\n    std::suspend_never initial_suspend() noexcept { return {}; }\n    std::suspend_never final_suspend() noexcept { return {}; }\n    std::suspend_always yield_value(T) noexcept { return {}; }\n    void return_void() {}\n    void unhandled_exception() { std::terminate(); }\n  };\n};\ntemplate<class T> Generator<T> Generator<T>::promise_type::get_return_object() { return {}; }",
+        "standard": "c++20",
+        "reason": "Supply a minimal coroutine promise for syntax checking; this scaffold does not own or resume the frame.",
+        "hash": "2c02605c9a84282a8ae5888fe8f2a43b2534d1d0cb5ad8357b336c4a473217c7"
+      },
+      "sourceHash": "daf2b883cf365efc8976bfd670edda57c5441738d270fde4c5b760f4fd6e9092",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "expansion-logic.mjs#4",
+      "file": "assets/labs3d/expansion-logic.mjs",
+      "line": 246,
+      "hash": "7d968ba9924b9038fae0bdfdac9a213f34ac32688a24a880cdc14c3bd98696cb",
+      "kind": "compile",
+      "standard": "c++23",
+      "context": {
+        "kind": "compile",
+        "scope": "namespace",
+        "setup": "enum class ParseErr { Empty };",
+        "standard": "c++23",
+        "hash": "7d968ba9924b9038fae0bdfdac9a213f34ac32688a24a880cdc14c3bd98696cb"
+      },
+      "sourceHash": "460f2218377254015ff95c678cb1c44c02518eb137d9acfe08242d173fbfc120",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "expansion-logic.mjs#5",
+      "file": "assets/labs3d/expansion-logic.mjs",
+      "line": 340,
+      "hash": "33ee2084321410a07667d61b56bdc64dfb2dd745b9fdd8f33dffe5b6f2dad0f0",
+      "reason": "POSIX fork example; syntax only, no process created.",
+      "kind": "compile",
+      "outcome": "classified-platform-limitation"
+    },
+    {
+      "group": "lab-script",
+      "id": "expansion-logic.mjs#6",
+      "file": "assets/labs3d/expansion-logic.mjs",
+      "line": 430,
+      "hash": "5a026a885ecd66982b368958eaa16a63a85f6b5588b75cab6e84de15a6e3bd55",
+      "reason": "POSIX pipe and descriptor operations; syntax only.",
+      "kind": "compile",
+      "outcome": "classified-platform-limitation"
+    },
+    {
+      "group": "lab-script",
+      "id": "expansion-logic.mjs#7",
+      "file": "assets/labs3d/expansion-logic.mjs",
+      "line": 516,
+      "hash": "d87fa4a9967c73d66d1d861bb81d505740eebbc36391a098ce0992325ac1d8d5",
+      "reason": "Linux epoll API; syntax only, no sockets created.",
+      "kind": "compile",
+      "outcome": "classified-platform-limitation"
+    },
+    {
+      "group": "lab-script",
+      "id": "expansion-logic.mjs#8",
+      "file": "assets/labs3d/expansion-logic.mjs",
+      "line": 605,
+      "hash": "bf0139561b616be133d40b86970303d6b0ad71456f5716b3bb2728e338b52c68",
+      "reason": "Linux namespace flags and unshare require Linux headers; no namespace is created.",
+      "kind": "compile",
+      "outcome": "classified-platform-limitation"
+    },
+    {
+      "group": "lab-script",
+      "id": "expansion-logic.mjs#9",
+      "file": "assets/labs3d/expansion-logic.mjs",
+      "line": 745,
+      "hash": "1d75ae83c84f2f81551ee33de38df8e21b0635e8e56db9cf0013f5ffe6bec5af",
+      "reason": "Longest-prefix routing table, not C++.",
+      "kind": "illustration",
+      "outcome": "classified-illustration"
+    },
+    {
+      "group": "lab-script",
+      "id": "expansion-logic.mjs#10",
+      "file": "assets/labs3d/expansion-logic.mjs",
+      "line": 820,
+      "hash": "6a7de3046500aecb3369d5299337341e163e47b5a13585324fb1094c658a5de7",
+      "reason": "ARP and routing frame trace, not C++.",
+      "kind": "illustration",
+      "outcome": "classified-illustration"
+    },
+    {
+      "group": "lab-script",
+      "id": "expansion-logic.mjs#11",
+      "file": "assets/labs3d/expansion-logic.mjs",
+      "line": 894,
+      "hash": "5b2e17fb7821e3a9b726a84e02fd1ea314ab6f486a71b220f3190fa5fe15599c",
+      "reason": "DNS message sequence, not C++.",
+      "kind": "illustration",
+      "outcome": "classified-illustration"
+    },
+    {
+      "group": "lab-script",
+      "id": "expansion-logic.mjs#12",
+      "file": "assets/labs3d/expansion-logic.mjs",
+      "line": 968,
+      "hash": "6166a3dbc3cef0ce9f353fc395a150bc63d77e623d04313e037cb8576a11a375",
+      "reason": "NAT mapping and packet trace, not C++.",
+      "kind": "illustration",
+      "outcome": "classified-illustration"
+    },
+    {
+      "group": "lab-script",
+      "id": "lab-advdsa3d.mjs#1",
+      "file": "assets/labs3d/lab-advdsa3d.mjs",
+      "line": 72,
+      "hash": "8b40dcc843a554397985fb548e9c8830f2569346d6e83076eb5df71f35a5be76",
+      "kind": "compile",
+      "standard": "c++20",
+      "context": {
+        "kind": "compile",
+        "scope": "namespace",
+        "setup": "std::vector<int> parent, ranks;",
+        "hash": "8b40dcc843a554397985fb548e9c8830f2569346d6e83076eb5df71f35a5be76"
+      },
+      "sourceHash": "b39096878addd8c11a7610cd3caf992ba17a8ca428b1d54135d68f928400ba78",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "lab-advdsa3d.mjs#2",
+      "file": "assets/labs3d/lab-advdsa3d.mjs",
+      "line": 105,
+      "hash": "8375b04b5d2ef0bfdd11b322809b8e9e102d029a2a5b582108d7ede2ae8c0f42",
+      "reason": "Supply the graph and sentinel values for the relaxation fragment.",
+      "kind": "compile",
+      "standard": "c++20",
+      "context": {
+        "kind": "compile",
+        "scope": "main",
+        "setup": "constexpr int V=2, INF=1000000, NEG_CYCLE=-2; int src=0; std::vector<std::tuple<int,int,int>> edges;",
+        "reason": "Supply the graph and sentinel values for the relaxation fragment.",
+        "hash": "8375b04b5d2ef0bfdd11b322809b8e9e102d029a2a5b582108d7ede2ae8c0f42"
+      },
+      "sourceHash": "cb4bc2aa4e27c76c861c35bd83b55e902979a0cd2519d01a7100891e2cbe695e",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "lab-advdsa3d.mjs#3",
+      "file": "assets/labs3d/lab-advdsa3d.mjs",
+      "line": 137,
+      "hash": "da95b6f88742448b1ac868367f379493dba99bde83b31ad2307901e0206d37d2",
+      "kind": "compile",
+      "standard": "c++20",
+      "context": {
+        "kind": "compile",
+        "scope": "main",
+        "setup": "constexpr int V=2; int dist[V][V]{};",
+        "hash": "da95b6f88742448b1ac868367f379493dba99bde83b31ad2307901e0206d37d2"
+      },
+      "sourceHash": "f5f5acf0ceb2032ab9d83ea0b4f3cac8138e114b2e3b494a577b8a3fef533148",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "lab-advdsa3d.mjs#4",
+      "file": "assets/labs3d/lab-advdsa3d.mjs",
+      "line": 167,
+      "hash": "792c6a842ec34317dde28e4b15e293498dc0c77e10f32ba6b98cf0cc7cbcf504",
+      "reason": "Supply residual matrices and a BFS declaration substitute for syntax checking only.",
+      "kind": "compile",
+      "standard": "c++20",
+      "context": {
+        "kind": "compile",
+        "scope": "main",
+        "setup": "constexpr int S=0,T=1,INF=100; int parent[2]{},cap[2][2]{},flow[2][2]{},maxFlow=0; auto bfs_find_augmenting_path=[](int,int,int*){return false;};",
+        "reason": "Supply residual matrices and a BFS declaration substitute for syntax checking only.",
+        "hash": "792c6a842ec34317dde28e4b15e293498dc0c77e10f32ba6b98cf0cc7cbcf504"
+      },
+      "sourceHash": "a2c1cf30e432964d8c564a84392b5f2b2317ed5b5d5df7ac1d141f1d6ed7ca14",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "lab-dp3d.mjs#1",
+      "file": "assets/labs3d/lab-dp3d.mjs",
+      "line": 28,
+      "hash": "a4ca51a97b47b794eccdf7d0928fd94ce7b4df1694898b82c90a320875a89957",
+      "reason": "One-indexed item arrays match the recurrence.",
+      "kind": "compile",
+      "standard": "c++20",
+      "context": {
+        "kind": "compile",
+        "scope": "main",
+        "setup": "int n=2,W=4; std::vector<int> wt{0,1,2}, val{0,2,3};",
+        "reason": "One-indexed item arrays match the recurrence.",
+        "hash": "a4ca51a97b47b794eccdf7d0928fd94ce7b4df1694898b82c90a320875a89957"
+      },
+      "sourceHash": "a4244d08d92a98cf359184d8c470afc3526228a773bee87d957d3333762480af",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "lab-dp3d.mjs#2",
+      "file": "assets/labs3d/lab-dp3d.mjs",
+      "line": 58,
+      "hash": "7911d672aa3848e8ba3e79a643856cf379556082fd20160ea5585ec008244302",
+      "kind": "compile",
+      "standard": "c++20",
+      "context": {
+        "kind": "compile",
+        "scope": "main",
+        "setup": "int m=2,n=2; std::string s1=\"ab\",s2=\"ab\";",
+        "hash": "7911d672aa3848e8ba3e79a643856cf379556082fd20160ea5585ec008244302"
+      },
+      "sourceHash": "28af10ce08d047dfaa9952a76c22c44b0c0518af290790c168a4885976bda951",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "lab-dp3d.mjs#3",
+      "file": "assets/labs3d/lab-dp3d.mjs",
+      "line": 89,
+      "hash": "bb041a395e85e6094980709e7a03b650337fd356b5ede55f36337cbfbd4d8ab2",
+      "kind": "compile",
+      "standard": "c++20",
+      "context": {
+        "kind": "compile",
+        "scope": "main",
+        "setup": "int amount=11, INF=100000; std::vector<int> coins{1,5,6,8};",
+        "hash": "bb041a395e85e6094980709e7a03b650337fd356b5ede55f36337cbfbd4d8ab2"
+      },
+      "sourceHash": "370127c2895b53e27076d9feffb626a4e37613d0216f4f7ba53829daf98b84d2",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "lab-dp3d.mjs#4",
+      "file": "assets/labs3d/lab-dp3d.mjs",
+      "line": 119,
+      "hash": "30096e1e40246f604c0368fb89e1273b1f1cc53f60076ec23fad3ab52473c906",
+      "reason": "Check both recursive function definitions; inputs must avoid integer overflow.",
+      "kind": "compile",
+      "standard": "c++20",
+      "context": {
+        "kind": "compile",
+        "scope": "namespace",
+        "setup": "",
+        "reason": "Check both recursive function definitions; inputs must avoid integer overflow.",
+        "hash": "30096e1e40246f604c0368fb89e1273b1f1cc53f60076ec23fad3ab52473c906"
+      },
+      "sourceHash": "36158e5614a0b1043b0f684db68d7a7358baf725fdee070eb89314ccd8318c6d",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "lab-graph3d.mjs#1",
+      "file": "assets/labs3d/lab-graph3d.mjs",
+      "line": 26,
+      "hash": "b0846b8144cb6d1f89a208fd278bc26db56b252ba454b8091b52e1e8468f694d",
+      "kind": "compile",
+      "standard": "c++20",
+      "context": {
+        "kind": "compile",
+        "scope": "main",
+        "setup": "int start=0; std::vector<int> dist(2); std::vector<bool> visited(2); std::vector<std::vector<int>> adj(2);",
+        "hash": "b0846b8144cb6d1f89a208fd278bc26db56b252ba454b8091b52e1e8468f694d"
+      },
+      "sourceHash": "a42e2034249fe17d164b1dc0dcb88598075c30c0013f7437bd47fe5f52c2d738",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "lab-graph3d.mjs#2",
+      "file": "assets/labs3d/lab-graph3d.mjs",
+      "line": 60,
+      "hash": "13371ce6813acb095709e575582ffba47bcb0f9ff6e152c85e3fa07c525b72dc",
+      "reason": "Undirected graph DFS; skipping the parent assumes a simple undirected graph.",
+      "kind": "compile",
+      "standard": "c++20",
+      "context": {
+        "kind": "compile",
+        "scope": "namespace",
+        "setup": "enum { UNVISITED, VISITING, DONE }; int timer; bool hasCycle; std::vector<int> color,disc,fin; std::vector<std::vector<int>> adj;",
+        "reason": "Undirected graph DFS; skipping the parent assumes a simple undirected graph.",
+        "hash": "13371ce6813acb095709e575582ffba47bcb0f9ff6e152c85e3fa07c525b72dc"
+      },
+      "sourceHash": "38e4ab40931a2ec1224f02abbcde81b519fdea2cd7f23214354566fa429ab254",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "lab-graph3d.mjs#3",
+      "file": "assets/labs3d/lab-graph3d.mjs",
+      "line": 93,
+      "hash": "737ad7585eedf2f5c95a532280fe9d483e78b73a30c5ff841786b2e5e9e17187",
+      "kind": "compile",
+      "standard": "c++20",
+      "context": {
+        "kind": "compile",
+        "scope": "main",
+        "setup": "int V=2; std::vector<std::tuple<int,int,int>> edges; struct DSU { explicit DSU(int); int find(int); bool unite(int,int); };",
+        "hash": "737ad7585eedf2f5c95a532280fe9d483e78b73a30c5ff841786b2e5e9e17187"
+      },
+      "sourceHash": "d52558c4f152e1f3aff040b2c7667cfe4cbc488b83eb1f6bcda97bdd3545c7f5",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "lab-graph3d.mjs#4",
+      "file": "assets/labs3d/lab-graph3d.mjs",
+      "line": 124,
+      "hash": "48413554b75ae625871ffbc1f17eada9261c2770e2aa91d6fda25a126bb82550",
+      "kind": "compile",
+      "standard": "c++20",
+      "context": {
+        "kind": "compile",
+        "scope": "main",
+        "setup": "int V=2; std::vector<int> indeg(V),order; std::vector<std::vector<int>> adj(V);",
+        "hash": "48413554b75ae625871ffbc1f17eada9261c2770e2aa91d6fda25a126bb82550"
+      },
+      "sourceHash": "2c939b308aaff1f0f4fbb5a80bbb1b030c2adb2a3376d1136880c8f8d8394b4f",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "lab-pat3d.mjs#1",
+      "file": "assets/labs3d/lab-pat3d.mjs",
+      "line": 32,
+      "hash": "4496a3990a24ffb94752ce43f4a7d53ea4a800bd7106af8784f0e51ba29f8980",
+      "reason": "Trie insertion expects lowercase ASCII letters and a valid root.",
+      "kind": "compile",
+      "standard": "c++20",
+      "context": {
+        "kind": "compile",
+        "scope": "namespace",
+        "setup": "",
+        "reason": "Trie insertion expects lowercase ASCII letters and a valid root.",
+        "hash": "4496a3990a24ffb94752ce43f4a7d53ea4a800bd7106af8784f0e51ba29f8980"
+      },
+      "sourceHash": "5fbef25c734816987520d28a2365d2539350e11ab35a6201b269b1bf51b3b0a9",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "lab-pat3d.mjs#2",
+      "file": "assets/labs3d/lab-pat3d.mjs",
+      "line": 63,
+      "hash": "2234c7591084963fb94e6d3bdfe8544384c25115307f21b50e6f1db4a4ece3a8",
+      "kind": "compile",
+      "standard": "c++20",
+      "context": {
+        "kind": "compile",
+        "scope": "namespace",
+        "setup": "std::vector<int> tree(32);",
+        "hash": "2234c7591084963fb94e6d3bdfe8544384c25115307f21b50e6f1db4a4ece3a8"
+      },
+      "sourceHash": "7e5cb45d17fe71b3e8e54e2c160acf331c10294805f6efceaf529997a09f0a1a",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "lab-pat3d.mjs#3",
+      "file": "assets/labs3d/lab-pat3d.mjs",
+      "line": 92,
+      "hash": "3833203a5aa0b4f178cda75d2bd0dd2cedb224d8dac71357b5bac51814b66803",
+      "reason": "The sliding window requires nonnegative inputs and a positive target.",
+      "kind": "compile",
+      "standard": "c++20",
+      "context": {
+        "kind": "compile",
+        "scope": "main",
+        "setup": "int n=3,target=3; std::vector<int> nums{1,2,3};",
+        "reason": "The sliding window requires nonnegative inputs and a positive target.",
+        "hash": "3833203a5aa0b4f178cda75d2bd0dd2cedb224d8dac71357b5bac51814b66803"
+      },
+      "sourceHash": "4d86d435ba87567ffd071eb612b836cd6f7a53c39bc5f298151f217dcbc25b81",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "lab-pat3d.mjs#4",
+      "file": "assets/labs3d/lab-pat3d.mjs",
+      "line": 122,
+      "hash": "8c77795ce004546533f8ce382ec00293b509690d079fcc97df7f138803cbbd0e",
+      "reason": "Supply an enclosing int-returning function for the search fragment.",
+      "kind": "compile",
+      "standard": "c++20",
+      "context": {
+        "kind": "compile",
+        "scope": "namespace-function",
+        "setup": "std::vector<int> arr; int target;",
+        "reason": "Supply an enclosing int-returning function for the search fragment.",
+        "hash": "8c77795ce004546533f8ce382ec00293b509690d079fcc97df7f138803cbbd0e"
+      },
+      "sourceHash": "dfa29d9b3ef242f4830067f2ec926fd66430a37b59a4b4bd282ead48168d2734",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "sim-compiler.mjs#1",
+      "file": "assets/labs3d/sim-compiler.mjs",
+      "line": 8,
+      "hash": "91105bb5afc5983bb3e44d411199d7b711f4f6bcd140b907ac51bd63bb4f5c47",
+      "reason": "Build-stage illustration combines a header, source and shell commands; separate files are required.",
+      "kind": "illustration",
+      "outcome": "classified-illustration"
+    },
+    {
+      "group": "lab-script",
+      "id": "sim-compiler.mjs#2",
+      "file": "assets/labs3d/sim-compiler.mjs",
+      "line": 98,
+      "hash": "43575321db7239307e662578a068b4703a741a4bfccd08a0709a8cff704d75eb",
+      "reason": "The example shows two translation units, with and without the definition; linking must be checked separately.",
+      "kind": "illustration",
+      "outcome": "classified-illustration"
+    },
+    {
+      "group": "lab-script",
+      "id": "sim-compiler.mjs#3",
+      "file": "assets/labs3d/sim-compiler.mjs",
+      "line": 174,
+      "hash": "bacbb5b3155b62b632095b0e4c774dcdbd66e2085c442890de4794f30660dd5d",
+      "reason": "The two definitions are alternatives in a header; compiling them together would redefine helper.",
+      "kind": "illustration",
+      "outcome": "classified-illustration"
+    },
+    {
+      "group": "lab-script",
+      "id": "sim-compiler.mjs#4",
+      "file": "assets/labs3d/sim-compiler.mjs",
+      "line": 235,
+      "hash": "920c9c23bac842dd4ace2b517240eba82cdea7a8c9ed85ce7fd0725abb04d01d",
+      "reason": "Shell commands illustrate ELF static and dynamic linking; libcrypto and a platform linker are required.",
+      "kind": "illustration",
+      "outcome": "classified-illustration"
+    },
+    {
+      "group": "lab-script",
+      "id": "sim-concurrency.mjs#1/unsafe",
+      "file": "assets/labs3d/sim-concurrency.mjs",
+      "line": 13,
+      "hash": "4a7bde06622b73a4c69221f654fbe048c507303c6ce65425ea3998940d384399",
+      "reason": "Syntax only: concurrent unsynchronized access has undefined behavior.",
+      "kind": "compile",
+      "standard": "c++17",
+      "context": {
+        "kind": "compile",
+        "scope": "namespace",
+        "setup": "",
+        "standard": "c++17",
+        "reason": "Syntax only: concurrent unsynchronized access has undefined behavior.",
+        "hash": "4a7bde06622b73a4c69221f654fbe048c507303c6ce65425ea3998940d384399"
+      },
+      "sourceHash": "aad21f73afc2c0a84451e298caddbd750672935937113b943701f4a7d6967725",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "sim-concurrency.mjs#1/mutex",
+      "file": "assets/labs3d/sim-concurrency.mjs",
+      "line": 13,
+      "hash": "d9e22da0fc6e0ce4d57fbfabbd6945028e7dd47761cbf0e618f5d818a78e5094",
+      "reason": "Check the displayed synchronization declarations.",
+      "kind": "compile",
+      "standard": "c++17",
+      "context": {
+        "kind": "compile",
+        "scope": "namespace",
+        "setup": "",
+        "standard": "c++17",
+        "reason": "Check the displayed synchronization declarations.",
+        "hash": "d9e22da0fc6e0ce4d57fbfabbd6945028e7dd47761cbf0e618f5d818a78e5094"
+      },
+      "sourceHash": "37b7a1b1642edb4dd2175f8c09158d956dc7bd2dd486583c1bc13fd27c00e78a",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "sim-concurrency.mjs#1/atomic",
+      "file": "assets/labs3d/sim-concurrency.mjs",
+      "line": 13,
+      "hash": "e6b55b4ef00aa0e1aac693b28b26b47ae4d4c1af3f6bf0b3e26b39b0fbc94547",
+      "reason": "Check the displayed synchronization declarations.",
+      "kind": "compile",
+      "standard": "c++17",
+      "context": {
+        "kind": "compile",
+        "scope": "namespace",
+        "setup": "",
+        "standard": "c++17",
+        "reason": "Check the displayed synchronization declarations.",
+        "hash": "e6b55b4ef00aa0e1aac693b28b26b47ae4d4c1af3f6bf0b3e26b39b0fbc94547"
+      },
+      "sourceHash": "802fd5abf0d2d290cb73832bc22884b3b307c19c264155ec9dfc38287631ea10",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "sim-concurrency.mjs#2/unsafe",
+      "file": "assets/labs3d/sim-concurrency.mjs",
+      "line": 85,
+      "hash": "4a1c68110965ae4d1dc053961a8818b36303d0d7cbc7e92fd59dc589300f8598",
+      "reason": "Two interleaved thread actions are a timeline, not a single compilable translation unit.",
+      "kind": "illustration",
+      "outcome": "classified-illustration"
+    },
+    {
+      "group": "lab-script",
+      "id": "sim-concurrency.mjs#2/scoped_lock",
+      "file": "assets/labs3d/sim-concurrency.mjs",
+      "line": 85,
+      "hash": "6c988f856d0b476c615157144338990211da8e6a056363d70fe0f7e4136929f6",
+      "kind": "compile",
+      "standard": "c++17",
+      "context": {
+        "kind": "compile",
+        "scope": "namespace",
+        "setup": "struct Account {}; std::mutex mtxA,mtxB;",
+        "standard": "c++17",
+        "hash": "6c988f856d0b476c615157144338990211da8e6a056363d70fe0f7e4136929f6"
+      },
+      "sourceHash": "2fa9fa7c6b43b1d879364d83c9b94bea32a5ba102f54f56c1a9b455b0fc51000",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "sim-concurrency.mjs#3/sync",
+      "file": "assets/labs3d/sim-concurrency.mjs",
+      "line": 140,
+      "hash": "45b6c4565f57a851b017c826b3e0b5f4ff558c56196e0d56ede90522226dfbb8",
+      "kind": "compile",
+      "standard": "c++17",
+      "context": {
+        "kind": "compile",
+        "scope": "namespace",
+        "setup": "struct Job {};",
+        "headers": [
+          "condition_variable"
+        ],
+        "standard": "c++17",
+        "hash": "45b6c4565f57a851b017c826b3e0b5f4ff558c56196e0d56ede90522226dfbb8"
+      },
+      "sourceHash": "0e4174944776a2a241dca45abbf3e26719e9794ab993b54095f59090cdaa2922",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "sim-memory.mjs#1",
+      "file": "assets/labs3d/sim-memory.mjs",
+      "line": 14,
+      "hash": "15ad86e41a62d4ac8af76b4967afcce285ed83e39201d14466652427ddde0701",
+      "kind": "compile",
+      "standard": "c++17",
+      "context": {
+        "kind": "compile",
+        "scope": "complete",
+        "setup": "",
+        "standard": "c++17",
+        "hash": "15ad86e41a62d4ac8af76b4967afcce285ed83e39201d14466652427ddde0701"
+      },
+      "sourceHash": "15ad86e41a62d4ac8af76b4967afcce285ed83e39201d14466652427ddde0701",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "sim-memory.mjs#2",
+      "file": "assets/labs3d/sim-memory.mjs",
+      "line": 131,
+      "hash": "2ab01ec8ff006150d52fbd20c38f152d247cb87564fc5ea790ca402541a6c2f2",
+      "reason": "Allocator illustration; allocation placement and coalescing are implementation-dependent.",
+      "kind": "compile",
+      "standard": "c++20",
+      "context": {
+        "kind": "compile",
+        "scope": "main",
+        "setup": "",
+        "headers": [
+          "cstdlib"
+        ],
+        "reason": "Allocator illustration; allocation placement and coalescing are implementation-dependent.",
+        "hash": "2ab01ec8ff006150d52fbd20c38f152d247cb87564fc5ea790ca402541a6c2f2"
+      },
+      "sourceHash": "18bb380784ff4ad594c982e21f30ff77fd09e99875abc456f32d063c1da50f8a",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "sim-memory.mjs#3",
+      "file": "assets/labs3d/sim-memory.mjs",
+      "line": 270,
+      "hash": "e435901c4eb32ad264deabb72436c4ba154451b5462cc71182031f5dfb27e601",
+      "kind": "compile",
+      "standard": "c++17",
+      "context": {
+        "kind": "compile",
+        "scope": "main",
+        "setup": "struct Mesh { explicit Mesh(int); void render(); };",
+        "standard": "c++17",
+        "hash": "e435901c4eb32ad264deabb72436c4ba154451b5462cc71182031f5dfb27e601"
+      },
+      "sourceHash": "532cd3f2d86d3ad69a29a6f47ba0e41ec0903d0b9821a33e24c0f8c8e0b324dd",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "sim-memory.mjs#4",
+      "file": "assets/labs3d/sim-memory.mjs",
+      "line": 355,
+      "hash": "d78b57b2c1373ef5c5375edf34d6708893d55667188806b003a0a594a951a7b0",
+      "reason": "Intentionally unsafe unbounded copy; syntax only, never executed.",
+      "kind": "compile",
+      "standard": "c++20",
+      "context": {
+        "kind": "compile",
+        "scope": "namespace",
+        "setup": "",
+        "headers": [
+          "cstring"
+        ],
+        "reason": "Intentionally unsafe unbounded copy; syntax only, never executed.",
+        "hash": "d78b57b2c1373ef5c5375edf34d6708893d55667188806b003a0a594a951a7b0"
+      },
+      "sourceHash": "0508332f030f0a9b4f2d1f54e2259f26d3f84eb85accfb7cde46f7f8c907e4b1",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "sim-memory.mjs#5",
+      "file": "assets/labs3d/sim-memory.mjs",
+      "line": 427,
+      "hash": "68f938b8c3a2ed62d1db962f896720bcdef33960bc34259e496342c7cad1a8f8",
+      "kind": "compile",
+      "standard": "c++17",
+      "context": {
+        "kind": "compile",
+        "scope": "main",
+        "setup": "struct Texture { explicit Texture(int); };",
+        "standard": "c++17",
+        "hash": "68f938b8c3a2ed62d1db962f896720bcdef33960bc34259e496342c7cad1a8f8"
+      },
+      "sourceHash": "41f44d10767b3287fa138148028042d3dff2ebcb35a10ed5cab3d8545a118a15",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "sim-network.mjs#1",
+      "file": "assets/labs3d/sim-network.mjs",
+      "line": 8,
+      "hash": "bff0139e6ea2196d3a0bad77022bcc9ab5054e29cbcb0d0b2787d11afc0dae67",
+      "reason": "TCP packet sequence diagram, not C++.",
+      "kind": "illustration",
+      "outcome": "classified-illustration"
+    },
+    {
+      "group": "lab-script",
+      "id": "sim-network.mjs#2",
+      "file": "assets/labs3d/sim-network.mjs",
+      "line": 107,
+      "hash": "24a5678f63499c1517a22dd98ab048ab90ac4bb6749c8a4ac4892ff7b2611556",
+      "reason": "Protocol encapsulation diagram, not C++.",
+      "kind": "illustration",
+      "outcome": "classified-illustration"
+    },
+    {
+      "group": "lab-script",
+      "id": "sim-network.mjs#3",
+      "file": "assets/labs3d/sim-network.mjs",
+      "line": 191,
+      "hash": "bc1ef2ec014ecf260e99fed6a903588bd6e0758d3c66e2f15c97e25ece680463",
+      "reason": "TLS message sequence diagram, not C++.",
+      "kind": "illustration",
+      "outcome": "classified-illustration"
+    },
+    {
+      "group": "lab-script",
+      "id": "sim-network.mjs#4",
+      "file": "assets/labs3d/sim-network.mjs",
+      "line": 272,
+      "hash": "65afc2ea8785520ffe3e5e56a0eeef1c254a1c6b0992a6915ec232a2796c674c",
+      "reason": "Congestion-window pseudocode; behavior depends on the TCP congestion algorithm.",
+      "kind": "illustration",
+      "outcome": "classified-illustration"
+    },
+    {
+      "group": "lab-script",
+      "id": "sim-oop.mjs#1",
+      "file": "assets/labs3d/sim-oop.mjs",
+      "line": 9,
+      "hash": "61b73f7d0683b5330ec0756603d1346dd1ce19495be2b3d9d219bcbdf26ff6c9",
+      "kind": "compile",
+      "standard": "c++17",
+      "context": {
+        "kind": "compile",
+        "scope": "split",
+        "setup": "",
+        "split": 5,
+        "standard": "c++17",
+        "hash": "61b73f7d0683b5330ec0756603d1346dd1ce19495be2b3d9d219bcbdf26ff6c9"
+      },
+      "sourceHash": "9fc179ff964509c9bfddc2557835d8a3599f96e1f97fd9326a3528fa61ed60b1",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "sim-oop.mjs#2",
+      "file": "assets/labs3d/sim-oop.mjs",
+      "line": 113,
+      "hash": "c779b0a2a1fdfd23b14c4a690af5ed30510de7855043ff9ecb07c5719686467e",
+      "reason": "Member definitions are omitted; syntax only.",
+      "kind": "compile",
+      "standard": "c++17",
+      "context": {
+        "kind": "compile",
+        "scope": "split",
+        "setup": "",
+        "split": 2,
+        "standard": "c++17",
+        "reason": "Member definitions are omitted; syntax only.",
+        "hash": "c779b0a2a1fdfd23b14c4a690af5ed30510de7855043ff9ecb07c5719686467e"
+      },
+      "sourceHash": "b69ded60464baa0012a2a6ff80158d8e64126fe818ca081004d4ab8339c4c5f7",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "sim-oop.mjs#3",
+      "file": "assets/labs3d/sim-oop.mjs",
+      "line": 217,
+      "hash": "1fb1b360fb1714897cbb75d70f4eb89fafd1422c25159eb3c63f4ac07c65453c",
+      "kind": "compile",
+      "standard": "c++17",
+      "context": {
+        "kind": "compile",
+        "scope": "split",
+        "setup": "",
+        "split": 5,
+        "standard": "c++17",
+        "hash": "1fb1b360fb1714897cbb75d70f4eb89fafd1422c25159eb3c63f4ac07c65453c"
+      },
+      "sourceHash": "d2f36272adbb55d40b70f2d5fa7c740c4ce1bb11ae06a789e81e0bcd8e7eedf0",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "sim-oop.mjs#4",
+      "file": "assets/labs3d/sim-oop.mjs",
+      "line": 300,
+      "hash": "578332c6665c0903bb4db138c16b2614a68625ade09eab8d4846a93744836d0f",
+      "kind": "compile",
+      "standard": "c++17",
+      "context": {
+        "kind": "compile",
+        "scope": "split",
+        "setup": "",
+        "split": 5,
+        "standard": "c++17",
+        "hash": "578332c6665c0903bb4db138c16b2614a68625ade09eab8d4846a93744836d0f"
+      },
+      "sourceHash": "0465e9bd21f5d30ed26573ee06ed7edd032a2da54b3e47fd404d0fcde9f1c0e0",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "sim-scheduler.mjs#1",
+      "file": "assets/labs3d/sim-scheduler.mjs",
+      "line": 8,
+      "hash": "648a79a2c17f5e35e34bc736c775c9f88fd5da89fe165d697dd5a13110b0c838",
+      "reason": "Queue and scheduler operations are illustrative declarations.",
+      "kind": "compile",
+      "standard": "c++20",
+      "context": {
+        "kind": "compile",
+        "scope": "main",
+        "setup": "struct Proc {}; struct Queue { bool empty(); Proc pop_front(); } readyQueue; void runToCompletion(Proc);",
+        "reason": "Queue and scheduler operations are illustrative declarations.",
+        "hash": "648a79a2c17f5e35e34bc736c775c9f88fd5da89fe165d697dd5a13110b0c838"
+      },
+      "sourceHash": "05ca698580e6f9a03e162e9b87f7e52faff7fb8a83a6ab153d3103c6e6a0077c",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "sim-scheduler.mjs#2",
+      "file": "assets/labs3d/sim-scheduler.mjs",
+      "line": 40,
+      "hash": "af610527717c1b5946e1debd298250202d995dc0fdc4e6b1a52e99a7b66900e1",
+      "kind": "compile",
+      "standard": "c++17",
+      "context": {
+        "kind": "compile",
+        "scope": "namespace",
+        "setup": "struct Proc { int burst; }; struct ReadyQueue { template<class F> Proc popMinBy(F) { return {}; } };",
+        "standard": "c++17",
+        "hash": "af610527717c1b5946e1debd298250202d995dc0fdc4e6b1a52e99a7b66900e1"
+      },
+      "sourceHash": "9054ba215519aaeaf6902b3fdd9349ef53b6b3c67d2c8d46880bcc3c5e47b727",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "sim-scheduler.mjs#3",
+      "file": "assets/labs3d/sim-scheduler.mjs",
+      "line": 70,
+      "hash": "20cd9142c25abecc3b7654cfb9a652dadb5a0142e32570509c14350e0f842a71",
+      "kind": "compile",
+      "standard": "c++17",
+      "context": {
+        "kind": "compile",
+        "scope": "main",
+        "setup": "struct Proc { int remaining; }; struct Queue { Proc pop_front(); void push_back(Proc); } readyQueue; int quantum=2; void execute(Proc&,int);",
+        "standard": "c++17",
+        "hash": "20cd9142c25abecc3b7654cfb9a652dadb5a0142e32570509c14350e0f842a71"
+      },
+      "sourceHash": "1b18551c3d5086f838e4b119623131f4eb981dc4f68ae99258d8ec0987ab23f2",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "sim-scheduler.mjs#4",
+      "file": "assets/labs3d/sim-scheduler.mjs",
+      "line": 101,
+      "hash": "642c5170f4ace283f5a385ead7bda30a8f975c4d247493fe9ba28cb872f6baf0",
+      "reason": "The scheduler operations are illustrative declarations.",
+      "kind": "compile",
+      "standard": "c++20",
+      "context": {
+        "kind": "compile",
+        "scope": "main",
+        "setup": "struct Proc { int priority; } candidate{}, running{}; void preempt(Proc&,Proc&);",
+        "reason": "The scheduler operations are illustrative declarations.",
+        "hash": "642c5170f4ace283f5a385ead7bda30a8f975c4d247493fe9ba28cb872f6baf0"
+      },
+      "sourceHash": "14768f949b762eee8628039e3f93ff1d1db6da027dd5d36121a8dcb7084cd9d0",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "sim-templates.mjs#1",
+      "file": "assets/labs3d/sim-templates.mjs",
+      "line": 8,
+      "hash": "a5f2633d68e1c5be081664ecb412623df3deb94e42b380e77a2ceca4afbb01da",
+      "kind": "compile",
+      "standard": "c++17",
+      "context": {
+        "kind": "compile",
+        "scope": "main",
+        "setup": "struct Buffer { explicit Buffer(int); Buffer(const Buffer&); Buffer(Buffer&&); };",
+        "standard": "c++17",
+        "hash": "a5f2633d68e1c5be081664ecb412623df3deb94e42b380e77a2ceca4afbb01da"
+      },
+      "sourceHash": "7ef7c5eee6d9dc90e90d4c72b92953557e1013b696c319e487b154a8ec0d46eb",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "sim-templates.mjs#2",
+      "file": "assets/labs3d/sim-templates.mjs",
+      "line": 80,
+      "hash": "280cfdb3a14cdd3967a9e3f54acd136d6b4dbaeb201dc476f017295d1caa572c",
+      "kind": "compile",
+      "standard": "c++17",
+      "context": {
+        "kind": "compile",
+        "scope": "split",
+        "setup": "struct Buffer { explicit Buffer(int); };",
+        "split": 3,
+        "standard": "c++17",
+        "hash": "280cfdb3a14cdd3967a9e3f54acd136d6b4dbaeb201dc476f017295d1caa572c"
+      },
+      "sourceHash": "a33ab36420d406240501e7e6e44baf07d425ccf227cf9dee90d83411c5800672",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "sim-templates.mjs#3",
+      "file": "assets/labs3d/sim-templates.mjs",
+      "line": 137,
+      "hash": "f911b0c436205e035039c9d2a84d41407998f0ede5b4057eaa7a92b422d9b79c",
+      "kind": "compile",
+      "standard": "c++17",
+      "context": {
+        "kind": "compile",
+        "scope": "namespace",
+        "setup": "template<class T> void sink(T&&);",
+        "standard": "c++17",
+        "hash": "f911b0c436205e035039c9d2a84d41407998f0ede5b4057eaa7a92b422d9b79c"
+      },
+      "sourceHash": "c3a3e7cb371984eec5d45c52268489f8d1de134bd38545e6fdd1ba7c703df282",
+      "outcome": "syntax-pass"
+    },
+    {
+      "group": "lab-script",
+      "id": "sim-templates.mjs#4",
+      "file": "assets/labs3d/sim-templates.mjs",
+      "line": 203,
+      "hash": "14d48f0d9fe7f6593da1bf1bf595b423b061480f9fbb439edcc16a88cd2bd801",
+      "kind": "compile",
+      "standard": "c++17",
+      "context": {
+        "kind": "compile",
+        "scope": "namespace",
+        "setup": "int runtime_n;",
+        "standard": "c++17",
+        "hash": "14d48f0d9fe7f6593da1bf1bf595b423b061480f9fbb439edcc16a88cd2bd801"
+      },
+      "sourceHash": "24589483411a8a2965cbdfb5477af69c607f75ba19fa784a736d506218239f10",
+      "outcome": "syntax-pass"
+    }
+  ]
+}

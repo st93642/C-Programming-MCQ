@@ -157,7 +157,7 @@
       "standard": "c++20",
       "scope": "main",
       "setup": "",
-      "expectedError": "else.*(?:without|no matching|not associated)"
+      "expectedError": "else.*(?:without|no matching|not associated)|expected expression[\\s\\S]*?\\|\\s*else"
     },
     "exam-20/4": {
       "hash": "feadcb7545dbebfccd1c61ff1d980401dc136f0d8c9c3c6d654c1edb8156811d",
@@ -188,6 +188,214 @@
     "cpp-0654": {
       "hash": "cdd2cbd1df8aed41fe3f030744cd91936844825724aa653dd4d028cb71b9cd5f",
       "expected": "25"
+    },
+    "cpp-0090": {
+      "hash": "d8961e85554619cbd92cdc89b19297f984e0163735ff1bb341ac566cfe1dbe4a",
+      "expected": "10"
+    },
+    "cpp-0091": {
+      "hash": "aa0673baed1e0f403b7579067c7ad023b0fdf175f05923ff41af57a972e0ca73",
+      "expected": "6"
+    },
+    "cpp-0092": {
+      "hash": "f5c7275614206cc833c35daa07f6b3cfa0057db433ed10876e43fea154f26654",
+      "expected": "2"
+    },
+    "cpp-0093": {
+      "hash": "22530c4ae6d595a1c5f1e3a52e2861831e67574c596f6ac7d6ffb229763311a8",
+      "expected": "6"
+    },
+    "cpp-0128": {
+      "hash": "d66e3f373bd6d6255f1eb096607495332fb501b8cfb18a554aa57116c8954339",
+      "expected": "5 7"
+    },
+    "cpp-0175": {
+      "hash": "9a8adec58490daaa707e1f763f00c01da8044d06c2c546e0897326e0504c8b1d",
+      "expected": "20"
+    },
+    "cpp-0176": {
+      "hash": "7162af8951157f937b3ced511b502d45c876ba9eaf69bb82d9e9ac282d5bdbf7",
+      "expected": "5"
+    },
+    "cpp-0177": {
+      "hash": "99b1ff5e8829be0728668b71cbbee8ee50f4575a5881ea91460aaa8254fc1f36",
+      "expected": "2"
+    },
+    "cpp-0178": {
+      "hash": "2a8f1cf608462487b37c29c42dacd7bc41d5ae95becee3bc2db93d15c773b911",
+      "expected": "2"
+    },
+    "cpp-0181": {
+      "hash": "194b45bfb18b799a5ecef6026d8f113a04a3c3e561b7db57e57b7f5d8e54655e",
+      "expected": "8"
+    },
+    "cpp-0182": {
+      "hash": "3cc226cab08c4c6fbc44fca8341cd1140c73703a605ac545de7b8da74ee77fe2",
+      "expected": "7"
+    },
+    "cpp-0183": {
+      "hash": "e043a0d65bcf8d51379111b286d515d34dc6b208d363210cd0bfc7124f22e80e",
+      "expected": "10"
+    },
+    "cpp-0184": {
+      "hash": "3419ef3c8d9322be9785b42449734c1780fa54b2985954d7919db271c4c2ccf1",
+      "expected": "3"
+    },
+    "cpp-0185": {
+      "hash": "0b7ce05b0c4817bdaf18d2af277be443bbe2398c3e36978aea58c609a4bbd229",
+      "expected": "1"
+    },
+    "cpp-0186": {
+      "hash": "6cab2c0f012ca8cca4ec87d4cef7f60a0a1adbfc6dc510f26904ade84be0d1ae",
+      "expected": "10"
+    },
+    "cpp-0187": {
+      "hash": "a3b1c21ddc4af59298ed85b910bd2891be87a36d7aa7420094644ff9aae885ba",
+      "expected": "5"
+    },
+    "cpp-0190": {
+      "hash": "34c81c293240e9b1679610cc9ec3f773342a530baf658f108e66c2010b10b174",
+      "expected": "6"
+    },
+    "cpp-0192": {
+      "hash": "40cd3631bfb0b8a0e183c6a70ca2076d341ce4acde6bd7fb605c96d05ed06411",
+      "expected": "11"
+    },
+    "cpp-0193": {
+      "hash": "22443688f0143d400c5c7161e142c7ff214f216a7bd79158f1838bc55598c2af",
+      "expected": "9"
+    },
+    "cpp-0194": {
+      "hash": "b29f54246254c3a4844070e911744623bce17047971bf92cbacff403379dcae1",
+      "expected": "20"
+    },
+    "cpp-0195": {
+      "hash": "647f82f9a0c5d6952df2581ff4f79fbff7579fd721f285394e323b35aa2a1e2a",
+      "expected": "5"
+    },
+    "cpp-0196": {
+      "hash": "26b37f90092c18a257cf0c0e697f5a59b970aa7a6f097ed487c9f2b94b3d2e6a",
+      "expected": "1"
+    },
+    "cpp-0197": {
+      "hash": "1815ac81a62547b48769a042a86bedaaa381496c422a81bd3ec2b3c40939930e",
+      "expected": "10"
+    },
+    "cpp-0198": {
+      "hash": "2bb3dc3db162483d8dceb296ff20d84951277792e7610ab94d8b5be644cf209d",
+      "expected": "5"
+    },
+    "cpp-0201": {
+      "hash": "8e07c6fbcb812dca18105d199359b8ac9e23eb46daeb40a5f1c90c598467baba",
+      "expected": "6"
+    },
+    "cpp-0408": {
+      "hash": "65e7f3fb5e18fc28f39096077013f703252f1a24300accafd1bb8afd60ed7399",
+      "expected": "5 7"
+    },
+    "cpp-0409": {
+      "hash": "54da6ef1e8668c50bdc32018c3d3606c6df27b50c2ee225a462be241bcf610d3",
+      "expected": "0"
+    },
+    "cpp-0414": {
+      "hash": "a7a78288a9149cec643877afbfe34a28ce16cb49169efdca242e82e49b352697",
+      "expected": "2"
+    },
+    "cpp-0415": {
+      "hash": "53e0d2adf58b24fe2cabfeba58269e8171e9087dcbadabb0bea0dcc726f87d38",
+      "expected": "20"
+    },
+    "cpp-0420": {
+      "hash": "c325d56d5c456390de94fa533060fd09170c5a85bf29c8b9c2df06826cca327d",
+      "expected": "40"
+    },
+    "cpp-0423": {
+      "hash": "e77859257a13de24859af8454558bed5555980b7938d62b6faa20ea4a9602d8c",
+      "expected": "5"
+    },
+    "cpp-0425": {
+      "hash": "21f21d6a96ede9dd3da493f995aad57c47724d43914af98f687ef1a755636083",
+      "expected": "6"
+    },
+    "cpp-0426": {
+      "hash": "0307ea59e6221122627c36bb6f56e6a54985480a47e0c0fe28f55149e2ab9acc",
+      "expected": "4"
+    },
+    "cpp-0427": {
+      "hash": "92228a6bd72ef6fa1219272ed0348344b9e7afc6fac40636d857e47715a6c4b7",
+      "expected": "5"
+    },
+    "cpp-0430": {
+      "hash": "847f606dc8af07c6a0dbe40972a1a36a63eee1c7e3546599d1a0a27057fabed9",
+      "expected": "2"
+    },
+    "cpp-0431": {
+      "hash": "c3a81ba39f69cb7d68150f0ec32f9d12e8a0e94fb894696dd066bb04d3a62eb1",
+      "expected": "0"
+    },
+    "cpp-0433": {
+      "hash": "9c514723ea80dbefced15a0b6156769e85a0608806209484de0e89fbf1857322",
+      "expected": "15"
+    },
+    "cpp-0434": {
+      "hash": "9f81c48b5d08498e79dfb4fc0b8c6d0fb2e0acf83fac3c3a1ef5f5ac349cbfab",
+      "expected": "7"
+    },
+    "cpp-0435": {
+      "hash": "bed2f46fb7bafa7d17eeacae885fa568e95ba262f8d7eec9b27c3bf110aec2d5",
+      "expected": "7"
+    },
+    "cpp-0436": {
+      "hash": "698f596fd5e3480403c04b1d7fd701e97503f72746c2d0521fddd61a6c1dd5e8",
+      "expected": "2"
+    },
+    "cpp-0437": {
+      "hash": "2890857afc9833a80a7bc259c26793f3d56fdf1100a34a19bc2e1a9ab1a02b43",
+      "expected": "1"
+    },
+    "cpp-0438": {
+      "hash": "fd24fb460aabc07b6b58c1e927984d20ae7f1fa46802c42ee86c94e50569da8d",
+      "expected": "4"
+    },
+    "cpp-0440": {
+      "hash": "038ee44c6aaa617e84c155e216628d73bfef0e93c86973fdf31132d0b47a9737",
+      "expected": "3"
+    },
+    "cpp-0441": {
+      "hash": "4c2fae39cce6bf5d42bd10b74d63ddf4778f1b30158c8b1131b5f0e86c75a8e7",
+      "expected": "0"
+    },
+    "cpp-0442": {
+      "hash": "017b57beefcb93f510d8448f8fe448e9d5a9e2c7accccd0bbe84359b34d7f627",
+      "expected": "2"
+    },
+    "cpp-0443": {
+      "hash": "e79d2ddc89c2272f3659246cd4b2f9f2370a912256febc145060ce23b9c0d393",
+      "expected": "1"
+    },
+    "cpp-0444": {
+      "hash": "34d5f7bee06a9d1d8a28353b31e0d05197d73d990db37135cffb551910fc5863",
+      "expected": "2"
+    },
+    "cpp-0445": {
+      "hash": "34a70dfa1331db62cca816904ef5dc9f51dc2be148be10c87c678d50e2de4188",
+      "expected": "1"
+    },
+    "cpp-0613": {
+      "hash": "5a6cc6b5b5da337fa75faf75ad5bebb224ef21e9369407c4b5ea43972733d552",
+      "expected": "12"
+    },
+    "cpp-0653": {
+      "hash": "4e7cd49c1d55799a8cff6669dc9cf6a0d1dab68fb16b0e0856de4751947a2312",
+      "expected": "100"
+    },
+    "cpp-0936": {
+      "hash": "f7ec7d9753ef19bcf8c9e0cc73846ed8c2bffe4a483ca35de719bf7523bcc7e6",
+      "expected": "12"
+    },
+    "cpp-0937": {
+      "hash": "5fc0a637280f9b0ebae7ac1ece3cca555a18119d578da6ef9376fb901bcd1eef",
+      "expected": "10"
     }
   },
   "invalidCpp": {

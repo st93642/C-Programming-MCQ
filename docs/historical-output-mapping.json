@@ -1,0 +1,473 @@
+{
+  "baseline": "22a14c6:reports/compiler-audit.json",
+  "entries": [
+    {
+      "id": "cpp-0090",
+      "historicalQuestionHash": "d8961e85554619cbd92cdc89b19297f984e0163735ff1bb341ac566cfe1dbe4a",
+      "questionHash": "d8961e85554619cbd92cdc89b19297f984e0163735ff1bb341ac566cfe1dbe4a",
+      "fragmentHash": "43b645beafc0ae53072fcea2d654e5b248fa428ab7bc87d777c3e045621a5813",
+      "answerHash": "61a9d72daf68e950937fb07109cdf10211c1c7931cb384929e7996505936ea41",
+      "output": "10",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0091",
+      "historicalQuestionHash": "aa0673baed1e0f403b7579067c7ad023b0fdf175f05923ff41af57a972e0ca73",
+      "questionHash": "aa0673baed1e0f403b7579067c7ad023b0fdf175f05923ff41af57a972e0ca73",
+      "fragmentHash": "f7118c52f506599d55c219076092bb0c443f289701f131b0516dfeb5fdc3e8d9",
+      "answerHash": "edd6dfdc1e355b97b96ae901542349d22dce61f19bb70d63a39935995115c13c",
+      "output": "6",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0092",
+      "historicalQuestionHash": "f5c7275614206cc833c35daa07f6b3cfa0057db433ed10876e43fea154f26654",
+      "questionHash": "f5c7275614206cc833c35daa07f6b3cfa0057db433ed10876e43fea154f26654",
+      "fragmentHash": "5401f509125336e4e3c1ca6189c8bbf2bfa0cfe38475596826274df5c146f4fa",
+      "answerHash": "0431a67c9b0b064057a3cd81b9d8fca060cd309840d93fce7aa145c41871d437",
+      "output": "2",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0093",
+      "historicalQuestionHash": "22530c4ae6d595a1c5f1e3a52e2861831e67574c596f6ac7d6ffb229763311a8",
+      "questionHash": "22530c4ae6d595a1c5f1e3a52e2861831e67574c596f6ac7d6ffb229763311a8",
+      "fragmentHash": "c42df037b5537154bf3e7dbc3398bd0980afc055901eb9be6dff8f5e18de50db",
+      "answerHash": "2f6235b5b171fa32afaf7c28ffd9a56bd81726307ec0abd133834c05836c4266",
+      "output": "6",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0128",
+      "historicalQuestionHash": "d66e3f373bd6d6255f1eb096607495332fb501b8cfb18a554aa57116c8954339",
+      "questionHash": "d66e3f373bd6d6255f1eb096607495332fb501b8cfb18a554aa57116c8954339",
+      "fragmentHash": "cad5befb84db013a12eba2bffd7617bbb8f87f5f7c7a70412fa3437c6db245cd",
+      "answerHash": "de1573a2338fc289897df3a95d928941a9d29833636acc06b7729c3e352536ba",
+      "output": "5 7",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0175",
+      "historicalQuestionHash": "9a8adec58490daaa707e1f763f00c01da8044d06c2c546e0897326e0504c8b1d",
+      "questionHash": "9a8adec58490daaa707e1f763f00c01da8044d06c2c546e0897326e0504c8b1d",
+      "fragmentHash": "0814ebc9f97bec05bd63ff84daef7e56fd42df31e64b67bef38cae175d295ecd",
+      "answerHash": "44ec50b67d28ba0f3b3d7b1f313dc7524ea696d035953c9b695ff8d92116584a",
+      "output": "20",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0176",
+      "historicalQuestionHash": "7162af8951157f937b3ced511b502d45c876ba9eaf69bb82d9e9ac282d5bdbf7",
+      "questionHash": "7162af8951157f937b3ced511b502d45c876ba9eaf69bb82d9e9ac282d5bdbf7",
+      "fragmentHash": "05a0eb4e5b5328a362eb39c9cccc80d3001d7ea36f269b3e03de5b8d52b1f99f",
+      "answerHash": "750cf5f484fea611fbc8bbd0f3b047091e5f5a0b7d03b334e98877f7fecb787e",
+      "output": "5",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0177",
+      "historicalQuestionHash": "99b1ff5e8829be0728668b71cbbee8ee50f4575a5881ea91460aaa8254fc1f36",
+      "questionHash": "99b1ff5e8829be0728668b71cbbee8ee50f4575a5881ea91460aaa8254fc1f36",
+      "fragmentHash": "6384a352b7f88baa01142b86613e34aa40e0e0841abf2d4162e1ddda829eef7b",
+      "answerHash": "bcfb56de07edf59c6d0ca1d53c6f2063a85b122d5d31207550c1a47ec1aefc2b",
+      "output": "2",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0178",
+      "historicalQuestionHash": "2a8f1cf608462487b37c29c42dacd7bc41d5ae95becee3bc2db93d15c773b911",
+      "questionHash": "2a8f1cf608462487b37c29c42dacd7bc41d5ae95becee3bc2db93d15c773b911",
+      "fragmentHash": "36ba9e261f7268bafc3d8957344d027ab34f4ba9511b40813faae99c8ebff91c",
+      "answerHash": "bb2a03dac51116f3d7250f62e7d76339b211f7a8d2103674901eab2b6317da6a",
+      "output": "2",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0181",
+      "historicalQuestionHash": "194b45bfb18b799a5ecef6026d8f113a04a3c3e561b7db57e57b7f5d8e54655e",
+      "questionHash": "194b45bfb18b799a5ecef6026d8f113a04a3c3e561b7db57e57b7f5d8e54655e",
+      "fragmentHash": "1e09edb4dfb8ac6fd976b39f601ef208c564342875c007461a5f301d2bd93c41",
+      "answerHash": "5ef62892e0b9be95a9fcbd27ab39a7b18caf8f210f1efce73d828e8a5e795dae",
+      "output": "8",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0182",
+      "historicalQuestionHash": "3cc226cab08c4c6fbc44fca8341cd1140c73703a605ac545de7b8da74ee77fe2",
+      "questionHash": "3cc226cab08c4c6fbc44fca8341cd1140c73703a605ac545de7b8da74ee77fe2",
+      "fragmentHash": "aad07063270b7e5ff3fc432c451074488b287e7aa48dca8d100fbf258f785709",
+      "answerHash": "43fdb66ecc27e129aa8f57c56ff0636d68dbeaa4f46fe46058699560cd57a9c9",
+      "output": "7",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0183",
+      "historicalQuestionHash": "e043a0d65bcf8d51379111b286d515d34dc6b208d363210cd0bfc7124f22e80e",
+      "questionHash": "e043a0d65bcf8d51379111b286d515d34dc6b208d363210cd0bfc7124f22e80e",
+      "fragmentHash": "dad2387cc627c4fcf0dac3e781aacd4d3bd25660516cea9acd26e857790bf7f7",
+      "answerHash": "a24131479498f1a191f7526e328423294588059a9ea55841df8c96ed30ac2e22",
+      "output": "10",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0184",
+      "historicalQuestionHash": "3419ef3c8d9322be9785b42449734c1780fa54b2985954d7919db271c4c2ccf1",
+      "questionHash": "3419ef3c8d9322be9785b42449734c1780fa54b2985954d7919db271c4c2ccf1",
+      "fragmentHash": "6a28b1bda406ed14394d99948407d39a5779165d8930c8d75390f4cf9764f826",
+      "answerHash": "797c86c7b652d6158e727b153d1b6736afd497ef78cbde350f9f82f326d27f12",
+      "output": "3",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0185",
+      "historicalQuestionHash": "0b7ce05b0c4817bdaf18d2af277be443bbe2398c3e36978aea58c609a4bbd229",
+      "questionHash": "0b7ce05b0c4817bdaf18d2af277be443bbe2398c3e36978aea58c609a4bbd229",
+      "fragmentHash": "acfb07b0503c77885dd78c18786b995625fa0a12335ff9af2fb00051f6ae8535",
+      "answerHash": "4c8387affe60c9f2bb0b2bf2515389e9958b190051af52d56e2acf692d6f6bf8",
+      "output": "1",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0186",
+      "historicalQuestionHash": "6cab2c0f012ca8cca4ec87d4cef7f60a0a1adbfc6dc510f26904ade84be0d1ae",
+      "questionHash": "6cab2c0f012ca8cca4ec87d4cef7f60a0a1adbfc6dc510f26904ade84be0d1ae",
+      "fragmentHash": "a8324e6042eea5983c62f6a7d8dfd89fa7447a60f7cca423235d54f83157ddd1",
+      "answerHash": "60d1cee51fbd6847ada52c248a461b6da81d5c6eb4e5746862b8cf469e4a7f8b",
+      "output": "10",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0187",
+      "historicalQuestionHash": "a3b1c21ddc4af59298ed85b910bd2891be87a36d7aa7420094644ff9aae885ba",
+      "questionHash": "a3b1c21ddc4af59298ed85b910bd2891be87a36d7aa7420094644ff9aae885ba",
+      "fragmentHash": "f92f74043987dd4ddadb12c86039ad549097df02d9bde6c76cd80b52b8013653",
+      "answerHash": "071b04fe379fe277ea8381ec24e9af2fc2c30d7bc89463bbc08dae406db15656",
+      "output": "5",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0190",
+      "historicalQuestionHash": "34c81c293240e9b1679610cc9ec3f773342a530baf658f108e66c2010b10b174",
+      "questionHash": "34c81c293240e9b1679610cc9ec3f773342a530baf658f108e66c2010b10b174",
+      "fragmentHash": "eab1ed21cbead7ebd0ddd8015b605137d2d68bc3c0253f62e2b839dcc9bace25",
+      "answerHash": "a937d31aa6d1a939c2f25e8f99baa9ce76c5fd12493d06e75b6351afb23a7439",
+      "output": "6",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0192",
+      "historicalQuestionHash": "40cd3631bfb0b8a0e183c6a70ca2076d341ce4acde6bd7fb605c96d05ed06411",
+      "questionHash": "40cd3631bfb0b8a0e183c6a70ca2076d341ce4acde6bd7fb605c96d05ed06411",
+      "fragmentHash": "e43a827973b11fab73d6aeea72c4d7fe5932184c045621b7d77331f768385fbb",
+      "answerHash": "af8d09fa17350b4bd0b7163804912ebf32d49018a32d23859630e724fbe317c2",
+      "output": "11",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0193",
+      "historicalQuestionHash": "22443688f0143d400c5c7161e142c7ff214f216a7bd79158f1838bc55598c2af",
+      "questionHash": "22443688f0143d400c5c7161e142c7ff214f216a7bd79158f1838bc55598c2af",
+      "fragmentHash": "8eee663a64876b7d3f72ed52f45e36293a1891237c4c889ac37365d5ec107f3c",
+      "answerHash": "cc76408e34bf7ac5df64f47547e1af667d4d3ba5427e8beb2ad3a7186d30df7e",
+      "output": "9",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0194",
+      "historicalQuestionHash": "b29f54246254c3a4844070e911744623bce17047971bf92cbacff403379dcae1",
+      "questionHash": "b29f54246254c3a4844070e911744623bce17047971bf92cbacff403379dcae1",
+      "fragmentHash": "947e5a453f674e3c6946815ab409d3e0932fbbd515fc408f0134c549788f083f",
+      "answerHash": "0d25df0ac012653d89d7dfd64987e7eee68a84c84d8dd0b300b36ecbf1cbe2ab",
+      "output": "20",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0195",
+      "historicalQuestionHash": "647f82f9a0c5d6952df2581ff4f79fbff7579fd721f285394e323b35aa2a1e2a",
+      "questionHash": "647f82f9a0c5d6952df2581ff4f79fbff7579fd721f285394e323b35aa2a1e2a",
+      "fragmentHash": "baa989d58c837009b8a8350be83e6d0d84fe44d2d04302924f9b65a2baf9003d",
+      "answerHash": "1ea5058690243f5b333e4d9300df2e339a9ccf04eba4851911b3c16347f1f1d9",
+      "output": "5",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0196",
+      "historicalQuestionHash": "26b37f90092c18a257cf0c0e697f5a59b970aa7a6f097ed487c9f2b94b3d2e6a",
+      "questionHash": "26b37f90092c18a257cf0c0e697f5a59b970aa7a6f097ed487c9f2b94b3d2e6a",
+      "fragmentHash": "cca0d5c20b06f0d9e53b6fc12735d713186de6d27af613a5d66e20a3ad296035",
+      "answerHash": "4c8387affe60c9f2bb0b2bf2515389e9958b190051af52d56e2acf692d6f6bf8",
+      "output": "1",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0197",
+      "historicalQuestionHash": "1815ac81a62547b48769a042a86bedaaa381496c422a81bd3ec2b3c40939930e",
+      "questionHash": "1815ac81a62547b48769a042a86bedaaa381496c422a81bd3ec2b3c40939930e",
+      "fragmentHash": "bd6fbac008e120f7a3b4a7df4dd2a53abe6b37869edce362b64c489bfd7788f4",
+      "answerHash": "60d1cee51fbd6847ada52c248a461b6da81d5c6eb4e5746862b8cf469e4a7f8b",
+      "output": "10",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0198",
+      "historicalQuestionHash": "2bb3dc3db162483d8dceb296ff20d84951277792e7610ab94d8b5be644cf209d",
+      "questionHash": "2bb3dc3db162483d8dceb296ff20d84951277792e7610ab94d8b5be644cf209d",
+      "fragmentHash": "26f65353a6d43338a52dc438218e0c9ffb75fe27a502c8a43a6e911a791cd129",
+      "answerHash": "071b04fe379fe277ea8381ec24e9af2fc2c30d7bc89463bbc08dae406db15656",
+      "output": "5",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0201",
+      "historicalQuestionHash": "8e07c6fbcb812dca18105d199359b8ac9e23eb46daeb40a5f1c90c598467baba",
+      "questionHash": "8e07c6fbcb812dca18105d199359b8ac9e23eb46daeb40a5f1c90c598467baba",
+      "fragmentHash": "a637949ec1ccede2b83d2246e7444376f55db9f08bad3f81b70011544be5e764",
+      "answerHash": "a937d31aa6d1a939c2f25e8f99baa9ce76c5fd12493d06e75b6351afb23a7439",
+      "output": "6",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0408",
+      "historicalQuestionHash": "65e7f3fb5e18fc28f39096077013f703252f1a24300accafd1bb8afd60ed7399",
+      "questionHash": "65e7f3fb5e18fc28f39096077013f703252f1a24300accafd1bb8afd60ed7399",
+      "fragmentHash": "7969e5c3a81b95cf63b1be09e2b774045dc9649cfc771e6bf7a94461ad5d3828",
+      "answerHash": "de1573a2338fc289897df3a95d928941a9d29833636acc06b7729c3e352536ba",
+      "output": "5 7",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0409",
+      "historicalQuestionHash": "b792330a6a62d1e792c006a99b1400a1ea31570761b287c9db8a3a5d28b8d6e8",
+      "questionHash": "54da6ef1e8668c50bdc32018c3d3606c6df27b50c2ee225a462be241bcf610d3",
+      "fragmentHash": "16bca49e6590dd2b4a4ab507c01071cc7648725f153df0774d755da0ddbaa9bb",
+      "answerHash": "fe12a0e5a96a67be2b90537ae5a6bc2e8f0423136b8dc0548b019ca18b42a197",
+      "output": "0",
+      "decision": "wording-only"
+    },
+    {
+      "id": "cpp-0414",
+      "historicalQuestionHash": "a7a78288a9149cec643877afbfe34a28ce16cb49169efdca242e82e49b352697",
+      "questionHash": "a7a78288a9149cec643877afbfe34a28ce16cb49169efdca242e82e49b352697",
+      "fragmentHash": "7bfd173f7ce93deb9a3ab6944005cf28c21c28ae2c653b960955f033a1807997",
+      "answerHash": "d8272f2481599c94e3bb7c95b9a64ef2a1644d3356ae1ec08ca4910e72fa245b",
+      "output": "2",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0415",
+      "historicalQuestionHash": "53e0d2adf58b24fe2cabfeba58269e8171e9087dcbadabb0bea0dcc726f87d38",
+      "questionHash": "53e0d2adf58b24fe2cabfeba58269e8171e9087dcbadabb0bea0dcc726f87d38",
+      "fragmentHash": "0814ebc9f97bec05bd63ff84daef7e56fd42df31e64b67bef38cae175d295ecd",
+      "answerHash": "44ec50b67d28ba0f3b3d7b1f313dc7524ea696d035953c9b695ff8d92116584a",
+      "output": "20",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0420",
+      "historicalQuestionHash": "c325d56d5c456390de94fa533060fd09170c5a85bf29c8b9c2df06826cca327d",
+      "questionHash": "c325d56d5c456390de94fa533060fd09170c5a85bf29c8b9c2df06826cca327d",
+      "fragmentHash": "c99ed7c275114ff04641a2bef83f34e0cdf0183943252cef07f0ce270a44c138",
+      "answerHash": "9616b1c88e4aeb29524b481caef8a2aa3d0d9391328f1a112c1e27b3d3265668",
+      "output": "40",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0423",
+      "historicalQuestionHash": "e77859257a13de24859af8454558bed5555980b7938d62b6faa20ea4a9602d8c",
+      "questionHash": "e77859257a13de24859af8454558bed5555980b7938d62b6faa20ea4a9602d8c",
+      "fragmentHash": "a967d89be81d0a1dbe59dabbe6c598faaa5b399778301492bb3d5db419ba7a18",
+      "answerHash": "da0048c7b83b48910a1d43cc729b4d9747bdc25d1c24b028bfbf0a09b8d93280",
+      "output": "5",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0425",
+      "historicalQuestionHash": "21f21d6a96ede9dd3da493f995aad57c47724d43914af98f687ef1a755636083",
+      "questionHash": "21f21d6a96ede9dd3da493f995aad57c47724d43914af98f687ef1a755636083",
+      "fragmentHash": "eab1ed21cbead7ebd0ddd8015b605137d2d68bc3c0253f62e2b839dcc9bace25",
+      "answerHash": "6539eefbe6c94f37bcff6430791cca572341af1a0fa911f2423b5c0b970c1894",
+      "output": "6",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0426",
+      "historicalQuestionHash": "0307ea59e6221122627c36bb6f56e6a54985480a47e0c0fe28f55149e2ab9acc",
+      "questionHash": "0307ea59e6221122627c36bb6f56e6a54985480a47e0c0fe28f55149e2ab9acc",
+      "fragmentHash": "01151681801a6261835c9eeef5d4146bb5e996c0948785a4a1f4915015fe7f8c",
+      "answerHash": "b2e0b9031c7944ec11653d220989159ddbe2656da71b023c10e746adc3982aec",
+      "output": "4",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0427",
+      "historicalQuestionHash": "92228a6bd72ef6fa1219272ed0348344b9e7afc6fac40636d857e47715a6c4b7",
+      "questionHash": "92228a6bd72ef6fa1219272ed0348344b9e7afc6fac40636d857e47715a6c4b7",
+      "fragmentHash": "05a0eb4e5b5328a362eb39c9cccc80d3001d7ea36f269b3e03de5b8d52b1f99f",
+      "answerHash": "750cf5f484fea611fbc8bbd0f3b047091e5f5a0b7d03b334e98877f7fecb787e",
+      "output": "5",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0430",
+      "historicalQuestionHash": "847f606dc8af07c6a0dbe40972a1a36a63eee1c7e3546599d1a0a27057fabed9",
+      "questionHash": "847f606dc8af07c6a0dbe40972a1a36a63eee1c7e3546599d1a0a27057fabed9",
+      "fragmentHash": "6384a352b7f88baa01142b86613e34aa40e0e0841abf2d4162e1ddda829eef7b",
+      "answerHash": "bcfb56de07edf59c6d0ca1d53c6f2063a85b122d5d31207550c1a47ec1aefc2b",
+      "output": "2",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0431",
+      "historicalQuestionHash": "c3a81ba39f69cb7d68150f0ec32f9d12e8a0e94fb894696dd066bb04d3a62eb1",
+      "questionHash": "c3a81ba39f69cb7d68150f0ec32f9d12e8a0e94fb894696dd066bb04d3a62eb1",
+      "fragmentHash": "39503eabc8ba685994e590a11b7c60ee73299f9362b20ba84f481855d4989458",
+      "answerHash": "ccea731405bb1892333fd067c7f0321a99be1f6b18d1c0d5d70f748cf3524269",
+      "output": "0",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0433",
+      "historicalQuestionHash": "9c514723ea80dbefced15a0b6156769e85a0608806209484de0e89fbf1857322",
+      "questionHash": "9c514723ea80dbefced15a0b6156769e85a0608806209484de0e89fbf1857322",
+      "fragmentHash": "1646edc77c704280f68fac6a13923bda42d9bed0ff7f3d24f6e2a68a639fb7f5",
+      "answerHash": "93b0ef9f535b56e4ebb37588f4b6b8f0814e280dadbf3e80a2e71014c00b3e8b",
+      "output": "15",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0434",
+      "historicalQuestionHash": "9f81c48b5d08498e79dfb4fc0b8c6d0fb2e0acf83fac3c3a1ef5f5ac349cbfab",
+      "questionHash": "9f81c48b5d08498e79dfb4fc0b8c6d0fb2e0acf83fac3c3a1ef5f5ac349cbfab",
+      "fragmentHash": "2ff5d40acc7ec437cf97a825f2c7e7fb87ab7d8859215f4e2e99fe69d629009b",
+      "answerHash": "43fdb66ecc27e129aa8f57c56ff0636d68dbeaa4f46fe46058699560cd57a9c9",
+      "output": "7",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0435",
+      "historicalQuestionHash": "bed2f46fb7bafa7d17eeacae885fa568e95ba262f8d7eec9b27c3bf110aec2d5",
+      "questionHash": "bed2f46fb7bafa7d17eeacae885fa568e95ba262f8d7eec9b27c3bf110aec2d5",
+      "fragmentHash": "7c3b8a9f753bff15ce3257911f5db3e49c18a3b790f73db197d75ccbdf4f202f",
+      "answerHash": "75523c6fe5553c2ce29ac519972ddba7aa4a9aedea5df0acbcb741e7b7519b33",
+      "output": "7",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0436",
+      "historicalQuestionHash": "698f596fd5e3480403c04b1d7fd701e97503f72746c2d0521fddd61a6c1dd5e8",
+      "questionHash": "698f596fd5e3480403c04b1d7fd701e97503f72746c2d0521fddd61a6c1dd5e8",
+      "fragmentHash": "73d175a28d8f46dc40907ee63f629aa6e465c7768c185e356707f00a79d06b4a",
+      "answerHash": "efc45b17f3a52ecd8fb5b3a553294361068d928ceca3d390ba8a42ba71295947",
+      "output": "2",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0437",
+      "historicalQuestionHash": "2890857afc9833a80a7bc259c26793f3d56fdf1100a34a19bc2e1a9ab1a02b43",
+      "questionHash": "2890857afc9833a80a7bc259c26793f3d56fdf1100a34a19bc2e1a9ab1a02b43",
+      "fragmentHash": "b90f64e430007a4059fe92e75513cb3db4de7ef6ba2cf2f3d73710cc7ab24782",
+      "answerHash": "431ecec9d597a9d2fff19d4512eef890f4572bd0bb0448100297665b9a8377b1",
+      "output": "1",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0438",
+      "historicalQuestionHash": "fd24fb460aabc07b6b58c1e927984d20ae7f1fa46802c42ee86c94e50569da8d",
+      "questionHash": "fd24fb460aabc07b6b58c1e927984d20ae7f1fa46802c42ee86c94e50569da8d",
+      "fragmentHash": "9e7d7cda12e9befb0e1e9538995a44d99e9fb434476e10a7c6d6054aef1c365f",
+      "answerHash": "d1a28cd04cf3a07a44dcb13c56fcb46eb22f859dab73841657f9483bf2d2b725",
+      "output": "4",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0440",
+      "historicalQuestionHash": "038ee44c6aaa617e84c155e216628d73bfef0e93c86973fdf31132d0b47a9737",
+      "questionHash": "038ee44c6aaa617e84c155e216628d73bfef0e93c86973fdf31132d0b47a9737",
+      "fragmentHash": "a93c6e37df6326a9b4d7ab493dd8be197ac0d4d656e36afe01315076cc4703bc",
+      "answerHash": "7149a85338a2dd054eb428ec6d6649046e1a09120253ec37e8a5c2fcd7b52f2c",
+      "output": "3",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0441",
+      "historicalQuestionHash": "4c2fae39cce6bf5d42bd10b74d63ddf4778f1b30158c8b1131b5f0e86c75a8e7",
+      "questionHash": "4c2fae39cce6bf5d42bd10b74d63ddf4778f1b30158c8b1131b5f0e86c75a8e7",
+      "fragmentHash": "a0d361b245f6df9b85c8aed8cd13e9a870e95c1a21208c7ff5f48e84f7e28254",
+      "answerHash": "63e475b5dbe96e25c5c4e6b2dfd7ddc879f1ecc2386be63ec1d1920449203aa9",
+      "output": "0",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0442",
+      "historicalQuestionHash": "017b57beefcb93f510d8448f8fe448e9d5a9e2c7accccd0bbe84359b34d7f627",
+      "questionHash": "017b57beefcb93f510d8448f8fe448e9d5a9e2c7accccd0bbe84359b34d7f627",
+      "fragmentHash": "a7b4e69940711039649277c13a3bed58b1525af72d9955d1948c2b18db3d841c",
+      "answerHash": "3b4bc4e633805730a4f6d3d1316c29cbdf7c8e8cf1f9a601bc174539a35ef7a8",
+      "output": "2",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0443",
+      "historicalQuestionHash": "e79d2ddc89c2272f3659246cd4b2f9f2370a912256febc145060ce23b9c0d393",
+      "questionHash": "e79d2ddc89c2272f3659246cd4b2f9f2370a912256febc145060ce23b9c0d393",
+      "fragmentHash": "0eb75b26ddc861ba3250524d375f6f6d45ecfc689d0e627463f381a13aac4ff4",
+      "answerHash": "420f2f523eff8378b52e891ddb49cb8088064bde3dbcb10723119310420066e7",
+      "output": "1",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0444",
+      "historicalQuestionHash": "34d5f7bee06a9d1d8a28353b31e0d05197d73d990db37135cffb551910fc5863",
+      "questionHash": "34d5f7bee06a9d1d8a28353b31e0d05197d73d990db37135cffb551910fc5863",
+      "fragmentHash": "122536e27958560e8baef58ec1bddda5dc2f185135cfc58a0c622c0da8abe39d",
+      "answerHash": "eda82cd355767813b41b289501487166b40df22cc415daccdc1dd62880a4d625",
+      "output": "2",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0445",
+      "historicalQuestionHash": "34a70dfa1331db62cca816904ef5dc9f51dc2be148be10c87c678d50e2de4188",
+      "questionHash": "34a70dfa1331db62cca816904ef5dc9f51dc2be148be10c87c678d50e2de4188",
+      "fragmentHash": "5cec208c59223a297f4cbdb35da456e8cc43c95b23ea33bb80685b3141a23f17",
+      "answerHash": "1f7b60ca880954900f6e88aa425353b983eb4b9ae9d023883bf074ace01439a6",
+      "output": "1",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0613",
+      "historicalQuestionHash": "5a6cc6b5b5da337fa75faf75ad5bebb224ef21e9369407c4b5ea43972733d552",
+      "questionHash": "5a6cc6b5b5da337fa75faf75ad5bebb224ef21e9369407c4b5ea43972733d552",
+      "fragmentHash": "9871abc829b10b859b9869a9813debece02e32544576f53d9b4a335edf3870ed",
+      "answerHash": "9bca0df634dad77027bb2be9a80f9f3c57987c1e9ac182121c2a83530bb45391",
+      "output": "12",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0653",
+      "historicalQuestionHash": "4e7cd49c1d55799a8cff6669dc9cf6a0d1dab68fb16b0e0856de4751947a2312",
+      "questionHash": "4e7cd49c1d55799a8cff6669dc9cf6a0d1dab68fb16b0e0856de4751947a2312",
+      "fragmentHash": "4f9e08ccd6cb949c5a099f6ba3efb15b0fcb26e84622b38ac3cd8c36345d7ce9",
+      "answerHash": "eceb779e992242569ce0cbe79f1eaf9efa2bd839911fd086d9e627b62693a4dd",
+      "output": "100",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0936",
+      "historicalQuestionHash": "f7ec7d9753ef19bcf8c9e0cc73846ed8c2bffe4a483ca35de719bf7523bcc7e6",
+      "questionHash": "f7ec7d9753ef19bcf8c9e0cc73846ed8c2bffe4a483ca35de719bf7523bcc7e6",
+      "fragmentHash": "20f0f628a7b53301d4d592a81ad367c51a5abe20d907cd53905ab858e06fd2ab",
+      "answerHash": "78ef4d1be468ccdb4b0f47459cec6bcd69b5fd5e88fc28a539698ff0d1ca0dea",
+      "output": "12",
+      "decision": "unchanged"
+    },
+    {
+      "id": "cpp-0937",
+      "historicalQuestionHash": "5fc0a637280f9b0ebae7ac1ece3cca555a18119d578da6ef9376fb901bcd1eef",
+      "questionHash": "5fc0a637280f9b0ebae7ac1ece3cca555a18119d578da6ef9376fb901bcd1eef",
+      "fragmentHash": "7a80a94fca872394ace3e77a4c380dc639a3e00c49c860ac146dbd808db24d3e",
+      "answerHash": "469898ae55c661b2e8326fc53f798c872e14c9f347088d15aafd697541e945bc",
+      "output": "10",
+      "decision": "unchanged"
+    }
+  ]
+}

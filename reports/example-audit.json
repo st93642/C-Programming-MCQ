@@ -2,22 +2,34 @@
   "compiler": "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r1) 16.2.0",
   "platform": "win32",
   "arch": "x64",
+  "toolchain": {
+    "compiler": "g++",
+    "distro": null,
+    "targetOS": "win32"
+  },
   "fingerprints": {
     "assets/cpp-quiz-data.js": "b6843fcf5dae5d906bf895307e28f4352b1f19a1ddcaef475bf28a495e6f2913",
     "assets/dsa-studio.mjs": "68e2a83a7eb15ab0001ccb24cf4423c4cefc649a3d57d640413727f14db5113b",
     "assets/dsa-quiz-data.mjs": "74dd4f5642eea016386d076b216476908efc3799cfa4e03e7fae08930c5f15e9",
     "exam_answers_all_questions.html": "9da5ca59b103b987282551087d803b30057b26e9e607df2d4a033d61cf362b0d",
-    "labs.html": "87581ec87436fcf48a9be23f1b9c39a21eb0f2abfbe8cc9f114a0cd2348dbe92",
-    "docs/example-audit-cases.json": "6d1cd482ab29babf45fedf1e4d225b252fc10d37218a16493002a9a821d88635",
-    "scripts/example-audit.mjs": "570e80a19bbc004c4deca5b68d29b7428183e447a48ff0b24b09d14667bf831a",
+    "labs.html": "875606a758d10e4a587124ab92e9303df7b2fd0740fbfc65dbecf994c302287b",
+    "docs/example-audit-cases.json": "33b972e406c93c424ce119b83628e60958c5f8af5d07186eaa0be35028ae4fe2",
+    "scripts/example-audit.mjs": "c2507dd454446a097b445c64fb7c42362bf8f67bdf0af092adb38d4d7bf42bac",
     "scripts/example-utils.mjs": "46ae905a3ab722182ec7a509361f1f737beef997812d2c26f9bb87181af8ffaf",
-    "scripts/dsa-example-contexts.mjs": "eb03150153a4721ad65b00bf5d935c240eac5ee143708084d773a2936a46f273"
+    "scripts/dsa-example-contexts.mjs": "eb03150153a4721ad65b00bf5d935c240eac5ee143708084d773a2936a46f273",
+    "scripts/compiler-toolchain.mjs": "ec299766ad0d97049510270c7eef52c8f74c9bb065c9468f25326d6377391035",
+    "scripts/example-context.mjs": "0a1b3774e6af242e0f0f0ab07d2bf98ec47eaadd174ec664cabfbf026530ce49",
+    "docs/example-classifications.json": "3c3d1b7ba5b927093c8ee26bec3c9548a18845c3d0840cc5b2943e18b9a684c4"
   },
   "counts": {
-    "syntax-pass": 251,
-    "output-match": 4,
-    "manual-review": 108,
-    "expected-error": 1
+    "syntax-pass": 205,
+    "output-match": 60,
+    "classified-conceptual": 8,
+    "expected-error": 3,
+    "classified-illustration": 6,
+    "classified-other-language": 1,
+    "classified-platform-limitation": 1,
+    "classified-reference": 78
   },
   "failures": [],
   "entries": [
@@ -28,9 +40,9 @@
       "location": "complexity_patterns.cpp (C++17)",
       "hash": "694d29916198cd19d04cb8dbca2d43ed792019937868986389062641a4f22b90",
       "standard": "c++17",
-      "context": "Complete listing with standard library preamble",
+      "context": "Complete listing as displayed",
       "kind": "complete-listing",
-      "sourceHash": "924f77b01de9acf53fa197d1cb2818e73f56186605a5fbd5bda336bb3aa6b0d9",
+      "sourceHash": "694d29916198cd19d04cb8dbca2d43ed792019937868986389062641a4f22b90",
       "outcome": "syntax-pass"
     },
     {
@@ -40,9 +52,9 @@
       "location": "linked_list_patterns.cpp (C++17)",
       "hash": "8aa69175530165a95923dd500c24d7abc3a5ec2d1dc2a63569a0956f477fdbef",
       "standard": "c++17",
-      "context": "Complete listing with standard library preamble",
+      "context": "Complete listing as displayed",
       "kind": "complete-listing",
-      "sourceHash": "68547040f4bdc26c72244f0905f433b009e80a5ac204a66503363a8487e0fb62",
+      "sourceHash": "8aa69175530165a95923dd500c24d7abc3a5ec2d1dc2a63569a0956f477fdbef",
       "outcome": "syntax-pass"
     },
     {
@@ -52,9 +64,9 @@
       "location": "monotonic_deque_max.cpp (C++17)",
       "hash": "104c5c7de24e9b8106bea21e7e9e4a281a27707c53bfad880b28473d38dfde9a",
       "standard": "c++17",
-      "context": "Complete listing with standard library preamble",
+      "context": "Complete listing as displayed",
       "kind": "complete-listing",
-      "sourceHash": "f6b10257f6b35b4d7b2ece416b624c0209e78ff430d2f564dc4254e54121702c",
+      "sourceHash": "104c5c7de24e9b8106bea21e7e9e4a281a27707c53bfad880b28473d38dfde9a",
       "outcome": "syntax-pass"
     },
     {
@@ -64,9 +76,9 @@
       "location": "custom_hash_subarray.cpp (C++17)",
       "hash": "9a09f0ae850b11c369119cea60a86b683ee14cc9a3874396b0376aaaa9d6c65f",
       "standard": "c++17",
-      "context": "Complete listing with standard library preamble",
+      "context": "Complete listing as displayed",
       "kind": "complete-listing",
-      "sourceHash": "1884511fdd76bc550ffa3693563357653ac6631e8d9078ef864c8c556668fb5b",
+      "sourceHash": "9a09f0ae850b11c369119cea60a86b683ee14cc9a3874396b0376aaaa9d6c65f",
       "outcome": "syntax-pass"
     },
     {
@@ -76,9 +88,9 @@
       "location": "segment_tree_and_heap.cpp (C++17)",
       "hash": "6c366e53f84d6c995e0bca8e4aa11f5b3ab8d6b799e109e4c3bbfd8af6f62645",
       "standard": "c++17",
-      "context": "Complete listing with standard library preamble",
+      "context": "Complete listing as displayed",
       "kind": "complete-listing",
-      "sourceHash": "ac7eb14947d16c340f8266bee5d3c57e8dd8fed0f8c7ecabc6b5d355e805029a",
+      "sourceHash": "6c366e53f84d6c995e0bca8e4aa11f5b3ab8d6b799e109e4c3bbfd8af6f62645",
       "outcome": "syntax-pass"
     },
     {
@@ -88,9 +100,9 @@
       "location": "binary_search_and_merge.cpp (C++17)",
       "hash": "e76db8034485ab88e84705b1d70574f66112318fef8f9558f5882a411ef3b352",
       "standard": "c++17",
-      "context": "Complete listing with standard library preamble",
+      "context": "Complete listing as displayed",
       "kind": "complete-listing",
-      "sourceHash": "6c892e30bab20090dc482f03d1c978723161da95930aa5b4dd623e2be2965a90",
+      "sourceHash": "e76db8034485ab88e84705b1d70574f66112318fef8f9558f5882a411ef3b352",
       "outcome": "syntax-pass"
     },
     {
@@ -100,9 +112,9 @@
       "location": "dijkstra_and_dsu.cpp (C++17)",
       "hash": "34f85372ebf694de2e05548fd69c3c804441e0d30c6d7c38ce38b82aa8de3db8",
       "standard": "c++17",
-      "context": "Complete listing with standard library preamble",
+      "context": "Complete listing as displayed",
       "kind": "complete-listing",
-      "sourceHash": "cab42d4876b419c87570dcd543be876238e07255c499709d75b5f602361f5fea",
+      "sourceHash": "34f85372ebf694de2e05548fd69c3c804441e0d30c6d7c38ce38b82aa8de3db8",
       "outcome": "syntax-pass"
     },
     {
@@ -112,9 +124,9 @@
       "location": "dp_knapsack_and_lis.cpp (C++17)",
       "hash": "30868102d1f41983407fd9571b05a6efffc567944f8b3349683eacf7f4cdc4c0",
       "standard": "c++17",
-      "context": "Complete listing with standard library preamble",
+      "context": "Complete listing as displayed",
       "kind": "complete-listing",
-      "sourceHash": "14401e127497c1e253a35c09526bdbe8a226bb69520445e48a7578a351f3ca72",
+      "sourceHash": "30868102d1f41983407fd9571b05a6efffc567944f8b3349683eacf7f4cdc4c0",
       "outcome": "syntax-pass"
     },
     {
@@ -124,9 +136,9 @@
       "location": "kmp_pattern_search.cpp (C++17)",
       "hash": "24d8f37d82e85a20b84f3ec8f162fa1e31d43a00ff05f689115af7d076d5c735",
       "standard": "c++17",
-      "context": "Complete listing with standard library preamble",
+      "context": "Complete listing as displayed",
       "kind": "complete-listing",
-      "sourceHash": "a2d84a6d67f0569f7e3716653936d80e9e1403ddd3e6ae39e3bf637268d87a19",
+      "sourceHash": "24d8f37d82e85a20b84f3ec8f162fa1e31d43a00ff05f689115af7d076d5c735",
       "outcome": "syntax-pass"
     },
     {
@@ -136,9 +148,9 @@
       "location": "bitmask_nqueens_and_bits.cpp (C++20)",
       "hash": "763be92065691eff03d46ecaf16e443525eca8dcf922b2af3a5d8327c23bd5b3",
       "standard": "c++20",
-      "context": "Complete listing with standard library preamble",
+      "context": "Complete listing as displayed",
       "kind": "complete-listing",
-      "sourceHash": "1486186090d083e4aab5435917b6947d5ed86b0146df79f3e6de4c70149a99aa",
+      "sourceHash": "763be92065691eff03d46ecaf16e443525eca8dcf922b2af3a5d8327c23bd5b3",
       "outcome": "syntax-pass"
     },
     {
@@ -148,9 +160,9 @@
       "location": "dsu_and_fenwick_tree.cpp (C++20)",
       "hash": "0074ed65e24312d4031e40db52f5b6e9f56dd2bdc76d91143db69a9bf6f83190",
       "standard": "c++20",
-      "context": "Complete listing with standard library preamble",
+      "context": "Complete listing as displayed",
       "kind": "complete-listing",
-      "sourceHash": "8d70b5870b5e1d22df029b0ed9c595c8d4bc75cfa305113f6360bf99e6891c8b",
+      "sourceHash": "0074ed65e24312d4031e40db52f5b6e9f56dd2bdc76d91143db69a9bf6f83190",
       "outcome": "syntax-pass"
     },
     {
@@ -160,9 +172,9 @@
       "location": "bellman_ford_floyd_edmonds_karp.cpp (C++20)",
       "hash": "6823d71e4e0c87b198d49d911128aea5bf0786e503f51bed54e4deabf82a97ae",
       "standard": "c++20",
-      "context": "Complete listing with standard library preamble",
+      "context": "Complete listing as displayed",
       "kind": "complete-listing",
-      "sourceHash": "d84ea173525b922a5db993cc0673b3125aec568d42ed842eb9ba693f15591ce0",
+      "sourceHash": "6823d71e4e0c87b198d49d911128aea5bf0786e503f51bed54e4deabf82a97ae",
       "outcome": "syntax-pass"
     },
     {
@@ -475,9 +487,9 @@
       "file": "assets/cpp-quiz-data.js",
       "location": "cpp-0025",
       "hash": "e4327a24181f57fbc13adeded257b250af5aae250340c2b7bf7e7be7b0ad0d43",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Conceptual prompt or fragment could not be extracted"
+      "kind": "conceptual",
+      "outcome": "classified-conceptual",
+      "reason": "sizeof is an operator returning a size in bytes; no concrete operand is supplied."
     },
     {
       "group": "cpp-quiz",
@@ -485,9 +497,9 @@
       "file": "assets/cpp-quiz-data.js",
       "location": "cpp-0045",
       "hash": "a7098c4eff49d2bfd800d8ae1feea3fd88351325da68fa20940b4b6453534ea0",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Conceptual prompt or fragment could not be extracted"
+      "kind": "conceptual",
+      "outcome": "classified-conceptual",
+      "reason": "The language defines sizeof(char) as 1; the number of bits in a byte is implementation-dependent."
     },
     {
       "group": "cpp-quiz",
@@ -495,9 +507,9 @@
       "file": "assets/cpp-quiz-data.js",
       "location": "cpp-0047",
       "hash": "08e07f3e41cb013d9d5910d083804721e8a7a97e1fb5ff5df2879e1cb61bf944",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Conceptual prompt or fragment could not be extracted"
+      "kind": "conceptual",
+      "outcome": "classified-conceptual",
+      "reason": "A namespace-scope definition has static storage duration and is zero-initialized."
     },
     {
       "group": "cpp-quiz",
@@ -546,7 +558,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "6f89e6f433520c7c28759ace6c124d9b7604132ff8e36dc5cd29d64865b78951",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "10",
+      "output": "10"
     },
     {
       "group": "cpp-quiz",
@@ -558,7 +572,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "52f7d90d1e66d102f5bd39785db1cf68d45548413d261efe4460439408115c64",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "6",
+      "output": "6"
     },
     {
       "group": "cpp-quiz",
@@ -570,7 +586,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "d72bdb355df26f698a93311775097c9cefacb75169201acb75b0e50f38df5a01",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "2",
+      "output": "2"
     },
     {
       "group": "cpp-quiz",
@@ -582,7 +600,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "9672b11623f3c45e1b47aa7711228efbbc2ab09fe6b73a186ada31d9dddb75a0",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "6",
+      "output": "6"
     },
     {
       "group": "cpp-quiz",
@@ -614,9 +634,9 @@
       "file": "assets/cpp-quiz-data.js",
       "location": "cpp-0110",
       "hash": "99e5ed44ff71e145eeb1dfdc56b460580146451df779b5d04c778badb422c795",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Conceptual prompt or fragment could not be extracted"
+      "kind": "conceptual",
+      "outcome": "classified-conceptual",
+      "reason": "The question asks for the C standard I/O header, <stdio.h>."
     },
     {
       "group": "cpp-quiz",
@@ -652,7 +672,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "27fb38e44ec7f698f2a680e14e28211c6d92270de29c040ee167f42aea94a2bb",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "5 7",
+      "output": "5 7"
     },
     {
       "group": "cpp-quiz",
@@ -713,7 +735,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "f81d5c4e46a41e79dad5a51e840a94a75d5f8084d764eed961a000dcaaac030d",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "20",
+      "output": "20"
     },
     {
       "group": "cpp-quiz",
@@ -725,7 +749,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "8a47a4d0d093cf871754cc512c3a48a972f969ab43b83151100cbb5220291f7f",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "5",
+      "output": "5"
     },
     {
       "group": "cpp-quiz",
@@ -737,7 +763,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "2d2f67b0b31b3b5cd9f275c51c9323ca203006d88f6b24b857ac2a34c1216304",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "2",
+      "output": "2"
     },
     {
       "group": "cpp-quiz",
@@ -749,7 +777,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "a906b645cf7e5e88522d4a1daca1d9965de1042cd88cd916b3171560978c50a8",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "2",
+      "output": "2"
     },
     {
       "group": "cpp-quiz",
@@ -786,7 +816,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "5c767f3fe07d578a27b4a55a731aecb56629d11831c4c4f90d13553643c7af51",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "8",
+      "output": "8"
     },
     {
       "group": "cpp-quiz",
@@ -798,7 +830,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "853bae93dfbfe7db668b3aa1ee9059e24fafff41b93ca02397f53c32633b1724",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "7",
+      "output": "7"
     },
     {
       "group": "cpp-quiz",
@@ -810,7 +844,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "252b3e5355562318b67121adf75d826ef4e7e742385d884e18c17eb5a238c977",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "10",
+      "output": "10"
     },
     {
       "group": "cpp-quiz",
@@ -822,7 +858,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "ddbedf4ec7c2c0d926f7a48b828defad727b746e45b63891a091af1630052fe8",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "3",
+      "output": "3"
     },
     {
       "group": "cpp-quiz",
@@ -834,7 +872,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "96ca4c03b69f6856a9cb09f00c266cbbfd0cf6e6a6a5526aa91244e1cff3f288",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "1",
+      "output": "1"
     },
     {
       "group": "cpp-quiz",
@@ -846,7 +886,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "0facdb69dcbaed79035a1b68570c50d03703b90ba1c569b7d4abc3e77e370d28",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "10",
+      "output": "10"
     },
     {
       "group": "cpp-quiz",
@@ -858,7 +900,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "c6fd9a5f232f0e74668b677451be696cb0d994657189d1566aad81410edb043d",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "5",
+      "output": "5"
     },
     {
       "group": "cpp-quiz",
@@ -894,7 +938,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "0beb311f8577decd230eef905125e3a04ee72b48ef8d35942717ae1efba8f781",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "6",
+      "output": "6"
     },
     {
       "group": "cpp-quiz",
@@ -918,7 +964,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "5821f04599cd47f934d32f08e05e544cfdfc94f88235fd382893978833b443fb",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "11",
+      "output": "11"
     },
     {
       "group": "cpp-quiz",
@@ -930,7 +978,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "23b652857e39bbaec0098ef41fff523db84e69d4b3752eb0fe37f0e8323f042e",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "9",
+      "output": "9"
     },
     {
       "group": "cpp-quiz",
@@ -942,7 +992,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "f78e3ab6fa450058db6d8a7120cc229e1f12c803dbc6d528168450f4bd4c1626",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "20",
+      "output": "20"
     },
     {
       "group": "cpp-quiz",
@@ -954,7 +1006,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "f024e3422317f9b2d1a4508669fd068fae56c26fac1848261b40eb797b72ef65",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "5",
+      "output": "5"
     },
     {
       "group": "cpp-quiz",
@@ -966,7 +1020,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "e21fda8c9582a57a95d4da5888a5d2575a886af3bc7fa04a86da32ba9dfe19e7",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "1",
+      "output": "1"
     },
     {
       "group": "cpp-quiz",
@@ -978,7 +1034,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "e92016dc0a6145e8adefebca13669faf53ad50297cd508b2db70ed33284be78f",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "10",
+      "output": "10"
     },
     {
       "group": "cpp-quiz",
@@ -990,7 +1048,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "6af6673d121b36b566d035085f8bf321346a1919418a3d894ed013656fae40ad",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "5",
+      "output": "5"
     },
     {
       "group": "cpp-quiz",
@@ -1026,7 +1086,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "d717737a8966ef92879b0e5c74b0cf689c31b9e60b40a83441cd7469960c3d03",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "6",
+      "output": "6"
     },
     {
       "group": "cpp-quiz",
@@ -1046,9 +1108,19 @@
       "file": "assets/cpp-quiz-data.js",
       "location": "cpp-0218",
       "hash": "2a101d789f6cd25a6ae7077df2aa5f924e3b3957636abd15445efd960a722189",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Conceptual prompt or fragment could not be extracted"
+      "standard": "c++20",
+      "context": {
+        "scope": "namespace",
+        "setup": "",
+        "reason": "The displayed override has no matching base virtual; rejection is required."
+      },
+      "kind": "intentionally-invalid",
+      "sourceHash": "2e65534435f8e81bf7a13b05ca93d83117bb0975fd4e997ce2908b4737cdafbb",
+      "outcome": "expected-error",
+      "diagnostics": "<stdin>:30:71: error: 'void Derived::f(int)' marked 'override', but does not override\n",
+      "expectedErrors": [
+        "override"
+      ]
     },
     {
       "group": "cpp-quiz",
@@ -1056,9 +1128,15 @@
       "file": "assets/cpp-quiz-data.js",
       "location": "cpp-0227",
       "hash": "55863c8ae86153cf0479a5909f5d60a47b411098b23719293d4e3cd66f9a9db9",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Conceptual prompt or fragment could not be extracted"
+      "standard": "c++20",
+      "context": {
+        "scope": "namespace",
+        "setup": "",
+        "reason": "Check the displayed alignment declaration on a target supporting 32-byte alignment."
+      },
+      "kind": "contextual-fragment",
+      "sourceHash": "8779ca768fc3614b725131d61ffd75480cdde4581501421f08313fcad4bcfae6",
+      "outcome": "syntax-pass"
     },
     {
       "group": "cpp-quiz",
@@ -1066,9 +1144,9 @@
       "file": "assets/cpp-quiz-data.js",
       "location": "cpp-0230",
       "hash": "ee1681742db14f22f87e7136c1a8079915bab2f6abdcc75b023fe6fe7e1e5e3b",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Conceptual prompt or fragment could not be extracted"
+      "kind": "conceptual",
+      "outcome": "classified-conceptual",
+      "reason": "sizeof and alignof are compared for an unspecified complete object type."
     },
     {
       "group": "cpp-quiz",
@@ -1076,9 +1154,15 @@
       "file": "assets/cpp-quiz-data.js",
       "location": "cpp-0231",
       "hash": "30575ca33a6a88d38b678971deefa5c9e2d0da04118f22b256ba045bf5299a8c",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Conceptual prompt or fragment could not be extracted"
+      "standard": "c++20",
+      "context": {
+        "scope": "namespace",
+        "setup": "",
+        "reason": "The template declares a type parameter pack."
+      },
+      "kind": "contextual-fragment",
+      "sourceHash": "710ddcf097ff27de2b1458dc84c0c16b58524258edb95173969d4152d54b772a",
+      "outcome": "syntax-pass"
     },
     {
       "group": "cpp-quiz",
@@ -1160,9 +1244,17 @@
       "file": "assets/cpp-quiz-data.js",
       "location": "cpp-0297",
       "hash": "caee4beb709e548b40e0e4fb326e9a8845e57dbbcc98e95f6bc231339d96a246",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Conceptual prompt or fragment could not be extracted"
+      "standard": "c++20",
+      "context": {
+        "scope": "main",
+        "setup": "",
+        "reason": "Instrument the displayed fragment to observe a after integer division and the false branch."
+      },
+      "kind": "contextual-fragment",
+      "sourceHash": "42fc875360ba7ffb4f3f35adf5968d1682696c9a0fd794dc74ff7112b8d16da8",
+      "outcome": "output-match",
+      "expectedOutput": "2",
+      "output": "2"
     },
     {
       "group": "cpp-quiz",
@@ -1182,9 +1274,17 @@
       "file": "assets/cpp-quiz-data.js",
       "location": "cpp-0301",
       "hash": "bee1443dd33f1ac1d337ec2bbaa908603ebe418d7b3ce95f112a29da2de19ed1",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Conceptual prompt or fragment could not be extracted"
+      "standard": "c++20",
+      "context": {
+        "scope": "main",
+        "setup": "",
+        "reason": "Observe the pointee after increment and release the allocation."
+      },
+      "kind": "contextual-fragment",
+      "sourceHash": "726d5de5c8dc5b9982dc4ee60ce6484235cfb99a111f61354cd1d0aeef549c6c",
+      "outcome": "output-match",
+      "expectedOutput": "11",
+      "output": "11"
     },
     {
       "group": "cpp-quiz",
@@ -1192,9 +1292,17 @@
       "file": "assets/cpp-quiz-data.js",
       "location": "cpp-0304",
       "hash": "ac4280d78b1417c1b87c8916eda6f6c73dc76d0e91fc071192440df609452905",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Conceptual prompt or fragment could not be extracted"
+      "standard": "c++20",
+      "context": {
+        "scope": "main",
+        "setup": "",
+        "reason": "Observe the loop result after the values 16, 17 and 19."
+      },
+      "kind": "contextual-fragment",
+      "sourceHash": "d3a2979ebc95677b2bb3bce7f74f205bef299d46765f819253992da0473f8cfe",
+      "outcome": "output-match",
+      "expectedOutput": "19",
+      "output": "19"
     },
     {
       "group": "cpp-quiz",
@@ -1214,9 +1322,19 @@
       "file": "assets/cpp-quiz-data.js",
       "location": "cpp-0315",
       "hash": "bc6163494fcab167d01f2fee758b5ace37000897da321a48790eb36bcfb11090",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Conceptual prompt or fragment could not be extracted"
+      "standard": "c++20",
+      "context": {
+        "scope": "complete",
+        "setup": "",
+        "reason": "The displayed program uses i outside its scope at statements 1 and 4."
+      },
+      "kind": "intentionally-invalid",
+      "sourceHash": "b68ceb3ec4e70e2817e21d07a499994db8a08236422306a8f6c8cf3fe20dca4e",
+      "outcome": "expected-error",
+      "diagnostics": "<stdin>: In function 'int main()':\n<stdin>:4:11: error: 'i' was not declared in this scope\n",
+      "expectedErrors": [
+        "(?:not declared|undeclared identifier|does not name a type)"
+      ]
     },
     {
       "group": "cpp-quiz",
@@ -1260,9 +1378,9 @@
       "file": "assets/cpp-quiz-data.js",
       "location": "cpp-0345",
       "hash": "d01dfe46ce0c39a3282cdac82b0c9cf9d56047e63835cebc27e1470afa7551ca",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Conceptual prompt or fragment could not be extracted"
+      "kind": "conceptual",
+      "outcome": "classified-conceptual",
+      "reason": "The question asks about the linkage and definition of an extern declaration."
     },
     {
       "group": "cpp-quiz",
@@ -1294,9 +1412,9 @@
       "file": "assets/cpp-quiz-data.js",
       "location": "cpp-0377",
       "hash": "40d74ae2652ee0e8a794313d44f1c551f35328eb2589fff0ae256d4c7aa3d2a9",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Conceptual prompt or fragment could not be extracted"
+      "kind": "conceptual",
+      "outcome": "classified-conceptual",
+      "reason": "The question tests thread storage duration; it does not supply a complete execution."
     },
     {
       "group": "cpp-quiz",
@@ -1304,9 +1422,15 @@
       "file": "assets/cpp-quiz-data.js",
       "location": "cpp-0380",
       "hash": "3c5d7b68cacdae378ff741468e0f91727c5b48e04f780f3a2a0e45742e81b803",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Conceptual prompt or fragment could not be extracted"
+      "standard": "c++20",
+      "context": {
+        "scope": "namespace",
+        "setup": "",
+        "reason": "The alias names the existing namespace."
+      },
+      "kind": "contextual-fragment",
+      "sourceHash": "b5498bc114f5f2bc515ec19fb05abafc9cc0057384dc9b041ecc05e1d4079ba2",
+      "outcome": "syntax-pass"
     },
     {
       "group": "cpp-quiz",
@@ -1314,9 +1438,15 @@
       "file": "assets/cpp-quiz-data.js",
       "location": "cpp-0385",
       "hash": "bf23f2f627cc135272e2ae668c9ff503ffccaf14c2a0046f2d77e2f912288fb6",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Conceptual prompt or fragment could not be extracted"
+      "standard": "c++20",
+      "context": {
+        "scope": "namespace",
+        "setup": "",
+        "reason": "Supply the enclosing class for the displayed friend declaration."
+      },
+      "kind": "contextual-fragment",
+      "sourceHash": "7ab32f7ae128ba1433e1de97564c4792c86c1e5667c12df29b2349928107573f",
+      "outcome": "syntax-pass"
     },
     {
       "group": "cpp-quiz",
@@ -1324,9 +1454,15 @@
       "file": "assets/cpp-quiz-data.js",
       "location": "cpp-0392",
       "hash": "541e473b9ea79913790fcb7395d330bc41019b3520420015e53514a9bd2e5c5e",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Conceptual prompt or fragment could not be extracted"
+      "standard": "c++20",
+      "context": {
+        "scope": "namespace",
+        "setup": "",
+        "reason": "Supply the enclosing class for the const member declaration."
+      },
+      "kind": "contextual-fragment",
+      "sourceHash": "f524e8cb0f055639ac440aff16c4637a45d9e17e2c482cb7563a2d7746a85a7f",
+      "outcome": "syntax-pass"
     },
     {
       "group": "cpp-quiz",
@@ -1350,7 +1486,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "62716991e63b14bfde7b1c8d9e63865d374e2600638871ebae76a89ebeb28de1",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "5 7",
+      "output": "5 7"
     },
     {
       "group": "cpp-quiz",
@@ -1362,7 +1500,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "4918207c1dd63c1cb563e9d734c1354887a0e53e7fd6d3b4972c025c4f8b13f6",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "0",
+      "output": "0"
     },
     {
       "group": "cpp-quiz",
@@ -1422,7 +1562,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "cb6833ec22830ee8896d510bf46cec4e2668eb43574842cb43967da4c3b7aaaf",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "2",
+      "output": "2"
     },
     {
       "group": "cpp-quiz",
@@ -1434,7 +1576,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "f81d5c4e46a41e79dad5a51e840a94a75d5f8084d764eed961a000dcaaac030d",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "20",
+      "output": "20"
     },
     {
       "group": "cpp-quiz",
@@ -1496,7 +1640,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "95fb487142fd87ad4adc1c10dadaed844a5840ee8d3e683b29dfaf2186ae560d",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "40",
+      "output": "40"
     },
     {
       "group": "cpp-quiz",
@@ -1533,7 +1679,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "8ec6e1780e4a46adb8b01e51a4ea7709eb68f5df10ec3c1eab19c910f9222283",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "5",
+      "output": "5"
     },
     {
       "group": "cpp-quiz",
@@ -1557,7 +1705,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "0beb311f8577decd230eef905125e3a04ee72b48ef8d35942717ae1efba8f781",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "6",
+      "output": "6"
     },
     {
       "group": "cpp-quiz",
@@ -1569,7 +1719,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "4d1b7b918c7596ed2ecc900a2952665a4e6aadd584ef476b4c4ba62bcf93399c",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "4",
+      "output": "4"
     },
     {
       "group": "cpp-quiz",
@@ -1581,7 +1733,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "8a47a4d0d093cf871754cc512c3a48a972f969ab43b83151100cbb5220291f7f",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "5",
+      "output": "5"
     },
     {
       "group": "cpp-quiz",
@@ -1605,7 +1759,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "2d2f67b0b31b3b5cd9f275c51c9323ca203006d88f6b24b857ac2a34c1216304",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "2",
+      "output": "2"
     },
     {
       "group": "cpp-quiz",
@@ -1617,7 +1773,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "61658b2932038feb8d4b0775007e3bf5f2981e98d528abed26c13a4a56d2461e",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "0",
+      "output": "0"
     },
     {
       "group": "cpp-quiz",
@@ -1629,7 +1787,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "5ef0a78249b292e0e5e19858efffd8b71638ef9e2eef76f6617230c8f30db047",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "15",
+      "output": "15"
     },
     {
       "group": "cpp-quiz",
@@ -1641,7 +1801,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "de33ea9e569b9541ce0eb4a8f4ca9e9c6e07636ef917eb9c25de6892c853eee2",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "7",
+      "output": "7"
     },
     {
       "group": "cpp-quiz",
@@ -1653,7 +1815,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "409b3ffd90dd3b798756e28c1319df8232a126f9b9eff16b25d6b9df6183f34c",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "7",
+      "output": "7"
     },
     {
       "group": "cpp-quiz",
@@ -1665,7 +1829,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "fb253d73470a613e591b94d8c94e537b566f56f3ce53038993597092294a8770",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "2",
+      "output": "2"
     },
     {
       "group": "cpp-quiz",
@@ -1677,7 +1843,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "7a1fdc196821eedea2ee94f0ecbd480bfb3adb845d1fe1585d7c9e7b9014e3ad",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "1",
+      "output": "1"
     },
     {
       "group": "cpp-quiz",
@@ -1689,7 +1857,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "768bb051e0781ab0637c5481152a8f19527555b7f53f3369d15436d5f817a4df",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "4",
+      "output": "4"
     },
     {
       "group": "cpp-quiz",
@@ -1713,7 +1883,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "fac8a88b4b645acaf83fbe3a88742a3508c82ffbd42610fd25b418ee9e05e0a7",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "3",
+      "output": "3"
     },
     {
       "group": "cpp-quiz",
@@ -1725,7 +1897,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "525cd0ca704cc08e1b62863f3c8a8830359f5b94940e444492d1b41730340562",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "0",
+      "output": "0"
     },
     {
       "group": "cpp-quiz",
@@ -1737,7 +1911,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "32e9d8a80e12bf1aef6028c1d078497fac6c33fddaa27a9003372ca2f80ea6e3",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "2",
+      "output": "2"
     },
     {
       "group": "cpp-quiz",
@@ -1749,7 +1925,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "3a672d894ef2a552a700841413ed2df62518dc11aa43f79036d504f8469b4d81",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "1",
+      "output": "1"
     },
     {
       "group": "cpp-quiz",
@@ -1761,7 +1939,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "baa0a0d4f45e4d7ea5c76d00c9e55d54572808ce01fa8b3999e58024542ea64c",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "2",
+      "output": "2"
     },
     {
       "group": "cpp-quiz",
@@ -1773,7 +1953,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "4497afff27cd7070f498299dce1628523707960db9170b6c994d057afc0b86aa",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "1",
+      "output": "1"
     },
     {
       "group": "cpp-quiz",
@@ -1781,9 +1963,15 @@
       "file": "assets/cpp-quiz-data.js",
       "location": "cpp-0446",
       "hash": "f8c103de486945a9703f1f8bc504d765e5d773672b4897450bf0f5a613e04050",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Conceptual prompt or fragment could not be extracted"
+      "standard": "c++20",
+      "context": {
+        "scope": "main",
+        "setup": "",
+        "reason": "The standard requires the sizes to match; their numeric value depends on the target."
+      },
+      "kind": "contextual-fragment",
+      "sourceHash": "a4e6cd33fb1fc063196f4c3713c389c71dee47e20023fe0187fb24dce9764787",
+      "outcome": "syntax-pass"
     },
     {
       "group": "cpp-quiz",
@@ -1899,9 +2087,9 @@
       "file": "assets/cpp-quiz-data.js",
       "location": "cpp-0543",
       "hash": "5f431101bcbc2ce73d9ad1be98bc5c09d3704afad5fdceb1290a66002f5758f0",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Conceptual prompt or fragment could not be extracted"
+      "kind": "conceptual",
+      "outcome": "classified-conceptual",
+      "reason": "The question asks for the standard stream header, <iostream>."
     },
     {
       "group": "cpp-quiz",
@@ -2058,7 +2246,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "a800c5a64216e5dc423efc6dfec80727f59b8c700bb662d47c077ccc1a521a59",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "12",
+      "output": "12"
     },
     {
       "group": "cpp-quiz",
@@ -2540,7 +2730,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "07e38a7c5d05fe94395168e77fc150a3d0ecec06f2331a221c61e85f015c5faf",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "100",
+      "output": "100"
     },
     {
       "group": "cpp-quiz",
@@ -2758,7 +2950,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "ada19e6cd5c07890c04372e5ebbe511486f12c5db7e6a633e5a8894b908c5349",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "12",
+      "output": "12"
     },
     {
       "group": "cpp-quiz",
@@ -2770,7 +2964,9 @@
       "context": "Declaration prefix placed before main when recognized. Supplied inside main: none",
       "kind": "contextual-fragment",
       "sourceHash": "855f8401abb0952b15703161a42db5bc8da61e7c5c1be5c79873de919827866b",
-      "outcome": "syntax-pass"
+      "outcome": "output-match",
+      "expectedOutput": "10",
+      "output": "10"
     },
     {
       "group": "cpp-quiz",
@@ -2850,9 +3046,18 @@
       "file": "assets/cpp-quiz-data.js",
       "location": "cpp-1003",
       "hash": "db73f89780c3f1639372e737c9e7ec7815adfa5925270e493420b930afe088b6",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Conceptual prompt or fragment could not be extracted"
+      "standard": "c++20",
+      "context": {
+        "scope": "main",
+        "setup": "",
+        "reason": "The supplied input fits the buffer and %s stops at whitespace."
+      },
+      "kind": "contextual-fragment",
+      "sourceHash": "3b35be123a602686d55a976c2a8b13f4925b99a5dd161ede3cecbef34d82671d",
+      "outcome": "output-match",
+      "expectedOutput": "red",
+      "output": "red",
+      "inputHash": "ad1a75635c5ca59a7dd9f57412170d9934c8a5c903f121753a4205f6c61c655d"
     },
     {
       "group": "cpp-quiz",
@@ -3203,7 +3408,7 @@
       "outcome": "expected-error",
       "diagnostics": "<stdin>: In function 'int main()':\n<stdin>:35:1: error: 'else' without a previous 'if'\n",
       "expectedErrors": [
-        "else.*(?:without|no matching|not associated)"
+        "else.*(?:without|no matching|not associated)|expected expression[\\s\\S]*?\\|\\s*else"
       ]
     },
     {
@@ -3327,9 +3532,9 @@
       "file": "labs.html",
       "location": "line 1071",
       "hash": "3c6b770065cba7111d11a2975a035ac6cac49236acc1fb3675b013cfe1b9cb3e",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Illustration or platform specific fragment without a compilation context"
+      "kind": "illustration",
+      "outcome": "classified-illustration",
+      "reason": "Address translation diagram using hexadecimal VPN/PFN and an unchanged 12-bit offset; not C++ source."
     },
     {
       "group": "lab",
@@ -3337,9 +3542,9 @@
       "file": "labs.html",
       "location": "line 1101",
       "hash": "a667bc79a441b8bc221d92f473d3e6a84128129014151f9074bd41fa00206f15",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Illustration or platform specific fragment without a compilation context"
+      "kind": "illustration",
+      "outcome": "classified-illustration",
+      "reason": "Mathematical index formulas, not declarations. Parent is defined only for non-root indices."
     },
     {
       "group": "lab",
@@ -3347,9 +3552,9 @@
       "file": "labs.html",
       "location": "line 1132",
       "hash": "06c37195499dc5da7acd59eaa44676932463f52e0b3ac9d71f33ceb6db1fec58",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Illustration or platform specific fragment without a compilation context"
+      "kind": "other-language",
+      "outcome": "classified-other-language",
+      "reason": "Kusto Query Language pipeline for SecurityEvent records; requires a Kusto environment."
     },
     {
       "group": "lab",
@@ -3373,9 +3578,9 @@
       "file": "labs.html",
       "location": "line 1191",
       "hash": "519bd8da007c75d89e1c12b92f8cd5ba98b0fec62c6a60bfd8c3b7e7e834edee",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Illustration or platform specific fragment without a compilation context"
+      "kind": "illustration",
+      "outcome": "classified-illustration",
+      "reason": "Boolean equations and an explicitly labeled C++ precedence example; Sum and Carry are mathematical labels."
     },
     {
       "group": "lab",
@@ -3416,9 +3621,9 @@
       "file": "labs.html",
       "location": "line 1283",
       "hash": "3fa9c1a5a8d1f204b3043089fe06a270037750a76341ba3edd616b65356d43a1",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Illustration or platform specific fragment without a compilation context"
+      "kind": "illustration",
+      "outcome": "classified-illustration",
+      "reason": "Scheduling equations in words. Waiting time formula assumes a single CPU burst without I/O."
     },
     {
       "group": "lab",
@@ -3426,9 +3631,9 @@
       "file": "labs.html",
       "location": "line 1313",
       "hash": "0ecc4302786cd8842df49403bc7522ad02fda31d1f44bae7b42d578f79042f53",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Illustration or platform specific fragment without a compilation context"
+      "kind": "illustration",
+      "outcome": "classified-illustration",
+      "reason": "TCP sequence-number trace, not source. SYN consumes one sequence number."
     },
     {
       "group": "lab",
@@ -3515,26 +3720,26 @@
       "id": "lab:20",
       "file": "labs.html",
       "location": "line 1512",
-      "hash": "fc92209da7fd47a6e822750786a4685a89fe39a5c2ae41cca9e1d3675c23a920",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "POSIX example requiring operating system specific context"
+      "hash": "2fc358a10da485473239ede4c4e4ba65cde3949300d2bb0d95690f78de10df39",
+      "kind": "platform-limitation",
+      "outcome": "classified-platform-limitation",
+      "reason": "Complete POSIX process and pipe example; requires fork, dup2, execvp and waitpid."
     },
     {
       "group": "lab",
       "id": "lab:21",
       "file": "labs.html",
-      "location": "line 1545",
+      "location": "line 1564",
       "hash": "79f7c97651b36f5bc8097b425e8ad8fdd0ae8068abc3e37555fa7737aaccd5b0",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Illustration or platform specific fragment without a compilation context"
+      "kind": "illustration",
+      "outcome": "classified-illustration",
+      "reason": "Routing-table longest-prefix example; the /24 route is most specific."
     },
     {
       "group": "lab",
       "id": "lab:22",
       "file": "labs.html",
-      "location": "line 1577",
+      "location": "line 1596",
       "hash": "750979f5dc8a0152f97f0d3fd68436786aa84478034b5756a2b893bc69561db0",
       "standard": "c++17",
       "context": {
@@ -3552,9 +3757,9 @@
       "file": "labs.html",
       "location": "line 912",
       "hash": "3a50142f7ef1b1f8b7a06eaa04a034bc8d389ce1cb222d235499aa1813f123d9",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "Unique ownership type, declared in <memory>."
     },
     {
       "group": "lab-inline",
@@ -3562,9 +3767,9 @@
       "file": "labs.html",
       "location": "line 912",
       "hash": "4e906268d4ccd00a03b239e5e0a8a56b0a8ba1ef96929e05c9170ece7730b6d1",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "Shared ownership type, declared in <memory>; separate owners can share a control block."
     },
     {
       "group": "lab-inline",
@@ -3572,9 +3777,9 @@
       "file": "labs.html",
       "location": "line 922",
       "hash": "4e906268d4ccd00a03b239e5e0a8a56b0a8ba1ef96929e05c9170ece7730b6d1",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "Shared ownership cycles keep the managed objects alive."
     },
     {
       "group": "lab-inline",
@@ -3582,9 +3787,9 @@
       "file": "labs.html",
       "location": "line 922",
       "hash": "4cdad5c3585c6b8deeaad9171311f63e0072b5302e7558f167c37932900ad431",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "A weak observer can break a strong ownership cycle."
     },
     {
       "group": "lab-inline",
@@ -3592,9 +3797,9 @@
       "file": "labs.html",
       "location": "line 941",
       "hash": "098c5a23b34022238e5eee6a25a7a537446516996e6fcbf54ac476cd768a8584",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "Common implementation term for a virtual-table pointer; not required by C++."
     },
     {
       "group": "lab-inline",
@@ -3602,9 +3807,9 @@
       "file": "labs.html",
       "location": "line 942",
       "hash": "c59119908f06c0461e02078226165038a1ab59ae9e35659f464a6a44ff9d338e",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "ELF read-only data section name; placement of virtual tables is implementation-specific."
     },
     {
       "group": "lab-inline",
@@ -3612,9 +3817,9 @@
       "file": "labs.html",
       "location": "line 943",
       "hash": "e2efdd7db924f31dc81b659db07e6eba303497f110acbe8dddb8c13f2e3786d7",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "The virtual specifier enables dynamic dispatch."
     },
     {
       "group": "lab-inline",
@@ -3622,9 +3827,9 @@
       "file": "labs.html",
       "location": "line 948",
       "hash": "04b84ba1d4f1d361b3c997cde2a41d0b6bc74b60bcda9e7651f4c9b4dd6e1e70",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "C++ class-key with public default access and inheritance."
     },
     {
       "group": "lab-inline",
@@ -3632,9 +3837,9 @@
       "file": "labs.html",
       "location": "line 948",
       "hash": "0889113e04d3203f0c401c17c0fd8b352b740dc607433779d3edcaa13320b001",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "C++ class-key with private default access and inheritance."
     },
     {
       "group": "lab-inline",
@@ -3642,9 +3847,9 @@
       "file": "labs.html",
       "location": "line 948",
       "hash": "04b84ba1d4f1d361b3c997cde2a41d0b6bc74b60bcda9e7651f4c9b4dd6e1e70",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "The struct keyword has the same class features as class."
     },
     {
       "group": "lab-inline",
@@ -3652,9 +3857,9 @@
       "file": "labs.html",
       "location": "line 948",
       "hash": "0889113e04d3203f0c401c17c0fd8b352b740dc607433779d3edcaa13320b001",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "The class keyword changes default access and base access."
     },
     {
       "group": "lab-inline",
@@ -3662,9 +3867,9 @@
       "file": "labs.html",
       "location": "line 955",
       "hash": "10809b749b011aa2a177063274171f83fe5f4b5653b39d357a0232a0d639b9e6",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "Derived is a type name in the example, not a complete declaration."
     },
     {
       "group": "lab-inline",
@@ -3672,9 +3877,9 @@
       "file": "labs.html",
       "location": "line 955",
       "hash": "cd4d1352405bc2dcc71962639329382b8197899461c3b59998b77de02be66eae",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "Base* denotes a pointer type; deletion through it requires an appropriate virtual destructor."
     },
     {
       "group": "lab-inline",
@@ -3682,9 +3887,9 @@
       "file": "labs.html",
       "location": "line 955",
       "hash": "c3c222a78eaf25eafbcbc923d4c7db4e019ff9dfed0b4090507bcac57ecb8b3a",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "A destructor declaration form; virtuality matters for polymorphic deletion."
     },
     {
       "group": "lab-inline",
@@ -3692,9 +3897,9 @@
       "file": "labs.html",
       "location": "line 955",
       "hash": "8e467077a0675eb54a5b7990ad7d065ac55888596c1aa5bbb139ffd7fa732f9b",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "The derived destructor is invoked during valid polymorphic deletion."
     },
     {
       "group": "lab-inline",
@@ -3702,9 +3907,9 @@
       "file": "labs.html",
       "location": "line 976",
       "hash": "32a82c5d3c24b57b620329ef29e07c1d2bc564c051806d15658ec99470b468df",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "Vector is a contiguous, dynamically sized sequence."
     },
     {
       "group": "lab-inline",
@@ -3712,9 +3917,9 @@
       "file": "labs.html",
       "location": "line 976",
       "hash": "43111a891a851a7de9d6c64d1479206349355920643a6501474b724483da7708",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "Deque supports constant-time end operations and random access."
     },
     {
       "group": "lab-inline",
@@ -3722,9 +3927,9 @@
       "file": "labs.html",
       "location": "line 977",
       "hash": "b972a90f57252f473482916d351810afcb7762a5cae595185b0b04a95a1bd006",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "Unordered map uses hashing; rehash invalidates iterators."
     },
     {
       "group": "lab-inline",
@@ -3732,9 +3937,9 @@
       "file": "labs.html",
       "location": "line 977",
       "hash": "997133e77120a463e81c68b064e740566ac5aeed73e7772799d0a7afba95f0a1",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "List supports stable references and iterators except to erased elements."
     },
     {
       "group": "lab-inline",
@@ -3742,9 +3947,9 @@
       "file": "labs.html",
       "location": "line 986",
       "hash": "0e59789786dde4566696ee6d00acc1614ba65b8389ced7339221b885b02e682b",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "Taking &v[0] requires a nonempty vector; the pointer can be invalidated by reallocation."
     },
     {
       "group": "lab-inline",
@@ -3752,9 +3957,9 @@
       "file": "labs.html",
       "location": "line 986",
       "hash": "bbbcc5ad979bbee382880bb75df119db066e42fba8b4013a5df17e2c51d1b8dc",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "push_back may reallocate a vector and invalidate pointers."
     },
     {
       "group": "lab-inline",
@@ -3762,9 +3967,9 @@
       "file": "labs.html",
       "location": "line 986",
       "hash": "066de2a6d61f4f935dc7ffb52c4149580a189812f0c979e0070592ad40616b4a",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "At size equal to capacity, another successful push_back requires reallocation."
     },
     {
       "group": "lab-inline",
@@ -3772,9 +3977,9 @@
       "file": "labs.html",
       "location": "line 1006",
       "hash": "06fc3cd3aad6b4a31a591b43fd8a0f0d67cc00d4a0592629fba355d9a3ba7261",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "An unsynchronized increment of shared non-atomic data can race."
     },
     {
       "group": "lab-inline",
@@ -3782,9 +3987,9 @@
       "file": "labs.html",
       "location": "line 1007",
       "hash": "f3780b5dac3df0e9f80fc17206ed2cd98de8a276dcdbcec18f22cf1a45482e32",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "scoped_lock manages multiple mutexes with deadlock avoidance."
     },
     {
       "group": "lab-inline",
@@ -3792,9 +3997,9 @@
       "file": "labs.html",
       "location": "line 1018",
       "hash": "07bd0193423e119dc53fcf45a6bfbd65d22384f062f01dbc3ef2e9af133f8765",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "The predicate overload rechecks the condition after waking; requires a locked unique_lock."
     },
     {
       "group": "lab-inline",
@@ -3802,9 +4007,9 @@
       "file": "labs.html",
       "location": "line 1046",
       "hash": "ff0e1e1f9b78d34115115f529ef01cbda52ade7ee0bd637f9c7f0c79e77465cd",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "LW is a load mnemonic in the illustrated instruction set."
     },
     {
       "group": "lab-inline",
@@ -3812,9 +4017,9 @@
       "file": "labs.html",
       "location": "line 1046",
       "hash": "0ecba1370ba1753f1ec67acb1e297f01ea8f8bfb984636436f6c4576771b0f28",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "ADD is an arithmetic mnemonic; latency depends on the modeled pipeline."
     },
     {
       "group": "lab-inline",
@@ -3822,529 +4027,509 @@
       "file": "labs.html",
       "location": "line 1095",
       "hash": "32a82c5d3c24b57b620329ef29e07c1d2bc564c051806d15658ec99470b468df",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "Vector is a standard sequence container, unrelated to the pipeline timing."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:29",
       "file": "labs.html",
       "location": "line 1165",
-      "hash": "55e680185552dd7355632919f7ecd952df637414d8c8e2589150fe3d4a54174a",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "hash": "75dd2dbd1b719929d667cfbc38cd3f7d3d5d20afbafed6876387d3bdc398ba8d",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "int8_t x = -128 is representable when int8_t is available."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:30",
       "file": "labs.html",
       "location": "line 1165",
-      "hash": "7f90fc1c2426035f1ecb2cda8a997c56b9bd42e106a5cd0fe1075bef17ff565b",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "hash": "95a2bea2566cab056d99c33f064845c8fd76e3cb071be6ccee67c9c37f9cd4b0",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "The operand undergoes integer promotion in ~x + 1."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:31",
       "file": "labs.html",
       "location": "line 1165",
-      "hash": "95a2bea2566cab056d99c33f064845c8fd76e3cb071be6ccee67c9c37f9cd4b0",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "hash": "2747b7c718564ba5f066f0523b03e17f6a496b06851333d2d59ab6d863225848",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "128 is outside the int8_t range, though it fits in int."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:32",
       "file": "labs.html",
       "location": "line 1165",
-      "hash": "55e680185552dd7355632919f7ecd952df637414d8c8e2589150fe3d4a54174a",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "hash": "5713cb131243ab67db3f7cbf8f9156c620422bc2b09aed26505a43d9cdc9852a",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "int8_t, when provided, is an exact-width signed integer type."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:33",
       "file": "labs.html",
-      "location": "line 1165",
-      "hash": "777324ddaa98d0f02090960c7e00d938622f8f1458ac976607e68e911b6f3ef9",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1195",
+      "hash": "f16474a9900a44186e87098f5fcb153a1fab2e401e1a6db587168b204761b276",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "== compares equality and produces bool."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:34",
       "file": "labs.html",
-      "location": "line 1165",
-      "hash": "5713cb131243ab67db3f7cbf8f9156c620422bc2b09aed26505a43d9cdc9852a",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1195",
+      "hash": "dabd3aff769f07eb2965401eb029974ebba3407afd02b26ddb564ea5f8efae72",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "< is a relational operator."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:35",
       "file": "labs.html",
       "location": "line 1195",
-      "hash": "f16474a9900a44186e87098f5fcb153a1fab2e401e1a6db587168b204761b276",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "hash": "47cc521c5214b81dfdac7cc93a4cae625a78276da5b6e8b7e20cda01862be0cf",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "The conjunction explicitly compares both operands with 10."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:36",
       "file": "labs.html",
-      "location": "line 1195",
-      "hash": "dabd3aff769f07eb2965401eb029974ebba3407afd02b26ddb564ea5f8efae72",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1214",
+      "hash": "7cecd5838ed4eed55f20cadd1b6dea344ec39bf970d787685d8857164477b665",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "std::move casts to an rvalue reference; ownership transfer depends on the receiving operation."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:37",
       "file": "labs.html",
-      "location": "line 1195",
-      "hash": "47cc521c5214b81dfdac7cc93a4cae625a78276da5b6e8b7e20cda01862be0cf",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1215",
+      "hash": "22fd1f4e8c4527d7c600ec5689f594f2e13fa500cde01e1825855102e08a7664",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "T&& is a forwarding reference only in the relevant deduction context."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:38",
       "file": "labs.html",
-      "location": "line 1214",
-      "hash": "7cecd5838ed4eed55f20cadd1b6dea344ec39bf970d787685d8857164477b665",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1216",
+      "hash": "c87a350f95347a0755cb05a9f441f3b419225bbf2c8583ef72ec91a2a1af7bc4",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "constexpr permits constant evaluation when requirements are met."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:39",
       "file": "labs.html",
-      "location": "line 1215",
-      "hash": "22fd1f4e8c4527d7c600ec5689f594f2e13fa500cde01e1825855102e08a7664",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1225",
+      "hash": "c3b70ff117d497c33cab4988b40434009a9b03ce7b74f0a57cdc5b43dcc131b3",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "A noexcept specification controls whether exceptions may escape."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:40",
       "file": "labs.html",
-      "location": "line 1216",
-      "hash": "c87a350f95347a0755cb05a9f441f3b419225bbf2c8583ef72ec91a2a1af7bc4",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1225",
+      "hash": "32a82c5d3c24b57b620329ef29e07c1d2bc564c051806d15658ec99470b468df",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "Vector may copy on reallocation when moving could throw and copying is available."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:41",
       "file": "labs.html",
-      "location": "line 1225",
-      "hash": "c3b70ff117d497c33cab4988b40434009a9b03ce7b74f0a57cdc5b43dcc131b3",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1245",
+      "hash": "c3a3df4282e568cee9c2c2e49aa141da3de69631a31a201b99838faf1a7f0d29",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "-E requests preprocessing in GCC and Clang driver conventions."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:42",
       "file": "labs.html",
-      "location": "line 1225",
-      "hash": "32a82c5d3c24b57b620329ef29e07c1d2bc564c051806d15658ec99470b468df",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1245",
+      "hash": "eab6b8b065131cab9718da4fc7c26d8f7c9e7c1e327a603e6f37aef921750a3d",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "-S requests assembly output in GCC and Clang driver conventions."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:43",
       "file": "labs.html",
       "location": "line 1245",
-      "hash": "c3a3df4282e568cee9c2c2e49aa141da3de69631a31a201b99838faf1a7f0d29",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "hash": "0c3603e13e24a40b4bf215e3795a9a40d60a8456fb7b63c2d11e81701a231e85",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "-c compiles to an object file without linking."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:44",
       "file": "labs.html",
-      "location": "line 1245",
-      "hash": "eab6b8b065131cab9718da4fc7c26d8f7c9e7c1e327a603e6f37aef921750a3d",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1247",
+      "hash": "36797c3aba1ef6ae33ece2e5a184ba8061d29c4fb479a4ef2ddedad1b4ca1200",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": ".a is a conventional Unix static archive suffix."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:45",
       "file": "labs.html",
-      "location": "line 1245",
-      "hash": "0c3603e13e24a40b4bf215e3795a9a40d60a8456fb7b63c2d11e81701a231e85",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1247",
+      "hash": "37be546fe3ceef1abb0ba2da0ea389eb6d224c3b74e1db8b2fa506637b9e6b8f",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": ".so is a conventional ELF shared-object suffix."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:46",
       "file": "labs.html",
-      "location": "line 1247",
-      "hash": "36797c3aba1ef6ae33ece2e5a184ba8061d29c4fb479a4ef2ddedad1b4ca1200",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1256",
+      "hash": "6a221112d7fd41cf3950158643c579b4548c047d28be1bb8086a245b2607f49c",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "#pragma once is a widely supported nonstandard header guard mechanism."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:47",
       "file": "labs.html",
-      "location": "line 1247",
-      "hash": "37be546fe3ceef1abb0ba2da0ea389eb6d224c3b74e1db8b2fa506637b9e6b8f",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1256",
+      "hash": "48a21cbaff94ab95396818e58e78019fdefe3b5867b3a94b618b292a556d4ba7",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": ".cpp is a conventional C++ source extension; separate translation units can violate the ODR."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:48",
       "file": "labs.html",
       "location": "line 1256",
-      "hash": "6a221112d7fd41cf3950158643c579b4548c047d28be1bb8086a245b2607f49c",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "hash": "48a21cbaff94ab95396818e58e78019fdefe3b5867b3a94b618b292a556d4ba7",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "A second .cpp file is a separate translation unit."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:49",
       "file": "labs.html",
-      "location": "line 1256",
-      "hash": "48a21cbaff94ab95396818e58e78019fdefe3b5867b3a94b618b292a556d4ba7",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1277",
+      "hash": "8e35c2cd3bf6641bdb0e2050b76932cbb2e6034a0ddacc1d9bea82a6ba57f7cf",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "q denotes the round-robin time quantum in the illustration."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:50",
       "file": "labs.html",
-      "location": "line 1256",
-      "hash": "48a21cbaff94ab95396818e58e78019fdefe3b5867b3a94b618b292a556d4ba7",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1286",
+      "hash": "8e35c2cd3bf6641bdb0e2050b76932cbb2e6034a0ddacc1d9bea82a6ba57f7cf",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "q is the scheduling quantum, not a C++ keyword."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:51",
       "file": "labs.html",
-      "location": "line 1277",
-      "hash": "8e35c2cd3bf6641bdb0e2050b76932cbb2e6034a0ddacc1d9bea82a6ba57f7cf",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1385",
+      "hash": "50e721e49c013f00c62cf59f2163542a9d8df02464efeb615d31051b0fddc326",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "w is the current knapsack capacity index."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:52",
       "file": "labs.html",
-      "location": "line 1286",
-      "hash": "8e35c2cd3bf6641bdb0e2050b76932cbb2e6034a0ddacc1d9bea82a6ba57f7cf",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1385",
+      "hash": "d2fbf6340c0f700fa4cb5c8ed8808a5faae8b65940dd4e2c2628edfe6c3cd7b7",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "wt[i] is the current item's weight in the illustrated recurrence."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:53",
       "file": "labs.html",
       "location": "line 1385",
-      "hash": "50e721e49c013f00c62cf59f2163542a9d8df02464efeb615d31051b0fddc326",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "hash": "fcb5f40df9be6bae66c1d77a6c15968866a9e6cbd7314ca432b019d17392f6f4",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "W is the capacity bound."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:54",
       "file": "labs.html",
       "location": "line 1385",
-      "hash": "d2fbf6340c0f700fa4cb5c8ed8808a5faae8b65940dd4e2c2628edfe6c3cd7b7",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "hash": "de7d1b721a1e0632b7cf04edf5032c8ecffa9f9a08492152b926f1a5a7e765d7",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "i indexes the item in the 0/1 recurrence."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:55",
       "file": "labs.html",
-      "location": "line 1385",
-      "hash": "fcb5f40df9be6bae66c1d77a6c15968866a9e6cbd7314ca432b019d17392f6f4",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1419",
+      "hash": "0b4317b0b6efe7835fdf5ac65236f800af9f884f710ed8011df8313fd53e1dbe",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "4*n is a sufficient conventional allocation for a recursive segment tree with n positive."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:56",
       "file": "labs.html",
-      "location": "line 1385",
-      "hash": "de7d1b721a1e0632b7cf04edf5032c8ecffa9f9a08492152b926f1a5a7e765d7",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1419",
+      "hash": "1497f389a83680bc58a6c9da8be7bb8e16332370e525316d01cc1f71e064ec68",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "2*n is not generally sufficient for the illustrated recursive indexing."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:57",
       "file": "labs.html",
-      "location": "line 1419",
-      "hash": "0b4317b0b6efe7835fdf5ac65236f800af9f884f710ed8011df8313fd53e1dbe",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1452",
+      "hash": "339dfa7c81a25824ac6c1b65ed9c00941eb3430c2c06de07ee3465c50ca48c78",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "(lo+hi)/2 can overflow signed integers before division."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:58",
       "file": "labs.html",
-      "location": "line 1419",
-      "hash": "1497f389a83680bc58a6c9da8be7bb8e16332370e525316d01cc1f71e064ec68",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1452",
+      "hash": "6da88c34ba124c41f977db66a4fc5c1a951708d285c81bb0d47c3206f4c27ca8",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "int has implementation-dependent width; the example discusses a 32-bit int."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:59",
       "file": "labs.html",
       "location": "line 1452",
-      "hash": "339dfa7c81a25824ac6c1b65ed9c00941eb3430c2c06de07ee3465c50ca48c78",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "hash": "de1fcd17e263dcebd7cba5a3af71097fb1b61b2cb7a83e41a6b4592540088eae",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "The expression illustrates a mathematical sum; evaluating it in int may itself overflow."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:60",
       "file": "labs.html",
       "location": "line 1452",
-      "hash": "6da88c34ba124c41f977db66a4fc5c1a951708d285c81bb0d47c3206f4c27ca8",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "hash": "5e9682cafe8a59271f7697e2a27621f2b39bf82a24a89281fad3253ad6955fe3",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "lo+(hi-lo)/2 is safe for ordered nonnegative indices within int range."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:61",
       "file": "labs.html",
-      "location": "line 1452",
-      "hash": "de1fcd17e263dcebd7cba5a3af71097fb1b61b2cb7a83e41a6b4592540088eae",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1471",
+      "hash": "b9014eaab626647d8cbb266e1e87c18be0ddd847def16bfbd4e25f7097555d88",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "requires introduces constraints or a requires-expression in C++20."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:62",
       "file": "labs.html",
-      "location": "line 1452",
-      "hash": "5e9682cafe8a59271f7697e2a27621f2b39bf82a24a89281fad3253ad6955fe3",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1472",
+      "hash": "0f8e8b4de018c4d629c3bd60d039203b150a29a0a61214a6f1d84f0e7639bab7",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "std::views contains range adaptor objects."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:63",
       "file": "labs.html",
-      "location": "line 1471",
-      "hash": "b9014eaab626647d8cbb266e1e87c18be0ddd847def16bfbd4e25f7097555d88",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1473",
+      "hash": "4b7db87825be7e04246685c4577be9172f0f72ed04dbfbeb984943cc61cd82cf",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "co_yield invokes the coroutine promise's yield_value protocol."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:64",
       "file": "labs.html",
-      "location": "line 1472",
-      "hash": "0f8e8b4de018c4d629c3bd60d039203b150a29a0a61214a6f1d84f0e7639bab7",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1473",
+      "hash": "e5d0057b220aec68f8020ab8385818dfb3dd0d0eef94c032e538db157339c8e6",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "span is a non-owning contiguous view."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:65",
       "file": "labs.html",
-      "location": "line 1473",
-      "hash": "4b7db87825be7e04246685c4577be9172f0f72ed04dbfbeb984943cc61cd82cf",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1474",
+      "hash": "1440546228b0ff1b3df4757ae8055d00e879387067477d69c3dc9f26e5160629",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "expected represents either a value or an error; introduced in C++23."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:66",
       "file": "labs.html",
-      "location": "line 1473",
-      "hash": "e5d0057b220aec68f8020ab8385818dfb3dd0d0eef94c032e538db157339c8e6",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1484",
+      "hash": "b069b77ae96b0f6c34bc35f5531e0c217006541bcbdcab54732ddc037fd11d84",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "A span can dangle when its underlying storage expires."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:67",
       "file": "labs.html",
-      "location": "line 1474",
-      "hash": "1440546228b0ff1b3df4757ae8055d00e879387067477d69c3dc9f26e5160629",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1484",
+      "hash": "e5d0057b220aec68f8020ab8385818dfb3dd0d0eef94c032e538db157339c8e6",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "A span view does not extend the lifetime of its source."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:68",
       "file": "labs.html",
       "location": "line 1484",
-      "hash": "b069b77ae96b0f6c34bc35f5531e0c217006541bcbdcab54732ddc037fd11d84",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "hash": "32a82c5d3c24b57b620329ef29e07c1d2bc564c051806d15658ec99470b468df",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "A vector owns its elements; destruction invalidates views into them."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:69",
       "file": "labs.html",
-      "location": "line 1484",
-      "hash": "e5d0057b220aec68f8020ab8385818dfb3dd0d0eef94c032e538db157339c8e6",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1504",
+      "hash": "e5faf783b8c90bca292f2d37461b8a8882843b4bef6f6d703f54469e1265f3e0",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "fork duplicates a process on POSIX; Linux commonly uses copy-on-write."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:70",
       "file": "labs.html",
-      "location": "line 1484",
-      "hash": "32a82c5d3c24b57b620329ef29e07c1d2bc564c051806d15658ec99470b468df",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1505",
+      "hash": "8bfcf988d95dcbb7aeae930757aac31af7baf2ce394d772e52da211f38329910",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "dup2 duplicates a file descriptor onto a specified descriptor."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:71",
       "file": "labs.html",
-      "location": "line 1504",
-      "hash": "e5faf783b8c90bca292f2d37461b8a8882843b4bef6f6d703f54469e1265f3e0",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1506",
+      "hash": "942f5bf3043b53ffb49bf4e639dc46a85f343f5fb1f81ee9b0d02f0a235e29f5",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "epoll_wait returns ready events on Linux; its cost depends on the returned events."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:72",
       "file": "labs.html",
-      "location": "line 1505",
-      "hash": "8bfcf988d95dcbb7aeae930757aac31af7baf2ce394d772e52da211f38329910",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1537",
+      "hash": "91e29002bb6e9d28e02243fe16e20f5e9bd50a64da2b88bb8aa451176ee7e01c",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "p[1] is the write end of a successfully created pipe."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:73",
       "file": "labs.html",
-      "location": "line 1506",
-      "hash": "942f5bf3043b53ffb49bf4e639dc46a85f343f5fb1f81ee9b0d02f0a235e29f5",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1537",
+      "hash": "f7e54b900917927b87915df697e1119162e255a436466fad62a9d38625880001",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "read can return zero at EOF after all write ends are closed."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:74",
       "file": "labs.html",
-      "location": "line 1518",
-      "hash": "91e29002bb6e9d28e02243fe16e20f5e9bd50a64da2b88bb8aa451176ee7e01c",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1588",
+      "hash": "a7cce3db9038e1a694aaf06a1473d86c74539b8f443f67fa4c0d69648b9ea0da",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "Alpha denotes inverse Ackermann in the DSU complexity bound."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:75",
       "file": "labs.html",
-      "location": "line 1518",
-      "hash": "f7e54b900917927b87915df697e1119162e255a436466fad62a9d38625880001",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1601",
+      "hash": "8254c329a92850f6d539dd376f4816ee2764517da5e0235514af433164480d7a",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "k is the outer intermediate-vertex index in standard Floyd-Warshall."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:76",
       "file": "labs.html",
-      "location": "line 1569",
-      "hash": "a7cce3db9038e1a694aaf06a1473d86c74539b8f443f67fa4c0d69648b9ea0da",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1601",
+      "hash": "e34b3fba762854e4e0405c1b7dce50ada5ac61ea05583bc1e803c1a66df96664",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "i and j index the source and destination matrix entries."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:77",
       "file": "labs.html",
-      "location": "line 1582",
-      "hash": "8254c329a92850f6d539dd376f4816ee2764517da5e0235514af433164480d7a",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "location": "line 1623",
+      "hash": "078d7ecd6ebaf5d6bb33fd8224533697c7421f0c840f6ed48fd65d69976f0205",
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "f=g+h is the A* priority in the illustrated model."
     },
     {
       "group": "lab-inline",
       "id": "lab-inline:78",
       "file": "labs.html",
-      "location": "line 1582",
-      "hash": "e34b3fba762854e4e0405c1b7dce50ada5ac61ea05583bc1e803c1a66df96664",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
-    },
-    {
-      "group": "lab-inline",
-      "id": "lab-inline:79",
-      "file": "labs.html",
-      "location": "line 1604",
-      "hash": "078d7ecd6ebaf5d6bb33fd8224533697c7421f0c840f6ed48fd65d69976f0205",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
-    },
-    {
-      "group": "lab-inline",
-      "id": "lab-inline:80",
-      "file": "labs.html",
-      "location": "line 1604",
+      "location": "line 1623",
       "hash": "e8cced31ae9bdcb08bb1bdc4745712027251c623c6447f2fd9bcc0c084b904d4",
-      "kind": "illustration-or-unresolved",
-      "outcome": "manual-review",
-      "reason": "Inline reference"
+      "kind": "reference",
+      "outcome": "classified-reference",
+      "reason": "h=0 makes the priority equal to accumulated path cost."
     }
   ]
 }

@@ -1,0 +1,51 @@
+{
+  "compilers": [
+    "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r1) 16.2.0",
+    "Ubuntu clang version 21.1.8 (6ubuntu1)"
+  ],
+  "fingerprints": {
+    "reports/example-audit.json": "fec04363ed69f09136f8b4d7e8ef499ae73e2a3626b641fbe982d4c2e0ed41fd",
+    "reports/example-audit-clang.json": "dd3a73710d8ae0ec6fa0f1018f17db84f0b1e6a672305be46f3ea86c39cf9610",
+    "reports/lab-module-audit.json": "2e1543d7a4bdedb1e80d50f5dc43182761732cf2d9fe3de37b1e6dfc76ae6c2c",
+    "reports/lab-module-audit-clang.json": "7b708bee27895d8a754dccc089b52a6b9415c5b9b64e0909e9939b383886bd40",
+    "scripts/example-toolchain-comparison.mjs": "32e7d3ab0edd25853f5bd21342195e17a15b19ee063d139656b607eda91456c1"
+  },
+  "differences": [
+    {
+      "group": "examples",
+      "id": "lab/lab:20",
+      "gcc": "classified-platform-limitation",
+      "clang": "syntax-pass",
+      "reason": "Complete POSIX process and pipe example; requires fork, dup2, execvp and waitpid."
+    },
+    {
+      "group": "labs-and-modules",
+      "id": "lab-script/expansion-logic.mjs#5",
+      "gcc": "classified-platform-limitation",
+      "clang": "syntax-pass",
+      "reason": "POSIX fork example; syntax only, no process created."
+    },
+    {
+      "group": "labs-and-modules",
+      "id": "lab-script/expansion-logic.mjs#6",
+      "gcc": "classified-platform-limitation",
+      "clang": "syntax-pass",
+      "reason": "POSIX pipe and descriptor operations; syntax only."
+    },
+    {
+      "group": "labs-and-modules",
+      "id": "lab-script/expansion-logic.mjs#7",
+      "gcc": "classified-platform-limitation",
+      "clang": "syntax-pass",
+      "reason": "Linux epoll API; syntax only, no sockets created."
+    },
+    {
+      "group": "labs-and-modules",
+      "id": "lab-script/expansion-logic.mjs#8",
+      "gcc": "classified-platform-limitation",
+      "clang": "syntax-pass",
+      "reason": "Linux namespace flags and unshare require Linux headers; no namespace is created."
+    }
+  ],
+  "failures": []
+}

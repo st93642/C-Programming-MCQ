@@ -1,0 +1,326 @@
+{
+  "baseline": "22a14c6:reports/compiler-audit.json",
+  "compiler": "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r1) 16.2.0",
+  "fingerprints": {
+    "docs/historical-output-mapping.json": "2b67e9b79bcaf6084d8d5a7d4a2cc64814f7fa959f1e229a70df94244b452d3f",
+    "assets/cpp-quiz-data.js": "b6843fcf5dae5d906bf895307e28f4352b1f19a1ddcaef475bf28a495e6f2913",
+    "reports/example-audit.json": "fec04363ed69f09136f8b4d7e8ef499ae73e2a3626b641fbe982d4c2e0ed41fd",
+    "scripts/example-history.mjs": "21d2aa37ef3f1b1e0066f09922fb05dbfc4644e8c2d1d8a6fe3869af911c2cf4",
+    "scripts/example-utils.mjs": "46ae905a3ab722182ec7a509361f1f737beef997812d2c26f9bb87181af8ffaf"
+  },
+  "failures": [],
+  "entries": [
+    {
+      "id": "cpp-0090",
+      "decision": "unchanged",
+      "output": "10",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0091",
+      "decision": "unchanged",
+      "output": "6",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0092",
+      "decision": "unchanged",
+      "output": "2",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0093",
+      "decision": "unchanged",
+      "output": "6",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0128",
+      "decision": "unchanged",
+      "output": "5 7",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0175",
+      "decision": "unchanged",
+      "output": "20",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0176",
+      "decision": "unchanged",
+      "output": "5",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0177",
+      "decision": "unchanged",
+      "output": "2",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0178",
+      "decision": "unchanged",
+      "output": "2",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0181",
+      "decision": "unchanged",
+      "output": "8",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0182",
+      "decision": "unchanged",
+      "output": "7",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0183",
+      "decision": "unchanged",
+      "output": "10",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0184",
+      "decision": "unchanged",
+      "output": "3",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0185",
+      "decision": "unchanged",
+      "output": "1",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0186",
+      "decision": "unchanged",
+      "output": "10",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0187",
+      "decision": "unchanged",
+      "output": "5",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0190",
+      "decision": "unchanged",
+      "output": "6",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0192",
+      "decision": "unchanged",
+      "output": "11",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0193",
+      "decision": "unchanged",
+      "output": "9",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0194",
+      "decision": "unchanged",
+      "output": "20",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0195",
+      "decision": "unchanged",
+      "output": "5",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0196",
+      "decision": "unchanged",
+      "output": "1",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0197",
+      "decision": "unchanged",
+      "output": "10",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0198",
+      "decision": "unchanged",
+      "output": "5",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0201",
+      "decision": "unchanged",
+      "output": "6",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0408",
+      "decision": "unchanged",
+      "output": "5 7",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0409",
+      "decision": "wording-only",
+      "output": "0",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0414",
+      "decision": "unchanged",
+      "output": "2",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0415",
+      "decision": "unchanged",
+      "output": "20",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0420",
+      "decision": "unchanged",
+      "output": "40",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0423",
+      "decision": "unchanged",
+      "output": "5",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0425",
+      "decision": "unchanged",
+      "output": "6",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0426",
+      "decision": "unchanged",
+      "output": "4",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0427",
+      "decision": "unchanged",
+      "output": "5",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0430",
+      "decision": "unchanged",
+      "output": "2",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0431",
+      "decision": "unchanged",
+      "output": "0",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0433",
+      "decision": "unchanged",
+      "output": "15",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0434",
+      "decision": "unchanged",
+      "output": "7",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0435",
+      "decision": "unchanged",
+      "output": "7",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0436",
+      "decision": "unchanged",
+      "output": "2",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0437",
+      "decision": "unchanged",
+      "output": "1",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0438",
+      "decision": "unchanged",
+      "output": "4",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0440",
+      "decision": "unchanged",
+      "output": "3",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0441",
+      "decision": "unchanged",
+      "output": "0",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0442",
+      "decision": "unchanged",
+      "output": "2",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0443",
+      "decision": "unchanged",
+      "output": "1",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0444",
+      "decision": "unchanged",
+      "output": "2",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0445",
+      "decision": "unchanged",
+      "output": "1",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0613",
+      "decision": "unchanged",
+      "output": "12",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0653",
+      "decision": "unchanged",
+      "output": "100",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0936",
+      "decision": "unchanged",
+      "output": "12",
+      "outcome": "output-match"
+    },
+    {
+      "id": "cpp-0937",
+      "decision": "unchanged",
+      "output": "10",
+      "outcome": "output-match"
+    }
+  ]
+}

@@ -118,7 +118,7 @@ const DP_LESSONS = {
     title: 'Overlapping Subproblems: Naive Recursion vs Memoization',
     code: [
       '// Naive O(2^n): recomputes fib(3), fib(2), fib(1) repeatedly',
-      'int fib_naive(int n) { return n <= 1 ? n : fib(n-1) + fib(n-2); }',
+      'int fib_naive(int n) { return n <= 1 ? n : fib_naive(n-1) + fib_naive(n-2); }',
       '// Top-Down Memoization O(n): cache every subproblem once',
       'int fib_memo(int n, vector<int>& memo) {',
       '  if (n <= 1) return n;',

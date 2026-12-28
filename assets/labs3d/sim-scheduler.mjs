@@ -101,7 +101,7 @@ export const SCHEDULER_SCENARIOS = {
     code: [
       '// Priority Scheduling (lower number = higher priority)',
       '// P4 (Pri 1, High) arrives at t=2; P2 (Pri 2, Med) at t=1',
-      'if (next.priority < running.priority) preempt(running, next);',
+      'if (candidate.priority < running.priority) preempt(running, candidate);',
       '// Aging / Priority Inheritance prevents starvation & inversion!'
     ],
     lesson: {

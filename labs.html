@@ -1162,7 +1162,7 @@ right(i)  = 2 * i + 2;</pre>
               <pre>int a[4] = {10, 20, 30, 40}; // sizeof(a) == 16 bytes
 int* p = a;                  // array decays to &amp;a[0]
 // p + 2 advances by 2 * sizeof(int) == +8 bytes, NOT +2 bytes!</pre>
-              <p class="tutorial-trap"><strong>Exam Trap:</strong> Negating 8-bit signed <code>-128</code> (<code>0b10000000</code>) via <code>~x + 1</code> overflows back to <code>-128</code> because <code>+128</code> does not fit in <code>int8_t</code>.</p>
+              <p class="tutorial-trap"><strong>Exam Trap:</strong> For <code>int8_t x = -128</code>, <code>~x + 1</code> is evaluated after integer promotion and yields <code>128</code> on two's-complement systems. That value cannot be represented in <code>int8_t</code>. Check the range before converting it back.</p>
             </div>
           </details>
           <div class="tutorial-card-actions">
@@ -1222,7 +1222,7 @@ Carry = A &amp; B;  // AND produces the carry-out bit
   : data_(other.data_), n_(other.n_) {
   other.data_ = nullptr; other.n_ = 0;
 }</pre>
-              <p class="tutorial-trap"><strong>Exam Trap:</strong> Always mark move constructors <code>noexcept</code>, otherwise <code>std::vector</code> falls back to copying during reallocation to preserve the strong exception guarantee.</p>
+              <p class="tutorial-trap"><strong>Exam Trap:</strong> Declare a move constructor <code>noexcept</code> when it cannot throw. During reallocation, <code>std::vector</code> may copy instead of moving if moving can throw and copying is available.</p>
             </div>
           </details>
           <div class="tutorial-card-actions">
@@ -1481,7 +1481,7 @@ auto top3 = nums
   | std::views::filter([](int x) { return x % 2 == 0; })
   | std::views::transform([](int x) { return x * x; })
   | std::views::take(3);</pre>
-              <p class="tutorial-trap"><strong>Exam Trap:</strong> <code>std::span&lt;T&gt;</code> is a non-owning view (16 bytes: pointer + size). Returning a <code>std::span</code> pointing to a local stack array or temporary <code>std::vector</code> immediately creates a dangling view.</p>
+              <p class="tutorial-trap"><strong>Exam Trap:</strong> <code>std::span&lt;T&gt;</code> is a non-owning view, commonly a pointer and a size for dynamic extent. Returning a <code>std::span</code> pointing to a local array or temporary <code>std::vector</code> creates a dangling view.</p>
             </div>
           </details>
           <div class="tutorial-card-actions">
@@ -1503,17 +1503,36 @@ auto top3 = nums
           <p>
             Trace how <code>fork()</code> shares read-only PTEs until a write triggers a kernel COW
             page fault, wire stdout to a kernel pipe buffer with <code>dup2()</code>, multiplex
-            sockets with O(1) ready-list <code>epoll_wait()</code>, and isolate containers using
+            sockets with the <code>epoll_wait()</code> ready list, and isolate containers using
             Linux namespaces and cgroups v2.
           </p>
           <details class="tutorial-deep">
             <summary>Read Mini-Tutorial &amp; Exam Trap</summary>
             <div class="tutorial-deep-body">
-              <pre>int p[2]; pipe(p);
-if (fork() == 0) {
-  dup2(p[1], STDOUT_FILENO); // fd 1 now points to kernel pipe write end
-  close(p[0]); close(p[1]);  // MUST close unused ends so EOF propagates!
-  execvp("ls", argv);
+              <pre>#include &lt;iostream&gt;
+#include &lt;sys/wait.h&gt;
+#include &lt;unistd.h&gt;
+int main() {
+  int p[2];
+  if (pipe(p) == -1) return 1;
+  pid_t child = fork();
+  if (child == -1) { close(p[0]); close(p[1]); return 1; }
+  if (child == 0) {
+    close(p[0]);
+    if (dup2(p[1], STDOUT_FILENO) == -1) _exit(1);
+    if (p[1] != STDOUT_FILENO) close(p[1]);
+    char command[] = "echo", message[] = "pipe ready";
+    char* argv[] = {command, message, nullptr};
+    execvp(command, argv);
+    _exit(1);
+  }
+  close(p[1]);
+  char buf[64]; ssize_t n;
+  while ((n = read(p[0], buf, sizeof buf)) &gt; 0) std::cout.write(buf, n);
+  close(p[0]);
+  int status;
+  if (waitpid(child, &amp;status, 0) == -1 || n &lt; 0) return 1;
+  return WIFEXITED(status) ? WEXITSTATUS(status) : 1;
 }</pre>
               <p class="tutorial-trap"><strong>Exam Trap:</strong> If the reader forgets to close the pipe write end <code>p[1]</code>, <code>read()</code> will block forever waiting for EOF even after the writer process exits.</p>
             </div>

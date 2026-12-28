@@ -35,7 +35,10 @@
     "audit:cpp-algorithms": "node scripts/cpp-algorithms-audit.mjs",
     "audit:cpp-templates": "node scripts/cpp-templates-audit.mjs",
     "audit:cpp-const": "node scripts/cpp-const-audit.mjs",
-    "audit:examples": "node scripts/compiler-audit.mjs --examples"
+    "audit:examples": "node scripts/compiler-audit.mjs --examples",
+    "audit:lab-examples": "node scripts/lab-module-audit.mjs",
+    "audit:example-history": "node scripts/example-history.mjs",
+    "audit:example-toolchains": "node scripts/example-toolchain-comparison.mjs"
   },
   "dependencies": {
     "express": "^5.3.0",

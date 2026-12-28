@@ -75,8 +75,8 @@ const MODE_META = {
       '}',
       'bool unite(int a, int b) {',
       '  a = find(a); b = find(b); if (a == b) return false;',
-      '  if (rank[a] < rank[b]) std::swap(a, b);',
-      '  parent[b] = a; if (rank[a] == rank[b]) ++rank[a]; return true;',
+      '  if (ranks[a] < ranks[b]) std::swap(a, b);',
+      '  parent[b] = a; if (ranks[a] == ranks[b]) ++ranks[a]; return true;',
       '}'
     ],
     lesson: {

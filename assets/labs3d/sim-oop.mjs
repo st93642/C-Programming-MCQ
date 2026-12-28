@@ -111,8 +111,8 @@ export const OOP_SCENARIOS = {
     label: 'Object Slicing (Value vs Ref)',
     subtitle: 'See why copying a Derived object into a Base by value truncates derived fields and resets its vptr.',
     code: [
-      'struct Animal { int age = 4; virtual const char* speak(); };',
-      'struct Dog : Animal { const char* breed = "Husky"; const char* speak() override; };',
+      'struct Animal { int age = 4; virtual const char* speak() const; };',
+      'struct Dog : Animal { const char* breed = "Husky"; const char* speak() const override; };',
       'Dog d;               // Complete Dog object (24 B)',
       'Animal sliced = d;   // SLICED! Only Animal copied; vptr -> Animal',
       'sliced.speak();      // Calls Animal::speak() (derived lost!)',

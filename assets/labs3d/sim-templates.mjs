@@ -135,7 +135,7 @@ export const TEMPLATE_SCENARIOS = {
     id: 'forward',
     label: 'Templates & Perfect Forwarding',
     code: [
-      'template <typename T> class Box { T value; };',
+      'template <typename T> struct Box { T value; };',
       'Box<int> bi{42}; Box<double> bd{3.14}; // 2 concrete classes',
       'template <typename T>',
       'void relay(T&& arg) { sink(std::forward<T>(arg)); }'

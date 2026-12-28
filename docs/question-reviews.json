@@ -68,5 +68,100 @@
       "https://www.sigbus.info/n1570"
     ],
     "notes": "Section 6.7.2.1 specifies bit-field widths and implementation-defined allocation order. Packing flags is a possible use."
+  },
+  "cpp-0001": {
+    "fingerprint": "c4e345c118864130cd30042bbda758165bd711cca8d232272930bf0cf6549173",
+    "version": "C++",
+    "notes": "Aggregate initialization supplies zero for omitted int elements. Index 3 is the fourth element, so it prints 0."
+  },
+  "cpp-0002": {
+    "fingerprint": "b5ddc9f968e68a5fbb8a9420a6ba17e5d33b17178b7c155e359938f809fcbf5b",
+    "version": "C++",
+    "notes": "The first three elements are 1, 2 and 3. The remaining elements are initialized to zero. Index 4 prints 0."
+  },
+  "cpp-0003": {
+    "fingerprint": "87e0e732784bd07248768d21b6f078e8b26aae96dcb366709aed6eb186a9d9d0",
+    "version": "C++",
+    "notes": "Array indices start at zero. Index 1 selects the second element, 20."
+  },
+  "cpp-0004": {
+    "fingerprint": "7ea10d6a194e959457dfabbfd5c3920c03f1827ff9a67c7efe207712acef7776",
+    "version": "C++",
+    "notes": "The array contains four int elements. sizeof(arr) is four times sizeof(arr[0]), so the quotient is 4 regardless of the size of int. This does not work after decay to a pointer."
+  },
+  "cpp-0005": {
+    "fingerprint": "f72ed085beb4bbe3655c62c705e2b51cc9d803a9ce04c4fae25f587bc34416db",
+    "version": "C++",
+    "notes": "The first index selects the second row, {4,5,6}. The second index selects its third element, 6."
+  },
+  "cpp-0006": {
+    "fingerprint": "8d24d852b1bfa18d594bf8599ee63313fede58f40fb60fde8e7b659dadac2396",
+    "version": "C++",
+    "notes": "sizeof(x) measures int in C++ bytes. Its value depends on the implementation, so none of 2, 4 or 8 is guaranteed."
+  },
+  "cpp-0007": {
+    "fingerprint": "fba02b9ec8bf9678228456ec82fec6e7e5d8c312da984c1e32d8b4d53246dcc3",
+    "version": "C++",
+    "notes": "The implementation determines sizeof(int). Four bytes is common, but the standard specifies a minimum width of 16 bits and does not require a fixed byte count."
+  },
+  "cpp-0009": {
+    "fingerprint": "ae084c4655f5d210b72f3c9c570ce42f180bf3ef91f504ba53c9a17a94de2a88",
+    "version": "C++",
+    "notes": "sizeof(char) is 1 by definition. A C++ byte can contain more than eight bits."
+  },
+  "cpp-0010": {
+    "fingerprint": "4649f85ee84e877aa37b1f5b2ac274071aaf6c4b2883b1d04f2813fa0137fac4",
+    "version": "C++",
+    "notes": "For a built-in pointer to a structure, p->member accesses the member through the pointer. The equivalent expression is (*p).member."
+  },
+  "cpp-0011": {
+    "fingerprint": "e85c7774782aaabe4552a391f7bb28e48549cdb883db8f2f45ed0c3892a0d870",
+    "version": "C++",
+    "notes": "Both operands are int, so division truncates toward zero and 5 / 2 is 2. A floating-point operand would be needed for 2.5."
+  },
+  "cpp-0012": {
+    "fingerprint": "d7496ad462e42ccffe061fd86bda6975c6a30f9104eb3b97e0ae7171f96c0935",
+    "version": "C++",
+    "notes": "variable_2 starts with a letter and uses valid identifier characters. The other choices start with a digit or contain a space or hyphen."
+  },
+  "cpp-0013": {
+    "fingerprint": "2c10532041f66b728d458782658d70bb28b3486662e8eb3ac16033584c2d57e7",
+    "version": "C++11 and later",
+    "notes": "A constexpr variable requires a constant-expression initializer. A constexpr function may also execute at runtime, so the variable option fits this question."
+  },
+  "cpp-0014": {
+    "fingerprint": "d256a982220b4f257da602e70976f9d7119e8d355fd8ae8f2bc34575fdb35b5e",
+    "version": "C++11 and later",
+    "notes": "Volatile accesses have implementation-defined semantics and can be used for hardware registers. The qualifier does not imply atomicity, speed or thread synchronization."
+  },
+  "cpp-0015": {
+    "fingerprint": "dcabe4c2449f30d1fbff0762a514d33a01c189cf47bf2aab29918f6cc4713624",
+    "version": "C++11 and later",
+    "notes": "A function-local static int with no initializer is zero-initialized. The question specifies int to avoid class objects with constructors."
+  },
+  "cpp-0016": {
+    "fingerprint": "1cb3c15b7c533943edb1674a25316808837e184d6d741a0082c3f7c12c7e6eed",
+    "version": "C++11 and later",
+    "notes": "Since C++11 auto can deduce a local variable type from its initializer. static, extern and thread_local do not deduce types."
+  },
+  "cpp-0017": {
+    "fingerprint": "7431d3926ef1cffb5bc27a27d8a2dd5ec738e7d63671a56c22d518ffecce5899",
+    "version": "C++11 and later",
+    "notes": "size_t is an unsigned integer type used for object sizes and returned by sizeof. It is not a pointer or a character type."
+  },
+  "cpp-0018": {
+    "fingerprint": "533d77af3ffeff0f14321bdd768404043d8f1d2ee7954e53cd2a0b79e6a67c8d",
+    "version": "C++11 and later",
+    "notes": "Unary & can take the address of an object and binary & performs bitwise AND on integers. Logical AND uses &&."
+  },
+  "cpp-0019": {
+    "fingerprint": "8d72c2a402dfbc32bee71e8034037fc47ff938f2cb2acc25593dd8452b2419fb",
+    "version": "C++11 and later",
+    "notes": "nullptr has type std::nullptr_t. It can convert to pointer types, while void* is a pointer type and NULL and 0 are expressions."
+  },
+  "cpp-0020": {
+    "fingerprint": "813e06e54b7e31b1d44a278479ac52314f4ad1e9523c1281aedc5299a521e73b",
+    "version": "C++11 and later",
+    "notes": "wchar_t is the built-in wide-character type. char16_t and char32_t represent UTF-16 and UTF-32 code units, and char is the ordinary character type."
   }
 }

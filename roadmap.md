@@ -6,11 +6,11 @@ Start with **Q1** to make verification claims traceable. Keep only open work her
 
 ### Q1 · Make answer verification claims traceable
 
-The [question inventory](reports/question-provenance.json) lists 1,417 questions awaiting correctness checks and eight with current review notes. The [example report](reports/example-audit.json) covers 11 code blocks from five exam cards. Course materials are unavailable and are no longer required for review.
+The [question inventory](reports/question-provenance.json) tracks correctness checks and current review notes. Course references are optional. The [example report](reports/example-audit.json) covers 11 code blocks from five exam cards. Course materials are unavailable and are no longer required for review.
 
 | Bank | Awaiting correctness review |
 | --- | ---: |
-| C/C++ | 1,087 |
+| C/C++ | 1,068 |
 | Systems | 210 |
 | DSA | 80 |
 | Exam | 40 |
@@ -22,7 +22,7 @@ The [question inventory](reports/question-provenance.json) lists 1,417 questions
 
 ### Q2 · Verify questions by topic
 
-- [ ] Start with the remaining exam cards, then review the 220 converted multi-select items. Compare the 20 pairs of repeated C/C++ prompts starting with `cpp-0098` and `cpp-0099`. Check whether each pair tests distinct reasoning before combining or rewriting it.
+- [ ] Continue C/C++ at `cpp-0021` in small batches. Questions `cpp-0001` through `cpp-0020` have current correctness notes. Review the exam cards and the 220 converted multi-select items in subsequent batches. Compare the 20 pairs of repeated C/C++ prompts starting with `cpp-0098` and `cpp-0099`. Check whether each pair tests distinct reasoning before combining or rewriting it.
 - [ ] Continue by topic through the remaining C/C++, systems and DSA banks. Verify each option, explanation and assumption using technical reasoning or a suitable deterministic check. Make course-specific wording self-contained.
 - [ ] Follow the [review procedure](docs/question-review.md) and [ID and revision rules](docs/quiz-progress.md). Require correctness notes and a current fingerprint for reviewed status. Record a version when relevant. References are optional.
 

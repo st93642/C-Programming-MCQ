@@ -1,6 +1,6 @@
 {
   "compiler": "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r1) 16.2.0",
-  "questionFingerprint": "ef606279cb296ca5b2c3c8c08d99481adcc5aa7aed8e9382a727c750f1b6d4dd",
+  "questionFingerprint": "2448b5ef8706aa72da749e9660b3a2ad804ec06350fced47003c4eeaf350ef68",
   "tutorial": [
     {
       "id": "ch-complexity",
@@ -78,7 +78,8 @@
   "questions": [
     {
       "number": 1,
-      "status": "syntax-pass",
+      "status": "output-match",
+      "output": "0",
       "id": "cpp-0001"
     },
     {
@@ -88,12 +89,14 @@
     },
     {
       "number": 3,
-      "status": "syntax-pass",
+      "status": "output-match",
+      "output": "20",
       "id": "cpp-0003"
     },
     {
       "number": 4,
-      "status": "syntax-pass",
+      "status": "output-match",
+      "output": "4",
       "id": "cpp-0004"
     },
     {
@@ -104,7 +107,6 @@
     {
       "number": 6,
       "status": "platform-dependent-answer",
-      "output": "4",
       "id": "cpp-0006"
     },
     {
@@ -120,31 +122,26 @@
     {
       "number": 66,
       "status": "platform-dependent-answer",
-      "output": "4",
       "id": "cpp-0066"
     },
     {
       "number": 90,
-      "status": "output-match",
-      "output": "10",
+      "status": "syntax-pass",
       "id": "cpp-0090"
     },
     {
       "number": 91,
-      "status": "output-match",
-      "output": "6",
+      "status": "syntax-pass",
       "id": "cpp-0091"
     },
     {
       "number": 92,
-      "status": "output-match",
-      "output": "2",
+      "status": "syntax-pass",
       "id": "cpp-0092"
     },
     {
       "number": 93,
-      "status": "output-match",
-      "output": "6",
+      "status": "syntax-pass",
       "id": "cpp-0093"
     },
     {
@@ -174,8 +171,7 @@
     },
     {
       "number": 128,
-      "status": "output-match",
-      "output": "5 7",
+      "status": "syntax-pass",
       "id": "cpp-0128"
     },
     {
@@ -185,7 +181,7 @@
     },
     {
       "number": 164,
-      "status": "syntax-pass",
+      "status": "platform-dependent-answer",
       "id": "cpp-0164"
     },
     {
@@ -200,26 +196,22 @@
     },
     {
       "number": 175,
-      "status": "output-match",
-      "output": "20",
+      "status": "syntax-pass",
       "id": "cpp-0175"
     },
     {
       "number": 176,
-      "status": "output-match",
-      "output": "5",
+      "status": "syntax-pass",
       "id": "cpp-0176"
     },
     {
       "number": 177,
-      "status": "output-match",
-      "output": "2",
+      "status": "syntax-pass",
       "id": "cpp-0177"
     },
     {
       "number": 178,
-      "status": "output-match",
-      "output": "2",
+      "status": "syntax-pass",
       "id": "cpp-0178"
     },
     {
@@ -234,44 +226,37 @@
     },
     {
       "number": 181,
-      "status": "output-match",
-      "output": "8",
+      "status": "syntax-pass",
       "id": "cpp-0181"
     },
     {
       "number": 182,
-      "status": "output-match",
-      "output": "7",
+      "status": "syntax-pass",
       "id": "cpp-0182"
     },
     {
       "number": 183,
-      "status": "output-match",
-      "output": "10",
+      "status": "syntax-pass",
       "id": "cpp-0183"
     },
     {
       "number": 184,
-      "status": "output-match",
-      "output": "3",
+      "status": "syntax-pass",
       "id": "cpp-0184"
     },
     {
       "number": 185,
-      "status": "output-match",
-      "output": "1",
+      "status": "syntax-pass",
       "id": "cpp-0185"
     },
     {
       "number": 186,
-      "status": "output-match",
-      "output": "10",
+      "status": "syntax-pass",
       "id": "cpp-0186"
     },
     {
       "number": 187,
-      "status": "output-match",
-      "output": "5",
+      "status": "syntax-pass",
       "id": "cpp-0187"
     },
     {
@@ -286,8 +271,7 @@
     },
     {
       "number": 190,
-      "status": "output-match",
-      "output": "6",
+      "status": "syntax-pass",
       "id": "cpp-0190"
     },
     {
@@ -297,44 +281,37 @@
     },
     {
       "number": 192,
-      "status": "output-match",
-      "output": "11",
+      "status": "syntax-pass",
       "id": "cpp-0192"
     },
     {
       "number": 193,
-      "status": "output-match",
-      "output": "9",
+      "status": "syntax-pass",
       "id": "cpp-0193"
     },
     {
       "number": 194,
-      "status": "output-match",
-      "output": "20",
+      "status": "syntax-pass",
       "id": "cpp-0194"
     },
     {
       "number": 195,
-      "status": "output-match",
-      "output": "5",
+      "status": "syntax-pass",
       "id": "cpp-0195"
     },
     {
       "number": 196,
-      "status": "output-match",
-      "output": "1",
+      "status": "syntax-pass",
       "id": "cpp-0196"
     },
     {
       "number": 197,
-      "status": "output-match",
-      "output": "10",
+      "status": "syntax-pass",
       "id": "cpp-0197"
     },
     {
       "number": 198,
-      "status": "output-match",
-      "output": "5",
+      "status": "syntax-pass",
       "id": "cpp-0198"
     },
     {
@@ -349,8 +326,7 @@
     },
     {
       "number": 201,
-      "status": "output-match",
-      "output": "6",
+      "status": "syntax-pass",
       "id": "cpp-0201"
     },
     {
@@ -365,7 +341,8 @@
     },
     {
       "number": 265,
-      "status": "syntax-pass",
+      "status": "syntax-review",
+      "diagnostics": "<stdin>:3:1: error: expected unqualified-id before 'for'\n<stdin>:3:14: error: 'i' does not name a type\n<stdin>:3:19: error: 'i' does not name a type\n",
       "id": "cpp-0265"
     },
     {
@@ -375,19 +352,18 @@
     },
     {
       "number": 269,
-      "status": "syntax-pass",
+      "status": "syntax-review",
+      "diagnostics": "<stdin>:4:1: error: expected unqualified-id before 'do'\n",
       "id": "cpp-0269"
     },
     {
       "number": 293,
       "status": "platform-dependent-answer",
-      "output": "1",
       "id": "cpp-0293"
     },
     {
       "number": 294,
       "status": "platform-dependent-answer",
-      "output": "1",
       "id": "cpp-0294"
     },
     {
@@ -413,7 +389,8 @@
     },
     {
       "number": 317,
-      "status": "syntax-pass",
+      "status": "syntax-review",
+      "diagnostics": "<stdin>:3:1: error: expected unqualified-id before 'try'\n<stdin>:5:3: error: expected unqualified-id before 'catch'\n",
       "id": "cpp-0317"
     },
     {
@@ -438,14 +415,12 @@
     },
     {
       "number": 408,
-      "status": "output-match",
-      "output": "5 7",
+      "status": "syntax-pass",
       "id": "cpp-0408"
     },
     {
       "number": 409,
-      "status": "output-match",
-      "output": "0",
+      "status": "syntax-pass",
       "id": "cpp-0409"
     },
     {
@@ -470,14 +445,12 @@
     },
     {
       "number": 414,
-      "status": "output-match",
-      "output": "2",
+      "status": "syntax-pass",
       "id": "cpp-0414"
     },
     {
       "number": 415,
-      "status": "output-match",
-      "output": "20",
+      "status": "syntax-pass",
       "id": "cpp-0415"
     },
     {
@@ -488,7 +461,6 @@
     {
       "number": 417,
       "status": "undefined-behavior-answer",
-      "output": "40",
       "id": "cpp-0417"
     },
     {
@@ -499,19 +471,16 @@
     {
       "number": 419,
       "status": "undefined-behavior-answer",
-      "output": "8",
       "id": "cpp-0419"
     },
     {
       "number": 420,
-      "status": "output-match",
-      "output": "40",
+      "status": "syntax-pass",
       "id": "cpp-0420"
     },
     {
       "number": 421,
       "status": "undefined-behavior-answer",
-      "output": "3 8",
       "id": "cpp-0421"
     },
     {
@@ -521,8 +490,7 @@
     },
     {
       "number": 423,
-      "status": "output-match",
-      "output": "5",
+      "status": "syntax-pass",
       "id": "cpp-0423"
     },
     {
@@ -532,20 +500,17 @@
     },
     {
       "number": 425,
-      "status": "output-match",
-      "output": "6",
+      "status": "syntax-pass",
       "id": "cpp-0425"
     },
     {
       "number": 426,
-      "status": "output-match",
-      "output": "4",
+      "status": "syntax-pass",
       "id": "cpp-0426"
     },
     {
       "number": 427,
-      "status": "output-match",
-      "output": "5",
+      "status": "syntax-pass",
       "id": "cpp-0427"
     },
     {
@@ -555,50 +520,42 @@
     },
     {
       "number": 430,
-      "status": "output-match",
-      "output": "2",
+      "status": "syntax-pass",
       "id": "cpp-0430"
     },
     {
       "number": 431,
-      "status": "output-match",
-      "output": "0",
+      "status": "syntax-pass",
       "id": "cpp-0431"
     },
     {
       "number": 433,
-      "status": "output-match",
-      "output": "15",
+      "status": "syntax-pass",
       "id": "cpp-0433"
     },
     {
       "number": 434,
-      "status": "output-match",
-      "output": "7",
+      "status": "syntax-pass",
       "id": "cpp-0434"
     },
     {
       "number": 435,
-      "status": "output-match",
-      "output": "7",
+      "status": "syntax-pass",
       "id": "cpp-0435"
     },
     {
       "number": 436,
-      "status": "output-match",
-      "output": "2",
+      "status": "syntax-pass",
       "id": "cpp-0436"
     },
     {
       "number": 437,
-      "status": "output-match",
-      "output": "1",
+      "status": "syntax-pass",
       "id": "cpp-0437"
     },
     {
       "number": 438,
-      "status": "output-match",
-      "output": "4",
+      "status": "syntax-pass",
       "id": "cpp-0438"
     },
     {
@@ -608,38 +565,32 @@
     },
     {
       "number": 440,
-      "status": "output-match",
-      "output": "3",
+      "status": "syntax-pass",
       "id": "cpp-0440"
     },
     {
       "number": 441,
-      "status": "output-match",
-      "output": "0",
+      "status": "syntax-pass",
       "id": "cpp-0441"
     },
     {
       "number": 442,
-      "status": "output-match",
-      "output": "2",
+      "status": "syntax-pass",
       "id": "cpp-0442"
     },
     {
       "number": 443,
-      "status": "output-match",
-      "output": "1",
+      "status": "syntax-pass",
       "id": "cpp-0443"
     },
     {
       "number": 444,
-      "status": "output-match",
-      "output": "2",
+      "status": "syntax-pass",
       "id": "cpp-0444"
     },
     {
       "number": 445,
-      "status": "output-match",
-      "output": "1",
+      "status": "syntax-pass",
       "id": "cpp-0445"
     },
     {
@@ -719,27 +670,31 @@
     },
     {
       "number": 605,
-      "status": "syntax-pass",
+      "status": "platform-dependent-answer",
       "id": "cpp-0605"
     },
     {
       "number": 606,
-      "status": "syntax-pass",
+      "status": "syntax-review",
+      "diagnostics": "<stdin>:4:1: error: expected unqualified-id before 'while'\n",
       "id": "cpp-0606"
     },
     {
       "number": 607,
-      "status": "syntax-pass",
+      "status": "syntax-review",
+      "diagnostics": "<stdin>:3:1: error: expected unqualified-id before 'for'\n<stdin>:3:16: error: 'i' does not name a type\n<stdin>:3:23: error: 'i' does not name a type\n",
       "id": "cpp-0607"
     },
     {
       "number": 608,
-      "status": "syntax-pass",
+      "status": "syntax-review",
+      "diagnostics": "<stdin>:4:1: error: expected unqualified-id before 'switch'\n",
       "id": "cpp-0608"
     },
     {
       "number": 609,
-      "status": "syntax-pass",
+      "status": "syntax-review",
+      "diagnostics": "<stdin>:4:1: error: expected unqualified-id before 'do'\n",
       "id": "cpp-0609"
     },
     {
@@ -759,8 +714,7 @@
     },
     {
       "number": 613,
-      "status": "output-match",
-      "output": "12",
+      "status": "syntax-pass",
       "id": "cpp-0613"
     },
     {
@@ -840,17 +794,20 @@
     },
     {
       "number": 629,
-      "status": "syntax-pass",
+      "status": "syntax-review",
+      "diagnostics": "<stdin>:3:1: error: expected unqualified-id before 'try'\n<stdin>:5:3: error: expected unqualified-id before 'catch'\n",
       "id": "cpp-0629"
     },
     {
       "number": 630,
-      "status": "syntax-pass",
+      "status": "syntax-review",
+      "diagnostics": "<stdin>:3:1: error: expected unqualified-id before 'try'\n<stdin>:5:3: error: expected unqualified-id before 'catch'\n",
       "id": "cpp-0630"
     },
     {
       "number": 631,
-      "status": "syntax-pass",
+      "status": "syntax-review",
+      "diagnostics": "<stdin>:3:1: error: expected unqualified-id before 'try'\n<stdin>:5:3: error: expected unqualified-id before 'catch'\n",
       "id": "cpp-0631"
     },
     {
@@ -880,7 +837,7 @@
     },
     {
       "number": 637,
-      "status": "syntax-pass",
+      "status": "platform-dependent-answer",
       "id": "cpp-0637"
     },
     {
@@ -960,13 +917,13 @@
     },
     {
       "number": 653,
-      "status": "output-match",
-      "output": "100",
+      "status": "syntax-pass",
       "id": "cpp-0653"
     },
     {
       "number": 654,
-      "status": "syntax-pass",
+      "status": "output-match",
+      "output": "25",
       "id": "cpp-0654"
     },
     {
@@ -1051,14 +1008,12 @@
     },
     {
       "number": 936,
-      "status": "output-match",
-      "output": "12",
+      "status": "syntax-pass",
       "id": "cpp-0936"
     },
     {
       "number": 937,
-      "status": "output-match",
-      "output": "10",
+      "status": "syntax-pass",
       "id": "cpp-0937"
     },
     {
@@ -1322,6 +1277,5 @@
       "expectedInvalid": false
     }
   ],
-  "bankSha256": "201c95c3ae308c57befeeb671fb6d28012a74ff1251d5ffbae0be5d1e2f9a49e",
-  "evidenceNote": "Historical audit matched to the original bank fingerprint. Permanent IDs and wording of an unaudited conceptual question were added afterward. Compiler results retain their original scope."
+  "bankSha256": "8f8d77a5a470d58880bad6e668d5582f93d53ef595caa19b4dba89b2abdd894b"
 }

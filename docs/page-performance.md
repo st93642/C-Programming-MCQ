@@ -60,8 +60,27 @@ The 544 KB question bank remains a classic script with the same IDs and ordering
 
 Run `npm run test:cpp-grid-browser` for server and direct-file checks of paging, filters, keyboard navigation, deep links and restored answers. Run `npm run measure:cpp-quiz -- --runs 3 --cpu-rate 4 --output reports/cpp-quiz-local.json` to repeat the profile.
 
+## SOC guide search and navigation
+
+The guide caches lowercase section text at initialization. Search still matches every query token within a section. Filtering changes visibility only when needed and reconnects navigation tracking when the visible sections change. Section highlighting uses IntersectionObserver and updates links only when the active section changes. A footer observer handles the final short section. Browsers without IntersectionObserver retain the scroll-based fallback.
+
+The [desktop baseline](../reports/soc-guide-before-cpu4.json) and [result](../reports/soc-guide-after-cpu4.json) used Chromium 159 on Windows 11 at 1280 by 900 with 4× CPU throttling. The [mobile baseline](../reports/soc-guide-mobile-before.json) and [result](../reports/soc-guide-mobile-after.json) used a 390 by 900 viewport with the same throttling. Each desktop median covers five fresh contexts and each mobile median covers three. Both versions served the two changed scripts through browser routes, with the baseline taken from Git revision 0e7a389. Localhost networking was unthrottled and reduced motion was enabled.
+
+| Metric | Desktop before | Desktop after | Mobile before | Mobile after |
+| --- | ---: | ---: | ---: | ---: |
+| Nine synchronous searches | 42 ms | 10 ms | 41 ms | 10 ms |
+| Search script time | 40.6 ms | 9.3 ms | 39.9 ms | 8.8 ms |
+| Scroll script time | 11.5 ms | 4.2 ms | 10.6 ms | 4.0 ms |
+| Scroll layout time | 84.7 ms | 84.8 ms | 88.7 ms | 91.4 ms |
+| Scroll sample elapsed | 461 ms | 459 ms | 476 ms | 492 ms |
+| DOM ready | 592 ms | 589 ms | 590 ms | 632 ms |
+
+The scroll sample makes 12 jumps and waits two animation frames after each. Script and layout times come from Chromium performance counters. Layout remains the larger cost and the mobile sample took longer overall after the change. The document still has 4,870 elements. These local samples do not establish a startup or smoothness improvement on physical devices. The [native CPU baseline](../reports/soc-guide-before.json) and [result](../reports/soc-guide-after.json) also record unthrottled timings.
+
+Run `npm run measure:soc-guide -- --runs 5 --cpu-rate 4 --route-worktree --output reports/soc-guide-local.json` to profile the current scripts. Use `--baseline-ref <revision>` instead of `--route-worktree` to profile the scripts from a local Git revision. Run `npm run test:soc-guide-browser` for search, scrolling, history, direct-file use and the fallback.
+
 ## Follow-up
 
-The C/C++ quiz bank still accounts for about 544 KB. Any future representation change needs to preserve direct-file use, audit inputs, stable question IDs and ordering. The SOC guide has a 369 KB HTML document. Profile its rendering and search before splitting its content. Retain the five static pages' direct-file behavior and the server requirement for DSA and labs.
+The C/C++ quiz bank still accounts for about 544 KB. Any future representation change needs to preserve direct-file use, audit inputs, stable question IDs and ordering. The SOC guide still has a 369 KB HTML document. Further rendering work should focus on layout and preserve the five static pages' direct-file behavior and the server requirement for DSA and labs.
 
 The SOC guide now loads its search and drills as a classic script so they also work directly from disk. The [static file check](../scripts/static-file-smoke.py) verifies the five pages and exercises the SOC search and a drill. Run `npm run test:static-files`. An ES module adapter exposes the same SOC functions to the Node test suite.

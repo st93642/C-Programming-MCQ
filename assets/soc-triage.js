@@ -155,7 +155,7 @@ function filterGuideSections(sectionsMeta, rawQuery) {
   const tokens = q.split(/\s+/).filter(Boolean);
   return sectionsMeta
     .filter((s) => {
-      const hay = String(s.searchText || '').toLowerCase();
+      const hay = typeof s.searchTextLower === 'string' ? s.searchTextLower : String(s.searchText || '').toLowerCase();
       return tokens.every((tok) => hay.includes(tok));
     })
     .map((s) => s.id);
@@ -240,7 +240,7 @@ function initGuideSearch() {
     return {
       id: el.id,
       el,
-      searchText: `${heading ? heading.textContent : ''} ${el.textContent || ''}`
+      searchTextLower: `${heading ? heading.textContent : ''} ${el.textContent || ''}`.toLowerCase()
     };
   });
 
@@ -248,15 +248,20 @@ function initGuideSearch() {
     const matchedIds = new Set(filterGuideSections(sectionsMeta, raw));
     const q = String(raw || '').trim();
 
+    let visibilityChanged = false;
     sectionEls.forEach((el) => {
-      const visible = matchedIds.has(el.id);
-      el.hidden = !visible;
+      const hidden = !matchedIds.has(el.id);
+      if (el.hidden !== hidden) {
+        el.hidden = hidden;
+        visibilityChanged = true;
+      }
     });
 
     navLinks.forEach((link) => {
       const href = link.getAttribute('href') || '';
       const targetId = href.startsWith('#') ? href.slice(1) : '';
-      link.hidden = targetId ? !matchedIds.has(targetId) : false;
+      const hidden = targetId ? !matchedIds.has(targetId) : false;
+      if (link.hidden !== hidden) link.hidden = hidden;
     });
 
     if (clearBtn) {
@@ -272,6 +277,7 @@ function initGuideSearch() {
     if (emptyBox) {
       emptyBox.hidden = matchedIds.size > 0;
     }
+    if (visibilityChanged) document.dispatchEvent(new CustomEvent('soc:guide-filter'));
   }
 
   input.addEventListener('input', () => applyFilter(input.value));

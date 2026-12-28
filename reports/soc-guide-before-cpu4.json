@@ -1,0 +1,204 @@
+{
+  "environment": {
+    "browser": "159.0.8154.6",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "viewport": "1280x900",
+    "network": "localhost, unthrottled, fresh contexts",
+    "cpuRate": 4,
+    "reducedMotion": true,
+    "runs": 5,
+    "baselineRef": "0e7a389"
+  },
+  "median": {
+    "domMs": 592,
+    "loadMs": 594,
+    "elements": 4870,
+    "sections": 20,
+    "copyButtons": 64,
+    "searchBatchMs": 42,
+    "scrollSampleMs": 461,
+    "searchLayoutMs": 0.8,
+    "searchScriptMs": 40.6,
+    "scrollLayoutMs": 84.7,
+    "scrollScriptMs": 11.5,
+    "scrollStyleMs": 27.2
+  },
+  "samples": [
+    {
+      "domMs": 624,
+      "loadMs": 627,
+      "elements": 4870,
+      "sections": 20,
+      "copyButtons": 64,
+      "searchBatchMs": 42,
+      "scrollSampleMs": 458,
+      "searchLayoutMs": 0.8,
+      "searchScriptMs": 41.5,
+      "scrollLayoutMs": 85.1,
+      "scrollScriptMs": 11.5,
+      "scrollStyleMs": 26.5
+    },
+    {
+      "domMs": 592,
+      "loadMs": 594,
+      "elements": 4870,
+      "sections": 20,
+      "copyButtons": 64,
+      "searchBatchMs": 40,
+      "scrollSampleMs": 463,
+      "searchLayoutMs": 0.8,
+      "searchScriptMs": 39.4,
+      "scrollLayoutMs": 84.7,
+      "scrollScriptMs": 11.5,
+      "scrollStyleMs": 27.2
+    },
+    {
+      "domMs": 573,
+      "loadMs": 575,
+      "elements": 4870,
+      "sections": 20,
+      "copyButtons": 64,
+      "searchBatchMs": 42,
+      "scrollSampleMs": 461,
+      "searchLayoutMs": 0.8,
+      "searchScriptMs": 40.6,
+      "scrollLayoutMs": 83.2,
+      "scrollScriptMs": 10.8,
+      "scrollStyleMs": 27.9
+    },
+    {
+      "domMs": 578,
+      "loadMs": 580,
+      "elements": 4870,
+      "sections": 20,
+      "copyButtons": 64,
+      "searchBatchMs": 40,
+      "scrollSampleMs": 454,
+      "searchLayoutMs": 0.6,
+      "searchScriptMs": 38.9,
+      "scrollLayoutMs": 83.3,
+      "scrollScriptMs": 10.9,
+      "scrollStyleMs": 26.0
+    },
+    {
+      "domMs": 683,
+      "loadMs": 685,
+      "elements": 4870,
+      "sections": 20,
+      "copyButtons": 64,
+      "searchBatchMs": 44,
+      "scrollSampleMs": 501,
+      "searchLayoutMs": 0.8,
+      "searchScriptMs": 42.8,
+      "scrollLayoutMs": 101.4,
+      "scrollScriptMs": 14.4,
+      "scrollStyleMs": 32.3
+    }
+  ],
+  "startupProfile": [
+    {
+      "function": "(anonymous)",
+      "file": "soc-triage.js",
+      "line": 238,
+      "sampleMs": 6.2
+    },
+    {
+      "function": "render",
+      "file": "soc-investigation.js",
+      "line": 24,
+      "sampleMs": 3.1
+    },
+    {
+      "function": "(anonymous)",
+      "file": "soc-triage.js",
+      "line": 186,
+      "sampleMs": 3.1
+    },
+    {
+      "function": "boot",
+      "file": "soc-triage.js",
+      "line": 415,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "(anonymous)",
+      "file": "soc-triage.js",
+      "line": 331,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "(anonymous)",
+      "file": "theme.js",
+      "line": 4,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "(anonymous)",
+      "file": "soc-investigation.js",
+      "line": 1,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "(anonymous)",
+      "file": "soc-investigation.js",
+      "line": 52,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "(anonymous)",
+      "file": "soc-triage.js",
+      "line": 153,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "updateToggles",
+      "file": "theme.js",
+      "line": 86,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "applyTheme",
+      "file": "theme.js",
+      "line": 99,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "render",
+      "file": "soc-triage.js",
+      "line": 297,
+      "sampleMs": 1.6
+    }
+  ],
+  "interactionProfile": [
+    {
+      "function": "(anonymous)",
+      "file": "soc-triage.js",
+      "line": 157,
+      "sampleMs": 29.4
+    },
+    {
+      "function": "updateActiveNavigation",
+      "file": "soc-guide.js",
+      "line": 29,
+      "sampleMs": 4.8
+    },
+    {
+      "function": "(anonymous)",
+      "file": "soc-triage.js",
+      "line": 159,
+      "sampleMs": 4.6
+    },
+    {
+      "function": "(anonymous)",
+      "file": "soc-guide.js",
+      "line": 72,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "(anonymous)",
+      "file": "soc-guide.js",
+      "line": 46,
+      "sampleMs": 1.6
+    }
+  ]
+}

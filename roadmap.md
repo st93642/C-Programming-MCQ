@@ -138,7 +138,7 @@ The [expanded audit](docs/example-audit.md) records 251 syntax passes, four matc
 
 **Acceptance** - Measurements demonstrate the effect of each major change, supported entry points still load, and the full test and browser suites pass.
 
-**Progress** - The [page performance report](docs/page-performance.md) records local measurements for all seven pages. DSA loads embedded labs on demand, reducing initial resource bytes by about 88% in the sample. Standalone 2D lab links now avoid Three.js, reducing initial resource bytes by about 91%. Opening a 3D lab for the first time takes longer in both cases. The SOC search and drills work directly from disk. The C/C++ quiz now pages its number grid, reducing navigation work while preserving the question bank and saved progress. SOC rendering and search profiling remain follow-up work.
+**Progress** - The [page performance report](docs/page-performance.md) records local measurements for all seven pages. DSA loads embedded labs on demand, reducing initial resource bytes by about 88% in the sample. Standalone 2D lab links now avoid Three.js, reducing initial resource bytes by about 91%. Opening a 3D lab for the first time takes longer in both cases. The C/C++ quiz now pages its number grid, reducing navigation work while preserving the question bank and saved progress. The SOC guide caches search text and tracks visible sections with IntersectionObserver, with a fallback for older browsers. At 4× CPU throttling, nine searches fell from 42 ms to 10 ms in the desktop sample. Layout and startup remain follow-up areas. Search, navigation and drills retain direct-file support.
 
 ## Delivery and review cadence
 

@@ -25,58 +25,86 @@
       }
     }
 
-    // Scroll Spy - Highlight active section in navigation
-    function updateActiveNavigation() {
-      if (!state.sections || !state.sections.length || !state.navLinks) return;
-      let currentSection = '';
-      const scrollPosition = window.scrollY + SCROLL_OFFSET;
-      const documentHeight = document.documentElement.scrollHeight;
-      const windowHeight = window.innerHeight;
+    let activeSection = null;
+    let sectionObserver = null;
+    let bottomObserver = null;
 
-      // Check if at bottom of page
-      if (window.scrollY + windowHeight >= documentHeight - BOTTOM_THRESHOLD) {
-        currentSection = state.sections[state.sections.length - 1].getAttribute('id');
-      }
-      // Check if at top of page
-      else if (window.scrollY < SCROLL_OFFSET) {
-        currentSection = state.sections[0].getAttribute('id');
-      }
-      // Find current section based on scroll position
-      else {
-        state.sections.forEach(function (section) {
-          const sectionTop = section.offsetTop;
-          const sectionHeight = section.offsetHeight;
-
-          if (scrollPosition >= sectionTop && scrollPosition <= sectionTop + sectionHeight) {
-            currentSection = section.getAttribute('id');
-          }
-        });
-
-        // Fallback: if no section matched, find the closest section above
-        if (!currentSection) {
-          let closestSection = state.sections[0];
-          let closestDistance = Math.abs(scrollPosition - closestSection.offsetTop);
-
-          state.sections.forEach(function (section) {
-            const distance = Math.abs(scrollPosition - section.offsetTop);
-            if (distance < closestDistance && section.offsetTop <= scrollPosition) {
-              closestSection = section;
-              closestDistance = distance;
-            }
-          });
-          currentSection = closestSection.getAttribute('id');
-        }
-      }
-
-      // Update active states and ARIA attributes
+    function setActiveSection(id) {
+      if (id === activeSection) return;
+      activeSection = id;
       state.navLinks.forEach(function (link) {
-        link.classList.remove('active');
-        link.removeAttribute('aria-current');
-        if (link.getAttribute('href') === '#' + currentSection) {
-          link.classList.add('active');
-          link.setAttribute('aria-current', 'location');
-        }
+        const active = link.getAttribute('href') === '#' + id;
+        link.classList.toggle('active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
       });
+    }
+
+    // Fallback for browsers without IntersectionObserver.
+    function updateActiveNavigation() {
+      if (!state.sections || !state.navLinks) return;
+      const sections = Array.from(state.sections).filter(function (section) { return !section.hidden; });
+      if (!sections.length) { setActiveSection(null); return; }
+      const position = window.scrollY + SCROLL_OFFSET;
+      let current = sections[0].id;
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - BOTTOM_THRESHOLD) {
+        current = sections[sections.length - 1].id;
+      } else {
+        sections.forEach(function (section) {
+          if (section.offsetTop <= position) current = section.id;
+        });
+      }
+      setActiveSection(current);
+    }
+
+    function observeSections() {
+      if (!('IntersectionObserver' in window)) {
+        updateActiveNavigation();
+        return;
+      }
+      if (sectionObserver) sectionObserver.disconnect();
+      if (bottomObserver) bottomObserver.disconnect();
+      const intersecting = new Set();
+      let atBottom = false;
+      function highlightVisibleSection() {
+        const visible = Array.from(state.sections).filter(function (section) { return !section.hidden; });
+        if (atBottom) {
+          setActiveSection(visible.length ? visible[visible.length - 1].id : null);
+          return;
+        }
+        // Prefer the later section when a boundary crosses the reading area.
+        let current = null;
+        visible.forEach(function (section) {
+          if (intersecting.has(section)) current = section;
+        });
+        if (current) setActiveSection(current.id);
+      }
+      const bottomMargin = Math.max(0, window.innerHeight - SCROLL_OFFSET - 80);
+      const observer = new IntersectionObserver(function (entries) {
+        if (sectionObserver !== observer) return;
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && !entry.target.hidden) intersecting.add(entry.target);
+          else intersecting.delete(entry.target);
+        });
+        highlightVisibleSection();
+      }, { rootMargin: '-' + SCROLL_OFFSET + 'px 0px -' + bottomMargin + 'px 0px' });
+      sectionObserver = observer;
+      const visible = Array.from(state.sections).filter(function (section) { return !section.hidden; });
+      if (!visible.some(function (section) { return section.id === activeSection; })) {
+        setActiveSection(visible.length ? visible[0].id : null);
+      }
+      visible.forEach(function (section) { observer.observe(section); });
+      // The final section may be too short to reach the reading area at the end.
+      const footer = document.querySelector('.site-footer');
+      if (footer) {
+        const endObserver = new IntersectionObserver(function (entries) {
+          if (bottomObserver !== endObserver) return;
+          atBottom = entries[0].intersectionRatio >= 1;
+          highlightVisibleSection();
+        }, { threshold: 1 });
+        bottomObserver = endObserver;
+        endObserver.observe(footer);
+      }
     }
 
     // Mobile menu auto-close on link click
@@ -99,7 +127,7 @@
             e.preventDefault();
             const targetSection = document.querySelector(targetId);
             if (targetSection) {
-              targetSection.scrollIntoView({ behavior: 'smooth' });
+              targetSection.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
               history.pushState(null, null, targetId);
             }
           }
@@ -147,20 +175,22 @@
       state.sidebarBackdrop = document.querySelector('[data-sidebar-backdrop]');
       state.sidebarClose = document.querySelector('[data-sidebar-close]');
 
-      updateActiveNavigation();
+      observeSections();
+      document.addEventListener('soc:guide-filter', observeSections);
+      window.addEventListener('resize', observeSections);
       setupMobileMenuClose();
       setupNavigationClick();
       setupSidebarDrawer();
 
-      // Update active navigation on scroll with throttling
-      let isScrolling = false;
-      window.addEventListener('scroll', function () {
-        if (!isScrolling) {
+      if (!('IntersectionObserver' in window)) {
+        let isScrolling = false;
+        window.addEventListener('scroll', function () {
+          if (isScrolling) return;
+          isScrolling = true;
           window.requestAnimationFrame(function () {
             updateActiveNavigation();
             isScrolling = false;
           });
-          isScrolling = true;
-        }
-      });
+        }, { passive: true });
+      }
     });

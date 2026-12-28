@@ -1,0 +1,139 @@
+{
+  "environment": {
+    "browser": "159.0.8154.6",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "viewport": "1280x900",
+    "network": "localhost, unthrottled, fresh contexts",
+    "cpuRate": 1,
+    "reducedMotion": true,
+    "runs": 5,
+    "baselineRef": null,
+    "routeWorktree": true
+  },
+  "median": {
+    "domMs": 122,
+    "loadMs": 122,
+    "elements": 4870,
+    "sections": 20,
+    "copyButtons": 64,
+    "searchBatchMs": 2,
+    "scrollSampleMs": 392,
+    "searchLayoutMs": 0.1,
+    "searchScriptMs": 1.6,
+    "scrollLayoutMs": 13.0,
+    "scrollScriptMs": 0.7,
+    "scrollStyleMs": 4.4
+  },
+  "samples": [
+    {
+      "domMs": 146,
+      "loadMs": 147,
+      "elements": 4870,
+      "sections": 20,
+      "copyButtons": 64,
+      "searchBatchMs": 2,
+      "scrollSampleMs": 392,
+      "searchLayoutMs": 0.1,
+      "searchScriptMs": 1.7,
+      "scrollLayoutMs": 12.9,
+      "scrollScriptMs": 0.7,
+      "scrollStyleMs": 4.4
+    },
+    {
+      "domMs": 125,
+      "loadMs": 125,
+      "elements": 4870,
+      "sections": 20,
+      "copyButtons": 64,
+      "searchBatchMs": 2,
+      "scrollSampleMs": 390,
+      "searchLayoutMs": 0.2,
+      "searchScriptMs": 1.6,
+      "scrollLayoutMs": 12.9,
+      "scrollScriptMs": 0.8,
+      "scrollStyleMs": 4.3
+    },
+    {
+      "domMs": 122,
+      "loadMs": 122,
+      "elements": 4870,
+      "sections": 20,
+      "copyButtons": 64,
+      "searchBatchMs": 2,
+      "scrollSampleMs": 395,
+      "searchLayoutMs": 0.2,
+      "searchScriptMs": 1.7,
+      "scrollLayoutMs": 13.0,
+      "scrollScriptMs": 0.7,
+      "scrollStyleMs": 4.3
+    },
+    {
+      "domMs": 80,
+      "loadMs": 81,
+      "elements": 4870,
+      "sections": 20,
+      "copyButtons": 64,
+      "searchBatchMs": 2,
+      "scrollSampleMs": 396,
+      "searchLayoutMs": 0.0,
+      "searchScriptMs": 1.5,
+      "scrollLayoutMs": 13.1,
+      "scrollScriptMs": 0.7,
+      "scrollStyleMs": 5.4
+    },
+    {
+      "domMs": 118,
+      "loadMs": 119,
+      "elements": 4870,
+      "sections": 20,
+      "copyButtons": 64,
+      "searchBatchMs": 2,
+      "scrollSampleMs": 388,
+      "searchLayoutMs": 0.0,
+      "searchScriptMs": 1.5,
+      "scrollLayoutMs": 13.4,
+      "scrollScriptMs": 0.7,
+      "scrollStyleMs": 5.1
+    }
+  ],
+  "startupProfile": [
+    {
+      "function": "(anonymous)",
+      "file": "soc-triage.js",
+      "line": 238,
+      "sampleMs": 3.1
+    },
+    {
+      "function": "node",
+      "file": "soc-investigation.js",
+      "line": 7,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "(anonymous)",
+      "file": "soc-guide.js",
+      "line": 93,
+      "sampleMs": 1.5
+    },
+    {
+      "function": "render",
+      "file": "soc-triage.js",
+      "line": 303,
+      "sampleMs": 1.5
+    }
+  ],
+  "interactionProfile": [
+    {
+      "function": "observeSections",
+      "file": "soc-guide.js",
+      "line": 60,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "IntersectionObserver.rootMargin",
+      "file": "soc-guide.js",
+      "line": 83,
+      "sampleMs": 1.6
+    }
+  ]
+}

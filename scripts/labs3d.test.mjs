@@ -585,6 +585,12 @@ test('SOC Guide triage drills and live section filter validate verdicts and sear
   assert.deepEqual(filterGuideSections(sampleSections, ''), ['splunk', 'sentinel', 'linux']);
   assert.deepEqual(filterGuideSections(sampleSections, 'kql 4625'), ['sentinel']);
   assert.deepEqual(filterGuideSections(sampleSections, 'nonexistent_token_xyz'), []);
+  const cachedSections = sampleSections.map(section => ({
+    id: section.id, searchTextLower: section.searchText.toLowerCase()
+  }));
+  for (const query of [' KQL 4625 ', 'LINUX log', '', 'missing']) {
+    assert.deepEqual(filterGuideSections(cachedSections, query), filterGuideSections(sampleSections, query));
+  }
 });
 
 test('Modern C++20/23 and Linux Kernel simulators expose 4 scenarios each with deterministic step summaries', () => {

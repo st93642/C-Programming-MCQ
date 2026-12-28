@@ -173,8 +173,16 @@ try:
         inp.fill("Const Correctness")
         page.keyboard.press("Enter")
         expect(page.locator("#module-const")).to_have_attribute("open", "")
-        assert page.evaluate("document.querySelector('#module-const').contains(document.activeElement)"), "Focus did not move to #module-const"
+        expect(page.locator("#module-const > summary")).to_be_focused()
+        page.keyboard.press("Tab")
+        assert page.locator("#module-const").evaluate("el => el.contains(document.activeElement)"), "Keyboard continuation left the module"
         assert_below_header(page, "#module-const")
+        inp = open_search(page)
+        inp.fill("Const Correctness")
+        page.keyboard.press("Enter")
+        expect(page.locator("#module-const > summary")).to_be_focused()
+        page.keyboard.press("Tab")
+        assert page.locator("#module-const").evaluate("el => el.contains(document.activeElement)")
 
         # 7. Direct file:// protocol shows server-required cue before activation
         file_page = browser.new_page(viewport={"width": 1280, "height": 800})

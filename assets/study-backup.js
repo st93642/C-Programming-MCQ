@@ -4,6 +4,8 @@
   var labels = {
     'mcq-cpp-quiz-state-v1': 'C/C++ quiz',
     'css-quiz-state-v1': 'Systems quiz',
+    'mcq-cpp-session-v1': 'C/C++ practice session',
+    'css-session-v1': 'Systems practice session',
     'dsa-quiz-progress-v1': 'DSA quiz',
     'mcq-labs-mastery-v1': 'Lab checks',
     'soc-triage-progress-v1': 'SOC drills',
@@ -85,8 +87,41 @@
     }
     return true;
   }
+  function sessionKind(key) {
+    return key === 'mcq-cpp-session-v1' ? 'cpp' : key === 'css-session-v1' ? 'css' : null;
+  }
+  function sessionValid(kind, value) {
+    var prefix = kind === 'cpp' ? 'cpp' : 'sys', bank = root.studyBackupBanks[kind];
+    var validId = function (id) { return typeof id === 'string' && new RegExp('^' + prefix + '-[a-z0-9-]+$').test(id); };
+    if (![1, 2].includes(value.version) || value.kind !== kind || !Array.isArray(value.questionIds) ||
+        !value.questionIds.length || value.questionIds.length > Object.keys(bank).length ||
+        !value.questionIds.every(validId) || new Set(value.questionIds).size !== value.questionIds.length ||
+        !indexIn(value.currentPos, value.questionIds.length) || typeof value.submitted !== 'boolean' ||
+        typeof value.source !== 'string' || typeof value.label !== 'string' ||
+        !Number.isSafeInteger(value.timeElapsed) || value.timeElapsed < 0) return false;
+    var ids = new Set(value.questionIds);
+    if (value.version === 1) {
+      return object(value.answers) && object(value.checked) &&
+        Object.entries(value.answers).every(function (entry) {
+          var q = bank[entry[0]];
+          return ids.has(entry[0]) && (!q ? answerValid(entry[1], [], null, false) : answerValid(entry[1], q.options, q, true));
+        }) && Object.entries(value.checked).every(function (entry) { return ids.has(entry[0]) && typeof entry[1] === 'boolean'; });
+    }
+    return object(value.records) && Object.entries(value.records).every(function (entry) {
+      var id = entry[0], r = entry[1], q = bank[id];
+      if (!ids.has(id) || !object(r) || !Array.isArray(r.options) ||
+          !r.options.every(function (o) { return typeof o === 'string'; }) ||
+          !Number.isInteger(r.revision) || r.revision < 1 || typeof r.checked !== 'boolean' ||
+          !Object.hasOwn(r, 'answer')) return false;
+      // Older revisions retain their saved option text for the session sanitizer.
+      var shape = q && q.revision === r.revision ? q : null;
+      return answerValid(r.answer, r.options, shape, false);
+    });
+  }
   function validValue(key, value) {
     if (!object(value) || !safeTree(value)) return false;
+    var kind = sessionKind(key);
+    if (kind) return sessionValid(kind, value);
     if (key === 'mcq-cpp-quiz-state-v1' || key === 'css-quiz-state-v1') return quizValid(key, value);
     if (key === 'dsa-quiz-progress-v1') return Object.entries(value).every(function (entry) {
       var q = Object.hasOwn(root.studyBackupBanks.dsa, entry[0]) ? root.studyBackupBanks.dsa[entry[0]] : null;
@@ -136,9 +171,26 @@
     return text;
   }
   function preview(key, value) {
-    var kind = key === 'mcq-cpp-quiz-state-v1' ? 'cpp' : key === 'css-quiz-state-v1' ? 'css' : null;
+    var session = sessionKind(key);
+    var kind = session || (key === 'mcq-cpp-quiz-state-v1' ? 'cpp' : key === 'css-quiz-state-v1' ? 'css' : null);
     if (!kind) return null;
     var bank = root.studyBackupBanks[kind], counts = { retained: 0, remapped: 0, dropped: 0 };
+    if (session) {
+      counts.review = value.questionIds.filter(function (id) {
+        var q = bank[id], record = value.records && value.records[id];
+        return !q || (record && (record.revision !== q.revision ||
+          record.options.length !== q.options.length || record.options.some(function (o, i) { return o !== q.options[i]; }))) ||
+          (value.version === 1 && q.revision > 1);
+      }).length;
+    }
+    if (session && value.version === 1) {
+      Object.entries(value.answers).forEach(function (entry) {
+        var q = bank[entry[0]];
+        if (q && q.revision === 1) counts.retained++;
+        else counts.dropped++;
+      });
+      return counts;
+    }
     if (value.version !== 2) {
       Object.keys(value.userAnswers).forEach(function (position) {
         if (value.userAnswers[position] === null) return;
@@ -169,6 +221,7 @@
       var records = value.version === 2 ? value.records : value.userAnswers;
       return Object.keys(records || {}).length + ' saved question records';
     }
+    if (sessionKind(key)) return value.questionIds.length + ' questions, resuming at ' + (value.currentPos + 1);
     if (key === 'mcq-study-flags-v1')
       return ['cpp', 'css', 'dsa'].reduce(function (n, b) { return n + value[b].length; }, 0) + ' flags';
     if (key === 'mcq-study-paths-v1')

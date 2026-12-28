@@ -9,6 +9,8 @@ GCC on Windows and Clang in Ubuntu on WSL were used for the published reports. T
 GCC 16.2.0 on Windows and Clang 21.1.8 on Ubuntu produced zero required failures. Each example report has 60 output matches, including all 52 historical IDs. Each lab and module report covers 59 lab script listings and 29 complete module programs. The module programs matched their recorded outputs and exit codes. Lab fragments are generally syntax-checked only. One intentional error matched its diagnostic pattern.
 
 The five platform differences are the POSIX pipe program and four POSIX/Linux lab snippets. Clang checked their syntax on Linux. Windows records the API dependency. No process, socket or namespace operations are executed by the lab fragment checks.
+
+The audit refresh following `664b9a5` found unchanged listing and generated-source hashes and unchanged outcomes. The exam and lab HTML changes moved the recorded line locations. GCC was rerun on Windows. The Clang example audit reused matching generated sources, standards, inputs and compiler evidence. The lab/module audit was rerun on both toolchains before refreshing its file fingerprints.
 ## Run the audits
 
 With GCC or Clang and a C++23 standard library available, run
@@ -28,6 +30,8 @@ The example audit accepts --reuse to reuse successful checks with identical gene
     node scripts/example-toolchain-comparison.mjs --check
     node scripts/example-audit.mjs --check --report=reports/example-audit-clang.json
     node scripts/lab-module-audit.mjs --check --report=reports/lab-module-audit-clang.json
+
+The lab/module audit also accepts `--reuse`. It checks the compiler and toolchain, then reuses matching module source and expected output or matching generated lab source, standard and context.
 
 ## Interpret results
 

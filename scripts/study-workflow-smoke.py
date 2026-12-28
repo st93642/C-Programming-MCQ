@@ -557,6 +557,49 @@ try:
                 assert home.evaluate("(key) => localStorage.getItem(key)", key) == reset
                 context.close()
         print("PASS cross-tab restore and reset with running and paused timers")
+        for filename, key in [("cpp-questions.html", "mcq-cpp-session-v1"),
+                              ("computer-systems-structure-quiz.html", "css-session-v1")]:
+            context = browser.new_context(accept_downloads=True)
+            quiz = context.new_page()
+            quiz.goto(f"{base}/{filename}")
+            quiz.locator("#start-topic-session-btn").click()
+            options = quiz.locator('.option:has(input[type="radio"]), .option:has(input[type="checkbox"])')
+            options.first.click()
+            quiz.locator("#next-btn").click()
+            saved = quiz.evaluate("(key) => JSON.parse(localStorage.getItem(key))", key)
+            assert saved["currentPos"] == 1 and saved["records"]
+            quiz.locator("#exit-session-btn").click()
+            saved = quiz.evaluate("(key) => JSON.parse(localStorage.getItem(key))", key)
+            home = context.new_page()
+            home.goto(base)
+            with home.expect_download() as download:
+                home.locator("#export-study").click()
+            exported = json.loads(Path(download.value.path()).read_text(encoding="utf-8"))
+            assert exported["entries"][key]["currentPos"] == 1
+            home.locator("#import-study").set_input_files({
+                "name": "session.json", "mimeType": "application/json",
+                "buffer": json.dumps(exported).encode()})
+            expect(home.locator("#import-preview")).to_be_visible()
+            home.locator("#cancel-import").click()
+            assert home.evaluate("(key) => JSON.parse(localStorage.getItem(key))", key) == saved
+            quiz.locator("#resume-session-btn").click()
+            options.first.click()
+            home.locator("#import-study").set_input_files({
+                "name": "session.json", "mimeType": "application/json",
+                "buffer": json.dumps(exported).encode()})
+            home.locator(f"#import-sections input[value='{key}']").check()
+            home.locator("#confirm-import").click()
+            home.locator("#confirm-import-modal-btn").click()
+            expect(quiz.get_by_role("alert")).to_contain_text("Saving is paused")
+            quiz.reload()
+            expect(quiz.locator("#session-banner")).to_be_visible()
+            assert quiz.evaluate("(key) => JSON.parse(localStorage.getItem(key)).currentPos", key) == 1
+            quiz.locator("#prev-btn").click()
+            answer = saved["records"][saved["questionIds"][0]]["answer"]
+            for index in answer if isinstance(answer, list) else [answer]:
+                expect(quiz.locator(f'.option input[value="{index}"]')).to_be_checked()
+            context.close()
+        print("PASS unfinished session export, cancel, cross-tab restore and resume")
         context = browser.new_context()
         home = context.new_page()
         home.goto(base)

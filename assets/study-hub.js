@@ -451,6 +451,7 @@
         var previewCounts = studyBackup.preview(key, entries[key]);
         var summary = previewCounts ? ' · ' + previewCounts.retained + ' retained, ' + previewCounts.remapped +
           ' remapped, ' + previewCounts.dropped + ' dropped' : '';
+        if (previewCounts && previewCounts.review) summary += ' · ' + previewCounts.review + ' questions need review';
         label.append(check, document.createTextNode(' ' + studyBackup.labels[key] + ' · ' + studyBackup.describe(key, entries[key]) + summary +
           (exists ? ' · replaces existing progress' : ' · new progress')));
         sections.appendChild(label);

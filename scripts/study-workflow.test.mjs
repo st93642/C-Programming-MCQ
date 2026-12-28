@@ -43,6 +43,40 @@ test('guided links refer to existing chapters, labs, categories and quiz topics'
   }
 });
 
+test('unfinished sessions export and restore selectively with bank and revision checks', () => {
+  const { studyBackup, studyBackupBanks, storage } = setup();
+  for (const [kind, key, id] of [
+    ['cpp', 'mcq-cpp-session-v1', 'cpp-0001'], ['css', 'css-session-v1', 'sys-0001']
+  ]) {
+    const q = studyBackupBanks[kind][id];
+    const session = { version: 2, kind, source: 'topic', label: 'Practice', questionIds: [id],
+      currentPos: 0, records: { [id]: { options: [...q.options], revision: q.revision,
+        answer: q.type === 'multiple' ? [0] : 0, checked: true } }, submitted: false, timeElapsed: 12 };
+    assert.equal(studyBackup.validValue(key, session), true);
+    storage.setItem(key, JSON.stringify(session));
+    const entries = studyBackup.parse(studyBackup.exportData(storage));
+    assert.equal(entries[key].currentPos, 0);
+    const changed = structuredClone(session);
+    changed.records[id].revision++;
+    assert.equal(studyBackup.preview(key, changed).dropped, 1);
+    assert.equal(studyBackup.preview(key, changed).review, 1);
+    changed.records[id].revision--;
+    changed.records[id].options.reverse();
+    assert.equal(studyBackup.preview(key, changed).remapped, 1);
+    for (const bad of [{ ...session, kind: kind === 'cpp' ? 'css' : 'cpp' },
+      { ...session, questionIds: [id, id] }, { ...session, currentPos: 1 },
+      { ...session, records: { [id]: { ...session.records[id], answer: 999 } } }])
+      assert.equal(studyBackup.validValue(key, bad), false);
+    storage.setItem('dsa-quiz-progress-v1', '{"cmp-1":0}');
+    storage.setItem(key, 'old');
+    studyBackup.replaceSelected(storage, entries, [key]);
+    assert.deepEqual(JSON.parse(storage.getItem(key)), session);
+    assert.equal(storage.getItem('dsa-quiz-progress-v1'), '{"cmp-1":0}');
+    storage.removeItem(key);
+    storage.removeItem('dsa-quiz-progress-v1');
+  }
+});
+
 test('flags use bank IDs and backup rejects unsupported or malformed data', () => {
   const { studyFlags, studyBackup, storage } = setup();
   assert.equal(studyFlags.toggle('cpp', 'cpp-0001'), true);

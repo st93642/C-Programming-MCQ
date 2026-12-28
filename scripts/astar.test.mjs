@@ -93,6 +93,9 @@ test('weighted preset separates BFS fewest-hop route from Dijkstra and A* cheape
 });
 
 test('BFS, Dijkstra and A* handle equal costs, unequal costs, ties, and unreachable weighted goals deterministically', () => {
+  const adjacent = compareGraphSearches({ width: 2, height: 1, start: 0, goal: 1, walls: [] });
+  assert.equal(adjacent.zero.expanded, 2);
+  assert.equal(adjacent.manhattan.expanded, 2);
   // Equal-cost grid: all 3 agree on hops and cost
   const equalMap = { width: 5, height: 4, start: 0, goal: 19, walls: [6, 11], weights: {} };
   const eq = compareGraphSearches(equalMap);

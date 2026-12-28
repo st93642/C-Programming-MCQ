@@ -268,7 +268,9 @@
   }
 
   function focusLabDestination(labId, subTarget) {
+    var hash = window.location.hash;
     function attempt(triesLeft) {
+      if (window.location.hash !== hash || activeLab !== labId) return;
       var target = subTarget ? document.getElementById(subTarget) : document.getElementById('panel-' + labId);
       if (!target && subTarget && triesLeft > 0) {
         window.requestAnimationFrame(function () { attempt(triesLeft - 1); });
@@ -551,6 +553,7 @@
     });
 
     var lastFocusInLab = false;
+    var historyFocus = null;
     document.addEventListener('focusin', function (ev) {
       var panel = document.getElementById('panel-' + activeLab);
       lastFocusInLab = !!(ev.target.closest('.lab-tab[role="tab"]') || (panel && panel.contains(ev.target)));
@@ -569,18 +572,28 @@
         selectLab(h, { updateHash: false, focusTab: !!(restore && !catalogHidden) });
       }
       if (restore && ev.type === 'popstate') {
-        if (catalogHidden) {
-          focusLabDestination(h, info.subTarget);
-          return;
-        }
-        window.requestAnimationFrame(function () {
-          if (activeLab === h) document.getElementById('tab-' + h)?.focus({ preventScroll: true });
-        });
+        historyFocus = { hash: window.location.hash, lab: h, subTarget: info.subTarget, catalogHidden: catalogHidden };
+        // Fragment traversal can move focus after popstate. Restore it after the
+        // browser has processed the fragment and the corresponding hashchange.
+        var pendingFocus = historyFocus;
+        window.setTimeout(function () { restoreHistoryFocus(pendingFocus); }, 50);
+        return;
+      }
+      if (ev.type === 'hashchange' && historyFocus && historyFocus.hash === window.location.hash) {
+        var traversalFocus = historyFocus;
+        window.setTimeout(function () { restoreHistoryFocus(traversalFocus); }, 0);
         return;
       }
       if (info.subTarget || info.isPanel || ev.type === 'hashchange') {
         focusLabDestination(h, info.subTarget);
       }
+    }
+    function restoreHistoryFocus(pending) {
+      if (historyFocus !== pending) return;
+      historyFocus = null;
+      if (!pending || pending.hash !== window.location.hash || pending.lab !== activeLab) return;
+      if (pending.catalogHidden) focusLabDestination(pending.lab, pending.subTarget);
+      else document.getElementById('tab-' + pending.lab)?.focus({ preventScroll: true });
     }
     window.addEventListener('hashchange', syncLocation);
     window.addEventListener('popstate', syncLocation);

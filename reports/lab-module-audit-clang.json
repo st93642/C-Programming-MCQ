@@ -6,9 +6,9 @@
     "targetOS": "linux"
   },
   "fingerprints": {
-    "cpp-questions.html": "e19ae9ad4d5c9dbc7313f9db1de16d4a6131aa402ead886cd0125db80c85fafb",
+    "cpp-questions.html": "a72ca8da7471406c68134dd468a7b428580ddb71086124074e57127187586aa7",
     "docs/lab-example-cases.json": "5f85ecc96929c94df200ddd7ee736981c20fb0076d5ae58bdbd40a86d967230f",
-    "scripts/lab-module-audit.mjs": "5468ebefc4d83b96fa7e6abfb0854bb6dae99aec4d45ef6dec9aeb0d3556f20d",
+    "scripts/lab-module-audit.mjs": "2ea36caffadcf25ad8d66b29f692c04914d77e05c0627b687682f6b79e994169",
     "scripts/lab-example-inventory.mjs": "b1aa4d60b8a97261b433af83b454108c78fe8b05e69cfb0211e735a5b959f91d",
     "scripts/compiler-toolchain.mjs": "ec299766ad0d97049510270c7eef52c8f74c9bb065c9468f25326d6377391035",
     "scripts/example-context.mjs": "0a1b3774e6af242e0f0f0ab07d2bf98ec47eaadd174ec664cabfbf026530ce49",

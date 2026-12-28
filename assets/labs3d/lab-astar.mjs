@@ -72,15 +72,17 @@ export function initAstarLab(panel, { renderConceptCheck }) {
       '<div class="astar-predict-grid">' +
         '<label>Fewest-hop route (BFS) <select id="astar-pred-bfs">' +
           '<option value="">Choose a prediction</option>' +
-          '<option value="bridge">Direct bridge across rough cells (7 hops, cost 15)</option>' +
-          '<option value="detour">Bottom detour around walls (11 hops, cost 11)</option>' +
-          '<option value="same">Both routes have the same hop count</option>' +
+          '<option value="fewer">BFS uses fewer hops</option>' +
+          '<option value="same">Both returned routes use the same number of hops</option>' +
+          '<option value="more">BFS uses more hops</option>' +
+          '<option value="none">Neither search can reach the goal</option>' +
         '</select></label>' +
         '<label>Lowest-cost route (Dijkstra &amp; A*) <select id="astar-pred-cost">' +
           '<option value="">Choose a prediction</option>' +
-          '<option value="bridge">Direct bridge across rough cells (7 hops, cost 15)</option>' +
-          '<option value="detour">Bottom detour around walls (11 hops, cost 11)</option>' +
-          '<option value="none">No valid path exists</option>' +
+          '<option value="bfs">The BFS route costs less</option>' +
+          '<option value="same">Both returned routes have the same cost</option>' +
+          '<option value="weighted">The lowest-cost route costs less</option>' +
+          '<option value="none">Neither search can reach the goal</option>' +
         '</select></label>' +
       '</div>' +
       '<div class="astar-controls">' +
@@ -94,11 +96,11 @@ export function initAstarLab(panel, { renderConceptCheck }) {
     '<div class="lab-subcard">' +
       '<h3 class="lab-subcard-title">Try a challenge</h3>' +
       '<ol class="lab-lesson-list">' +
-        '<li>Switch to <strong>Weighted detour</strong>, predict both routes, then compare BFS (7 hops, cost 15) against Dijkstra and A* (11 hops, cost 11).</li>' +
+        '<li>Switch to <strong>Weighted detour</strong>, predict the routes, then finish the searches to compare their hops and costs.</li>' +
         '<li>Compare expansion counts between Dijkstra (h = 0) and A* (Manhattan) on both Barrier detour and Weighted detour. The goal counts as expanded.</li>' +
         '<li>Paint rough terrain cells (cost 5) with the Grid tool and watch when the lowest-cost route switches around them.</li>' +
       '</ol>' +
-      '<details class="tutorial-deep"><summary>Worked guidance</summary><div class="tutorial-deep-body"><p>BFS uses a FIFO queue and counts edges only, so it guarantees the fewest hops even when those cells are expensive. Dijkstra orders the frontier by cumulative cost g(n), and A* orders by f(n) = g(n) + h(n). Because every move costs at least 1, Manhattan distance is a lower bound on remaining cost, so A* finds the same minimum weighted cost as Dijkstra while expanding fewer cells.</p></div></details>' +
+      '<details class="tutorial-deep"><summary>Worked guidance</summary><div class="tutorial-deep-body"><p>BFS uses a FIFO queue and counts edges only, so it guarantees the fewest hops even when those cells are expensive. Dijkstra orders the frontier by cumulative cost g(n), and A* orders by f(n) = g(n) + h(n). Because every move costs at least 1, Manhattan distance is a lower bound on remaining cost, so A* finds the same minimum weighted cost as Dijkstra. The number of expanded cells depends on the map and tie breaking. Both algorithms can expand the same number.</p></div></details>' +
       '<p class="card-meta"><a href="dsa.html#ch-graphs">Graph algorithms tutorial</a> &middot; <a href="dsa.html?topic=graphs#quizzes">Graph quiz practice</a> &middot; <a href="labs.html#panel-graph3d">3D Graph Algorithms lab</a> &middot; Reference: <a href="https://web.stanford.edu/class/ee365/lectures/astar.pdf" target="_blank" rel="noopener noreferrer">Stanford EE365 A* lecture</a></p>' +
     '</div>';
 
@@ -113,6 +115,12 @@ export function initAstarLab(panel, { renderConceptCheck }) {
   let timer = null;
   let visible = !panel.hidden;
   const cells = [];
+
+  function clearPrediction() {
+    el('pred-bfs').value = '';
+    el('pred-cost').value = '';
+    el('pred-feedback').textContent = '';
+  }
 
   function stop() {
     if (timer !== null) window.clearInterval(timer);
@@ -191,6 +199,7 @@ export function initAstarLab(panel, { renderConceptCheck }) {
     }
     map.weights = nextWeights;
     el('map').value = 'custom';
+    clearPrediction();
     el('notice').textContent = 'Map updated. Search reset.';
     rebuild();
   }
@@ -390,11 +399,18 @@ export function initAstarLab(panel, { renderConceptCheck }) {
       fb.textContent = 'Choose a prediction for both BFS and Dijkstra/A* before checking.';
       return;
     }
-    if (bfsGuess === 'bridge' && costGuess === 'detour') {
-      fb.textContent = 'Correct! BFS ignores terrain weights and picks the 7-hop bridge (cost 15), while Dijkstra and A* take the 11-hop detour around the rough cells for a lower total cost of 11.';
-    } else {
-      fb.textContent = 'Not quite. BFS only counts hops so it crosses the two rough cells (7 hops, cost 15). Dijkstra and A* minimize total entry cost, taking the bottom detour (11 hops, cost 11). Step through each algorithm to verify.';
-    }
+    const bfs = comparison.bfs, weighted = comparison.zero;
+    const hops = !bfs.found ? 'none' : bfs.hops < weighted.hops ? 'fewer' :
+      bfs.hops > weighted.hops ? 'more' : 'same';
+    const cost = !bfs.found ? 'none' : bfs.cost < weighted.cost ? 'bfs' :
+      bfs.cost > weighted.cost ? 'weighted' : 'same';
+    const detail = bfs.found
+      ? 'BFS: ' + bfs.hops + ' hops, cost ' + bfs.cost + '. Dijkstra: ' +
+        weighted.hops + ' hops, cost ' + weighted.cost + '. A*: ' +
+        comparison.manhattan.hops + ' hops, cost ' + comparison.manhattan.cost + '.'
+      : 'The goal is unreachable for all three searches.';
+    fb.textContent = (bfsGuess === hops && costGuess === cost ? 'Correct! ' : 'Not quite. ') +
+      detail + ' Step through the searches to inspect the routes.';
   });
 
   el('map').addEventListener('change', () => {
@@ -403,7 +419,7 @@ export function initAstarLab(panel, { renderConceptCheck }) {
     map = astarPreset(baseMap);
     selected = map.start;
     el('notice').textContent = '';
-    el('pred-feedback').textContent = '';
+    clearPrediction();
     rebuild();
   });
   el('restore').addEventListener('click', () => {
@@ -411,6 +427,7 @@ export function initAstarLab(panel, { renderConceptCheck }) {
     selected = map.start;
     el('map').value = baseMap;
     el('notice').textContent = 'Original map restored.';
+    clearPrediction();
     rebuild();
   });
   el('mode').addEventListener('change', () => { mode = el('mode').value; rebuild(); });

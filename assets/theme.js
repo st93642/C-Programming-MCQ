@@ -231,9 +231,9 @@
     var isStudyAnchor = raw === 'study-modules' || raw === 'systems-modules';
     if (!isDetails && !isStudyAnchor) return;
     if (isDetails) el.open = true;
-    window.requestAnimationFrame(function () {
-      focusDestination(el, { instant: instant });
-    });
+    window.setTimeout(function () {
+      if (window.location.hash === '#' + raw) focusDestination(el, { instant: instant });
+    }, 0);
   }
 
   function initMobileSiteNav() {
@@ -326,6 +326,13 @@
 
   window.addEventListener('hashchange', function () {
     handleDetailsHash(true);
+  });
+  window.addEventListener('load', function () {
+    // Initial fragment scrolling can reset focus after DOMContentLoaded.
+    // Leave focus alone if the learner has already moved into a control.
+    if (document.activeElement === document.body || document.activeElement === document.documentElement) {
+      handleDetailsHash(true);
+    }
   });
 
   // Event delegation handles existing and dynamically inserted toggles

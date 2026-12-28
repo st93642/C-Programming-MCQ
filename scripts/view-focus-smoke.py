@@ -71,8 +71,13 @@ try:
             page.go_back()
             selected_lab(page, "astar")
             expect(page.locator("#tab-astar")).to_be_focused()
-            page.keyboard.press("Tab")
-            assert page.locator("#panel-astar").evaluate("el => el.contains(document.activeElement)")
+            # The scrollable catalog can expose a rail button between the tab and panel.
+            for _ in range(5):
+                page.keyboard.press("Tab")
+                if page.locator("#panel-astar").evaluate("el => el.contains(document.activeElement)"):
+                    break
+            else:
+                raise AssertionError(page.evaluate("document.activeElement.outerHTML.slice(0, 400)"))
             if width <= 960:
                 activate(page, picker_toggle)
                 expect(picker_toggle).to_have_attribute("aria-expanded", "false")
@@ -82,7 +87,7 @@ try:
                 expect(page.locator("#panel-astar")).to_be_hidden()
                 page.go_back()
                 expect(page.locator("#panel-astar")).to_be_visible()
-                assert page.locator("#panel-astar").evaluate("el => el === document.activeElement || el.contains(document.activeElement)")
+                expect(page.locator("#panel-astar h2")).to_be_focused()
 
             page.goto(base + "/dsa.html#quizzes", wait_until="networkidle")
             topic = page.locator("[data-quiz-topic]").nth(1)

@@ -84,6 +84,28 @@ export function isAllowedPath(reqPath) {
   return false;
 }
 
+// An explicit coding takes precedence over the wildcard, including q=0.
+export function encodingQuality(header) {
+  const values = new Map();
+  for (const part of String(header || '').split(',')) {
+    const [rawName, ...params] = part.trim().toLowerCase().split(';');
+    const name = rawName.trim();
+    if (!name) continue;
+    let quality = 1;
+    for (const param of params) {
+      const match = /^\s*q\s*=\s*(0(?:\.\d{0,3})?|1(?:\.0{0,3})?)\s*$/.exec(param);
+      if (!match) { quality = 0; break; }
+      quality = Number(match[1]);
+    }
+    values.set(name, Math.max(values.get(name) ?? 0, quality));
+  }
+  return {
+    gzip: values.get('gzip') ?? values.get('*') ?? 0,
+    identity: values.get('identity') ?? (values.get('*') === 0 ? 0 : 1),
+    identityExplicit: values.has('identity')
+  };
+}
+
 export function createApp() {
   const app = express();
   app.disable('x-powered-by');
@@ -117,15 +139,6 @@ export function createApp() {
   });
 
   app.use((req, res, next) => {
-    if (req.method !== 'GET' || req.headers.range) {
-      next();
-      return;
-    }
-    const accept = String(req.headers['accept-encoding'] || '');
-    if (!/\bgzip\b/i.test(accept)) {
-      next();
-      return;
-    }
     const filePath = resolveAllowedDiskPath(req.path);
     if (!filePath) {
       next();
@@ -133,23 +146,34 @@ export function createApp() {
     }
     const ext = path.extname(filePath).toLowerCase();
     const contentType = COMPRESSIBLE_TYPES.get(ext);
-    if (!contentType) {
-      next();
-      return;
-    }
     fs.stat(filePath, (statErr, stat) => {
-      if (statErr || !stat.isFile() || stat.size < 1024) {
+      if (statErr || !stat.isFile()) {
+        next();
+        return;
+      }
+      res.vary('Accept-Encoding');
+      const quality = encodingQuality(req.headers['accept-encoding']);
+      const canGzip = !!contentType && (stat.size >= 1024 || quality.identity === 0);
+      const useGzip = canGzip && quality.gzip > 0 &&
+        (!quality.identityExplicit || quality.gzip >= quality.identity) &&
+        (!req.headers.range || quality.identity === 0);
+      if (!useGzip) {
+        if (quality.identity === 0) {
+          res.status(406).type('text/plain').send('No acceptable encoding');
+          return;
+        }
         next();
         return;
       }
       res.setHeader('Content-Type', contentType);
       res.setHeader('Content-Encoding', 'gzip');
-      res.setHeader('Vary', 'Accept-Encoding');
+      if (req.method === 'HEAD') { res.end(); return; }
       const stream = fs.createReadStream(filePath);
       const gzip = zlib.createGzip({ level: 6 });
       stream.on('error', () => {
-        if (!res.headersSent) next();
+        res.destroy();
       });
+      gzip.on('error', () => res.destroy());
       stream.pipe(gzip).pipe(res);
     });
   });

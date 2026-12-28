@@ -1,0 +1,139 @@
+{
+  "platform": "Windows-11-10.0.26200-SP0",
+  "browserChecksIncluded": true,
+  "passed": true,
+  "checks": [
+    {
+      "name": "validation",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 0.47
+    },
+    {
+      "name": "node tests",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 2.5
+    },
+    {
+      "name": "question provenance",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 0.61
+    },
+    {
+      "name": "example audit fingerprints",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 0.19
+    },
+    {
+      "name": "browser-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 17.78
+    },
+    {
+      "name": "static-file-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 2.06
+    },
+    {
+      "name": "accessibility-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 8.83
+    },
+    {
+      "name": "visual-accessibility-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 47.64
+    },
+    {
+      "name": "lab-keyboard-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 23.73
+    },
+    {
+      "name": "view-focus-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 6.98
+    },
+    {
+      "name": "quick-search-browser-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 7.91
+    },
+    {
+      "name": "motion-browser-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 34.53
+    },
+    {
+      "name": "interaction-contrast-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 3.61
+    },
+    {
+      "name": "guided-labs-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 3.72
+    },
+    {
+      "name": "study-workflow-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 39.17
+    },
+    {
+      "name": "cpp-grid-browser-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 3.89
+    },
+    {
+      "name": "soc-guide-browser-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 3.28
+    },
+    {
+      "name": "dsa-lazy-browser-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 2.73
+    },
+    {
+      "name": "labs-lazy-browser-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 9.08
+    },
+    {
+      "name": "astar-browser-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 5.72
+    },
+    {
+      "name": "allocator-browser-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 6.05
+    },
+    {
+      "name": "optimizer-browser-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 5.33
+    }
+  ]
+}

@@ -47,6 +47,11 @@ const toolchain = createToolchain();
 const version = toolchain.run(['--version']);
 if (version.status !== 0) throw new Error('C++ compiler unavailable.');
 const compiler = version.stdout.split(/\r?\n/)[0];
+const previous = process.argv.includes('--reuse') && fs.existsSync(reportFile)
+  ? JSON.parse(fs.readFileSync(reportFile, 'utf8')) : null;
+const cached = new Map(previous?.compiler === compiler &&
+  JSON.stringify(previous.toolchain) === JSON.stringify(toolchain.description)
+  ? previous.entries.map(e => [e.group + '/' + e.id, e]) : []);
 const headers = ['iostream', 'vector', 'string', 'algorithm', 'utility', 'tuple', 'memory', 'mutex',
   'thread', 'atomic', 'queue', 'stack', 'map', 'set', 'limits', 'cstring', 'cstdlib', 'cstdint',
   'cstdio', 'climits', 'stdexcept', 'type_traits', 'numeric', 'iomanip', 'functional'];
@@ -57,6 +62,12 @@ const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'study-lab-audit-'));
 const exe = path.join(temp, process.platform === 'win32' && !process.env.CXX_WSL_DISTRO ? 'sample.exe' : 'sample');
 try {
   for (const item of modules) {
+    const prior = cached.get('module/' + item.id);
+    if (prior?.outcome === 'output-match' && prior.hash === item.hash && prior.standard === item.standard &&
+        prior.output === item.output && prior.exitCode === item.exitCode) {
+      entries.push(prior);
+      continue;
+    }
     const build = toolchain.run(['-std=' + item.standard, '-pthread', '-pedantic-errors', '-x', 'c++', '-', '-o', exe],
       { input: item.code });
     const result = build.status === 0 ? toolchain.execute(exe, { input: '', timeout: 10000, cwd: temp }) : null;
@@ -79,6 +90,13 @@ try {
     const source = spec.scope === 'complete' ? item.code :
       (standard === 'c++23' ? '#include <expected>\n' : '') +
       (standard !== 'c++17' ? modern : '') + preamble + classifiedSource(item.code, spec);
+    const prior = cached.get('lab-script/' + item.id);
+    if (prior && prior.sourceHash === sha256(source) && prior.standard === standard &&
+        JSON.stringify(prior.context) === JSON.stringify(spec) &&
+        ['syntax-pass', 'expected-error'].includes(prior.outcome)) {
+      entries.push({ ...base, standard, context: spec, sourceHash: prior.sourceHash, outcome: prior.outcome });
+      continue;
+    }
     const build = toolchain.run(['-std=' + standard, '-pthread', '-pedantic-errors', '-fsyntax-only', '-x', 'c++', '-'],
       { input: source });
     const diagnostic = (build.stderr || build.error?.message || '').slice(0, 3000);

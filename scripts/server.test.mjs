@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import zlib from 'node:zlib';
-import { createApp, isAllowedPath } from '../server.js';
+import { createApp, encodingQuality, isAllowedPath } from '../server.js';
 
 function request(server, reqPath, method = 'GET', extraHeaders = {}) {
   return new Promise((resolve, reject) => {
@@ -16,7 +16,7 @@ function request(server, reqPath, method = 'GET', extraHeaders = {}) {
         });
         res.on('end', () => {
           const raw = Buffer.concat(chunks);
-          const body = res.headers['content-encoding'] === 'gzip'
+          const body = method !== 'HEAD' && res.headers['content-encoding'] === 'gzip'
             ? zlib.gunzipSync(raw).toString('utf8')
             : raw.toString('utf8');
           resolve({ status: res.statusCode, headers: res.headers, body, rawLength: raw.length });
@@ -110,5 +110,46 @@ test('Express server serves study pages, security headers, gzip, and blocks inte
     assert.equal(blockedPost.status, 405);
   } finally {
     await new Promise((resolve) => server.close(resolve));
+  }
+});
+
+test('encoding negotiation respects explicit qualities, wildcards, HEAD and ranges', async () => {
+  assert.equal(encodingQuality('gzip;q=0, *;q=1').gzip, 0);
+  assert.equal(encodingQuality('*;q=0, GZIP;q=0.5').gzip, 0.5);
+  assert.equal(encodingQuality('gzip;q=invalid').gzip, 0);
+  const server = await new Promise(resolve => {
+    const s = createApp().listen(0, '127.0.0.1', () => resolve(s));
+  });
+  try {
+    for (const path of ['/assets/theme.css', '/vendor/three/build/three.module.js',
+      '/vendor/three/examples/jsm/controls/OrbitControls.js']) {
+      const plain = await request(server, path, 'GET', { 'Accept-Encoding': 'gzip;q=0' });
+      assert.equal(plain.status, 200);
+      assert.equal(plain.headers['content-encoding'], undefined);
+      assert.match(plain.headers.vary || '', /Accept-Encoding/i);
+      const compressed = await request(server, path, 'GET', { 'Accept-Encoding': 'gzip' });
+      assert.equal(compressed.headers['content-encoding'], 'gzip');
+      assert.equal(compressed.body, plain.body);
+      const head = await request(server, path, 'HEAD', { 'Accept-Encoding': 'gzip' });
+      assert.equal(head.status, 200);
+      assert.equal(head.headers['content-encoding'], 'gzip');
+      assert.equal(head.body, '');
+      const range = await request(server, path, 'GET', { 'Accept-Encoding': 'gzip', Range: 'bytes=0-31' });
+      assert.equal(range.status, 206);
+      assert.equal(range.body, plain.body.slice(0, 32));
+      assert.equal(range.headers['content-encoding'], undefined);
+      const denied = await request(server, path, 'GET', { 'Accept-Encoding': 'gzip;q=0, identity;q=0' });
+      assert.equal(denied.status, 406);
+      const identity = await request(server, path, 'GET', { 'Accept-Encoding': 'gzip;q=0.2, identity;q=0.8' });
+      assert.equal(identity.headers['content-encoding'], undefined);
+    }
+    const missing = await request(server, '/assets/missing-file.css', 'GET', { 'Accept-Encoding': 'gzip' });
+    assert.equal(missing.status, 404);
+    assert.equal(missing.headers['content-encoding'], undefined);
+    const small = await request(server, '/assets/favicon.svg', 'GET', { 'Accept-Encoding': 'gzip, identity;q=0' });
+    assert.equal(small.status, 200);
+    assert.equal(small.headers['content-encoding'], 'gzip');
+  } finally {
+    await new Promise(resolve => server.close(resolve));
   }
 });

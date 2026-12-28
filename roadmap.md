@@ -1,18 +1,8 @@
 # Study compendium roadmap
 
-Start with **R1** to prevent loss of restored answers. **Q1** can proceed independently. Keep only open work here. When a task passes its acceptance check, record the evidence in the linked guide or report and remove the task.
+Start with **R2** to validate imported progress. **Q1** can proceed independently. Keep only open work here. When a task passes its acceptance check, record the evidence in the linked guide or report and remove the task.
 
 ## First priority · Protect saved work
-
-### R1 · Prevent an open quiz from undoing a restore
-
-**Reproduced in Chromium.** Back up a quiz answer, change it, then restore the backup from Home in a second tab. Reloading the original quiz writes the later answer over the restored one. Both the [C/C++ quiz](assets/cpp-quiz.js) and [systems quiz](assets/css-quiz.js) save every five seconds while the timer runs and again before unload.
-
-- [ ] Reproduce the two-tab sequence in [the study workflow test](scripts/study-workflow-smoke.py) with the timer running and paused. Cover a reset from another tab too.
-- [ ] Detect replacement of the saved state before writing. Stop stale autosaves and unload writes, preserve unsaved edits for an explicit choice, and offer to load the newer state.
-- [ ] Update the [restore message](assets/study-hub.js) and [backup guidance](docs/study-paths.md). Refresh home totals and the review queue immediately after import.
-
-**Accept when** the restored answer, checked state and current question survive a timer tick, reload and reopen. Unselected sections stay unchanged.
 
 ### R2 · Reject invalid progress before replacement
 

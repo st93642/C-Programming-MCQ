@@ -499,6 +499,46 @@ try:
         assert "Missed" not in first.inner_text()
         assert not errors, errors
         print("PASS quiz reset preserves flags and removes mistakes")
+        # A restore or reset in another tab must survive stale timers and unload.
+        for filename, key in [("cpp-questions.html", "mcq-cpp-quiz-state-v1"),
+                              ("computer-systems-structure-quiz.html", "css-quiz-state-v1")]:
+            for paused in (False, True):
+                context = browser.new_context()
+                quiz = context.new_page()
+                quiz.goto(f"{base}/{filename}")
+                options = quiz.locator('.option:has(input[type="radio"]), .option:has(input[type="checkbox"])')
+                options.first.click()
+                saved = quiz.evaluate("(key) => JSON.parse(localStorage.getItem(key))", key)
+                assert saved is not None
+                if paused:
+                    quiz.locator("#toggle-timer-btn" if filename == "cpp-questions.html" else "#toggle-timer").click()
+                options.nth(1).click()
+                home = context.new_page()
+                home.goto(base)
+                backup = {"format": "c-cpp-study-backup", "version": 1, "entries": {key: saved}}
+                home.locator("#import-study").set_input_files({
+                    "name": "restore.json", "mimeType": "application/json",
+                    "buffer": json.dumps(backup).encode()})
+                home.locator(f"#import-sections input[value='{key}']").check()
+                home.once("dialog", lambda dialog: dialog.accept())
+                home.locator("#confirm-import").click()
+                expect(quiz.get_by_role("alert")).to_contain_text("Saving is paused")
+                quiz.wait_for_timeout(5500 if not paused else 300)
+                quiz.reload()
+                assert home.evaluate("(key) => JSON.parse(localStorage.getItem(key))", key) == saved
+                # A reset in a different tab must also block the old tab.
+                other = context.new_page()
+                other.goto(f"{base}/{filename}")
+                if filename == "cpp-questions.html" and other.locator("[data-sidebar-toggle]").is_visible():
+                    other.locator("[data-sidebar-toggle]").click()
+                other.locator("#reset-btn").click()
+                other.locator("#confirm-reset-btn").click()
+                expect(quiz.get_by_role("alert")).to_contain_text("Saving is paused")
+                reset = home.evaluate("(key) => localStorage.getItem(key)", key)
+                quiz.reload()
+                assert home.evaluate("(key) => localStorage.getItem(key)", key) == reset
+                context.close()
+        print("PASS cross-tab restore and reset with running and paused timers")
         browser.close()
 finally:
     server.terminate()

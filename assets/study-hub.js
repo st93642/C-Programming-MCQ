@@ -237,7 +237,7 @@
       state = readPath();
       renderPath();
       if (banks) buildQueue();
-      backupStatus.textContent = 'Selected progress imported. Reload other open study tabs before continuing.';
+      backupStatus.textContent = 'Selected progress imported. Reload other open study tabs before continuing. Quizzes with changed saved progress will pause saving.';
     } catch (e) { backupStatus.textContent = e.message; }
   });
 })();

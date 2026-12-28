@@ -347,6 +347,7 @@
         return fallback;
       }
 
+      const storageGuard = window.quizStorageGuard.create(STORAGE_KEY);
       let state = loadState();
       const requestedId = new URLSearchParams(window.location.search).get('question');
       const requestedIndex = quizData.findIndex((q) => q.id === requestedId);
@@ -362,7 +363,7 @@
 
       function saveState() {
         try {
-          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(window.quizProgress.encode(state, quizData, 'css')));
+          storageGuard.save(window.quizProgress.encode(state, quizData, 'css'));
         } catch (err) {
           // Ignore storage quota/access errors
         }
@@ -1054,6 +1055,7 @@
         updateProgressAndNav();
       });
 
+      window.addEventListener('quiz-storage-resolved', saveState);
       window.addEventListener('beforeunload', () => {
         saveState();
       });

@@ -118,6 +118,7 @@
         return list;
       }
 
+      var storageGuard = window.quizStorageGuard.create(STORAGE_KEY);
       var state = sanitizeState(window.quizProgress.decode(Q.safeStorageGet(STORAGE_KEY), quizData, 'cpp'));
       var requestedId = new URLSearchParams(window.location.search).get('question');
       var requestedCategory = new URLSearchParams(window.location.search).get('category');
@@ -143,7 +144,7 @@
       var resultsShownCount = RESULTS_PAGE_SIZE;
 
       function saveState() {
-        Q.safeStorageSet(STORAGE_KEY, window.quizProgress.encode(state, quizData, 'cpp'));
+        storageGuard.save(window.quizProgress.encode(state, quizData, 'cpp'));
       }
 
       function getOrder(qIndex) {
@@ -853,7 +854,6 @@
         });
 
         function resetQuizState() {
-          Q.safeStorageRemove(STORAGE_KEY);
           state = defaultState();
           shuffleCache = {};
           isTimerRunning = true;
@@ -1048,6 +1048,7 @@
           saveState();
         });
 
+        window.addEventListener('quiz-storage-resolved', saveState);
         window.addEventListener('beforeunload', function () {
           saveState();
         });

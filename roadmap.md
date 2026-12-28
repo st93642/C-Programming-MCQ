@@ -2,35 +2,31 @@
 
 Start with **Q1** to make verification claims traceable. Keep only open work here. When a task passes its acceptance check, record the evidence in the linked guide or report and remove the task.
 
-## First priority · Protect saved work
-
-## High priority · Make lab results dependable
-
 ## High priority · Make answer claims traceable
 
-### Q1 · Correct verification claims and course flags
+### Q1 · Make answer verification claims traceable
 
-The [question inventory](reports/question-provenance.json) lists 1,320 pending items and 97 possible course dependencies. Only eight items have current source reviews. Whole-word matching now detects singular slide references and removes substring false positives. The [example report](reports/example-audit.json) covers 11 code blocks from five exam cards.
+The [question inventory](reports/question-provenance.json) lists 1,417 questions awaiting correctness checks and eight with current review notes. The [example report](reports/example-audit.json) covers 11 code blocks from five exam cards. Course materials are unavailable and are no longer required for review.
 
-| Bank | Awaiting source review | Flagged for course material |
-| --- | ---: | ---: |
-| C/C++ | 1,087 | 0 |
-| Systems | 113 | 97 |
-| DSA | 80 | 0 |
-| Exam | 40 | 0 |
+| Bank | Awaiting correctness review |
+| --- | ---: |
+| C/C++ | 1,087 |
+| Systems | 210 |
+| DSA | 80 |
+| Exam | 40 |
 
-- [ ] Add evidence specific to each answer in [Exam Review](exam_answers_all_questions.html). Start with exam cards 07, 16, 18, 20 and 28. Distinguish compilation, expected errors, observed output and source review.
-- [ ] Triage all 97 flags and all 11 reconstructed systems diagrams, including unflagged `sys-0179` and `sys-0201`. Record the exact missing slide or figure where known. Keep only source-dependent claims waiting for the original material.
+- [ ] Add evidence specific to each answer in [Exam Review](exam_answers_all_questions.html). Start with exam cards 07, 16, 18, 20 and 28. Distinguish compilation, expected errors, observed output and correctness reasoning.
+- [ ] Check the 11 reconstructed systems diagrams, including `sys-0179` and `sys-0201`, for technical correctness and sufficient information. Rewrite questions that depend on unseen slides or figures so they can be answered independently.
 
-**Accept when** each published verification claim has matching evidence and each remaining course dependency names what is missing. Regenerate with `npm run audit:questions -- --write`, then confirm `npm run audit:questions` passes.
+**Accept when** each published verification claim has matching evidence and each diagram-based question can be answered from the information provided. Regenerate with `npm run audit:questions -- --write`, then confirm `npm run audit:questions` passes.
 
 ### Q2 · Verify questions by topic
 
 - [ ] Start with the remaining exam cards, then review the 220 converted multi-select items. Compare the 20 pairs of repeated C/C++ prompts starting with `cpp-0098` and `cpp-0099`. Check whether each pair tests distinct reasoning before combining or rewriting it.
-- [ ] Continue by topic through the remaining C/C++, systems and DSA banks. Verify each option, explanation and assumption against the appropriate source. Check course-specific content against the originals when available.
-- [ ] Follow the [review procedure](docs/question-review.md) and [ID and revision rules](docs/quiz-progress.md). Require a nonempty source list, version where relevant, notes and a current fingerprint for reviewed status.
+- [ ] Continue by topic through the remaining C/C++, systems and DSA banks. Verify each option, explanation and assumption using technical reasoning or a suitable deterministic check. Make course-specific wording self-contained.
+- [ ] Follow the [review procedure](docs/question-review.md) and [ID and revision rules](docs/quiz-progress.md). Require correctness notes and a current fingerprint for reviewed status. Record a version when relevant. References are optional.
 
-**Accept each batch when** each ID has a source or a documented open question, the notes explain why plausible alternatives are wrong and the inventory shows what remains by bank.
+**Accept each batch when** each ID has correctness notes or a documented open question, the notes explain why plausible alternatives are wrong and the inventory shows what remains by bank.
 
 ### Q3 · Close gaps in C++ example coverage
 

@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import * as provenance from './provenance-lib.mjs';
 import { buildReport } from './provenance-lib.mjs';
 import { spawnSync } from 'node:child_process';
 
@@ -24,10 +23,14 @@ test('published question inventory matches the current sources', () => {
   assert.equal(result.status, 0, result.stderr || result.stdout);
 });
 
-test('course references match whole words in question text', () => {
-  const { inventory } = provenance;
-  const entries = inventory(root);
-  for (const id of ['cpp-0896', 'cpp-0661'])
-    assert.equal(entries.find(q => q.id === id).course, false, id);
-  assert.ok(entries.some(q => q.course));
+test('correctness reviews do not require external references', () => {
+  const reviews = read('docs/question-reviews.json');
+  const id = 'cpp-0383';
+  const withoutSources = { ...reviews, [id]: {
+    fingerprint: reviews[id].fingerprint, notes: reviews[id].notes
+  } };
+  const report = buildReport(root, withoutSources, null);
+  assert.equal(report.find(q => q.id === id).status, 'reviewed');
+  assert.equal(report.find(q => q.id === 'sys-0048').status, 'pending');
+  assert.throws(() => buildReport(root, { ...withoutSources, [id]: { fingerprint: 'x' } }, null), /Incomplete review/);
 });

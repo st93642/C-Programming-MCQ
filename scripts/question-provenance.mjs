@@ -18,7 +18,7 @@ const questions = buildReport(root, reviews, compiler);
 const counts = {};
 for (const q of questions) counts[q.status] = (counts[q.status] || 0) + 1;
 const header = {
-  description: 'Source review inventory. Compiler evidence describes only the recorded compiler check.',
+  description: 'Correctness review inventory. Compiler evidence describes only the recorded compiler check.',
   compilerEvidenceCurrent: compiler.bankSha256 === bankDigest(root),
   counts
 };

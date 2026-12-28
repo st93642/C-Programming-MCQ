@@ -20,10 +20,8 @@ export function inventory(root) {
   const records = [];
   function add(bank, file, q) {
     const text = JSON.stringify(q);
-    const course = /\b(?:presentations?|slides?|slide\s+(?:deck|rule)s?|course\s+(?:notes|material|plan)|conspect(?:us)?|diagrams?|figures?)\b/i.test(
-      [q.question, q.explanation, q.reason].filter(Boolean).join(' '));
     records.push({ id: q.id, bank, topic: q.category || q.topic, file,
-      fingerprint: digest(text), course, excluded: Boolean(q.reason && /excluded/i.test(q.reason)),
+      fingerprint: digest(text), excluded: Boolean(q.reason && /excluded/i.test(q.reason)),
       diagram: q.diagram ? 'reconstructed' : /\bdiagram\b/i.test(q.question || '') ? 'reference-only' : null,
       options: q.options, correct: q.correct, type: q.type });
   }
@@ -34,7 +32,7 @@ export function inventory(root) {
   for (const match of exam.matchAll(/<article\b[^>]*data-question-id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)) {
     const topic = match[0].match(/data-topic="([^"]+)"/)?.[1];
     records.push({ id: match[1], bank: 'exam', topic, file: 'exam_answers_all_questions.html',
-      fingerprint: digest(match[0]), course: false, excluded: false });
+      fingerprint: digest(match[0]), excluded: false });
   }
   return records;
 }
@@ -55,11 +53,11 @@ export function buildReport(root, reviews, compiler) {
           new Set(correct).size !== correct.length)) throw new Error('Invalid answer: ' + q.id);
     }
     const review = reviews[q.id];
-    if (review && (!review.source || !review.notes || !review.fingerprint))
+    if (review && (typeof review.notes !== 'string' || !review.notes.trim() || !review.fingerprint))
       throw new Error('Incomplete review: ' + q.id);
     const current = review && review.fingerprint === q.fingerprint;
     const status = q.excluded ? 'excluded' : current ? 'reviewed' :
-      q.course ? 'course-source-dependent' : review ? 'review-stale' : 'pending';
+      review ? 'review-stale' : 'pending';
     const result = { id: q.id, bank: q.bank, topic: q.topic, sourceFile: q.file, status };
     if (q.diagram) result.diagram = q.diagram;
     if (current) result.review = { source: review.source, notes: review.notes, version: review.version };

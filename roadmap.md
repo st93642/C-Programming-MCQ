@@ -140,6 +140,8 @@ The [expanded audit](docs/example-audit.md) records 251 syntax passes, four matc
 
 **Progress** - The [page performance report](docs/page-performance.md) records local measurements for all seven pages. DSA loads embedded labs on demand, reducing initial resource bytes by about 88% in the sample. Standalone 2D lab links now avoid Three.js, reducing initial resource bytes by about 91%. Opening a 3D lab for the first time takes longer in both cases. The C/C++ quiz now pages its number grid, reducing navigation work while preserving the question bank and saved progress. The SOC guide caches search text and tracks visible sections with IntersectionObserver, with a fallback for older browsers. At 4× CPU throttling, nine searches fell from 42 ms to 10 ms in the desktop sample. Layout and startup remain follow-up areas. Search, navigation and drills retain direct-file support.
 
+The [Step 10 acceptance guide](docs/step10-acceptance.md) and [recorded run](reports/step10-acceptance.json) cover validation, Node tests, audit fingerprints and all Chromium regression suites. The defined Step 10 acceptance checks pass. Further device profiling and the manual accessibility work in Step 5 remain open.
+
 ## Delivery and review cadence
 
 For each milestone, open a small tracked work item, record its dependencies and acceptance evidence, implement it in reviewable increments, then run `node scripts/validate.mjs`, `npm run test:all` and the relevant browser or compiler checks. Update this roadmap when a milestone is completed or the evidence changes. Treat the unavailable course materials as an external dependency, and continue the independent technical review while they are unavailable.

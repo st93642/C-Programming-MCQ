@@ -1,17 +1,8 @@
 # Study compendium roadmap
 
-Start with **R3** to align legacy grading. **Q1** can proceed independently. Keep only open work here. When a task passes its acceptance check, record the evidence in the linked guide or report and remove the task.
+Start with **L1** to keep lab challenges usable. **Q1** can proceed independently. Keep only open work here. When a task passes its acceptance check, record the evidence in the linked guide or report and remove the task.
 
 ## First priority · Protect saved work
-
-### R3 · Give the review queue and quiz the same grading rules
-
-A checked legacy answer of 3 for `cpp-0008` appeared as missed on Home. Opening the quiz converted it to the correct three selections and the mistake disappeared.
-
-- [ ] Move legacy answer conversion into the shared [progress adapter](assets/quiz-progress.js). Use it before grading in both the quiz and [review queue](assets/study-hub.js).
-- [ ] Test the former “All of the above” choice, a single incorrect choice, an edited question and a flagged correct answer.
-
-**Accept when** the same save produces identical missed IDs before and after the first quiz visit, without changing flags.
 
 ## High priority · Make lab results dependable
 

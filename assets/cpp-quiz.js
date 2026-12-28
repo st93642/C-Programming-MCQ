@@ -68,11 +68,6 @@
                 base.userAnswers[idx] = val;
               }
             } else if (q.type === 'multiple') {
-              // Older versions represented "All of the above" as a single choice.
-              if (q.legacyAllAbove && Number.isInteger(val) && val >= 0 && val < q.options.length) {
-                base.userAnswers[idx] = val === (q.legacyCorrect ?? 3) ? q.correct.slice() : [val];
-                continue;
-              }
               if (Array.isArray(val)) {
                 var cleanArr = [];
                 for (var j = 0; j < val.length; j++) {

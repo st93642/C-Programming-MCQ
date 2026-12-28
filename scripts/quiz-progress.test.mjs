@@ -69,3 +69,24 @@ test('changed or ambiguous options and revisions do not preserve checked answers
   assert.deepEqual(plain(progress.decode(saved, revised, 'cpp')).userAnswers, {});
   assert.equal(progress.decode({ version: 99 }, questions, 'cpp'), null);
 });
+
+test('legacy multiple answers are normalized before grading in every view', () => {
+  const cpp = { window: {} };
+  vm.runInNewContext(fs.readFileSync(new URL('../assets/cpp-quiz-data.js', import.meta.url), 'utf8'), cpp);
+  const q = cpp.window.__CPP_QUIZ_DATA__.find(q => q.id === 'cpp-0008');
+  const common = { window: {} };
+  vm.runInNewContext(fs.readFileSync(new URL('../assets/quiz-common.js', import.meta.url), 'utf8'), common);
+  for (const [answer, correct, expected] of [[3, true, [0, 1, 2]], [1, false, [1]]]) {
+    const raw = { version: 1, userAnswers: { 7: answer }, checked: { 7: true } };
+    const decoded = progress.decode(raw, [q], 'cpp');
+    assert.deepEqual(plain(decoded.userAnswers[0]), expected);
+    assert.equal(decoded.checked[0], true);
+    assert.equal(common.window.mcqQuiz.evaluateAnswer(decoded.userAnswers[0], q), correct);
+    const edited = { ...q, revision: 2 };
+    const saved = progress.encode(decoded, [q], 'cpp');
+    const changed = progress.decode(saved, [edited], 'cpp');
+    assert.equal(changed.checked[0], undefined);
+  }
+  const flaggedCorrect = progress.decode({ version: 1, userAnswers: { 7: 3 }, checked: { 7: true } }, [q], 'cpp');
+  assert.equal(common.window.mcqQuiz.evaluateAnswer(flaggedCorrect.userAnswers[0], q), true);
+});

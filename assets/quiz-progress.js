@@ -112,6 +112,16 @@
         });
       }
     }
+    // Normalize old single-choice representations before any view grades them.
+    if (kind === 'cpp') {
+      questions.forEach(function (q, i) {
+        var answer = state.userAnswers[i];
+        if (q.type === 'multiple' && q.legacyAllAbove && Number.isInteger(answer) &&
+            answer >= 0 && answer < q.options.length) {
+          state.userAnswers[i] = answer === (q.legacyCorrect ?? 3) ? q.correct.slice() : [answer];
+        }
+      });
+    }
     state.currentQuestion = index.has(currentId) ? index.get(currentId) : 0;
     return state;
   }

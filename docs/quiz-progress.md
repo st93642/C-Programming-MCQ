@@ -7,3 +7,5 @@ The quiz interfaces use positions while running. The storage adapter in `assets/
 Older saves contain positions only. Migration maps those positions to the IDs assigned to the original banks, with `cpp-0001` and `sys-0001` corresponding to position zero. This assumes the original question and option ordering at the time of the upgrade. A positional save from a differently ordered bank cannot be reliably reconstructed. Preserve these original ID assignments when editing the banks.
 
 Run `npm run test:all` for migration and ID checks. The optional browser smoke test also exercises legacy saves and the home progress display. See the README for browser setup.
+
+Legacy C/C++ single-choice answers for converted multiple-selection questions are normalized by the shared progress decoder before grading. The quiz and Home review queue use that decoder. Regression tests cover the former All of the above answer, an incorrect choice and a changed question revision.

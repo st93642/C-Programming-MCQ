@@ -116,6 +116,8 @@ try:
                 assert after != before, (width, lab, "status did not change")
                 if lab in ("pointers", "trace"):
                     assert panel.locator('[data-lab-status-audit="persistent"]').count() == 1, (lab, "live region replaced")
+                check_id = panel.locator(".concept-check").get_attribute("data-check-id")
+                assert page.evaluate("([lab, id]) => window.labCatalog.labs[lab].includes(id)", [lab, check_id]), (lab, check_id)
                 if lab in ("pointers", "bits", "gates", "trace", "memory3d"):
                     check = panel.locator(".concept-check")
                     expect(check).to_have_count(1)

@@ -238,6 +238,7 @@
       studyBackup.replaceSelected(localStorage, pending, keys);
       clearPreview();
       state = readPath();
+      window.dispatchEvent(new Event('study-progress-changed'));
       renderPath();
       if (banks) buildQueue();
       backupStatus.textContent = 'Selected progress imported. Reload other open study tabs before continuing. Quizzes with changed saved progress will pause saving.';

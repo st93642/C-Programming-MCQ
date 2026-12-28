@@ -71,3 +71,5 @@ Run `npm run test:optimizer-browser` with Playwright for Python and Chromium. A 
 Collect learner feedback on grid editing, policy comparison, allocator traces and optimization passes before expanding the prototypes. The [roadmap](../roadmap.md) lists the remaining lab fixes and proposed guided tracks.
 
 Core lab challenges remain outside the simulator redraw area. Scenario challenges retain their controls and feedback until the challenge ID changes, including in the DSA studio. The keyboard smoke test checks core redraws and focus during Memory playback at mobile and desktop widths.
+
+The current catalog has 26 labs and 25 guided tracks. [The shared catalog](../assets/lab-catalog.js) counts each lab once after any current check is solved. The two specialized-tree tracks use separate scenario lists. Retired checks do not contribute to totals. The Home and Labs browser test checks these counts together.

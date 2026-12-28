@@ -539,6 +539,21 @@ try:
                 assert home.evaluate("(key) => localStorage.getItem(key)", key) == reset
                 context.close()
         print("PASS cross-tab restore and reset with running and paused timers")
+        context = browser.new_context()
+        home = context.new_page()
+        home.goto(base)
+        home.evaluate("""() => localStorage.setItem('mcq-labs-mastery-v1', JSON.stringify({
+          'memory3d-recursion': true, 'memory3d-raii': true, 'pat3d-trie': true, 'memory3d-retired': true
+        }))""")
+        home.reload()
+        expect(home.locator(".home-stat-item").filter(has_text="Labs Verified")).to_contain_text("2 / 26")
+        labs = context.new_page()
+        labs.goto(f"{base}/labs.html")
+        expect(labs.locator("#labs-mastery-stat")).to_contain_text("2 / 26")
+        expect(labs.locator("[data-track-id='pat-trees'] .tutorial-card-status")).to_have_text("Completed")
+        expect(labs.locator("[data-track-id='pat-search'] .tutorial-card-status")).to_have_text("Interactive Lab")
+        context.close()
+        print("PASS shared lab and track counts across Home and Labs")
         browser.close()
 finally:
     server.terminate()

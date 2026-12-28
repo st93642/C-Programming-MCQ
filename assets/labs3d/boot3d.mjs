@@ -101,8 +101,8 @@ function saveMastery(state) {
 
 function updateMasteryUI() {
   const state = loadMastery();
-  const solvedCount = Object.values(state).filter(Boolean).length;
-  const totalChecks = 26; // At least 1 verified check per lab
+  const solvedCount = window.labCatalog.countLabs(state);
+  const totalChecks = Object.keys(window.labCatalog.labs).length;
   const pct = Math.min(100, Math.round((solvedCount / totalChecks) * 100));
 
   const statEl = document.getElementById('labs-mastery-stat');
@@ -113,7 +113,7 @@ function updateMasteryUI() {
   // Update check markers on curriculum cards
   document.querySelectorAll('[data-track-lab]').forEach((card) => {
     const labId = card.getAttribute('data-track-lab');
-    const done = Object.keys(state).some((k) => state[k] && (k === `core-${labId}` || k.startsWith(`${labId}-`)));
+    const done = window.labCatalog.trackComplete(card.getAttribute('data-track-id') || labId, state);
     const status = card.querySelector('.tutorial-card-status');
     if (status) {
       status.textContent = done ? 'Completed' : 'Interactive Lab';
@@ -341,6 +341,7 @@ function boot3d() {
     }
   });
 
+  window.addEventListener('storage', updateMasteryUI);
   bindFilterBar();
   bindTutorialFilterBar();
   bindCurriculumJumpLinks((id, scenario) => { scenarios.set(id, scenario); applyScenario(id); });

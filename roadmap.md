@@ -1,19 +1,10 @@
 # Study compendium roadmap
 
-Start with **L2** to correct lab completion counts. **Q1** can proceed independently. Keep only open work here. When a task passes its acceptance check, record the evidence in the linked guide or report and remove the task.
+Start with **Q1** to make verification claims traceable. Keep only open work here. When a task passes its acceptance check, record the evidence in the linked guide or report and remove the task.
 
 ## First priority · Protect saved work
 
 ## High priority · Make lab results dependable
-
-### L2 · Count labs, scenarios and tracks separately
-
-Two solved Memory scenarios showed **2 / 26** on Labs and **2 / 23** on Home. The [catalog](labs.html) has 26 panels and 25 tracks. Two tracks cover different scenarios in the same lab.
-
-- [ ] Derive one shared catalog for [Home](assets/home-progress.js), [Labs](assets/labs3d/boot3d.mjs) and validation. Count a lab once after its first solved check. Preserve individual scenario records and define which ones satisfy each track.
-- [ ] Correct inconsistent totals in [the landing page](index.html), metadata and [README](README.md). Extend [validation](scripts/validate.mjs) to catch conflicting totals even when one label is correct.
-
-**Accept when** two Memory successes count as one lab on both pages after reload and import. Solving a trie challenge leaves the sliding-window track incomplete. Retired keys cannot inflate totals.
 
 ## High priority · Make answer claims traceable
 

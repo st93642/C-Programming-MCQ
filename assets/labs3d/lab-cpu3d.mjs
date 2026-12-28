@@ -278,7 +278,9 @@ export function initCpu3dLab(panel, helpers) {
 
     viewport.onUpdate((dt, elapsed) => {
       let animating = false;
-      if (Math.abs(exploded - targetExploded) > 0.002) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        exploded = targetExploded;
+      } else if (Math.abs(exploded - targetExploded) > 0.002) {
         exploded = THREE.MathUtils.damp(exploded, targetExploded, 8, dt);
         animating = true;
       } else {

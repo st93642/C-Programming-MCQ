@@ -3,6 +3,39 @@
 (function (global) {
   'use strict';
 
+  // Timed traces pause when the page is hidden or the motion preference changes.
+  // Keep the text visible while avoiding an announcement for every frame.
+  var tracePlaybacks = new Map();
+  function clearTrace(timer) {
+    var entry = tracePlaybacks.get(timer);
+    if (entry) {
+      if (entry.live === null) entry.status.removeAttribute('aria-live');
+      else entry.status.setAttribute('aria-live', entry.live);
+      tracePlaybacks.delete(timer);
+    }
+    global.clearInterval(timer);
+  }
+  function stopTraces() {
+    Array.from(tracePlaybacks.values()).forEach(function (entry) { entry.stop(); });
+  }
+  global.mcqTraceMotion = {
+    clear: clearTrace,
+    start: function (callback, delay, stop, status) {
+      if (global.document.hidden) { stop(); return null; }
+      var live = status.getAttribute('aria-live');
+      status.setAttribute('aria-live', 'off');
+      var timer = global.setInterval(callback, delay);
+      tracePlaybacks.set(timer, { status: status, live: live, stop: stop });
+      return timer;
+    }
+  };
+  if (global.document && typeof global.document.addEventListener === 'function') {
+    global.document.addEventListener('visibilitychange', function () { if (global.document.hidden) stopTraces(); });
+    if (typeof global.matchMedia === 'function') {
+      global.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', stopTraces);
+    }
+  }
+
   function escapeHtml(value) {
     return String(value == null ? '' : value)
       .replace(/&/g, '&amp;')

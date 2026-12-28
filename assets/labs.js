@@ -439,6 +439,8 @@
         else root.insertBefore(node, oldStatus);
       });
       oldStatus.className = newStatus.className;
+      if (newStatus.hasAttribute('aria-live')) oldStatus.setAttribute('aria-live', newStatus.getAttribute('aria-live'));
+      else oldStatus.removeAttribute('aria-live');
       if (oldStatus.innerHTML !== newStatus.innerHTML) oldStatus.innerHTML = newStatus.innerHTML;
     } else {
       root.replaceChildren(template.content);
@@ -453,6 +455,14 @@
   }
 
   window.mcqLabs = {
+    showMotionNotice: function (button) {
+      if (button.nextElementSibling?.hasAttribute('data-motion-notice')) return;
+      var notice = document.createElement('span');
+      notice.setAttribute('data-motion-notice', '');
+      notice.setAttribute('role', 'status');
+      notice.textContent = ' Automatic playback is off while reduced motion is enabled. Use the step controls.';
+      button.insertAdjacentElement('afterend', notice);
+    },
     setLabFilter: setLabFilter,
     esc: esc,
     highlightCpp: highlightCpp,

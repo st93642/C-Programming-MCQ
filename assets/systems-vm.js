@@ -9,7 +9,7 @@
   window.addEventListener('hashchange', openFromHash);
   var cache = [], trace, step = 0, example = 0, timer = null;
   function stop() {
-    if (timer !== null) window.clearInterval(timer);
+    if (timer !== null) window.mcqTraceMotion.clear(timer);
     timer = null;
     el('play').textContent = 'Play';
   }
@@ -100,10 +100,10 @@
     }
     render();
     el('play').textContent = 'Pause';
-    timer = window.setInterval(function () {
+    timer = window.mcqTraceMotion.start(function () {
       step++; render();
       if (step === trace.frames.length - 1) stop();
-    }, Number(el('speed').value));
+    }, Number(el('speed').value), stop, el('status'));
   }
   el('play').addEventListener('click', function () { if (timer !== null) stop(); else play(); });
   el('speed').addEventListener('change', function () { if (timer !== null) { stop(); play(); } });

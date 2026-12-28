@@ -36,7 +36,7 @@
   var status = module.querySelector('#deduction-status');
   var step = 0, playback = null;
   function stop() {
-    if (playback !== null) window.clearInterval(playback);
+    if (playback !== null) window.mcqTraceMotion.clear(playback);
     playback = null;
   }
   function render() {
@@ -57,10 +57,10 @@
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       step = stages.length - 1; render(); return;
     }
-    playback = window.setInterval(function () {
+    playback = window.mcqTraceMotion.start(function () {
       step += 1; render();
       if (step === stages.length - 1) stop();
-    }, 850);
+    }, 850, stop, status);
   });
   module.addEventListener('toggle', function () { if (!module.open) stop(); });
   render();

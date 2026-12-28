@@ -24,7 +24,7 @@ export function initSoc3dLab(panel, helpers) {
   const L = window.mcqLabs;
   let scenarioId = 'ssh_brute';
   let defenseEnabled = false;
-  let running = true;
+  let running = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let seq = 1;
   let logEntries = [];
   let dockCollapsed = false;
@@ -185,17 +185,16 @@ export function initSoc3dLab(panel, helpers) {
         `<strong>${L.esc(info.label)}</strong> &middot; <code>${L.esc(info.ip)}</code> &middot; Role: ${L.esc(info.role)}`;
     });
 
-    viewport.onUpdate((dt) => {
-      if (!running) return false;
+    viewport.onUpdate((dt, elapsed) => {
       for (let i = 0; i < packetActors.length; i++) {
         const p = packetActors[i];
-        p.t = (p.t + dt * p.speed) % 1;
-        p.curve.getPoint(p.t, p.mesh.position);
+        if (running) p.current = (elapsed * p.speed + p.t) % 1;
+        p.curve.getPoint(p.current ?? p.t, p.mesh.position);
       }
-      if (shieldMesh && shieldMesh.visible) {
-        shieldMesh.rotation.y += dt * 0.6;
+      if (running && shieldMesh && shieldMesh.visible) {
+        shieldMesh.rotation.y = elapsed * 0.6;
       }
-      return true;
+      return running;
     });
   }
 
@@ -207,18 +206,29 @@ export function initSoc3dLab(panel, helpers) {
     renderLogs();
   }
 
+  const logNodes = new Map();
   function renderLogs() {
     const box = panel.querySelector('#soc3d-logs');
+    for (const [entry, node] of logNodes) {
+      if (!logEntries.includes(entry)) { node.remove(); logNodes.delete(entry); }
+    }
     if (logEntries.length === 0) {
       box.innerHTML = '<div class="soc-log-row">Waiting for telemetry... Click "Send Attack Burst" to inspect matching logs.</div>';
       return;
     }
-    box.innerHTML = logEntries.map((ev) =>
-      `<div class="soc-log-row is-${ev.status}">` +
-        `<span class="soc-log-tag">${ev.status === 'blocked' ? 'BLOCKED' : ev.severity}</span>` +
-        `<code>${L.esc(ev.log)}</code>` +
-      '</div>'
-    ).join('');
+    if (!logNodes.size) box.replaceChildren();
+    for (let i = logEntries.length - 1; i >= 0; i--) {
+      const ev = logEntries[i];
+      if (logNodes.has(ev)) continue;
+      const row = document.createElement('div'), tag = document.createElement('span'), code = document.createElement('code');
+      row.className = 'soc-log-row is-' + ev.status;
+      tag.className = 'soc-log-tag';
+      tag.textContent = ev.status === 'blocked' ? 'BLOCKED' : ev.severity;
+      code.textContent = ev.log;
+      row.append(tag, code);
+      box.prepend(row);
+      logNodes.set(ev, row);
+    }
   }
 
   function rebuild3dTraffic() {
@@ -407,9 +417,15 @@ export function initSoc3dLab(panel, helpers) {
 
   pushLogEvent();
   renderUI();
+  panel.querySelector('#soc3d-pause').textContent = running ? 'Pause Packets' : 'Resume Packets';
 
   return {
     setVisible(vis) {
+      if (!vis) {
+        running = false;
+        panel.querySelector('#soc3d-pause').textContent = 'Resume Packets';
+        if (viewport) viewport.setContinuous(false);
+      }
       if (viewport) viewport.setActive(vis);
     },
     toggleDock,

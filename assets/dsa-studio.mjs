@@ -23,6 +23,7 @@ import {
   buildKmpMatchSteps
 } from './dsa-quiz-data.mjs';
 import './study-flags.js';
+import { installLabPlaybackPolicy } from './labs3d/motion-policy.mjs';
 import { initKmpPractice } from './dsa-kmp-practice.mjs';
 import {
   runDsuSteps,
@@ -906,6 +907,7 @@ function initDsaStudio() {
   const embedControllers = {};
   const pendingEmbedLabs = new Set();
   const animTimers = new Set();
+  const playbackPolicy = installLabPlaybackPolicy();
 
   // Quiz state
   let quizAnswers = loadJson(QUIZ_STORAGE_KEY, {});
@@ -919,6 +921,41 @@ function initDsaStudio() {
     }
     animTimers.clear();
   }
+
+  function pauseActiveAnimations() {
+    document.querySelectorAll('button[id^="anim-"][id$="-play"]').forEach(button => {
+      if (/^pause/i.test(button.textContent.trim())) button.click();
+    });
+    clearAnimTimers();
+  }
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      pauseActiveAnimations();
+      playbackPolicy.restoreAll();
+    }
+    syncEmbedLabVisibility();
+  });
+  motionPreference.addEventListener('change', () => {
+    if (motionPreference.matches) pauseActiveAnimations();
+    playbackPolicy.restoreAll();
+    for (const ctrl of Object.values(embedControllers)) ctrl.setVisible?.(false);
+    syncEmbedLabVisibility();
+  });
+  document.addEventListener('click', event => {
+    const button = event.target.closest('button[id^="anim-"][id$="-play"]');
+    if (!button || /^pause/i.test(button.textContent.trim()) || !motionPreference.matches) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    let notice = button.parentElement.querySelector('[data-motion-notice]');
+    if (!notice) {
+      notice = document.createElement('span');
+      notice.dataset.motionNotice = '';
+      notice.setAttribute('role', 'status');
+      button.insertAdjacentElement('afterend', notice);
+    }
+    notice.textContent = 'Automatic playback is off while reduced motion is enabled. Use the step controls.';
+  }, true);
 
   function updateHeroProgress() {
     const score = scoreDsaAttempt(DSA_QUIZ_BANK, quizAnswers);
@@ -940,7 +977,7 @@ function initDsaStudio() {
     for (const meta of EMBED_LAB_META) {
       const ctrl = embedControllers[meta.id];
       if (ctrl && typeof ctrl.setVisible === 'function') {
-        ctrl.setVisible(activeView === 'labs' && activeEmbedLab === meta.id);
+        ctrl.setVisible(!document.hidden && activeView === 'labs' && activeEmbedLab === meta.id);
       }
     }
   }
@@ -948,6 +985,7 @@ function initDsaStudio() {
   function selectEmbedLab(labId) {
     if (!EMBED_LAB_META.some((m) => m.id === labId)) labId = 'ds3d';
     activeEmbedLab = labId;
+    playbackPolicy.restoreAll();
 
     document.querySelectorAll('.dsa-lab-tab').forEach((btn) => {
       const isSelected = btn.getAttribute('data-embed-lab') === labId;
@@ -1000,8 +1038,9 @@ function initDsaStudio() {
 
     if (viewId !== 'animations') {
       stopKmpPlayback();
-      clearAnimTimers();
+      pauseActiveAnimations();
     }
+    if (viewId !== 'labs') playbackPolicy.restoreAll();
 
     document.querySelectorAll('.dsa-workspace-btn').forEach((btn) => {
       const isSel = btn.getAttribute('data-view') === viewId;
@@ -1167,7 +1206,7 @@ function initDsaStudio() {
         tocEl.querySelectorAll('.dsa-toc-link').forEach((b) => b.classList.remove('is-active'));
         btn.classList.add('is-active');
         const target = document.getElementById(btn.getAttribute('data-toc-target'));
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (target) target.scrollIntoView({ behavior: motionPreference.matches ? 'instant' : 'smooth', block: 'start' });
       });
     });
 
@@ -1199,7 +1238,7 @@ function initDsaStudio() {
       btn.addEventListener('click', () => {
         selectAnimTab(btn.getAttribute('data-jump-anim'));
         selectView('animations');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: motionPreference.matches ? 'instant' : 'smooth' });
       });
     });
 
@@ -1208,7 +1247,7 @@ function initDsaStudio() {
         selectView('labs');
         selectEmbedLab('advdsa3d');
         embedControllers.advdsa3d.selectScenario('bellman_ford');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: motionPreference.matches ? 'instant' : 'smooth' });
       });
     });
 
@@ -1216,7 +1255,7 @@ function initDsaStudio() {
       btn.addEventListener('click', () => {
         activeEmbedLab = btn.getAttribute('data-jump-embed-lab');
         selectView('labs');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: motionPreference.matches ? 'instant' : 'smooth' });
       });
     });
 
@@ -1226,7 +1265,7 @@ function initDsaStudio() {
         quizOnlyMistakes = false;
         renderQuiz();
         selectView('quizzes');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: motionPreference.matches ? 'instant' : 'smooth' });
       });
     });
   }
@@ -1265,7 +1304,7 @@ function initDsaStudio() {
     const valid = ['bigo', 'vector', 'deque', 'hash', 'sort', 'kmp', 'dsu', 'fenwick'];
     if (!valid.includes(animId)) animId = 'bigo';
     stopKmpPlayback();
-    clearAnimTimers();
+    pauseActiveAnimations();
     activeAnim = animId;
     kmpPracticeRoot.hidden = animId !== 'kmp';
 

@@ -387,6 +387,10 @@ try:
         expect(page.locator("#anim-kmp-desc")).to_contain_text("Mismatch")
         page.emulate_media(reduced_motion="reduce")
         page.locator("#anim-kmp-play").click()
+        expect(page.locator("[data-motion-notice]")).to_contain_text("reduced motion")
+        page.locator("#anim-kmp-next").evaluate("""el => {
+          for (let i = 0; i < 200 && !document.querySelector('#anim-kmp-desc').textContent.includes('Done'); i++) el.click();
+        }""")
         expect(page.locator("#anim-kmp-desc")).to_contain_text("Done")
         page.emulate_media(reduced_motion="no-preference")
         kmp.get_by_role("button", name="Try no match").click()

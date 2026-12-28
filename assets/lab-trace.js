@@ -474,7 +474,7 @@
           '<span class="lab-step-counter">Step ' + (state.stepIdx + 1) + ' / ' + total + '</span>' +
         '</div>' +
         '<div class="progress-track" aria-hidden="true"><span class="progress-fill' + (state.playing ? ' is-animated' : '') + '" style="width:' + pct + '%"></span></div>' +
-        '<div class="lab-status is-ok" role="status" aria-live="polite"><strong>Step ' + (state.stepIdx + 1) + ': </strong>' + L.esc(step.desc) + '</div>' +
+        '<div class="lab-status is-ok" role="status" aria-live="' + (state.playing ? 'off' : 'polite') + '"><strong>Step ' + (state.stepIdx + 1) + ': </strong>' + L.esc(step.desc) + '</div>' +
         '<div class="lab-split">' +
           '<div class="lab-subcard">' +
             '<h3 class="lab-subcard-title">Code Listing</h3>' +
@@ -700,7 +700,11 @@
         else if (action === 'reset') { stopPlay(); state.stepIdx = 0; render(); }
         else if (action === 'play') {
           if (state.playing) { stopPlay(); render(); }
-          else { if (state.stepIdx >= total - 1) state.stepIdx = 0; state.playing = true; render(); scheduleNext(); }
+          else {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { L.showMotionNotice(act); return; }
+            if (state.stepIdx >= total - 1) state.stepIdx = 0;
+            state.playing = true; render(); scheduleNext();
+          }
         }
         return;
       }
@@ -738,6 +742,11 @@
         render();
       }
     });
+    function stopForMotion() {
+      if (state.playing) { stopPlay(); render(); }
+    }
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stopForMotion(); });
+    window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', stopForMotion);
 
     render();
   }

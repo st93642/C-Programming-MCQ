@@ -1,0 +1,27 @@
+{
+  "dateUtc": "2026-12-28T08:22:16.876078+00:00",
+  "os": "Windows-11-10.0.26200-SP0",
+  "browser": "159.0.8154.6",
+  "results": [
+    {
+      "theme": "light",
+      "ratios": {
+        "edge": 6.7,
+        "node border": 6.12,
+        "node text": 16.3,
+        "selected control": 17.85,
+        "hovered selected control": 17.85
+      }
+    },
+    {
+      "theme": "dark",
+      "ratios": {
+        "edge": 7.02,
+        "node border": 5.75,
+        "node text": 13.35,
+        "selected control": 16.3,
+        "hovered selected control": 16.3
+      }
+    }
+  ]
+}

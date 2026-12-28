@@ -32,7 +32,7 @@
   var play = module.querySelector('#algorithm-play');
   var frames, step = 0, timer = null;
   function stop() {
-    if (timer !== null) window.clearInterval(timer);
+    if (timer !== null) window.mcqTraceMotion.clear(timer);
     timer = null;
     play.textContent = 'Play trace';
   }
@@ -69,10 +69,10 @@
       step = frames.length - 1; render(); return;
     }
     render(); play.textContent = 'Pause trace';
-    timer = window.setInterval(function () {
+    timer = window.mcqTraceMotion.start(function () {
       step++; render();
       if (step === frames.length - 1) stop();
-    }, 850);
+    }, 850, stop, status);
   });
   module.addEventListener('toggle', function () { if (!module.open) stop(); });
   load();

@@ -64,6 +64,8 @@ try:
             expect(page.locator("#allocator-status")).to_contain_text("E allocated at offset 128")
             page.emulate_media(reduced_motion="reduce")
             page.locator("#allocator-play").click()
+            expect(page.locator("#panel-allocator [data-motion-notice]")).to_contain_text("reduced motion")
+            page.locator("#allocator-next").evaluate("el => { while (!el.disabled) el.click(); }")
             expect(page.locator("#allocator-next")).to_be_disabled()
             page.locator("#allocator-reset").click()
             page.locator("#allocator-coalescing").select_option("deferred")

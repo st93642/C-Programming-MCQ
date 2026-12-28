@@ -592,7 +592,7 @@
           '<span class="lab-step-counter">Step ' + (state.stepIdx + 1) + ' / ' + total + '</span>' +
         '</div>' +
         '<div class="progress-track" aria-hidden="true"><span class="progress-fill' + (state.playing ? ' is-animated' : '') + '" style="width:' + pct + '%"></span></div>' +
-        '<div class="' + statusCls + '" role="status" aria-live="polite"><strong>' + L.esc(statusHead) + '</strong>' + L.esc(step.desc) + '</div>' +
+        '<div class="' + statusCls + '" role="status" aria-live="' + (state.playing ? 'off' : 'polite') + '"><strong>' + L.esc(statusHead) + '</strong>' + L.esc(step.desc) + '</div>' +
         '<div class="lab-split">' +
           '<div class="lab-subcard">' +
             '<h3 class="lab-subcard-title">Code Listing</h3>' +
@@ -652,6 +652,10 @@
             stopPlay();
             render();
           } else {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+              L.showMotionNotice(actionBtn);
+              return;
+            }
             if (state.stepIdx >= total - 1) state.stepIdx = 0;
             state.playing = true;
             render();
@@ -679,6 +683,11 @@
         render();
       }
     });
+    function stopForMotion() {
+      if (state.playing) { stopPlay(); render(); }
+    }
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stopForMotion(); });
+    window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', stopForMotion);
 
     render();
   }

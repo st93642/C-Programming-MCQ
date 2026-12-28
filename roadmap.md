@@ -4,13 +4,12 @@ Keep only open work here. When a task passes its acceptance check, record the ev
 
 ## Interaction and accessibility
 
-### A2 · Control motion and verify announcements
+### A2 · Finish manual accessibility verification
 
-- [ ] Audit continuous effects in the [3D engine](assets/labs3d/engine3d.mjs), automatic playback, smooth jumps and live updates. Start with SOC packets and CPU activity. Honor reduced motion at startup and when preferences change. Keep manual stepping available.
-- [ ] Test Play, Pause, Reset, switching panels and returning from a background tab. Check that hidden simulations stop advancing and playback leaves a readable current state without repeated announcements.
-- [ ] Complete the [manual checklist](docs/accessibility.md) with a screen reader, real 200% and 400% browser zoom, a physical touch device and contrast checks for interaction states and graphics in both themes.
+- [ ] Complete the [manual checklist](docs/accessibility.md) with a screen reader, real 200% and 400% browser zoom, and a physical touch device.
+- [ ] Check contrast for interaction states and graphics in both themes, including 3D views, focus, hover and disabled states. Review announcements during playback, pause and manual stepping.
 
-**Accept when** each simulation can be inspected at rest with and without WebGL. Record device, browser, assistive technology, observed behavior and retest results for each manual flow.
+**Accept when** each simulation can be inspected at rest with and without WebGL. Record device, browser, assistive technology, observed behavior and retest results for each manual flow. Automated motion and representative contrast results are linked in the accessibility guide.
 
 ## Expansion and release quality
 

@@ -20,6 +20,12 @@ The pointer and expression trace labs retain their live status element and resto
 
 Run `npm run test:view-focus` to check view changes at 390 and 1280 pixels. The Chromium test covers the Labs filter, deep links, history and arrow keys, DSA topic and answer redraws, the empty mistakes view, and the SOC drawer's focus trap, Escape and destination focus. The existing lab keyboard and SOC navigation checks cover their broader flows.
 
+Run `npm run test:motion` for playback and live-region checks. The [recorded run](../reports/motion-browser.json) used Chromium 159 on Windows 11 with SwiftShader WebGL and with WebGL disabled. It checks SOC packet and 3D effect controls, CPU playback and reset, hidden views, preference changes, pointer and expression traces, DSA animation and the systems pipeline. Visibility changes are simulated. The test checks DOM live-region settings and rendered frames, not spoken announcements.
+
+The 3D effects control pauses continuous rendering while leaving camera and step controls usable. Reduced motion stops continuous effects and timed playback. Manual steps remain available. Playback status text stays readable while its live announcements are quiet; pausing restores the status region. SOC log entries are retained when a new event arrives so older entries are not announced again.
+
+Run `npm run test:interaction-contrast` for representative selected and hovered controls, focus indicators, and the optimizer SVG's active edge, border and text. The [recorded ratios](../reports/interaction-contrast.json) cover both themes. The test does not measure rendered 3D pixels, disabled controls, every interaction state or overlapping graphics.
+
 ## Manual checklist
 
 Record the date, operating system, browser and version, viewport or zoom, theme, and assistive technology and version for each session.
@@ -30,6 +36,18 @@ Record the date, operating system, browser and version, viewport or zoom, theme,
 4. Enable reduced motion. Check camera changes, scrolling, and any continuously running simulations. Record remaining distracting movement and whether its pause control is available.
 5. Test light and dark themes at 200% and 400% browser zoom, and at a 320 CSS pixel viewport. Check reflow, horizontal scrolling, focus visibility and touch target spacing. Check text and control contrast with a contrast analyzer, including hover, focus and disabled states.
 6. Repeat the main flows with a screen reader on the platforms supported by the project. Record failures and browser-specific behavior before declaring manual review complete.
+
+### Manual verification record
+
+The following flows remain open. Record the date, device, operating system, browser and version, assistive technology and version, theme, zoom, observed result and retest outcome for each session.
+
+| Flow | Check |
+|---|---|
+| SOC packets and log | Start, pause, resume, emit one event and switch away. Confirm the current state is readable and only the new event is announced. |
+| CPU and trace playback | Play, pause, reset and step through a trace. Confirm playback does not flood speech and a manual step announces useful state. |
+| Reduced motion and background | Change the system preference while playing, switch browser tabs and return. Confirm playback stays paused and manual controls work with WebGL enabled and disabled. |
+| Zoom and touch | Use actual 200% and 400% browser zoom, then a physical touch device. Check focus, reflow, target spacing and access to controls. |
+| Contrast | Inspect both themes in focus, hover, selected and disabled states. Review SVG and 3D graphics against their backgrounds and record any indistinguishable states. |
 
 ## Review status
 

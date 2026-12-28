@@ -16,7 +16,7 @@
   var play = module.querySelector('#pipeline-play');
   var schedule, cycle = 1, timer = null;
   function stop() {
-    if (timer !== null) window.clearInterval(timer);
+    if (timer !== null) window.mcqTraceMotion.clear(timer);
     timer = null; play.textContent = 'Play';
   }
   function buildTable() {
@@ -90,9 +90,9 @@
       cycle = schedule.total; render(); return;
     }
     render(); play.textContent = 'Pause';
-    timer = window.setInterval(function () {
+    timer = window.mcqTraceMotion.start(function () {
       cycle++; render(); if (cycle === schedule.total) stop();
-    }, Number(module.querySelector('#pipeline-speed').value));
+    }, Number(module.querySelector('#pipeline-speed').value), stop, status);
   }
   play.addEventListener('click', function () { if (timer !== null) stop(); else start(); });
   module.querySelector('#pipeline-speed').addEventListener('change', function () {

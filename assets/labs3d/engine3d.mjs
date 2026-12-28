@@ -568,15 +568,16 @@ export function createStudioViewport(mountEl, opts = {}) {
   let camGoalPos = null;
   let camGoalTarget = null;
   function onMotionChange() {
-    controls.enableDamping = !isSoftwareGl && !reducedMotion.matches;
+    controls.enableDamping = !isSoftwareGl && !reducedMotion.matches && !effectsPaused;
+    syncEffectsButton();
     if (reducedMotion.matches && camGoalPos && camGoalTarget) {
       camera.position.copy(camGoalPos);
       controls.target.copy(camGoalTarget);
       camGoalPos = null;
       camGoalTarget = null;
       controls.update();
-      requestRender();
     }
+    requestRender();
   }
   reducedMotion.addEventListener('change', onMotionChange);
   controls.addEventListener('start', () => {
@@ -592,6 +593,31 @@ export function createStudioViewport(mountEl, opts = {}) {
   let renderBusy = false;
   let renderDirty = false;
   let lastTime = performance.now();
+  let animationTime = 0;
+  let effectsPaused = false;
+  const effectsButton = document.createElement('button');
+  effectsButton.type = 'button';
+  effectsButton.className = 'btn btn-ghost lab3d-btn-sm lab3d-effects-toggle';
+  function syncEffectsButton() {
+    effectsButton.disabled = reducedMotion.matches;
+    effectsButton.textContent = reducedMotion.matches ? '3D effects off (reduced motion)' :
+      effectsPaused ? 'Resume 3D effects' : 'Pause 3D effects';
+  }
+  effectsButton.addEventListener('click', () => {
+    effectsPaused = !effectsPaused;
+    controls.enableDamping = !isSoftwareGl && !reducedMotion.matches && !effectsPaused;
+    if (effectsPaused && camGoalPos && camGoalTarget) {
+      camera.position.copy(camGoalPos);
+      controls.target.copy(camGoalTarget);
+      camGoalPos = null;
+      camGoalTarget = null;
+      controls.update();
+    }
+    syncEffectsButton();
+    requestRender();
+  });
+  syncEffectsButton();
+  mountEl.insertAdjacentElement('afterend', effectsButton);
   const updateCallbacks = [];
 
   function afterDraw(cb) {
@@ -618,8 +644,12 @@ export function createStudioViewport(mountEl, opts = {}) {
 
   function stepFrame() {
     const now = performance.now();
-    const dt = Math.min((now - lastTime) / 1000, 0.08);
+    const elapsed = Math.min((now - lastTime) / 1000, 0.08);
+    const still = reducedMotion.matches || effectsPaused;
+    // Finish interpolated transforms in one frame when motion is paused.
+    const dt = still ? 1 : elapsed;
     lastTime = now;
+    if (!still) animationTime += elapsed;
 
     let stillAnimating = continuous;
 
@@ -645,7 +675,7 @@ export function createStudioViewport(mountEl, opts = {}) {
     }
 
     for (let i = 0; i < updateCallbacks.length; i++) {
-      if (updateCallbacks[i](dt, now * 0.001) === true) {
+      if (updateCallbacks[i](dt, animationTime) === true) {
         stillAnimating = true;
       }
     }
@@ -653,18 +683,18 @@ export function createStudioViewport(mountEl, opts = {}) {
     controls.update();
     renderer.render(scene, camera);
     updateProjectedLabels();
-    return stillAnimating;
+    return stillAnimating && !still;
   }
 
   function requestRender() {
-    if (!active || contextLost) return;
+    if (!active || contextLost || document.hidden) return;
     if (renderBusy) {
       renderDirty = true;
       return;
     }
     renderBusy = true;
     const schedule = () => {
-      if (!active || contextLost) {
+      if (!active || contextLost || document.hidden) {
         renderBusy = false;
         return;
       }
@@ -692,6 +722,18 @@ export function createStudioViewport(mountEl, opts = {}) {
   controls.addEventListener('change', () => {
     requestRender();
   });
+
+  function onVisibilityChange() {
+    if (document.hidden) {
+      window.cancelAnimationFrame(frameId);
+      window.clearTimeout(frameId);
+      renderBusy = false;
+    } else {
+      lastTime = performance.now();
+      requestRender();
+    }
+  }
+  document.addEventListener('visibilitychange', onVisibilityChange);
 
   function resize() {
     const w = mountEl.clientWidth;
@@ -924,7 +966,7 @@ export function createStudioViewport(mountEl, opts = {}) {
       return labelsVisible;
     },
     flyTo(pos, target) {
-      if (reducedMotion.matches) {
+      if (reducedMotion.matches || effectsPaused) {
         camGoalPos = null;
         camGoalTarget = null;
         camera.position.set(pos[0], pos[1], pos[2]);
@@ -947,7 +989,9 @@ export function createStudioViewport(mountEl, opts = {}) {
       window.removeEventListener('resize', resize);
       document.removeEventListener('mcq:labs-theme', applyTheme);
       reducedMotion.removeEventListener('change', onMotionChange);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       contextMessage?.remove();
+      effectsButton.remove();
       canvas.removeEventListener('keydown', onCanvasKeydown);
       controls.dispose();
       envRT.dispose();

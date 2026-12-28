@@ -101,6 +101,7 @@ try:
                 page.keyboard.press("Escape")
                 expect(toggle).to_be_focused()
                 activate(page, toggle)
+                expect(close).to_be_focused()
             activate(page, link)
             expect(page.locator("#sentinel")).to_be_focused()
             assert page.evaluate("location.hash") == "#sentinel"

@@ -39,7 +39,9 @@
     "audit:lab-examples": "node scripts/lab-module-audit.mjs",
     "audit:example-history": "node scripts/example-history.mjs",
     "audit:example-toolchains": "node scripts/example-toolchain-comparison.mjs",
-    "test:view-focus": "python scripts/view-focus-smoke.py"
+    "test:view-focus": "python scripts/view-focus-smoke.py",
+    "test:motion": "python scripts/motion-browser-smoke.py",
+    "test:interaction-contrast": "python scripts/interaction-contrast-smoke.py"
   },
   "dependencies": {
     "express": "^5.3.0",

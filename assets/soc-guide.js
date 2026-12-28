@@ -34,6 +34,7 @@
         const deadline = performance.now() + 500;
         const focusClose = function () {
           if (!state.sidebar.classList.contains('is-open')) return;
+          if (state.sidebar.contains(document.activeElement)) return;
           if (state.sidebarClose && getComputedStyle(state.sidebarClose).visibility === 'visible') state.sidebarClose.focus();
           else if (performance.now() < deadline) window.requestAnimationFrame(focusClose);
         };
@@ -169,7 +170,8 @@
           setSidebarOpen(false, true);
         } else if (e.key === 'Tab') {
           const controls = Array.from(state.sidebar.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'))
-            .filter(el => el.getClientRects().length && !el.closest('[hidden]'));
+            .filter(el => el.getClientRects().length && getComputedStyle(el).visibility === 'visible' &&
+              !el.closest('[hidden], [inert]'));
           if (!controls.length) { e.preventDefault(); return; }
           const index = controls.indexOf(document.activeElement);
           if (e.shiftKey && index <= 0) { e.preventDefault(); controls[controls.length - 1].focus(); }

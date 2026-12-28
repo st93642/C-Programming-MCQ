@@ -3,6 +3,7 @@
    Mounts interactive simulation labs, attaches Concept Checks to all 12 labs,
    manages localStorage mastery progress, domain filter bar, and keyboard H toggle.
    ========================================================================== */
+import { installLabPlaybackPolicy } from './motion-policy.mjs';
 import { initAstarLab } from './lab-astar.mjs';
 import { initAllocatorLab } from './lab-allocator.mjs';
 import { initOptimizerLab } from './lab-optimizer.mjs';
@@ -225,7 +226,7 @@ function bindCurriculumJumpLinks(selectScenario) {
         window.mcqLabs.selectLab(target, { updateHash: true });
         if (scenario) selectScenario(target, scenario);
         const panel = document.getElementById(`panel-${target}`);
-        if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (panel) panel.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 'instant' : 'smooth', block: 'start' });
       }
     });
   });
@@ -295,13 +296,26 @@ function boot3d() {
   function syncActive3d(activeId) {
     Object.entries(controllers).forEach(([id, ctrl]) => {
       if (ctrl && typeof ctrl.setVisible === 'function') {
-        ctrl.setVisible(id === activeId);
+        ctrl.setVisible(!document.hidden && id === activeId);
       }
     });
   }
 
+  const playbackPolicy = installLabPlaybackPolicy();
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function syncMotionVisibility() {
+    playbackPolicy.restoreAll();
+    const selected = document.querySelector('.lab-tab[aria-selected="true"]')?.getAttribute('data-lab');
+    syncActive3d(null);
+    if (!document.hidden) syncActive3d(selected);
+    if (!motionPreference.matches) document.querySelectorAll('[data-motion-notice]').forEach(node => node.remove());
+  }
+  document.addEventListener('visibilitychange', syncMotionVisibility);
+  motionPreference.addEventListener('change', syncMotionVisibility);
+
   document.addEventListener('mcq:lab-change', (ev) => {
     const activeId = ev.detail && ev.detail.lab;
+    playbackPolicy.restoreAll();
     if (LAB_LOADERS[activeId] && loaded.has(activeId) && !initialized.has(activeId)) {
       const panel = document.getElementById('panel-' + activeId);
       if (panel) loadLab(activeId, panel);

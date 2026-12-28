@@ -1859,7 +1859,7 @@ html:not(.dark) .lab3d-dock {
 .optimizer-graph-wrap { max-width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-control); }
 #optimizer-graph { display: block; width: 100%; min-width: 480px; max-height: 34rem; color: var(--text); }
 .optimizer-edge { fill: none; stroke: var(--border-strong); stroke-width: 2; }
-.optimizer-edge.is-active { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 6 3; animation: optimizer-flow 700ms linear infinite; }
+.optimizer-edge.is-active { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 6 3; animation: optimizer-flow 700ms linear 1; }
 .optimizer-node rect { fill: var(--surface); stroke: var(--border-strong); stroke-width: 2; }
 .optimizer-node text { fill: var(--text); font: 13px var(--font-mono); }
 .optimizer-node.is-active rect { stroke: var(--accent); stroke-width: 4; fill: var(--surface-subtle); }

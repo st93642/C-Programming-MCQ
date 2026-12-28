@@ -116,6 +116,23 @@ try:
                 assert after != before, (width, lab, "status did not change")
                 if lab in ("pointers", "trace"):
                     assert panel.locator('[data-lab-status-audit="persistent"]').count() == 1, (lab, "live region replaced")
+                if lab in ("pointers", "bits", "gates", "trace", "memory3d"):
+                    check = panel.locator(".concept-check")
+                    expect(check).to_have_count(1)
+                    option = check.locator(".concept-opt-btn").first
+                    option.click()
+                    expect(check.locator("[role=status]")).not_to_be_empty()
+                    if lab == "memory3d":
+                        panel.locator("#mem3d-play").click()
+                        option.focus()
+                        page.wait_for_timeout(1200)
+                        expect(option).to_be_focused()
+                        expect(check.locator("[role=status]")).not_to_be_empty()
+                        panel.locator("#mem3d-play").click()
+                    else:
+                        action.click()
+                        expect(check).to_have_count(1)
+                        expect(check.locator("[role=status]")).not_to_be_empty()
                 if not panel.evaluate("el => el.contains(document.activeElement)"):
                     focus_failures.append((width, lab))
                 results.append({"lab": lab, "width": width, "tabbableControls": count,

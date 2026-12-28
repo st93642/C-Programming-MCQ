@@ -233,7 +233,15 @@
     var panel = document.getElementById('panel-' + id);
     if (!panel || typeof modules[id] !== 'function') return;
     mounted[id] = true;
-    modules[id](panel);
+    // Core simulators redraw their mount. Keep the challenge outside it.
+    if (['pointers', 'bits', 'gates', 'trace'].includes(id)) {
+      var content = document.createElement('div');
+      content.className = 'core-lab-content';
+      panel.appendChild(content);
+      modules[id](content);
+    } else {
+      modules[id](panel);
+    }
   }
 
   function parseHash() {

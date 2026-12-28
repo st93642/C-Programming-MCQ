@@ -124,6 +124,8 @@ function updateMasteryUI() {
 
 function renderConceptCheck(container, checkId, checkData) {
   if (!container || !checkData) return;
+  // Playback can call this on every frame. Preserve the existing controls and focus.
+  if (container.firstElementChild?.getAttribute('data-check-id') === checkId) return;
   const L = window.mcqLabs;
   const mastery = loadMastery();
   const solved = Boolean(mastery[checkId]);

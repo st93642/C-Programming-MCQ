@@ -69,3 +69,5 @@ Run `npm run test:optimizer-browser` with Playwright for Python and Chromium. A 
 ## Follow-up
 
 Collect learner feedback on grid editing, policy comparison, allocator traces and optimization passes before expanding the prototypes. The [roadmap](../roadmap.md) lists the remaining lab fixes and proposed guided tracks.
+
+Core lab challenges remain outside the simulator redraw area. Scenario challenges retain their controls and feedback until the challenge ID changes, including in the DSA studio. The keyboard smoke test checks core redraws and focus during Memory playback at mobile and desktop widths.

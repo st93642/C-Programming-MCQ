@@ -845,6 +845,7 @@ function saveJson(key, value) {
    -------------------------------------------------------------------------- */
 function renderConceptCheck(container, checkId, checkData) {
   if (!container || !checkData) return;
+  if (container.firstElementChild?.getAttribute('data-check-id') === checkId) return;
   const L = window.mcqLabs;
   const mastery = loadJson(LAB_MASTERY_KEY, {});
   const solved = Boolean(mastery[checkId]);

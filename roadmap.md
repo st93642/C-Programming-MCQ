@@ -1,19 +1,10 @@
 # Study compendium roadmap
 
-Start with **L1** to keep lab challenges usable. **Q1** can proceed independently. Keep only open work here. When a task passes its acceptance check, record the evidence in the linked guide or report and remove the task.
+Start with **L2** to correct lab completion counts. **Q1** can proceed independently. Keep only open work here. When a task passes its acceptance check, record the evidence in the linked guide or report and remove the task.
 
 ## First priority · Protect saved work
 
 ## High priority · Make lab results dependable
-
-### L1 · Keep challenges usable through simulation updates
-
-Selecting Next in Pointers or Expression Trace, toggling a bit or changing a gate input removes the concept check. In Memory, the next playback tick takes focus away from the challenge and sends it to the page body.
-
-- [ ] Keep the [challenge container](assets/labs3d/boot3d.mjs) outside content replaced by the four core labs. Update a challenge only when its identity changes, including in embedded DSA labs.
-- [ ] Extend [keyboard coverage](scripts/lab-keyboard-smoke.py) to answer after a redraw, wait through playback, retry and switch scenarios.
-
-**Accept when** one challenge remains operable per applicable panel. The same challenge keeps focus and feedback across steps. A new scenario shows its own prompt and saved result.
 
 ### L2 · Count labs, scenarios and tracks separately
 

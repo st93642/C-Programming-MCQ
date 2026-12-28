@@ -74,9 +74,9 @@ const DSA_CHAPTERS = [
       {
         heading: 'Core Asymptotic Rules & Master Theorem',
         bullets: [
-          'Drop lower-order terms and constant multipliers: 3n log n + 50n + 12 = Theta(n log n).',
-          'Master Theorem for T(n) = aT(n/b) + f(n): compare f(n) against n^(log_b a). Merge Sort (a=2, b=2, f=n) hits Case 2 -> Theta(n log n).',
-          'Harmonic sums appear in sieves and divisor loops: n/1 + n/2 + ... + n/n = Theta(n log n).',
+          'Drop lower-order terms and constant multipliers: 3n log n + 50n + 12 = \u0398(n log n).',
+          'Master Theorem for T(n) = aT(n/b) + f(n): compare f(n) against n^(log_b a). Merge Sort (a=2, b=2, f=n) hits Case 2 \u2192 \u0398(n log n).',
+          'Harmonic sums appear in sieves and divisor loops: n/1 + n/2 + ... + n/n = \u0398(n log n).',
           'Amortized analysis spreads rare expensive work (like 2x vector reallocation) across cheap operations for O(1) amortized push_back.'
         ]
       },
@@ -973,6 +973,9 @@ function initDsaStudio() {
   /* ------------------------------------------------------------------------
      1. Workspace Switcher (Tutorial | Animations | Interactive Labs | Quizzes)
      ------------------------------------------------------------------------ */
+  let animHydrated = false;
+  let quizHydrated = false;
+
   function syncEmbedLabVisibility() {
     for (const meta of EMBED_LAB_META) {
       const ctrl = embedControllers[meta.id];
@@ -1050,6 +1053,14 @@ function initDsaStudio() {
     for (const v of valid) {
       const sec = document.getElementById(`dsa-view-${v}`);
       if (sec) sec.hidden = v !== viewId;
+    }
+
+    if (viewId === 'animations' && !animHydrated) {
+      animHydrated = true;
+      selectAnimTab(activeAnim || 'bigo');
+    } else if (viewId === 'quizzes' && !quizHydrated) {
+      quizHydrated = true;
+      renderQuiz();
     }
 
     if (viewId === 'labs') {
@@ -1372,14 +1383,16 @@ function initDsaStudio() {
     const playBtn = document.getElementById('anim-bigo-play');
     const resetBtn = document.getElementById('anim-bigo-reset');
 
-    const curves = [
-      { key: 'o1', label: 'O(1)', color: '#10b981' },
-      { key: 'ologn', label: 'O(log n)', color: '#06b6d4' },
-      { key: 'on', label: 'O(n)', color: '#3b82f6' },
-      { key: 'onlogn', label: 'O(n log n)', color: '#8b5cf6' },
-      { key: 'on2', label: 'O(n^2)', color: '#f59e0b' },
-      { key: 'o2n', label: 'O(2^n)', color: '#ef4444' }
-    ];
+    function getCurves(dark) {
+      return [
+        { key: 'o1', label: 'O(1)', color: dark ? '#34d399' : '#059669' },
+        { key: 'ologn', label: 'O(log n)', color: dark ? '#22d3ee' : '#0891b2' },
+        { key: 'on', label: 'O(n)', color: dark ? '#60a5fa' : '#2563eb' },
+        { key: 'onlogn', label: 'O(n log n)', color: dark ? '#a78bfa' : '#7c3aed' },
+        { key: 'on2', label: 'O(n^2)', color: dark ? '#fbbf24' : '#d97706' },
+        { key: 'o2n', label: 'O(2^n)', color: dark ? '#f87171' : '#dc2626' }
+      ];
+    }
 
     function draw() {
       const W = 560;
@@ -1392,6 +1405,7 @@ function initDsaStudio() {
       const plotH = H - padT - padB;
       const maxY = 500;
       const dark = L.isDark();
+      const curves = getCurves(dark);
       const gridColor = dark ? '#334155' : '#cbd5e1';
       const txtColor = dark ? '#cbd5e1' : '#334155';
 
@@ -2356,6 +2370,7 @@ function initDsaStudio() {
      4. DSA Quiz Studio (80 C++/DSA Questions across 10 Topics)
      ------------------------------------------------------------------------ */
   function renderQuiz() {
+    quizHydrated = true;
     const filterBar = document.getElementById('dsa-quiz-topics');
     const statsEl = document.getElementById('dsa-quiz-stats');
     const mistakesBtn = document.getElementById('dsa-quiz-mistakes-btn');
@@ -2526,10 +2541,9 @@ function initDsaStudio() {
     }
   });
 
-  // Initial render & hash deep-linking
+  // Initial render (defer Animations & 80-question Quiz DOM until opened)
   renderTutorial('');
-  selectAnimTab('bigo');
-  renderQuiz();
+  updateHeroProgress();
 
   const DSA_VIEWS = ['tutorial', 'animations', 'labs', 'quizzes'];
 

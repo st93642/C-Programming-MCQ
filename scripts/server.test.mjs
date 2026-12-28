@@ -1,21 +1,25 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
+import zlib from 'node:zlib';
 import { createApp, isAllowedPath } from '../server.js';
 
-function request(server, reqPath, method = 'GET') {
+function request(server, reqPath, method = 'GET', extraHeaders = {}) {
   return new Promise((resolve, reject) => {
     const { port } = server.address();
     const req = http.request(
-      { host: '127.0.0.1', port, path: reqPath, method },
+      { host: '127.0.0.1', port, path: reqPath, method, headers: extraHeaders },
       (res) => {
-        let body = '';
-        res.setEncoding('utf8');
+        const chunks = [];
         res.on('data', (chunk) => {
-          body += chunk;
+          chunks.push(chunk);
         });
         res.on('end', () => {
-          resolve({ status: res.statusCode, headers: res.headers, body });
+          const raw = Buffer.concat(chunks);
+          const body = res.headers['content-encoding'] === 'gzip'
+            ? zlib.gunzipSync(raw).toString('utf8')
+            : raw.toString('utf8');
+          resolve({ status: res.statusCode, headers: res.headers, body, rawLength: raw.length });
         });
       },
     );
@@ -50,7 +54,7 @@ test('isAllowedPath permits only static pages, LICENSE, and assets', () => {
   assert.equal(isAllowedPath('/.github/workflows/validate.yml'), false);
 });
 
-test('Express server serves study pages and blocks internal files', async () => {
+test('Express server serves study pages, security headers, gzip, and blocks internal files', async () => {
   const app = createApp();
   const server = await new Promise((resolve) => {
     const s = app.listen(0, '127.0.0.1', () => resolve(s));
@@ -60,6 +64,18 @@ test('Express server serves study pages and blocks internal files', async () => 
     const home = await request(server, '/');
     assert.equal(home.status, 200);
     assert.match(home.body, /C &amp; C\+\+ Study Compendium/);
+    assert.equal(home.headers['x-content-type-options'], 'nosniff');
+    assert.equal(home.headers['referrer-policy'], 'no-referrer');
+    assert.match(home.headers['permissions-policy'] || '', /camera=\(\)/);
+    assert.equal(home.headers['cache-control'], 'no-cache');
+    assert.equal(home.headers['x-frame-options'], undefined);
+
+    const homeGzip = await request(server, '/', 'GET', { 'Accept-Encoding': 'gzip' });
+    assert.equal(homeGzip.status, 200);
+    assert.equal(homeGzip.headers['content-encoding'], 'gzip');
+    assert.match(homeGzip.headers['vary'] || '', /Accept-Encoding/i);
+    assert.match(homeGzip.body, /C &amp; C\+\+ Study Compendium/);
+    assert.ok(homeGzip.rawLength < home.body.length, 'gzipped payload should be smaller');
 
     const labs = await request(server, '/labs.html');
     assert.equal(labs.status, 200);
@@ -71,9 +87,11 @@ test('Express server serves study pages and blocks internal files', async () => 
 
     const css = await request(server, '/assets/theme.css');
     assert.equal(css.status, 200);
+    assert.equal(css.headers['cache-control'], 'public, max-age=3600');
 
     const threeMod = await request(server, '/vendor/three/build/three.module.js');
     assert.equal(threeMod.status, 200);
+    assert.equal(threeMod.headers['cache-control'], 'public, max-age=3600');
 
     const orbitMod = await request(server, '/vendor/three/examples/jsm/controls/OrbitControls.js');
     assert.equal(orbitMod.status, 200);

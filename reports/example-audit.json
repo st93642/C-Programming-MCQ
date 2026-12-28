@@ -9,10 +9,10 @@
   },
   "fingerprints": {
     "assets/cpp-quiz-data.js": "b6843fcf5dae5d906bf895307e28f4352b1f19a1ddcaef475bf28a495e6f2913",
-    "assets/dsa-studio.mjs": "c0548ac923a6507d8da8dc787a43b70e16c4337352ecf4306dc806362b0ec121",
+    "assets/dsa-studio.mjs": "c132e60523ab944f4450abec9ac80f8cd2afbe3a02fac101bd51a9320ab4aeb6",
     "assets/dsa-quiz-data.mjs": "74dd4f5642eea016386d076b216476908efc3799cfa4e03e7fae08930c5f15e9",
-    "exam_answers_all_questions.html": "a41aebf1911727ca2566e772c1eaf4efe90039d95df5bc8b9b1ea89bedad31cf",
-    "labs.html": "145ec0810aeb40bbf7b26b0d959c44535b7e4a1e343e50d4bed9e4d1eb288419",
+    "exam_answers_all_questions.html": "1b91d9ad79de40ce91662993eddd86ed09c7c6106d52f90d6cbe9c715315708d",
+    "labs.html": "8672685f9a3af5e954b536ddd984bf027c398b3f90f83acb82dd6be691f7eb6b",
     "docs/example-audit-cases.json": "33b972e406c93c424ce119b83628e60958c5f8af5d07186eaa0be35028ae4fe2",
     "scripts/example-audit.mjs": "c2507dd454446a097b445c64fb7c42362bf8f67bdf0af092adb38d4d7bf42bac",
     "scripts/example-utils.mjs": "46ae905a3ab722182ec7a509361f1f737beef997812d2c26f9bb87181af8ffaf",

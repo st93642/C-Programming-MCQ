@@ -165,6 +165,13 @@
       var summary = target.querySelector(':scope > summary');
       if (summary) return summary;
     }
+    if (target.classList && target.classList.contains('dsa-view')) {
+      var activeSubTab = target.querySelector('[role="tab"][aria-selected="true"]');
+      if (activeSubTab && !activeSubTab.closest('[hidden]')) return activeSubTab;
+      var directHeading = target.querySelector(':scope > h2, :scope > .card-header h2, :scope > header h2');
+      if (directHeading && !directHeading.closest('[hidden]')) return directHeading;
+      return target;
+    }
     if (/^H[1-6]$/.test(target.tagName)) return target;
     var heading = target.querySelector('h1, h2, h3, summary');
     if (heading && !heading.closest('[hidden]')) return heading;
@@ -287,7 +294,7 @@
     });
 
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 960 && nav.classList.contains('is-mobile-open')) {
+      if (window.innerWidth > 1120 && nav.classList.contains('is-mobile-open')) {
         setOpen(false, false);
       }
     }, { passive: true });

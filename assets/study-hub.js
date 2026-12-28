@@ -36,17 +36,67 @@
     url.searchParams.set('study', path);
     return url.pathname.split('/').pop() + url.search + url.hash;
   }
+  function hasQuizAnswers(raw) {
+    if (!raw) return false;
+    try {
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return false;
+      if (parsed.version === 2 && parsed.records && typeof parsed.records === 'object') {
+        return Object.keys(parsed.records).some(function (id) {
+          var r = parsed.records[id];
+          if (!r || typeof r !== 'object') return false;
+          if (r.checked) return true;
+          var a = r.answer;
+          if (a === null || a === undefined || a === '') return false;
+          return Array.isArray(a) ? a.length > 0 : true;
+        });
+      }
+      var ua = parsed.userAnswers;
+      if (Array.isArray(ua)) {
+        return ua.some(function (a) { return a !== null && a !== undefined && a !== '' && (!Array.isArray(a) || a.length > 0); });
+      }
+      if (ua && typeof ua === 'object') {
+        return Object.keys(ua).some(function (k) {
+          var a = ua[k];
+          return a !== null && a !== undefined && a !== '' && (!Array.isArray(a) || a.length > 0);
+        });
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  function hasObjectProgress(raw, valueCheck) {
+    if (!raw) return false;
+    try {
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return false;
+      return Object.values(parsed).some(valueCheck);
+    } catch (_) {}
+    return false;
+  }
+
+  function hasActiveSession(key) {
+    try {
+      var parsed = JSON.parse(localStorage.getItem(key) || 'null');
+      return Boolean(parsed && Array.isArray(parsed.questionIds) && parsed.questionIds.length > 0);
+    } catch (_) {
+      return false;
+    }
+  }
+
   function hasReturningProgress() {
     try {
       var anyStep = Object.keys(state.completed || {}).some(function (k) {
         return Array.isArray(state.completed[k]) && state.completed[k].some(Boolean);
       });
       if (anyStep) return true;
-      var keys = ['mcq-cpp-quiz-state-v1', 'css-quiz-state-v1', 'dsa-quiz-progress-v1', 'soc-triage-progress-v1'];
-      for (var i = 0; i < keys.length; i++) {
-        var raw = localStorage.getItem(keys[i]);
-        if (raw && raw.length > 20) return true;
-      }
+      if (hasQuizAnswers(localStorage.getItem('mcq-cpp-quiz-state-v1'))) return true;
+      if (hasQuizAnswers(localStorage.getItem('css-quiz-state-v1'))) return true;
+      if (hasActiveSession('mcq-cpp-session-v1') || hasActiveSession('css-session-v1')) return true;
+      if (hasObjectProgress(localStorage.getItem('dsa-quiz-progress-v1'), function (v) { return Number.isInteger(v); })) return true;
+      if (hasObjectProgress(localStorage.getItem('soc-triage-progress-v1'), function (v) { return Number.isInteger(v); })) return true;
+      if (hasObjectProgress(localStorage.getItem('mcq-labs-mastery-v1'), function (v) { return v === true; })) return true;
+      if (countFlaggedItems() > 0) return true;
     } catch (_) {}
     return false;
   }
@@ -276,8 +326,18 @@
     sections.replaceChildren();
     fileInput.value = '';
   }
-  document.getElementById('export-study').addEventListener('click', function () {
+  async function ensureBackupBanks() {
+    if (!window.studyBackupBanks) {
+      await loadScript('assets/study-backup-banks.js');
+    }
+    if (!window.studyBackupBanks) {
+      throw new Error('Could not load backup validation metadata.');
+    }
+  }
+  document.getElementById('export-study').addEventListener('click', async function () {
     try {
+      backupStatus.textContent = 'Preparing backup…';
+      await ensureBackupBanks();
       var blob = new Blob([studyBackup.exportData(localStorage)], { type: 'application/json' });
       var url = URL.createObjectURL(blob), a = node('a');
       a.href = url;
@@ -297,6 +357,8 @@
     if (!file) return;
     try {
       if (file.size > 2000000) throw new Error('Backup exceeds the 2 MB limit.');
+      backupStatus.textContent = 'Validating backup…';
+      await ensureBackupBanks();
       var entries = studyBackup.parse(await file.text());
       if (attempt !== importAttempt) return;
       pending = entries;

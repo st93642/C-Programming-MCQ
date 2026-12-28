@@ -153,15 +153,15 @@
     ],
     'Internal Memory': [
       { label: 'Virtual memory module', href: '#module-vm' },
-      { label: 'Virtual Memory Lab', href: 'labs.html#panel-vm3d' }
+      { label: 'Virtual Memory Lab', href: 'labs.html#panel-os3d' }
     ],
     'External Memory': [
       { label: 'Virtual memory module', href: '#module-vm' },
-      { label: 'Virtual Memory Lab', href: 'labs.html#panel-vm3d' }
+      { label: 'Virtual Memory Lab', href: 'labs.html#panel-os3d' }
     ],
     'Memory': [
       { label: 'Virtual memory module', href: '#module-vm' },
-      { label: 'Virtual Memory Lab', href: 'labs.html#panel-vm3d' }
+      { label: 'Virtual Memory Lab', href: 'labs.html#panel-os3d' }
     ],
     'Boolean Logic': [
       { label: 'Logic Gates Lab', href: 'labs.html#panel-gates' }

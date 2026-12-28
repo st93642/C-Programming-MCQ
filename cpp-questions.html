@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>C/C++ Interview Questions Quiz | C &amp; C++ Study Compendium</title>
   <meta name="description" content="Practice 1,095 C and C++ multiple-choice, multi-select, and short-answer interview questions covering arrays, pointers, STL, OOP, memory management, operators, and file I/O.">
@@ -115,6 +115,24 @@
               <button type="button" class="btn btn-primary" id="retake-btn">Retake Quiz</button>
               <button type="button" class="btn btn-secondary" id="review-back-btn">Back to Questions</button>
               <button type="button" class="btn btn-ghost" id="exit-session-results-btn" hidden>Return to Full Bank</button>
+            </div>
+          </div>
+
+          <div class="card" id="category-breakdown-card" hidden>
+            <span class="kicker">Topic Breakdown</span>
+            <h2 class="review-heading">Score by Topic</h2>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Score by topic table">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Topic</th>
+                    <th scope="col">Correct</th>
+                    <th scope="col">Total</th>
+                    <th scope="col">Accuracy</th>
+                  </tr>
+                </thead>
+                <tbody id="category-breakdown-body"></tbody>
+              </table>
             </div>
           </div>
 
@@ -1382,6 +1400,10 @@ int main() {
           <h2 class="sidebar-card-title">Filters</h2>
           <div class="filter-stack">
             <div class="field">
+              <label for="search-input">Search</label>
+              <input type="search" id="search-input" placeholder="Keyword, code, or #">
+            </div>
+            <div class="field">
               <label for="category-filter">Topic (34 topics)</label>
               <select id="category-filter">
                 <option value="all">All topics (1095)</option>
@@ -1471,26 +1493,26 @@ int main() {
     </div>
   </dialog>
 
-  <script src="assets/cpp-quiz-data.js"></script>
+  <script src="assets/cpp-quiz-data.js" defer></script>
 
-  <script src="assets/quiz-common.js"></script>
-  <script src="assets/quiz-progress.js"></script>
-  <script src="assets/quiz-storage-guard.js"></script>
-  <script src="assets/study-flags.js"></script>
-  <script src="assets/cpp-ownership.js"></script>
-  <script src="assets/cpp-const.js"></script>
-  <script src="assets/cpp-templates.js"></script>
-  <script src="assets/cpp-algorithm-traces.js"></script>
-  <script src="assets/cpp-algorithms.js"></script>
-  <script src="assets/cpp-unwind-traces.js"></script>
-  <script src="assets/cpp-errors.js"></script>
-  <script src="assets/cpp-concurrency-traces.js"></script>
-  <script src="assets/cpp-concurrency.js"></script>
-  <script src="assets/cpp-version-features.js"></script>
-  <script src="assets/cpp-versions.js"></script>
-  <script src="assets/quiz-session.js"></script>
-  <script src="assets/cpp-quiz.js"></script>
-  <script src="assets/quick-search-index.js"></script>
-  <script src="assets/quick-search.js"></script>
+  <script src="assets/quiz-common.js" defer></script>
+  <script src="assets/quiz-progress.js" defer></script>
+  <script src="assets/quiz-storage-guard.js" defer></script>
+  <script src="assets/study-flags.js" defer></script>
+  <script src="assets/cpp-ownership.js" defer></script>
+  <script src="assets/cpp-const.js" defer></script>
+  <script src="assets/cpp-templates.js" defer></script>
+  <script src="assets/cpp-algorithm-traces.js" defer></script>
+  <script src="assets/cpp-algorithms.js" defer></script>
+  <script src="assets/cpp-unwind-traces.js" defer></script>
+  <script src="assets/cpp-errors.js" defer></script>
+  <script src="assets/cpp-concurrency-traces.js" defer></script>
+  <script src="assets/cpp-concurrency.js" defer></script>
+  <script src="assets/cpp-version-features.js" defer></script>
+  <script src="assets/cpp-versions.js" defer></script>
+  <script src="assets/quiz-session.js" defer></script>
+  <script src="assets/cpp-quiz.js" defer></script>
+  <script src="assets/quick-search-index.js" defer></script>
+  <script src="assets/quick-search.js" defer></script>
 </body>
 </html>

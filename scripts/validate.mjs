@@ -2,6 +2,7 @@
 // Repository validator for C-Programming-MCQ (Node 22, zero dependencies).
 // Runs static structural, syntax, data integrity, escaping, typography, and link checks.
 
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -40,8 +41,19 @@ const EXPECTED_NAV_HREFS = [
   'labs.html',
 ];
 
-const EXPECTED_CSP =
-  "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'";
+function buildExpectedCsp(parsed) {
+  const importMapHashes = [];
+  for (const sc of parsed.scripts) {
+    if (!sc.attrs.has('src') && (sc.attrs.get('type') || '').trim().toLowerCase() === 'importmap') {
+      const digest = crypto.createHash('sha256').update(sc.content, 'utf8').digest('base64');
+      importMapHashes.push(`'sha256-${digest}'`);
+    }
+  }
+  const scriptSrc = importMapHashes.length
+    ? `'self' ${importMapHashes.join(' ')}`
+    : "'self'";
+  return `default-src 'none'; script-src ${scriptSrc}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'`;
+}
 
 const EXPECTED_LAB_IDS = ['pointers', 'bits', 'gates', 'trace'];
 const EXPECTED_LAB_ASSETS = [
@@ -1168,8 +1180,9 @@ function main() {
         if (ev.tag === 'meta' && (ev.attrs.get('http-equiv') || '').toLowerCase() === 'content-security-policy') {
           cspFound = true;
           const actualCsp = (ev.attrs.get('content') || '').trim();
-          if (actualCsp !== EXPECTED_CSP) {
-            addError('consistency', pageName, `CSP mismatch: got "${actualCsp}"`, ev.line);
+          const expectedCsp = buildExpectedCsp(page.parsed);
+          if (actualCsp !== expectedCsp) {
+            addError('consistency', pageName, `CSP mismatch: got "${actualCsp}", expected "${expectedCsp}"`, ev.line);
           }
         }
         if (ev.tag === 'link') {

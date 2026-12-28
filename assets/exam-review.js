@@ -115,4 +115,20 @@
         var label = topicBtns[b].textContent.replace(/\s*\(\d+\)$/, '');
         topicBtns[b].textContent = label + ' (' + (counts[key] || 0) + ')';
       }
+
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var requestedTopic = params.get('topic');
+        if (requestedTopic && requestedTopic !== 'all') {
+          for (var tb = 0; tb < topicBtns.length; tb++) {
+            if (topicBtns[tb].getAttribute('data-topic-filter') === requestedTopic) {
+              topicBtns[tb].click();
+              break;
+            }
+          }
+        }
+        if (params.get('mode') === 'selftest' && studyBtn && !studyMode) {
+          studyBtn.click();
+        }
+      } catch (_) {}
     })();

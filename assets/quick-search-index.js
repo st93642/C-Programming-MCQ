@@ -89,10 +89,22 @@
     { title: 'C++ Module: Error Handling & Stack Unwinding', sub: 'Exceptions, noexcept, RAII cleanup, error codes, std::optional', href: 'cpp-questions.html#module-errors', category: 'cpp', catLabel: 'C++', keywords: 'exceptions unwinding noexcept error handling optional' },
     { title: 'C++ Module: Concurrency & Synchronization', sub: 'std::thread, mutex, scoped_lock, condition_variable, atomics', href: 'cpp-questions.html#module-concurrency', category: 'cpp', catLabel: 'C++', keywords: 'concurrency thread mutex atomic race condition_variable' },
     { title: 'C++ Module: C++17, C++20 & C++23 Versions', sub: 'Structured bindings, concepts, ranges, jthread, coroutines, expected', href: 'cpp-questions.html#module-versions', category: 'cpp', catLabel: 'C++', keywords: 'cpp17 cpp20 cpp23 versions structured bindings expected jthread' },
+    { title: 'C/C++ 10-Question Practice Session', sub: 'Focused 10-question drill with separate session score & topic breakdown', href: 'cpp-questions.html?session=10', category: 'cpp', catLabel: 'C++', keywords: 'cpp 10 question short session drill practice quiz' },
+    { title: 'C/C++ Review Queue Session', sub: 'Retry your flagged and missed C/C++ questions in a short session', href: 'cpp-questions.html?session=review', category: 'cpp', catLabel: 'C++', keywords: 'cpp review queue mistakes flagged retry session' },
 
-    /* 2 Computer Systems Study Modules */
+    /* Exam Review Topic Sections & Self-Test */
+    { title: 'Exam Review: Syntax & Compilation (8 Qs)', sub: 'Compiler vs interpreter, preprocessor, headers, build stages', href: 'exam_answers_all_questions.html?topic=syntax', category: 'cpp', catLabel: 'Exam', keywords: 'exam review syntax compilation compiler interpreter preprocessor' },
+    { title: 'Exam Review: Types & I/O (6 Qs)', sub: 'printf format specifiers, types, promotions, I/O streams', href: 'exam_answers_all_questions.html?topic=types', category: 'cpp', catLabel: 'Exam', keywords: 'exam review types printf scanf io streams' },
+    { title: 'Exam Review: Control Flow & Loops (12 Qs)', sub: 'switch fallthrough, short-circuiting, for/while loops, break/continue', href: 'exam_answers_all_questions.html?topic=control', category: 'cpp', catLabel: 'Exam', keywords: 'exam review control flow loops switch if else' },
+    { title: 'Exam Review: Arrays & Scope (7 Qs)', sub: 'Array indexing, storage duration, shadowing, static locals', href: 'exam_answers_all_questions.html?topic=arrays', category: 'cpp', catLabel: 'Exam', keywords: 'exam review arrays scope static shadowing lifetime' },
+    { title: 'Exam Review: Pointers & References (7 Qs)', sub: 'Dereferencing, pass-by-reference, const pointers, addresses', href: 'exam_answers_all_questions.html?topic=pointers', category: 'cpp', catLabel: 'Exam', keywords: 'exam review pointers references address dereference' },
+    { title: 'Exam Review: Self-Test Mode (40 Qs)', sub: 'Hide answers and test yourself across all 40 worked exam questions', href: 'exam_answers_all_questions.html?mode=selftest', category: 'cpp', catLabel: 'Exam', keywords: 'exam review self test mode flashcards quiz' },
+
+    /* 2 Computer Systems Study Modules & Short Sessions */
     { title: 'Systems Module: Five-Stage Pipeline Data Hazards', sub: 'RAW dependencies, forwarding paths, load-use stalls, cycle schedule', href: 'computer-systems-structure-quiz.html#module-pipeline', category: 'systems', catLabel: 'Systems', keywords: 'pipeline data hazards raw forwarding load use stall risc-v' },
     { title: 'Systems Module: Virtual Memory & Address Translation', sub: 'VPN/offset split, 2-entry LRU TLB, page table permissions, faults', href: 'computer-systems-structure-quiz.html#module-vm', category: 'systems', catLabel: 'Systems', keywords: 'virtual memory tlb vpn ppn page table address translation' },
+    { title: 'Systems 10-Question Practice Session', sub: 'Focused 10-question computer systems drill with topic breakdown', href: 'computer-systems-structure-quiz.html?session=10', category: 'systems', catLabel: 'Systems', keywords: 'systems 10 question short session drill practice quiz' },
+    { title: 'Systems Review Queue Session', sub: 'Retry your flagged and missed computer systems questions', href: 'computer-systems-structure-quiz.html?session=review', category: 'systems', catLabel: 'Systems', keywords: 'systems review queue mistakes flagged retry session' },
 
     /* 20 SOC Analyst Guide Sections */
     { title: 'SOC: Introduction & Overview', sub: 'Security Operations Center fundamentals and workflow', href: 'soc_analyst_guide.html#intro', category: 'soc', catLabel: 'SOC', keywords: 'soc introduction overview' },

@@ -200,7 +200,7 @@ test('path session reads saved study path and maps categories to study links', (
 
   const vmLinks = quizSession.getReviewLinks('css', 'Internal Memory');
   assert.ok(vmLinks.some((l) => l.href === '#module-vm'));
-  assert.ok(vmLinks.some((l) => l.href === 'labs.html#panel-vm3d'));
+  assert.ok(vmLinks.some((l) => l.href === 'labs.html#panel-os3d'));
 
   const sysPathSession = quizSession.createSession({
     kind: 'css',

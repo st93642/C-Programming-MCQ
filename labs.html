@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-0NpJibtJni/vs9bJacK4pk7ARr1j/VocnRgknH7kXyc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Interactive Labs</title>
   <meta name="description" content="Offline interactive C, C++20/23, DSA, OOP, STL containers, templates, Linux kernel internals, networking, routing, DNS, and SOC labs with twenty-six hands-on simulations and twenty-seven guided tutorial tracks.">
@@ -106,7 +106,9 @@
         </div>
       </div>
 
-      <div class="lab-tablist" id="labs-tablist" role="tablist" aria-label="Interactive computer science labs">
+      <div class="lab-rail-wrap" id="labs-rail-wrap">
+        <button type="button" class="lab-rail-btn" id="labs-rail-prev" aria-label="Scroll labs left" hidden>&lsaquo;</button>
+        <div class="lab-tablist" id="labs-tablist" role="tablist" aria-label="Interactive computer science labs">
         <button
           type="button"
           class="lab-tab"
@@ -728,6 +730,8 @@
             <span class="lab-tab-sub">Precedence, loops &amp; STL</span>
           </span>
         </button>
+        </div>
+        <button type="button" class="lab-rail-btn" id="labs-rail-next" aria-label="Scroll labs right" hidden>&rsaquo;</button>
       </div>
       </div>
     </section>
@@ -1729,17 +1733,17 @@ for (int k = 0; k &lt; n; ++k)
     <a href="LICENSE">Public Domain (Unlicense)</a>
   </footer>
 
-  <script src="assets/lab-catalog.js"></script>
-  <script src="assets/labs.js"></script>
-  <script src="assets/lab-pointers.js"></script>
-  <script src="assets/lab-bits.js"></script>
-  <script src="assets/lab-gates.js"></script>
-  <script src="assets/lab-trace.js"></script>
-  <script src="assets/guided-lab-models.js"></script>
-  <script src="assets/guided-labs.js"></script>
-  <script src="assets/lab-load-status.js"></script>
+  <script src="assets/lab-catalog.js" defer></script>
+  <script src="assets/labs.js" defer></script>
+  <script src="assets/lab-pointers.js" defer></script>
+  <script src="assets/lab-bits.js" defer></script>
+  <script src="assets/lab-gates.js" defer></script>
+  <script src="assets/lab-trace.js" defer></script>
+  <script src="assets/guided-lab-models.js" defer></script>
+  <script src="assets/guided-labs.js" defer></script>
+  <script src="assets/lab-load-status.js" defer></script>
   <script type="module" src="assets/labs3d/boot3d.mjs"></script>
-  <script src="assets/quick-search-index.js"></script>
-  <script src="assets/quick-search.js"></script>
+  <script src="assets/quick-search-index.js" defer></script>
+  <script src="assets/quick-search.js" defer></script>
 </body>
 </html>

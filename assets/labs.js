@@ -343,6 +343,9 @@
       }
     });
     updateCatalogCounts(filter, visibleCount);
+    if (typeof updateRailButtons === 'function') {
+      window.requestAnimationFrame(updateRailButtons);
+    }
     var activeTab = document.getElementById('tab-' + activeLab);
     if (selectVisible && first && (!activeTab || activeTab.hidden)) {
       selectLab(first, { updateHash: true });
@@ -406,9 +409,60 @@
     }
   }
 
+  var updateRailButtons = null;
+
+  function setCatalogCollapsed(collapsed) {
+    var pickerToggle = document.getElementById('labs-picker-toggle');
+    var catalogBody = document.getElementById('labs-catalog-body');
+    if (!pickerToggle || !catalogBody) return;
+    catalogBody.hidden = collapsed;
+    pickerToggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+    pickerToggle.textContent = collapsed ? 'Switch lab' : 'Hide catalog';
+    if (!collapsed && typeof updateRailButtons === 'function') {
+      window.requestAnimationFrame(updateRailButtons);
+    }
+  }
+
   function bindTabs() {
     var tablist = document.querySelector('.lab-tablist[role="tablist"]');
     if (!tablist) return;
+
+    var railWrap = document.getElementById('labs-rail-wrap');
+    var railPrev = document.getElementById('labs-rail-prev');
+    var railNext = document.getElementById('labs-rail-next');
+    updateRailButtons = function () {
+      if (!railPrev || !railNext) return;
+      var expanded = tablist.classList.contains('is-expanded');
+      if (railWrap) railWrap.classList.toggle('is-expanded', expanded);
+      var maxScroll = Math.max(0, tablist.scrollWidth - tablist.clientWidth);
+      var scrollable = !expanded && maxScroll > 6;
+      railPrev.hidden = !scrollable;
+      railNext.hidden = !scrollable;
+      if (scrollable) {
+        railPrev.disabled = tablist.scrollLeft <= 2;
+        railNext.disabled = tablist.scrollLeft >= maxScroll - 2;
+      }
+    };
+    function scrollRailBy(delta) {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      try {
+        tablist.scrollBy({ left: delta, behavior: reduce ? 'auto' : 'smooth' });
+      } catch (e) {
+        tablist.scrollLeft += delta;
+      }
+    }
+    if (railPrev) {
+      railPrev.addEventListener('click', function () {
+        scrollRailBy(-Math.max(240, Math.round(tablist.clientWidth * 0.65)));
+      });
+    }
+    if (railNext) {
+      railNext.addEventListener('click', function () {
+        scrollRailBy(Math.max(240, Math.round(tablist.clientWidth * 0.65)));
+      });
+    }
+    tablist.addEventListener('scroll', updateRailButtons, { passive: true });
+    window.addEventListener('resize', updateRailButtons);
 
     var gridToggle = document.getElementById('labs-grid-toggle');
     if (gridToggle) {
@@ -417,6 +471,7 @@
         gridToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
         var visibleCount = tablist.querySelectorAll('.lab-tab[role="tab"]:not([hidden])').length;
         gridToggle.textContent = expanded ? 'Compact strip' : 'Show all ' + visibleCount;
+        updateRailButtons();
       });
     }
 
@@ -424,10 +479,7 @@
     var catalogBody = document.getElementById('labs-catalog-body');
     if (pickerToggle && catalogBody) {
       pickerToggle.addEventListener('click', function () {
-        var collapsed = !catalogBody.hidden;
-        catalogBody.hidden = collapsed;
-        pickerToggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-        pickerToggle.textContent = collapsed ? 'Switch lab' : 'Hide catalog';
+        setCatalogCollapsed(!catalogBody.hidden);
       });
     }
 
@@ -456,6 +508,9 @@
       var btn = ev.target && ev.target.closest ? ev.target.closest('.lab-tab[role="tab"]') : null;
       if (!btn) return;
       selectLab(btn.getAttribute('data-lab'), { updateHash: true });
+      if (window.innerWidth <= 768) {
+        setCatalogCollapsed(true);
+      }
     });
 
     tablist.addEventListener('keydown', function (ev) {
@@ -536,6 +591,11 @@
     var initial = initialInfo.lab || 'memory3d';
     selectLab(initial, { updateHash: false });
     updateCatalogCounts('all', LAB_IDS.length);
+    if (window.innerWidth <= 960) {
+      setCatalogCollapsed(true);
+    } else if (typeof updateRailButtons === 'function') {
+      window.requestAnimationFrame(updateRailButtons);
+    }
     // Pre-mount lightweight core labs only; 3D WebGL labs lazy-mount when opened
     for (var i = 0; i < LAB_IDS.length; i++) {
       if (!LAZY_LABS[LAB_IDS[i]]) {

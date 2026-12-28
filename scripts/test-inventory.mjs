@@ -113,4 +113,13 @@ export const TEST_SUITES = {
     'assets/dsa-studio.mjs',
     'assets/soc-triage.mjs', 'assets/soc-triage.js',
   ],
+  'scripts/review-waves.test.mjs': [
+    'scripts/review-waves.test.mjs',
+    'assets/quiz-session.js', 'assets/study-hub.js', 'assets/theme.js',
+    'assets/cpp-quiz.js', 'assets/exam-review.js', 'assets/labs.js',
+    'assets/labs3d/boot3d.mjs', 'assets/dsa-studio.mjs',
+    'index.html', 'cpp-questions.html', 'computer-systems-structure-quiz.html',
+    'exam_answers_all_questions.html', 'soc_analyst_guide.html', 'dsa.html', 'labs.html',
+  ],
 };
+

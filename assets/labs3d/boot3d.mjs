@@ -4,9 +4,6 @@
    manages localStorage mastery progress, domain filter bar, and keyboard H toggle.
    ========================================================================== */
 import { installLabPlaybackPolicy } from './motion-policy.mjs';
-import { initAstarLab } from './lab-astar.mjs';
-import { initAllocatorLab } from './lab-allocator.mjs';
-import { initOptimizerLab } from './lab-optimizer.mjs';
 
 const LAB_LOADERS = {
   'memory3d': () => import('./lab-memory3d.mjs').then(module => module.initMemory3dLab),
@@ -28,6 +25,9 @@ const LAB_LOADERS = {
   'linux3d': () => import('./lab-linux3d.mjs').then(module => module.initLinux3dLab),
   'route3d': () => import('./lab-route3d.mjs').then(module => module.initRoute3dLab),
   'advdsa3d': () => import('./lab-advdsa3d.mjs').then(module => module.initAdvDsa3dLab),
+  'astar': () => import('./lab-astar.mjs').then(module => module.initAstarLab),
+  'allocator': () => import('./lab-allocator.mjs').then(module => module.initAllocatorLab),
+  'optimizer': () => import('./lab-optimizer.mjs').then(module => module.initOptimizerLab),
 };
 
 const PROGRESS_KEY = 'mcq-labs-mastery-v1';
@@ -288,9 +288,6 @@ function boot3d() {
     });
   }
 
-  for (const [id, initFn] of Object.entries({ astar: initAstarLab, allocator: initAllocatorLab, optimizer: initOptimizerLab })) {
-    L.register(id, panel => initialize(id, panel, initFn));
-  }
   for (const id of Object.keys(LAB_LOADERS)) L.register(id, panel => loadLab(id, panel));
 
   function syncActive3d(activeId) {

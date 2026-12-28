@@ -12,6 +12,19 @@
       margin-bottom: 0;
     }
 
+    .soc-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.85rem;
+    }
+
+    .soc-hero-actions .btn-ghost {
+      border-color: var(--border-input);
+      background-color: var(--surface-subtle);
+    }
+
     .sidebar-card {
       background-color: var(--surface);
       border: 1px solid var(--border);

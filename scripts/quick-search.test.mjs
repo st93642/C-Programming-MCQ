@@ -85,7 +85,8 @@ test('every indexed href and hash anchor resolves on disk', () => {
   const dsaViews = new Set(['tutorial', 'animations', 'labs', 'quizzes']);
 
   for (const item of search.ITEMS) {
-    const [file, hash] = item.href.split('#');
+    const [fileWithQuery, hash] = item.href.split('#');
+    const file = fileWithQuery.split('?')[0];
     assert.ok(file && file.endsWith('.html'), `valid html target: ${item.href}`);
     if (!fileCache.has(file)) {
       fileCache.set(file, fs.readFileSync(new URL(`../${file}`, import.meta.url), 'utf8'));
@@ -103,4 +104,13 @@ test('every indexed href and hash anchor resolves on disk', () => {
       );
     }
   }
+});
+
+test('quick search indexes Exam Review topic filters and short session launchers', () => {
+  const examPointers = search.searchItems('Exam Review Pointers');
+  assert.equal(examPointers[0].href, 'exam_answers_all_questions.html?topic=pointers');
+
+  const cppShort = search.searchItems('10-question practice session');
+  assert.ok(cppShort.some(item => item.href === 'cpp-questions.html?session=10'));
+  assert.ok(cppShort.some(item => item.href === 'computer-systems-structure-quiz.html?session=10'));
 });

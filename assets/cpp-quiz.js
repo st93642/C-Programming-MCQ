@@ -157,6 +157,27 @@
       var resultFilter = 'all';
       var resultsShownCount = RESULTS_PAGE_SIZE;
       var lastResultMissedIds = [];
+      var searchQuery = '';
+      var searchHaystack = null;
+
+      function getSearchHaystack(idx) {
+        if (!searchHaystack) {
+          searchHaystack = new Array(total);
+        }
+        if (searchHaystack[idx] === undefined) {
+          var q = quizData[idx];
+          var optsText = Array.isArray(q.options) ? q.options.join(' ') : '';
+          searchHaystack[idx] = (
+            '#' + (idx + 1) + ' ' + (idx + 1) + ' ' +
+            (q.id || '') + ' ' +
+            (q.category || '') + ' ' +
+            (q.question || '') + ' ' +
+            optsText + ' ' +
+            (q.explanation || '')
+          ).toLowerCase();
+        }
+        return searchHaystack[idx];
+      }
 
       function saveState() {
         storageGuard.save(window.quizProgress.encode(state, quizData, 'cpp'));
@@ -322,6 +343,11 @@
         if (state.categoryFilter !== 'all' && q.category !== state.categoryFilter) {
           return false;
         }
+        if (searchQuery) {
+          if (getSearchHaystack(idx).indexOf(searchQuery) === -1) {
+            return false;
+          }
+        }
         var sf = state.statusFilter;
         if (sf === 'all') return true;
         var ans = getUserAnswer(idx);
@@ -393,6 +419,7 @@
         var progressBar = document.getElementById('progress-bar');
         var progressFill = document.getElementById('progress-fill');
         var progressCaption = document.getElementById('progress-caption');
+        var searchInput = document.getElementById('search-input');
         var categorySelect = document.getElementById('category-filter');
         var statusSelect = document.getElementById('status-filter');
         var jumpForm = document.getElementById('jump-form');
@@ -411,6 +438,8 @@
         var resultsPager = document.getElementById('results-pager');
         var resultsKicker = document.getElementById('results-kicker');
         var resultsStudyLinks = document.getElementById('results-study-links');
+        var categoryBreakdownCard = document.getElementById('category-breakdown-card');
+        var categoryBreakdownBody = document.getElementById('category-breakdown-body');
         var retryMissedBtn = document.getElementById('retry-missed-btn');
         var newSessionBtn = document.getElementById('new-session-btn');
         var exitSessionResultsBtn = document.getElementById('exit-session-results-btn');
@@ -536,7 +565,7 @@
             submitBtn.textContent = 'Submit Session (' + activeSession.questionIds.length + ')';
             return;
           }
-          var isFiltered = state.categoryFilter !== 'all' || state.statusFilter !== 'all';
+          var isFiltered = state.categoryFilter !== 'all' || state.statusFilter !== 'all' || searchQuery !== '';
           submitBtn.textContent = isFiltered ? ('Submit Full Bank (' + total + ')') : 'Submit Quiz';
         }
 
@@ -666,7 +695,7 @@
             activeBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
           }
 
-          var isFiltered = state.categoryFilter !== 'all' || state.statusFilter !== 'all';
+          var isFiltered = state.categoryFilter !== 'all' || state.statusFilter !== 'all' || searchQuery !== '';
           if (isFiltered) {
             filterNotice.hidden = false;
             filterNoticeText.textContent = 'Showing ' + visibleCount + ' of ' + total + ' questions matching active filters.';
@@ -1056,11 +1085,11 @@
           }, extra || {});
 
           if (source === 'topic') {
-            if (state.categoryFilter !== 'all') {
-              opts.category = state.categoryFilter;
-            } else if (state.statusFilter !== 'all') {
+            if (searchQuery || state.statusFilter !== 'all') {
               opts.candidateIds = getFilteredIndices().map(function (idx) { return quizData[idx].id; });
               opts.label = 'Filtered Practice (' + Math.min(S.DEFAULT_SESSION_SIZE, opts.candidateIds.length) + '-question session)';
+            } else if (state.categoryFilter !== 'all') {
+              opts.category = state.categoryFilter;
             }
           } else if (source === 'review') {
             opts.reviewIds = collectReviewIds();
@@ -1210,6 +1239,7 @@
         function onFilterChange() {
           state.categoryFilter = categorySelect.value;
           state.statusFilter = statusSelect.value;
+          searchQuery = searchInput ? searchInput.value.trim().toLowerCase() : '';
           if (!activeSession) {
             var filtered = getFilteredIndices();
             if (filtered.length > 0 && filtered.indexOf(state.currentQuestion) === -1) {
@@ -1224,9 +1254,14 @@
 
         categorySelect.addEventListener('change', onFilterChange);
         statusSelect.addEventListener('change', onFilterChange);
+        if (searchInput) {
+          searchInput.addEventListener('input', onFilterChange);
+        }
         clearFiltersBtn.addEventListener('click', function () {
           categorySelect.value = 'all';
           statusSelect.value = 'all';
+          if (searchInput) searchInput.value = '';
+          searchQuery = '';
           onFilterChange();
         });
 
@@ -1268,7 +1303,7 @@
           }
 
           var stats = countFullBankStats();
-          var isFiltered = state.categoryFilter !== 'all' || state.statusFilter !== 'all';
+          var isFiltered = state.categoryFilter !== 'all' || state.statusFilter !== 'all' || searchQuery !== '';
           var filtered = isFiltered ? getFilteredIndices() : [];
           var fAnswered = 0;
           if (isFiltered) {
@@ -1281,6 +1316,7 @@
           var filterParts = [];
           if (state.categoryFilter !== 'all') filterParts.push(state.categoryFilter);
           if (state.statusFilter !== 'all') filterParts.push(state.statusFilter);
+          if (searchQuery) filterParts.push('"' + searchQuery + '"');
           if (submitTitle) submitTitle.textContent = isFiltered ? 'Submit Full Quiz Bank?' : 'Submit Quiz?';
           confirmSubmitBtn.textContent = isFiltered ? 'Submit Full Bank' : 'Submit Quiz';
           submitDialogSummary.textContent = S
@@ -1339,6 +1375,8 @@
           resultsShownCount = RESULTS_PAGE_SIZE;
           categorySelect.value = 'all';
           statusSelect.value = 'all';
+          if (searchInput) searchInput.value = '';
+          searchQuery = '';
           showSessionNote('');
           updateTimerDisplay();
           updateTimerButton();
@@ -1543,6 +1581,40 @@
             } else {
               resultsStudyLinks.innerHTML = '';
               resultsStudyLinks.hidden = true;
+            }
+          }
+
+          if (categoryBreakdownCard && categoryBreakdownBody) {
+            var catMap = Object.create(null);
+            for (var bi = 0; bi < data.entries.length; bi++) {
+              var bItem = data.entries[bi];
+              var bCat = bItem.q.category || 'General';
+              if (!catMap[bCat]) catMap[bCat] = { topic: bCat, correct: 0, total: 0 };
+              catMap[bCat].total++;
+              if (bItem.isRight) catMap[bCat].correct++;
+            }
+            var catRows = Object.keys(catMap).map(function (k) {
+              var r = catMap[k];
+              r.pct = r.total > 0 ? Math.round((r.correct / r.total) * 100) : 0;
+              return r;
+            });
+            catRows.sort(function (a, b) {
+              if (a.pct !== b.pct) return a.pct - b.pct;
+              return a.topic.localeCompare(b.topic);
+            });
+            if (catRows.length > 0) {
+              categoryBreakdownBody.innerHTML = catRows.map(function (r) {
+                return '<tr>' +
+                  '<td>' + Q.escapeHtml(r.topic) + '</td>' +
+                  '<td>' + r.correct + '</td>' +
+                  '<td>' + r.total + '</td>' +
+                  '<td><strong>' + r.pct + '%</strong></td>' +
+                '</tr>';
+              }).join('');
+              categoryBreakdownCard.hidden = false;
+            } else {
+              categoryBreakdownBody.innerHTML = '';
+              categoryBreakdownCard.hidden = true;
             }
           }
 

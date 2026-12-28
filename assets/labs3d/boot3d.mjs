@@ -3,28 +3,31 @@
    Mounts interactive simulation labs, attaches Concept Checks to all 12 labs,
    manages localStorage mastery progress, domain filter bar, and keyboard H toggle.
    ========================================================================== */
-import { initMemory3dLab } from './lab-memory3d.mjs';
-import { initOop3dLab } from './lab-oop3d.mjs';
-import { initStl3dLab } from './lab-stl3d.mjs';
-import { initCpu3dLab } from './lab-cpu3d.mjs';
-import { initOs3dLab } from './lab-os3d.mjs';
-import { initConc3dLab } from './lab-conc3d.mjs';
-import { initDs3dLab } from './lab-ds3d.mjs';
-import { initSoc3dLab } from './lab-soc3d.mjs';
-import { initComp3dLab } from './lab-comp3d.mjs';
-import { initTempl3dLab } from './lab-templ3d.mjs';
-import { initSched3dLab } from './lab-sched3d.mjs';
-import { initNet3dLab } from './lab-net3d.mjs';
-import { initGraph3dLab } from './lab-graph3d.mjs';
-import { initDp3dLab } from './lab-dp3d.mjs';
-import { initPat3dLab } from './lab-pat3d.mjs';
-import { initCpp203dLab } from './lab-cpp203d.mjs';
-import { initLinux3dLab } from './lab-linux3d.mjs';
-import { initRoute3dLab } from './lab-route3d.mjs';
-import { initAdvDsa3dLab } from './lab-advdsa3d.mjs';
 import { initAstarLab } from './lab-astar.mjs';
 import { initAllocatorLab } from './lab-allocator.mjs';
 import { initOptimizerLab } from './lab-optimizer.mjs';
+
+const LAB_LOADERS = {
+  'memory3d': () => import('./lab-memory3d.mjs').then(module => module.initMemory3dLab),
+  'oop3d': () => import('./lab-oop3d.mjs').then(module => module.initOop3dLab),
+  'stl3d': () => import('./lab-stl3d.mjs').then(module => module.initStl3dLab),
+  'cpu3d': () => import('./lab-cpu3d.mjs').then(module => module.initCpu3dLab),
+  'os3d': () => import('./lab-os3d.mjs').then(module => module.initOs3dLab),
+  'conc3d': () => import('./lab-conc3d.mjs').then(module => module.initConc3dLab),
+  'ds3d': () => import('./lab-ds3d.mjs').then(module => module.initDs3dLab),
+  'soc3d': () => import('./lab-soc3d.mjs').then(module => module.initSoc3dLab),
+  'comp3d': () => import('./lab-comp3d.mjs').then(module => module.initComp3dLab),
+  'templ3d': () => import('./lab-templ3d.mjs').then(module => module.initTempl3dLab),
+  'sched3d': () => import('./lab-sched3d.mjs').then(module => module.initSched3dLab),
+  'net3d': () => import('./lab-net3d.mjs').then(module => module.initNet3dLab),
+  'graph3d': () => import('./lab-graph3d.mjs').then(module => module.initGraph3dLab),
+  'dp3d': () => import('./lab-dp3d.mjs').then(module => module.initDp3dLab),
+  'pat3d': () => import('./lab-pat3d.mjs').then(module => module.initPat3dLab),
+  'cpp203d': () => import('./lab-cpp203d.mjs').then(module => module.initCpp203dLab),
+  'linux3d': () => import('./lab-linux3d.mjs').then(module => module.initLinux3dLab),
+  'route3d': () => import('./lab-route3d.mjs').then(module => module.initRoute3dLab),
+  'advdsa3d': () => import('./lab-advdsa3d.mjs').then(module => module.initAdvDsa3dLab),
+};
 
 const PROGRESS_KEY = 'mcq-labs-mastery-v1';
 
@@ -225,7 +228,7 @@ function bindTutorialFilterBar() {
   });
 }
 
-function bindCurriculumJumpLinks(controllers) {
+function bindCurriculumJumpLinks(selectScenario) {
   document.querySelectorAll('[data-jump-lab]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const target = btn.getAttribute('data-jump-lab');
@@ -237,9 +240,7 @@ function bindCurriculumJumpLinks(controllers) {
           if (allBtn) allBtn.click();
         }
         window.mcqLabs.selectLab(target, { updateHash: true });
-        if (scenario && controllers[target] && typeof controllers[target].selectScenario === 'function') {
-          controllers[target].selectScenario(scenario);
-        }
+        if (scenario) selectScenario(target, scenario);
         const panel = document.getElementById(`panel-${target}`);
         if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
@@ -253,39 +254,60 @@ function boot3d() {
 
   const controllers = {};
   const helpers = { renderConceptCheck };
+  const pending = new Set(), loaded = new Map(), initialized = new Set(), scenarios = new Map();
 
-  function mount3d(id, initFn) {
-    L.register(id, (panel) => {
+  function applyScenario(id) {
+    if (!scenarios.has(id) || !initialized.has(id)) return;
+    const scenario = scenarios.get(id);
+    scenarios.delete(id);
+    if (typeof controllers[id]?.selectScenario === 'function') controllers[id].selectScenario(scenario);
+  }
+
+  function initialize(id, panel, initFn) {
+    if (initialized.has(id)) return;
+    try {
+      panel.replaceChildren();
       const ctrl = initFn(panel, helpers);
       controllers[id] = ctrl;
+      initialized.add(id);
       if (ctrl && typeof ctrl.setVisible === 'function') {
         ctrl.setVisible(!panel.hidden);
       }
+      applyScenario(id);
+    } catch (error) {
+      showLoadError(panel);
+    }
+  }
+
+  function showLoadError(panel) {
+    panel.replaceChildren();
+    const message = document.createElement('p'), retry = document.createElement('button');
+    message.textContent = 'This lab could not be loaded.';
+    retry.type = 'button'; retry.className = 'btn btn-secondary'; retry.textContent = 'Reload page';
+    retry.addEventListener('click', () => window.location.reload());
+    panel.append(message, retry);
+  }
+
+  function loadLab(id, panel) {
+    if (initialized.has(id) || pending.has(id)) return;
+    if (loaded.has(id)) { if (!panel.hidden) initialize(id, panel, loaded.get(id)); return; }
+    panel.textContent = 'Loading lab...';
+    panel.setAttribute('aria-busy', 'true');
+    pending.add(id);
+    LAB_LOADERS[id]().then(initFn => {
+      loaded.set(id, initFn);
+      // Avoid creating a viewport for a panel the learner has already left.
+      if (!panel.hidden) initialize(id, panel, initFn);
+    }).catch(() => showLoadError(panel)).finally(() => {
+      pending.delete(id);
+      panel.removeAttribute('aria-busy');
     });
   }
 
-  mount3d('memory3d', initMemory3dLab);
-  mount3d('oop3d', initOop3dLab);
-  mount3d('stl3d', initStl3dLab);
-  mount3d('templ3d', initTempl3dLab);
-  mount3d('cpp203d', initCpp203dLab);
-  mount3d('comp3d', initComp3dLab);
-  mount3d('optimizer', initOptimizerLab);
-  mount3d('conc3d', initConc3dLab);
-  mount3d('cpu3d', initCpu3dLab);
-  mount3d('sched3d', initSched3dLab);
-  mount3d('os3d', initOs3dLab);
-  mount3d('allocator', initAllocatorLab);
-  mount3d('linux3d', initLinux3dLab);
-  mount3d('net3d', initNet3dLab);
-  mount3d('route3d', initRoute3dLab);
-  mount3d('ds3d', initDs3dLab);
-  mount3d('graph3d', initGraph3dLab);
-  mount3d('astar', initAstarLab);
-  mount3d('dp3d', initDp3dLab);
-  mount3d('pat3d', initPat3dLab);
-  mount3d('advdsa3d', initAdvDsa3dLab);
-  mount3d('soc3d', initSoc3dLab);
+  for (const [id, initFn] of Object.entries({ astar: initAstarLab, allocator: initAllocatorLab, optimizer: initOptimizerLab })) {
+    L.register(id, panel => initialize(id, panel, initFn));
+  }
+  for (const id of Object.keys(LAB_LOADERS)) L.register(id, panel => loadLab(id, panel));
 
   function syncActive3d(activeId) {
     Object.entries(controllers).forEach(([id, ctrl]) => {
@@ -297,6 +319,10 @@ function boot3d() {
 
   document.addEventListener('mcq:lab-change', (ev) => {
     const activeId = ev.detail && ev.detail.lab;
+    if (LAB_LOADERS[activeId] && loaded.has(activeId) && !initialized.has(activeId)) {
+      const panel = document.getElementById('panel-' + activeId);
+      if (panel) loadLab(activeId, panel);
+    }
     syncActive3d(activeId);
     attachCoreLabChecks();
   });
@@ -315,7 +341,7 @@ function boot3d() {
 
   bindFilterBar();
   bindTutorialFilterBar();
-  bindCurriculumJumpLinks(controllers);
+  bindCurriculumJumpLinks((id, scenario) => { scenarios.set(id, scenario); applyScenario(id); });
   attachCoreLabChecks();
   updateMasteryUI();
 

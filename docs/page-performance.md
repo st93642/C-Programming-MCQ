@@ -24,9 +24,24 @@ The DSA tutorial originally imported all five embedded lab modules at startup. T
 
 If a learner leaves the lab view while loading, the lab is not initialized until it is selected again. A failed load offers a page reload, which also clears the browser's failed module state. The [browser check](../scripts/dsa-lazy-browser-smoke.py) covers loading, navigation during loading and recovery. Run `npm run test:dsa-lazy-browser`.
 
-## Follow-up
+## Standalone lab loading
 
-The standalone labs page still loads about 3.25 MB of resources on entry. Its default 3D lab uses Three.js, but direct links to 2D labs could avoid that dependency. Measure those entry points and preserve tab navigation before changing the standalone loader.
+The standalone page now imports each 3D lab when selected. A*, the allocator and compiler optimization use 2D controls and do not load Three.js. The default memory lab still requires Three.js.
+
+The [before](../reports/labs-loading-before.json) and [after](../reports/labs-loading-after.json) samples used three fresh Chromium 159 contexts per entry point on Windows 11, at 1280 by 900 with WebGL disabled and no network throttling. Resource bytes include resources loaded through the first lab heading. Ready time includes Playwright navigation and waiting for that heading.
+
+| Entry point | Before resource bytes | After resource bytes | Before ready | After ready |
+| --- | ---: | ---: | ---: | ---: |
+| A* | 3,245,383 | 279,606 | 320 ms | 199 ms |
+| Allocator | 3,245,383 | 279,606 | 319 ms | 200 ms |
+| Compiler optimization | 3,245,383 | 279,606 | 287 ms | 203 ms |
+| Memory | 3,245,383 | 2,730,909 | 275 ms | 268 ms |
+
+The 2D entry points used about 91% fewer resource bytes. The first switch from a 2D lab to the memory lab took 140–158 ms after the change, compared with 70–86 ms before. The first switch now includes the 3D download. Local samples do not predict performance on a physical device.
+
+The loader waits for the selected panel before creating its viewport. Tutorial links retain the requested scenario while the module loads. Failed imports offer a reload. Run `npm run test:labs-lazy-browser` to check deep links, all lab panels, scenario selection, navigation during loading and recovery. Run `npm run measure:labs -- --runs 3 --output reports/labs-loading-local.json` to repeat the measurements.
+
+## Follow-up
 
 The C/C++ quiz bank is about 544 KB and supports direct-file use. Any future split needs a compatible file-based loading strategy and stable question IDs and ordering. The SOC guide has a 369 KB HTML document. Profile its rendering and search before splitting its content. Retain the five static pages' direct-file behavior and the server requirement for DSA and labs.
 

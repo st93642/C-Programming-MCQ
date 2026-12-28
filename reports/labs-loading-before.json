@@ -1,0 +1,140 @@
+{
+  "environment": {
+    "browser": "159.0.8154.6",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "viewport": "1280x900",
+    "network": "localhost, unthrottled, fresh context per run",
+    "webgl": "disabled",
+    "runs": 3
+  },
+  "labs": {
+    "astar": {
+      "median": {
+        "domMs": 252,
+        "resourceBytes": 3245383,
+        "threeBytes": 2221988,
+        "readyMs": 320,
+        "firstMemorySwitchMs": 86
+      },
+      "samples": [
+        {
+          "domMs": 270,
+          "resourceBytes": 3245383,
+          "threeBytes": 2221988,
+          "readyMs": 348,
+          "firstMemorySwitchMs": 86
+        },
+        {
+          "domMs": 229,
+          "resourceBytes": 3245383,
+          "threeBytes": 2221988,
+          "readyMs": 288,
+          "firstMemorySwitchMs": 86
+        },
+        {
+          "domMs": 252,
+          "resourceBytes": 3245383,
+          "threeBytes": 2221988,
+          "readyMs": 320,
+          "firstMemorySwitchMs": 88
+        }
+      ]
+    },
+    "allocator": {
+      "median": {
+        "domMs": 256,
+        "resourceBytes": 3245383,
+        "threeBytes": 2221988,
+        "readyMs": 319,
+        "firstMemorySwitchMs": 84
+      },
+      "samples": [
+        {
+          "domMs": 257,
+          "resourceBytes": 3245383,
+          "threeBytes": 2221988,
+          "readyMs": 319,
+          "firstMemorySwitchMs": 75
+        },
+        {
+          "domMs": 256,
+          "resourceBytes": 3245383,
+          "threeBytes": 2221988,
+          "readyMs": 318,
+          "firstMemorySwitchMs": 166
+        },
+        {
+          "domMs": 253,
+          "resourceBytes": 3245383,
+          "threeBytes": 2221988,
+          "readyMs": 320,
+          "firstMemorySwitchMs": 84
+        }
+      ]
+    },
+    "optimizer": {
+      "median": {
+        "domMs": 224,
+        "resourceBytes": 3245383,
+        "threeBytes": 2221988,
+        "readyMs": 287,
+        "firstMemorySwitchMs": 70
+      },
+      "samples": [
+        {
+          "domMs": 225,
+          "resourceBytes": 3245383,
+          "threeBytes": 2221988,
+          "readyMs": 288,
+          "firstMemorySwitchMs": 80
+        },
+        {
+          "domMs": 224,
+          "resourceBytes": 3245383,
+          "threeBytes": 2221988,
+          "readyMs": 287,
+          "firstMemorySwitchMs": 70
+        },
+        {
+          "domMs": 222,
+          "resourceBytes": 3245383,
+          "threeBytes": 2221988,
+          "readyMs": 285,
+          "firstMemorySwitchMs": 67
+        }
+      ]
+    },
+    "memory3d": {
+      "median": {
+        "domMs": 225,
+        "resourceBytes": 3245383,
+        "threeBytes": 2221988,
+        "readyMs": 275,
+        "firstMemorySwitchMs": 0
+      },
+      "samples": [
+        {
+          "domMs": 225,
+          "resourceBytes": 3245383,
+          "threeBytes": 2221988,
+          "readyMs": 275,
+          "firstMemorySwitchMs": 0
+        },
+        {
+          "domMs": 227,
+          "resourceBytes": 3245383,
+          "threeBytes": 2221988,
+          "readyMs": 276,
+          "firstMemorySwitchMs": 0
+        },
+        {
+          "domMs": 225,
+          "resourceBytes": 3245383,
+          "threeBytes": 2221988,
+          "readyMs": 275,
+          "firstMemorySwitchMs": 0
+        }
+      ]
+    }
+  }
+}

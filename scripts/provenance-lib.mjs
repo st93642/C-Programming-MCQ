@@ -20,7 +20,7 @@ export function inventory(root) {
   const records = [];
   function add(bank, file, q) {
     const text = JSON.stringify(q);
-    const course = /presentation|slide\s*(?:deck|rule|s\b)|\bslides\b|course (?:notes|material|plan)|conspect|diagram|figure/i.test(
+    const course = /\b(?:presentations?|slides?|slide\s+(?:deck|rule)s?|course\s+(?:notes|material|plan)|conspect(?:us)?|diagrams?|figures?)\b/i.test(
       [q.question, q.explanation, q.reason].filter(Boolean).join(' '));
     records.push({ id: q.id, bank, topic: q.category || q.topic, file,
       fingerprint: digest(text), course, excluded: Boolean(q.reason && /excluded/i.test(q.reason)),

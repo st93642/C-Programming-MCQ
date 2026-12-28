@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import * as provenance from './provenance-lib.mjs';
 import { buildReport } from './provenance-lib.mjs';
 import { spawnSync } from 'node:child_process';
 
@@ -21,4 +22,12 @@ test('review status and compiler evidence require matching fingerprints', () => 
 test('published question inventory matches the current sources', () => {
   const result = spawnSync(process.execPath, ['scripts/question-provenance.mjs'], { cwd: root, encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr || result.stdout);
+});
+
+test('course references match whole words in question text', () => {
+  const { inventory } = provenance;
+  const entries = inventory(root);
+  for (const id of ['cpp-0896', 'cpp-0661'])
+    assert.equal(entries.find(q => q.id === id).course, false, id);
+  assert.ok(entries.some(q => q.course));
 });

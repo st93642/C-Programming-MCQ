@@ -7,7 +7,7 @@ The generated [question inventory](../reports/question-provenance.json) lists ea
 - **Pending** means the question still needs a source review.
 - **Reviewed** means the recorded source and notes were checked for the current question content. The recorded fingerprint makes an edited question require another review.
 - **Review stale** means a previously reviewed question changed.
-- **Course source dependent** flags wording that refers to course materials, slides or diagrams. This is a conservative text search. Confirm the dependency against the original materials before closing it. Reconstructed diagrams may need comparison with the originals.
+- **Course source dependent** flags wording that refers to course materials, slides or diagrams. This is a conservative whole-word text search, including singular slide references. A match can refer to an ordinary diagram or figure. Confirm the dependency against the original materials before closing it. Reconstructed diagrams may need comparison with the originals.
 - **Excluded** is used when the source explicitly marks a question excluded.
 
 Compiler evidence describes the outcome recorded in the compiler report. A syntax pass alone does not establish a correct answer. The inventory uses that report only when its bank fingerprint matches the current bank. Course source material is still needed for claims that depend on the original slides.

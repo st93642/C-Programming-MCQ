@@ -5,11 +5,11 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>C++ Programming Exam Review - C &amp; C++ Study Compendium</title>
-  <meta name="description" content="Annotated C++ programming exam study reference covering 40 questions with verified correct answers, compiler-tested explanations, topic filters, and interactive self-test mode.">
+  <meta name="description" content="Annotated C++ programming exam study reference covering 40 questions with explanations, topic filters, and interactive self-test mode.">
   <link rel="canonical" href="exam_answers_all_questions.html">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <meta property="og:title" content="C++ Programming Exam Review - C &amp; C++ Study Compendium">
-  <meta property="og:description" content="All 40 C++ exam reference questions with verified correct answers, step-by-step explanations, topic filtering, and self-test mode.">
+  <meta property="og:description" content="All 40 C++ exam reference questions with step-by-step explanations, topic filtering, and self-test mode.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="assets/theme.css">
   <script src="assets/theme.js"></script>
@@ -46,10 +46,9 @@
       <h1>C++ Programming Exam Review</h1>
       <p class="exam-subtitle">
         Reference solutions for 40 foundational C++ examination questions covering compilation, types, arrays,
-        control flow, loops, scope, pointers, and references. Every answer is verified against standard C++ behavior
-        with step-by-step explanations.
+        control flow, loops, scope, pointers, and references. Each solution includes a step-by-step explanation. Compiler checks cover selected examples.
       </p>
-      <p class="exam-meta-line">40 reference questions &middot; 5 topic areas &middot; Compiler-verified answers</p>
+      <p class="exam-meta-line">40 reference questions &middot; 5 topic areas &middot; Worked explanations</p>
 
       <div class="exam-toolbar no-print">
         <div class="exam-controls-row">
@@ -404,7 +403,7 @@ cout &lt;&lt; sum;</div>
         <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
         <div class="explanation">
           <h3>Explanation</h3>
-          <p><strong>Verified with <code>g++</code>: only Line 4 produces a compile-time error.</strong></p>
+          <p><strong>Line 4 produces a compile-time error.</strong></p>
           <ul>
             <li><strong>Line 1 (<code>int a = 12, b = a / 5.5;</code>):</strong> Valid. <code>a / 5.5</code> evaluates as <code>double</code> (~2.18) and implicitly truncates to <code>int</code> (<code>2</code>) in copy-initialization (unlike brace-initialization <code>int b{a / 5.5};</code>, which forbids narrowing).</li>
             <li><strong>Line 2 (<code>if (a * b == b % a);</code>):</strong> Valid. Both <code>a</code> and <code>b</code> have type <code>int</code>, so <code>b % a</code> is legal; the trailing semicolon forms an empty <code>if</code> body.</li>
@@ -632,7 +631,7 @@ else
         <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
         <div class="explanation">
           <h3>Explanation</h3>
-          <p>Compiled and verified with <code>g++ -std=c++17</code>:</p>
+          <p>Expected result for this example:</p>
           <ul>
             <li><strong>Option 1 (Incorrect):</strong> Uses two independent <code>if</code> statements; the <code>else</code> pairs only with <code>if (a &gt; 0)</code>, so negative inputs print <code>negativezero</code>.</li>
             <li><strong>Option 2 (Incorrect):</strong> Because there are no braces, <code>cout &lt;&lt; "zero";</code> is outside the entire <code>if / else</code> chain and always executes (printing <code>negativezero</code> or <code>positivezero</code>).</li>

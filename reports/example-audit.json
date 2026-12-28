@@ -6,7 +6,7 @@
     "assets/cpp-quiz-data.js": "201c95c3ae308c57befeeb671fb6d28012a74ff1251d5ffbae0be5d1e2f9a49e",
     "assets/dsa-studio.mjs": "68e2a83a7eb15ab0001ccb24cf4423c4cefc649a3d57d640413727f14db5113b",
     "assets/dsa-quiz-data.mjs": "317f0b340ed959aff886b334548681fb66a5903e619e1aa794704e83768f1406",
-    "exam_answers_all_questions.html": "4a3957d95eac159b6f11330b517a5767a059a0664dde17be83ab54d7d392c592",
+    "exam_answers_all_questions.html": "75237bff7f105f6cd146e2947ee2be34f99a7918317092cef5458f1f7284e69c",
     "labs.html": "cdb15608364f47b222fe00d6feda2a0d6f99dd63b559264abd943e81beefb5c6",
     "docs/example-audit-cases.json": "6d1cd482ab29babf45fedf1e4d225b252fc10d37218a16493002a9a821d88635",
     "scripts/example-audit.mjs": "570e80a19bbc004c4deca5b68d29b7428183e447a48ff0b24b09d14667bf831a",
@@ -2960,7 +2960,7 @@
       "group": "exam",
       "id": "exam:exam-07/1",
       "file": "exam_answers_all_questions.html",
-      "location": "line 244",
+      "location": "line 243",
       "hash": "a8cb64cf46ffe41dd4cc0706e542d5c56c95c848871f8742dc7b8bfb919d8e53",
       "standard": "c++20",
       "context": {
@@ -2976,7 +2976,7 @@
       "group": "exam",
       "id": "exam:exam-16/1",
       "file": "exam_answers_all_questions.html",
-      "location": "line 468",
+      "location": "line 467",
       "hash": "472d3063ea426bc78916feda10f7bfcfe7f2390f27265da52befb659e13792c9",
       "standard": "c++20",
       "context": {
@@ -2992,7 +2992,7 @@
       "group": "exam",
       "id": "exam:exam-16/2",
       "file": "exam_answers_all_questions.html",
-      "location": "line 476",
+      "location": "line 475",
       "hash": "be8cb3e4325f6bbec18fb449f8b25fff7e98d7eae1b0d122bb9089cda01c9713",
       "standard": "c++20",
       "context": {
@@ -3008,7 +3008,7 @@
       "group": "exam",
       "id": "exam:exam-16/3",
       "file": "exam_answers_all_questions.html",
-      "location": "line 483",
+      "location": "line 482",
       "hash": "2f5a9a2f21b8ae763f684fbe1402ff4935bd8f726ece5bc97d71a21ae3c5ae91",
       "standard": "c++20",
       "context": {
@@ -3024,7 +3024,7 @@
       "group": "exam",
       "id": "exam:exam-18/1",
       "file": "exam_answers_all_questions.html",
-      "location": "line 540",
+      "location": "line 539",
       "hash": "95e34840ae50f5456651d1187f8643d7cd4006ff1835d4fcc0d53ab160fe239b",
       "standard": "c++20",
       "context": {
@@ -3040,7 +3040,7 @@
       "group": "exam",
       "id": "exam:exam-18/2",
       "file": "exam_answers_all_questions.html",
-      "location": "line 547",
+      "location": "line 546",
       "hash": "07eee7791edd26a2dcc788d673b9215d49e06ed37f91d54f686b21ad99a08a76",
       "standard": "c++20",
       "context": {
@@ -3056,7 +3056,7 @@
       "group": "exam",
       "id": "exam:exam-20/1",
       "file": "exam_answers_all_questions.html",
-      "location": "line 590",
+      "location": "line 589",
       "hash": "21fc66119c2d9003d56233c191bd03d00e46f11faa8f3a6a8a6aaabf9e4ab92a",
       "standard": "c++20",
       "context": {
@@ -3072,7 +3072,7 @@
       "group": "exam",
       "id": "exam:exam-20/2",
       "file": "exam_answers_all_questions.html",
-      "location": "line 600",
+      "location": "line 599",
       "hash": "a679993736f44d9fb4b45a81d7b56c0261d70b9c117727b36cc200e4d723be07",
       "standard": "c++20",
       "context": {
@@ -3088,7 +3088,7 @@
       "group": "exam",
       "id": "exam:exam-20/3",
       "file": "exam_answers_all_questions.html",
-      "location": "line 610",
+      "location": "line 609",
       "hash": "81f75729a284af495a0afc13ab24812b941104073ba26cc6de0a9a897c5e9536",
       "standard": "c++20",
       "context": {
@@ -3108,7 +3108,7 @@
       "group": "exam",
       "id": "exam:exam-20/4",
       "file": "exam_answers_all_questions.html",
-      "location": "line 621",
+      "location": "line 620",
       "hash": "feadcb7545dbebfccd1c61ff1d980401dc136f0d8c9c3c6d654c1edb8156811d",
       "standard": "c++20",
       "context": {
@@ -3124,7 +3124,7 @@
       "group": "exam",
       "id": "exam:exam-28/1",
       "file": "exam_answers_all_questions.html",
-      "location": "line 820",
+      "location": "line 819",
       "hash": "1ccdbdfb40ade0e4785b5446205391e8fbfc078b01d9be0a93c7c9adeeb4076d",
       "standard": "c++20",
       "context": {

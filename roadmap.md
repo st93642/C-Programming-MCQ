@@ -10,18 +10,17 @@ Start with **Q1** to make verification claims traceable. Keep only open work her
 
 ### Q1 · Correct verification claims and course flags
 
-The [question inventory](reports/question-provenance.json) lists 1,328 pending items and 89 possible course dependencies. Only eight items have current source reviews. The [example report](reports/example-audit.json) covers 11 code blocks from five exam cards.
+The [question inventory](reports/question-provenance.json) lists 1,320 pending items and 97 possible course dependencies. Only eight items have current source reviews. Whole-word matching now detects singular slide references and removes substring false positives. The [example report](reports/example-audit.json) covers 11 code blocks from five exam cards.
 
 | Bank | Awaiting source review | Flagged for course material |
 | --- | ---: | ---: |
-| C/C++ | 1,083 | 4 |
-| Systems | 127 | 83 |
-| DSA | 78 | 2 |
+| C/C++ | 1,087 | 0 |
+| Systems | 113 | 97 |
+| DSA | 80 | 0 |
 | Exam | 40 | 0 |
 
-- [ ] Replace blanket verification claims in [Exam Review](exam_answers_all_questions.html) and Home with evidence specific to each answer. Start with exam cards 07, 16, 18, 20 and 28. Distinguish compilation, expected errors, observed output and source review.
-- [ ] Fix [course matching](scripts/provenance-lib.mjs). It matches “presentation” inside “representation” and “figure” inside “configures”. Add fixtures for `cpp-0896`, `cpp-0661` and genuine slide references.
-- [ ] Triage all 89 flags and all 11 reconstructed systems diagrams, including unflagged `sys-0179` and `sys-0201`. Record the exact missing slide or figure where known. Keep only source-dependent claims waiting for the original material.
+- [ ] Add evidence specific to each answer in [Exam Review](exam_answers_all_questions.html). Start with exam cards 07, 16, 18, 20 and 28. Distinguish compilation, expected errors, observed output and source review.
+- [ ] Triage all 97 flags and all 11 reconstructed systems diagrams, including unflagged `sys-0179` and `sys-0201`. Record the exact missing slide or figure where known. Keep only source-dependent claims waiting for the original material.
 
 **Accept when** each published verification claim has matching evidence and each remaining course dependency names what is missing. Regenerate with `npm run audit:questions -- --write`, then confirm `npm run audit:questions` passes.
 

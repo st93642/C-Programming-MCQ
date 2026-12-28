@@ -81,6 +81,7 @@ try:
         touch = browser.new_context(viewport={"width": 320, "height": 800}, has_touch=True,
                                     reduced_motion="reduce")
         for name, selector in (("index.html", ".hub-quick-links a"),
+                               ("index.html", ".study-links a"),
                                ("labs.html", ".tutorial-card-link"),
                                ("exam_answers_all_questions.html", ".lab-jump-list a")):
             page = touch.new_page()

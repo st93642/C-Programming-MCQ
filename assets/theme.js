@@ -135,9 +135,180 @@
     }
   }
 
-  // Sync toggle buttons once DOM is parsed
+  var lastMeasuredHeaderHeight = 0;
+
+  function getHeaderHeight() {
+    var header = document.querySelector('.site-header');
+    if (!header) return 0;
+    var rect = header.getBoundingClientRect();
+    return Math.ceil(rect.height || 0);
+  }
+
+  function syncHeaderHeight() {
+    var h = getHeaderHeight();
+    if (h > 0 && h !== lastMeasuredHeaderHeight) {
+      lastMeasuredHeaderHeight = h;
+      document.documentElement.style.setProperty('--sticky-header-offset', h + 'px');
+    }
+    return h;
+  }
+
+  function prefersReducedMotion() {
+    return typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function pickFocusTarget(target, opts) {
+    if (!target) return null;
+    if (opts && opts.focusSelf) return target;
+    if (target.tagName === 'DETAILS') {
+      var summary = target.querySelector(':scope > summary');
+      if (summary) return summary;
+    }
+    if (/^H[1-6]$/.test(target.tagName)) return target;
+    var heading = target.querySelector('h1, h2, h3, summary');
+    if (heading && !heading.closest('[hidden]')) return heading;
+    return target;
+  }
+
+  function scrollBelowHeader(target, instant) {
+    if (!target || typeof target.getBoundingClientRect !== 'function') return;
+    var headerH = syncHeaderHeight();
+    var gap = 14;
+    var rect = target.getBoundingClientRect();
+    var desiredTop = Math.max(0, Math.round(window.scrollY + rect.top - headerH - gap));
+    var behavior = (instant || prefersReducedMotion()) ? 'auto' : 'smooth';
+    try {
+      window.scrollTo({ top: desiredTop, behavior: behavior });
+    } catch (e) {
+      window.scrollTo(0, desiredTop);
+    }
+    window.requestAnimationFrame(function () {
+      var header = document.querySelector('.site-header');
+      var headerBottom = header ? Math.ceil(header.getBoundingClientRect().bottom) : headerH;
+      var updatedRect = target.getBoundingClientRect();
+      if (updatedRect.top < headerBottom + 8) {
+        window.scrollBy(0, Math.floor(updatedRect.top - headerBottom - gap));
+      }
+    });
+  }
+
+  function focusDestination(target, opts) {
+    opts = opts || {};
+    if (!target) return false;
+    var focusEl = pickFocusTarget(target, opts);
+    if (!focusEl) return false;
+    if (focusEl.tagName !== 'SUMMARY' && focusEl.tagName !== 'A' &&
+        focusEl.tagName !== 'BUTTON' && focusEl.tagName !== 'INPUT' &&
+        focusEl.tagName !== 'SELECT' && focusEl.tagName !== 'TEXTAREA' &&
+        !focusEl.hasAttribute('tabindex')) {
+      focusEl.setAttribute('tabindex', '-1');
+    }
+    if (opts.scroll !== false) {
+      scrollBelowHeader(target, opts.instant !== false);
+    }
+    try {
+      focusEl.focus({ preventScroll: true });
+    } catch (e) {
+      try { focusEl.focus(); } catch (err) {}
+    }
+    return true;
+  }
+
+  function handleDetailsHash(instant) {
+    var raw = (window.location.hash || '').replace(/^#/, '');
+    if (!raw) return;
+    var el = document.getElementById(raw);
+    if (!el) return;
+    var isDetails = el.tagName === 'DETAILS';
+    var isStudyAnchor = raw === 'study-modules' || raw === 'systems-modules';
+    if (!isDetails && !isStudyAnchor) return;
+    if (isDetails) el.open = true;
+    window.requestAnimationFrame(function () {
+      focusDestination(el, { instant: instant });
+    });
+  }
+
+  function initMobileSiteNav() {
+    var header = document.querySelector('.site-header');
+    var nav = header && header.querySelector('.site-nav');
+    var actions = header && header.querySelector('.header-actions');
+    if (!header || !nav || !actions || document.getElementById('site-nav-toggle')) return;
+
+    if (!nav.id) nav.id = 'site-nav-menu';
+
+    var currentLink = nav.querySelector('a[aria-current="page"]');
+    var currentLabel = currentLink ? currentLink.textContent.trim() : 'Home';
+
+    var mobileMeta = document.createElement('div');
+    mobileMeta.className = 'site-nav-mobile-meta';
+    mobileMeta.textContent = 'Site pages · Current: ' + currentLabel;
+    nav.insertBefore(mobileMeta, nav.firstChild);
+
+    var toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.id = 'site-nav-toggle';
+    toggle.className = 'site-nav-toggle';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-controls', nav.id);
+    toggle.setAttribute('aria-label', 'Site pages menu (current: ' + currentLabel + ')');
+    toggle.innerHTML =
+      '<span>Pages</span>' +
+      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<polyline points="6 9 12 15 18 9"></polyline>' +
+      '</svg>';
+
+    actions.insertBefore(toggle, actions.firstChild);
+
+    function setOpen(open, restoreFocus) {
+      nav.classList.toggle('is-mobile-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (!open && restoreFocus) {
+        try { toggle.focus(); } catch (e) {}
+      }
+      window.requestAnimationFrame(syncHeaderHeight);
+    }
+
+    toggle.addEventListener('click', function () {
+      setOpen(!nav.classList.contains('is-mobile-open'), false);
+    });
+
+    document.addEventListener('click', function (ev) {
+      if (!nav.classList.contains('is-mobile-open')) return;
+      if (nav.contains(ev.target) || toggle.contains(ev.target)) return;
+      setOpen(false, false);
+    });
+
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && nav.classList.contains('is-mobile-open')) {
+        ev.preventDefault();
+        setOpen(false, true);
+      }
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 960 && nav.classList.contains('is-mobile-open')) {
+        setOpen(false, false);
+      }
+    }, { passive: true });
+  }
+
+  // Sync toggle buttons and dynamic header height once DOM is parsed
   function initButtons() {
     updateToggles(readPref());
+    initMobileSiteNav();
+    syncHeaderHeight();
+    var header = document.querySelector('.site-header');
+    if (header && typeof ResizeObserver === 'function') {
+      var ro = new ResizeObserver(function () {
+        syncHeaderHeight();
+      });
+      ro.observe(header);
+    }
+    window.addEventListener('resize', syncHeaderHeight, { passive: true });
+    if (window.location.hash) {
+      handleDetailsHash(true);
+    }
   }
 
   if (document.readyState === 'loading') {
@@ -145,6 +316,10 @@
   } else {
     initButtons();
   }
+
+  window.addEventListener('hashchange', function () {
+    handleDetailsHash(true);
+  });
 
   // Event delegation handles existing and dynamically inserted toggles
   document.addEventListener('click', function (event) {
@@ -164,4 +339,6 @@
       applyTheme(readPref());
     }
   };
+  window.mcqGetHeaderHeight = syncHeaderHeight;
+  window.mcqFocusDestination = focusDestination;
 })();

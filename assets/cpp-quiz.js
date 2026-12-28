@@ -5,6 +5,7 @@
       var RESULTS_PAGE_SIZE = 50;
       var GRID_PAGE_SIZE = 100;
       var Q = window.mcqQuiz;
+      var S = window.quizSession;
 
       function loadQuizData() {
         var data = window.__CPP_QUIZ_DATA__;
@@ -13,6 +14,10 @@
 
       var quizData = loadQuizData();
       var total = quizData.length;
+      var idToIndex = new Map();
+      for (var idIdx = 0; idIdx < total; idIdx++) {
+        idToIndex.set(quizData[idIdx].id, idIdx);
+      }
 
       function defaultState() {
         return {
@@ -115,13 +120,17 @@
 
       var storageGuard = window.quizStorageGuard.create(STORAGE_KEY);
       var state = sanitizeState(window.quizProgress.decode(Q.safeStorageGet(STORAGE_KEY), quizData, 'cpp'));
-      var requestedId = new URLSearchParams(window.location.search).get('question');
-      var requestedCategory = new URLSearchParams(window.location.search).get('category');
+      var urlParams = new URLSearchParams(window.location.search);
+      var requestedId = urlParams.get('question');
+      var requestedCategory = urlParams.get('category');
+      var requestedSession = urlParams.get('session');
+      var requestedStudyPath = urlParams.get('study');
+      var firstInCategory = -1;
       if (requestedCategory && getCategories().includes(requestedCategory)) {
         state.categoryFilter = requestedCategory;
         state.statusFilter = 'all';
         state.submitted = false;
-        var firstInCategory = quizData.findIndex(function (q) { return q.category === requestedCategory; });
+        firstInCategory = quizData.findIndex(function (q) { return q.category === requestedCategory; });
         if (firstInCategory >= 0) state.currentQuestion = firstInCategory;
       }
       var requestedIndex = quizData.findIndex(function (q) { return q.id === requestedId; });
@@ -131,15 +140,46 @@
         state.statusFilter = 'all';
         state.submitted = false;
       }
+
+      var activeSession = null;
+      if (S) {
+        if (requestedIndex >= 0) {
+          S.clear(window.localStorage, 'cpp');
+        } else if (!requestedSession) {
+          activeSession = S.load(window.localStorage, 'cpp', quizData);
+        }
+      }
+
       var shuffleCache = {};
-      var isTimerRunning = state.isTimerRunning && !state.submitted;
+      var isTimerRunning = activeSession ? !activeSession.submitted : (state.isTimerRunning && !state.submitted);
       var modulePausedTimer = false;
       var timerInterval = null;
       var resultFilter = 'all';
       var resultsShownCount = RESULTS_PAGE_SIZE;
+      var lastResultMissedIds = [];
 
       function saveState() {
         storageGuard.save(window.quizProgress.encode(state, quizData, 'cpp'));
+      }
+
+      function saveSession() {
+        if (S && activeSession) {
+          S.save(window.localStorage, 'cpp', activeSession);
+        }
+      }
+
+      function saveActive() {
+        if (activeSession) saveSession();
+        else saveState();
+      }
+
+      function getActiveQuestionIndex() {
+        if (activeSession) {
+          var id = activeSession.questionIds[activeSession.currentPos];
+          var mapped = idToIndex.get(id);
+          return mapped !== undefined ? mapped : 0;
+        }
+        return state.currentQuestion;
       }
 
       function getOrder(qIndex) {
@@ -150,6 +190,12 @@
       }
 
       function getUserAnswer(qIndex) {
+        if (activeSession) {
+          var qId = quizData[qIndex].id;
+          return Object.prototype.hasOwnProperty.call(activeSession.answers, qId)
+            ? activeSession.answers[qId]
+            : null;
+        }
         return Object.prototype.hasOwnProperty.call(state.userAnswers, qIndex)
           ? state.userAnswers[qIndex]
           : null;
@@ -157,6 +203,14 @@
 
       function setUserAnswer(qIndex, value) {
         var q = quizData[qIndex];
+        if (activeSession) {
+          if (!Q.isAnswered(value, q)) {
+            delete activeSession.answers[q.id];
+          } else {
+            activeSession.answers[q.id] = value;
+          }
+          return;
+        }
         if (!Q.isAnswered(value, q)) {
           delete state.userAnswers[qIndex];
         } else {
@@ -165,32 +219,102 @@
       }
 
       function isChecked(qIndex) {
+        if (activeSession) {
+          return activeSession.checked[quizData[qIndex].id] === true;
+        }
         return state.checked[qIndex] === true;
       }
 
-      function countStats() {
+      function setChecked(qIndex, checkedFlag) {
+        if (activeSession) {
+          var qId = quizData[qIndex].id;
+          if (checkedFlag) activeSession.checked[qId] = true;
+          else delete activeSession.checked[qId];
+          return;
+        }
+        if (checkedFlag) state.checked[qIndex] = true;
+        else delete state.checked[qIndex];
+      }
+
+      function countFullBankStats() {
         var answered = 0;
         var checked = 0;
         var checkedCorrect = 0;
+        var checkedIncorrect = 0;
         var totalCorrect = 0;
         for (var i = 0; i < total; i++) {
-          var ans = getUserAnswer(i);
+          var ans = Object.prototype.hasOwnProperty.call(state.userAnswers, i) ? state.userAnswers[i] : null;
           var hasAns = Q.isAnswered(ans, quizData[i]);
           if (hasAns) answered++;
           var right = hasAns && Q.evaluateAnswer(ans, quizData[i]);
           if (right) totalCorrect++;
-          if (isChecked(i)) {
+          if (state.checked[i] === true) {
             checked++;
             if (right) checkedCorrect++;
+            else checkedIncorrect++;
           }
         }
         return {
+          total: total,
           answered: answered,
           unanswered: total - answered,
           checked: checked,
           checkedCorrect: checkedCorrect,
+          checkedIncorrect: checkedIncorrect,
           totalCorrect: totalCorrect
         };
+      }
+
+      function countStats() {
+        if (activeSession && S) {
+          var evalRes = S.evaluateSession(activeSession, quizData, Q.isAnswered, Q.evaluateAnswer);
+          return {
+            total: evalRes.total,
+            answered: evalRes.answered,
+            unanswered: evalRes.unanswered,
+            checked: evalRes.checked,
+            checkedCorrect: evalRes.checkedCorrect,
+            checkedIncorrect: evalRes.checked - evalRes.checkedCorrect,
+            totalCorrect: evalRes.correct
+          };
+        }
+        return countFullBankStats();
+      }
+
+      function collectReviewIds() {
+        var ids = [];
+        var seen = new Set();
+        try {
+          var flags = window.studyFlags ? window.studyFlags.read().cpp : [];
+          for (var f = 0; f < flags.length; f++) {
+            if (idToIndex.has(flags[f]) && !seen.has(flags[f])) {
+              seen.add(flags[f]);
+              ids.push(flags[f]);
+            }
+          }
+        } catch (_) {}
+        for (var i = 0; i < total; i++) {
+          if (state.checked[i] === true) {
+            var ans = Object.prototype.hasOwnProperty.call(state.userAnswers, i) ? state.userAnswers[i] : null;
+            if (Q.isAnswered(ans, quizData[i]) && !Q.evaluateAnswer(ans, quizData[i])) {
+              var qId = quizData[i].id;
+              if (!seen.has(qId)) {
+                seen.add(qId);
+                ids.push(qId);
+              }
+            }
+          }
+        }
+        return ids;
+      }
+
+      function collectUnansweredIds() {
+        var out = [];
+        for (var i = 0; i < total; i++) {
+          var ans = Object.prototype.hasOwnProperty.call(state.userAnswers, i) ? state.userAnswers[i] : null;
+          if (!Q.isAnswered(ans, quizData[i])) out.push(quizData[i].id);
+        }
+        return out;
       }
 
       function matchesFilters(idx) {
@@ -285,9 +409,23 @@
         var reviewBackBtn = document.getElementById('review-back-btn');
         var resultsList = document.getElementById('results-list');
         var resultsPager = document.getElementById('results-pager');
+        var resultsKicker = document.getElementById('results-kicker');
+        var resultsStudyLinks = document.getElementById('results-study-links');
+        var retryMissedBtn = document.getElementById('retry-missed-btn');
+        var newSessionBtn = document.getElementById('new-session-btn');
+        var exitSessionResultsBtn = document.getElementById('exit-session-results-btn');
         var scoreEl = document.getElementById('score');
         var scoreDetailsEl = document.getElementById('score-details');
         var resultsStatsEl = document.getElementById('results-stats');
+        var sessionLauncher = document.getElementById('session-launcher');
+        var sessionBanner = document.getElementById('session-banner');
+        var sessionBannerText = document.getElementById('session-banner-text');
+        var sessionProgressFill = document.getElementById('session-progress-fill');
+        var sessionStatusNote = document.getElementById('session-status-note');
+        var startTopicSessionBtn = document.getElementById('start-topic-session-btn');
+        var startReviewSessionBtn = document.getElementById('start-review-session-btn');
+        var startPathSessionBtn = document.getElementById('start-path-session-btn');
+        var exitSessionBtn = document.getElementById('exit-session-btn');
 
         var drawer = Q.initSidebarDrawer({
           sidebarId: 'sidebar',
@@ -324,24 +462,31 @@
         var gridPrev = document.getElementById('question-grid-prev');
         var gridNext = document.getElementById('question-grid-next');
 
-        function buildNavPage(indices) {
-          if (indices.length === navIndices.length && indices.every(function (idx, i) { return idx === navIndices[i]; })) return;
+        function buildNavPage(indices, sessionMode) {
+          var keySig = (sessionMode ? 'S:' : 'F:') + indices.join(',');
+          if (buildNavPage.lastSig === keySig) return;
+          buildNavPage.lastSig = keySig;
           navIndices = indices;
           navButtons = [];
+          var currentIdx = getActiveQuestionIndex();
           var fragment = document.createDocumentFragment();
-          indices.forEach(function (idx) {
+          indices.forEach(function (idx, pos) {
             var btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'q-nav-btn';
-            btn.textContent = String(idx + 1);
+            btn.textContent = sessionMode ? String(pos + 1) : String(idx + 1);
             btn.setAttribute('data-q-index', String(idx));
-            btn.setAttribute('aria-label', 'Go to question ' + (idx + 1));
-            btn.setAttribute('tabindex', idx === state.currentQuestion ? '0' : '-1');
+            if (sessionMode) btn.setAttribute('data-session-pos', String(pos));
+            btn.setAttribute('aria-label', sessionMode
+              ? ('Go to session question ' + (pos + 1) + ' (bank question ' + (idx + 1) + ')')
+              : ('Go to question ' + (idx + 1)));
+            btn.setAttribute('tabindex', idx === currentIdx ? '0' : '-1');
             fragment.appendChild(btn);
             navButtons[idx] = btn;
           });
           questionNav.replaceChildren(fragment);
         }
+        buildNavPage.lastSig = '';
 
         gridPrev.addEventListener('click', function () { navPage--; updateAllNavStates(false); });
         gridNext.addEventListener('click', function () { navPage++; updateAllNavStates(false); });
@@ -352,6 +497,18 @@
             ? ev.target.closest('.q-nav-btn')
             : null;
           if (!target) return;
+          if (activeSession) {
+            var spos = Number(target.getAttribute('data-session-pos'));
+            if (Number.isInteger(spos) && spos >= 0 && spos < activeSession.questionIds.length) {
+              goToSessionPos(spos);
+              if (drawer.isMobile()) {
+                drawer.close(false);
+                var sHeading = document.getElementById('active-question-text');
+                if (sHeading) { sHeading.tabIndex = -1; sHeading.focus(); }
+              }
+            }
+            return;
+          }
           var idx = Number(target.getAttribute('data-q-index'));
           if (Number.isInteger(idx) && idx >= 0 && idx < total) {
             goToQuestion(idx);
@@ -363,15 +520,81 @@
           }
         });
 
+        function showSessionNote(msg) {
+          if (!sessionStatusNote) return;
+          if (!msg) {
+            sessionStatusNote.textContent = '';
+            sessionStatusNote.hidden = true;
+            return;
+          }
+          sessionStatusNote.textContent = msg;
+          sessionStatusNote.hidden = false;
+        }
+
+        function updateSubmitButtonLabel() {
+          if (activeSession) {
+            submitBtn.textContent = 'Submit Session (' + activeSession.questionIds.length + ')';
+            return;
+          }
+          var isFiltered = state.categoryFilter !== 'all' || state.statusFilter !== 'all';
+          submitBtn.textContent = isFiltered ? ('Submit Full Bank (' + total + ')') : 'Submit Quiz';
+        }
+
+        function updateSessionBarUI() {
+          if (!sessionLauncher || !sessionBanner) return;
+          if (activeSession) {
+            sessionLauncher.hidden = true;
+            sessionBanner.hidden = false;
+            var stats = countStats();
+            var len = activeSession.questionIds.length;
+            var pos = activeSession.currentPos + 1;
+            var pct = len > 0 ? Math.round((stats.answered / len) * 100) : 0;
+            if (sessionBannerText) {
+              sessionBannerText.textContent = activeSession.label + ' · Question ' + pos + ' of ' + len +
+                ' · ' + stats.answered + ' answered, ' + stats.checked + ' checked · Full-bank progress kept separate';
+            }
+            if (sessionProgressFill) {
+              sessionProgressFill.style.width = pct + '%';
+            }
+            if (jumpInput) {
+              jumpInput.max = String(len);
+              jumpInput.placeholder = '1 - ' + len;
+            }
+          } else {
+            sessionLauncher.hidden = false;
+            sessionBanner.hidden = true;
+            if (jumpInput) {
+              jumpInput.max = String(total);
+              jumpInput.placeholder = '1 - ' + total;
+            }
+            if (startTopicSessionBtn) {
+              startTopicSessionBtn.textContent = state.categoryFilter !== 'all'
+                ? ('10-Q Session: ' + state.categoryFilter)
+                : '10-Question Session';
+            }
+            if (startReviewSessionBtn) {
+              var revCount = collectReviewIds().length;
+              startReviewSessionBtn.textContent = revCount > 0 ? ('Review Queue (' + revCount + ')') : 'Review Queue';
+            }
+            if (startPathSessionBtn && S) {
+              var selPath = S.readSelectedPath(window.localStorage);
+              startPathSessionBtn.textContent = 'Path: ' + S.pathDisplayName(selPath).replace(' path', '');
+            }
+          }
+          updateSubmitButtonLabel();
+        }
+
         function updateProgressUI() {
           var stats = countStats();
-          var pct = total > 0 ? Math.round((stats.answered / total) * 100) : 0;
-          topAnsweredBadge.textContent = stats.answered + ' / ' + total + ' answered';
-          progressStat.textContent = stats.answered + ' / ' + total + ' (' + pct + '%)';
+          var denom = stats.total;
+          var pct = denom > 0 ? Math.round((stats.answered / denom) * 100) : 0;
+          topAnsweredBadge.textContent = (activeSession ? 'Session ' : '') + stats.answered + ' / ' + denom + ' answered';
+          progressStat.textContent = stats.answered + ' / ' + denom + ' (' + pct + '%)';
           progressFill.style.width = pct + '%';
           progressBar.setAttribute('aria-valuenow', String(stats.answered));
-          progressBar.setAttribute('aria-valuemax', String(total));
-          progressCaption.textContent = stats.checked + ' checked, ' + stats.checkedCorrect + ' correct';
+          progressBar.setAttribute('aria-valuemax', String(denom));
+          progressCaption.textContent = stats.checked + ' checked, ' + stats.checkedCorrect + ' correct, ' + stats.unanswered + ' unanswered';
+          updateSessionBarUI();
         }
 
         function updateNavButtonState(idx) {
@@ -381,8 +604,9 @@
           var ans = getUserAnswer(idx);
           var hasAns = Q.isAnswered(ans, q);
           var checked = isChecked(idx);
-          var isActive = idx === state.currentQuestion;
-          var visible = matchesFilters(idx);
+          var currentIdx = getActiveQuestionIndex();
+          var isActive = idx === currentIdx;
+          var visible = activeSession ? true : matchesFilters(idx);
 
           btn.hidden = !visible;
           btn.classList.toggle('is-active', isActive);
@@ -392,16 +616,31 @@
           if (isActive) btn.setAttribute('aria-current', 'true');
           else btn.removeAttribute('aria-current');
 
-          var desc = 'Question ' + (idx + 1);
+          var labelNum = activeSession ? ('Session question ' + (Number(btn.getAttribute('data-session-pos')) + 1)) : ('Question ' + (idx + 1));
+          var desc = labelNum;
           if (checked && hasAns) {
             desc += Q.evaluateAnswer(ans, q) ? ' (checked correct)' : ' (checked incorrect)';
           } else if (hasAns) {
             desc += ' (answered)';
+          } else {
+            desc += ' (unanswered)';
           }
           btn.setAttribute('aria-label', desc);
         }
 
         function updateAllNavStates(followCurrent) {
+          var currentIdx = getActiveQuestionIndex();
+          if (activeSession) {
+            var sIndices = activeSession.questionIds.map(function (id) { return idToIndex.get(id); }).filter(function (n) { return n !== undefined; });
+            buildNavPage(sIndices, true);
+            navIndices.forEach(updateNavButtonState);
+            gridPages.hidden = true;
+            gridEmptyMsg.hidden = true;
+            filterNotice.hidden = true;
+            roving.sync(navButtons[currentIdx]);
+            return;
+          }
+
           var filtered = getFilteredIndices();
           var pageCount = Math.max(1, Math.ceil(filtered.length / GRID_PAGE_SIZE));
           if (followCurrent !== false) {
@@ -410,7 +649,7 @@
           }
           navPage = Math.max(0, Math.min(navPage, pageCount - 1));
           var first = navPage * GRID_PAGE_SIZE;
-          buildNavPage(filtered.slice(first, first + GRID_PAGE_SIZE));
+          buildNavPage(filtered.slice(first, first + GRID_PAGE_SIZE), false);
           navIndices.forEach(updateNavButtonState);
           gridPages.hidden = pageCount <= 1;
           gridPrev.disabled = navPage === 0;
@@ -437,11 +676,16 @@
         }
 
         function refreshAnswerInGrid(idx) {
-          if (state.statusFilter === 'all') updateNavButtonState(idx);
+          if (activeSession || state.statusFilter === 'all') updateNavButtonState(idx);
           else updateAllNavStates(false);
         }
 
         function updatePrevNext() {
+          if (activeSession) {
+            prevBtn.disabled = activeSession.currentPos <= 0;
+            nextBtn.disabled = activeSession.currentPos >= activeSession.questionIds.length - 1;
+            return;
+          }
           var filtered = getFilteredIndices();
           var pos = filtered.indexOf(state.currentQuestion);
           if (pos === -1) {
@@ -459,7 +703,7 @@
           var userAns = getUserAnswer(qIndex);
 
           if (!Q.isAnswered(userAns, q)) {
-            feedbackDiv.innerHTML = '<span class="callout-label">Notice</span><strong>Please provide an answer first.</strong>';
+            feedbackDiv.innerHTML = '<span class="callout-label">Notice</span><strong>Please select an answer first.</strong>';
             feedbackDiv.className = 'callout callout-note answer-feedback show';
             return;
           }
@@ -467,10 +711,10 @@
           var isCorrect = Q.evaluateAnswer(userAns, q);
           var html = '';
           if (isCorrect) {
-            html = '<span class="callout-label">Result</span><strong>Correct!</strong>';
+            html = '<span class="callout-label">Correct</span><strong>Correct!</strong>';
             feedbackDiv.className = 'callout callout-success answer-feedback show';
           } else {
-            html = '<span class="callout-label">Result</span><strong>Incorrect</strong>' +
+            html = '<span class="callout-label">Incorrect</span><strong>Incorrect</strong>' +
               '<div style="margin-top: 0.45rem;">Correct answer: <strong>' + formatCorrectAnswerHtml(q, 'Question ' + (qIndex + 1) + ' correct answer code snippet') + '</strong></div>';
             feedbackDiv.className = 'callout callout-error answer-feedback show';
           }
@@ -508,7 +752,7 @@
         }
 
         function renderQuestion() {
-          var qIndex = state.currentQuestion;
+          var qIndex = getActiveQuestionIndex();
           var q = quizData[qIndex];
           var userAns = getUserAnswer(qIndex);
 
@@ -523,7 +767,9 @@
 
           var kicker = document.createElement('span');
           kicker.className = 'kicker';
-          kicker.textContent = 'Question ' + (qIndex + 1) + ' of ' + total;
+          kicker.textContent = activeSession
+            ? ('Session Question ' + (activeSession.currentPos + 1) + ' of ' + activeSession.questionIds.length)
+            : ('Question ' + (qIndex + 1) + ' of ' + total);
           metaRow.appendChild(kicker);
 
           var badgeWrap = document.createElement('div');
@@ -535,6 +781,13 @@
           catBadge.className = 'badge';
           catBadge.textContent = q.category;
           badgeWrap.appendChild(catBadge);
+
+          if (activeSession) {
+            var bankRef = document.createElement('span');
+            bankRef.className = 'badge';
+            bankRef.textContent = 'Bank #' + (qIndex + 1);
+            badgeWrap.appendChild(bankRef);
+          }
 
           if (q.type === 'multiple') {
             var multiBadge = document.createElement('span');
@@ -567,6 +820,12 @@
           wrapper.appendChild(header);
 
           // Options or short-answer input
+          var clearBtn = null;
+          function syncClearBtn() {
+            if (!clearBtn) return;
+            clearBtn.disabled = !Q.isAnswered(getUserAnswer(qIndex), q);
+          }
+
           if (q.type === 'shortanswer' || !q.options.length) {
             var saWrap = document.createElement('div');
             saWrap.className = 'short-answer-wrap';
@@ -586,7 +845,7 @@
             saInput.addEventListener('input', function (ev) {
               setUserAnswer(qIndex, ev.target.value);
               if (isChecked(qIndex)) {
-                delete state.checked[qIndex];
+                setChecked(qIndex, false);
                 var fb = document.getElementById('answer-feedback-' + qIndex);
                 if (fb) {
                   fb.className = 'answer-feedback';
@@ -595,9 +854,10 @@
                 var cb = document.getElementById('check-answer-btn');
                 if (cb) cb.textContent = 'Check Answer';
               }
+              syncClearBtn();
               refreshAnswerInGrid(qIndex);
               updateProgressUI();
-              saveState();
+              saveActive();
             });
             saWrap.appendChild(saInput);
             wrapper.appendChild(saWrap);
@@ -645,7 +905,7 @@
                     setUserAnswer(qIndex, origIdx);
                   }
                   if (isChecked(qIndex)) {
-                    delete state.checked[qIndex];
+                    setChecked(qIndex, false);
                     var fb = document.getElementById('answer-feedback-' + qIndex);
                     if (fb) {
                       fb.className = 'answer-feedback';
@@ -654,10 +914,11 @@
                     var cb = document.getElementById('check-answer-btn');
                     if (cb) cb.textContent = 'Check Answer';
                   }
+                  syncClearBtn();
                   highlightOptionStates(qIndex);
                   refreshAnswerInGrid(qIndex);
                   updateProgressUI();
-                  saveState();
+                  saveActive();
                 });
 
                 var keySpan = document.createElement('span');
@@ -680,7 +941,7 @@
             wrapper.appendChild(fieldset);
           }
 
-          // Check Answer button & live feedback region
+          // Aligned action row: Check Answer (primary), Flag for review, Clear Selection
           var checkRow = document.createElement('div');
           checkRow.className = 'check-row no-print';
 
@@ -690,7 +951,20 @@
           checkBtn.className = 'btn btn-primary btn-check';
           checkBtn.textContent = isChecked(qIndex) ? 'Answer Checked' : 'Check Answer';
           checkRow.appendChild(checkBtn);
-          checkRow.appendChild(window.studyFlags.button('cpp', q.id));
+
+          var flagBtn = window.studyFlags.button('cpp', q.id);
+          flagBtn.addEventListener('click', function () {
+            updateSessionBarUI();
+          });
+          checkRow.appendChild(flagBtn);
+
+          clearBtn = document.createElement('button');
+          clearBtn.type = 'button';
+          clearBtn.id = 'clear-answer-btn';
+          clearBtn.className = 'btn btn-ghost';
+          clearBtn.textContent = 'Clear Selection';
+          clearBtn.disabled = !Q.isAnswered(userAns, q);
+          checkRow.appendChild(clearBtn);
           wrapper.appendChild(checkRow);
 
           var feedbackDiv = document.createElement('div');
@@ -705,11 +979,28 @@
               renderFeedback(qIndex, feedbackDiv, checkBtn);
               return;
             }
-            state.checked[qIndex] = true;
+            setChecked(qIndex, true);
             renderFeedback(qIndex, feedbackDiv, checkBtn);
             refreshAnswerInGrid(qIndex);
             updateProgressUI();
-            saveState();
+            saveActive();
+          });
+
+          clearBtn.addEventListener('click', function () {
+            setUserAnswer(qIndex, null);
+            setChecked(qIndex, false);
+            var inputs = wrapper.querySelectorAll('input[type="radio"], input[type="checkbox"]');
+            for (var ci2 = 0; ci2 < inputs.length; ci2++) inputs[ci2].checked = false;
+            var saField = wrapper.querySelector('input[type="text"]');
+            if (saField) saField.value = '';
+            feedbackDiv.className = 'answer-feedback';
+            feedbackDiv.innerHTML = '';
+            checkBtn.textContent = 'Check Answer';
+            syncClearBtn();
+            highlightOptionStates(qIndex);
+            refreshAnswerInGrid(qIndex);
+            updateProgressUI();
+            saveActive();
           });
 
           questionsContainer.innerHTML = '';
@@ -725,8 +1016,26 @@
           updateAllNavStates();
         }
 
+        function goToSessionPos(pos) {
+          if (!activeSession || pos < 0 || pos >= activeSession.questionIds.length) return;
+          activeSession.currentPos = pos;
+          if (activeSession.submitted) {
+            activeSession.submitted = false;
+            showQuizView();
+          }
+          renderQuestion();
+          saveSession();
+        }
+
         function goToQuestion(idx) {
           if (idx < 0 || idx >= total) return;
+          if (activeSession) {
+            var pos = activeSession.questionIds.indexOf(quizData[idx].id);
+            if (pos >= 0) {
+              goToSessionPos(pos);
+              return;
+            }
+          }
           state.currentQuestion = idx;
           if (state.submitted) {
             state.submitted = false;
@@ -736,7 +1045,113 @@
           saveState();
         }
 
+        function startShortSession(source, extra) {
+          if (!S) return false;
+          var opts = Object.assign({
+            kind: 'cpp',
+            questions: quizData,
+            source: source,
+            size: S.DEFAULT_SESSION_SIZE,
+            priorityIds: collectUnansweredIds()
+          }, extra || {});
+
+          if (source === 'topic') {
+            if (state.categoryFilter !== 'all') {
+              opts.category = state.categoryFilter;
+            } else if (state.statusFilter !== 'all') {
+              opts.candidateIds = getFilteredIndices().map(function (idx) { return quizData[idx].id; });
+              opts.label = 'Filtered Practice (' + Math.min(S.DEFAULT_SESSION_SIZE, opts.candidateIds.length) + '-question session)';
+            }
+          } else if (source === 'review') {
+            opts.reviewIds = collectReviewIds();
+          } else if (source === 'path') {
+            opts.pathId = (extra && extra.pathId) || requestedStudyPath || S.readSelectedPath(window.localStorage);
+          }
+
+          var created = S.createSession(opts);
+          if (!created) {
+            showSessionNote(source === 'review'
+              ? 'No flagged or checked-incorrect questions yet. Flag questions or check answers to build a review session.'
+              : 'No matching questions are available for this short session.');
+            return false;
+          }
+
+          activeSession = created;
+          resultFilter = 'all';
+          resultsShownCount = RESULTS_PAGE_SIZE;
+          isTimerRunning = true;
+          showSessionNote('');
+          saveSession();
+          updateTimerDisplay();
+          updateTimerButton();
+          showQuizView();
+          renderQuestion();
+          window.scrollTo(0, 0);
+          return true;
+        }
+
+        function exitShortSession() {
+          if (S) S.clear(window.localStorage, 'cpp');
+          activeSession = null;
+          resultFilter = 'all';
+          resultsShownCount = RESULTS_PAGE_SIZE;
+          isTimerRunning = state.isTimerRunning && !state.submitted;
+          showSessionNote('');
+          updateTimerDisplay();
+          updateTimerButton();
+          if (state.submitted) {
+            updateProgressUI();
+            updateAllNavStates();
+            showResultsView();
+          } else {
+            showQuizView();
+            renderQuestion();
+          }
+        }
+
+        if (startTopicSessionBtn) {
+          startTopicSessionBtn.addEventListener('click', function () {
+            startShortSession('topic');
+          });
+        }
+        if (startReviewSessionBtn) {
+          startReviewSessionBtn.addEventListener('click', function () {
+            startShortSession('review');
+          });
+        }
+        if (startPathSessionBtn) {
+          startPathSessionBtn.addEventListener('click', function () {
+            startShortSession('path');
+          });
+        }
+        if (exitSessionBtn) {
+          exitSessionBtn.addEventListener('click', exitShortSession);
+        }
+        if (exitSessionResultsBtn) {
+          exitSessionResultsBtn.addEventListener('click', exitShortSession);
+        }
+        if (newSessionBtn) {
+          newSessionBtn.addEventListener('click', function () {
+            var prevSource = activeSession ? activeSession.source : 'topic';
+            if (prevSource === 'retry') prevSource = 'topic';
+            startShortSession(prevSource);
+          });
+        }
+        if (retryMissedBtn) {
+          retryMissedBtn.addEventListener('click', function () {
+            if (!lastResultMissedIds.length) return;
+            startShortSession('retry', {
+              retryIds: lastResultMissedIds.slice(),
+              size: activeSession ? lastResultMissedIds.length : Math.min(S.DEFAULT_SESSION_SIZE, lastResultMissedIds.length)
+            });
+          });
+        }
+
         prevBtn.addEventListener('click', function () {
+          if (activeSession) {
+            if (activeSession.currentPos > 0) goToSessionPos(activeSession.currentPos - 1);
+            return;
+          }
           var filtered = getFilteredIndices();
           var pos = filtered.indexOf(state.currentQuestion);
           if (pos > 0) {
@@ -747,6 +1162,10 @@
         });
 
         nextBtn.addEventListener('click', function () {
+          if (activeSession) {
+            if (activeSession.currentPos < activeSession.questionIds.length - 1) goToSessionPos(activeSession.currentPos + 1);
+            return;
+          }
           var filtered = getFilteredIndices();
           var pos = filtered.indexOf(state.currentQuestion);
           if (pos !== -1 && pos < filtered.length - 1) {
@@ -760,6 +1179,20 @@
         jumpForm.addEventListener('submit', function (ev) {
           ev.preventDefault();
           var val = Number(jumpInput.value);
+          if (activeSession) {
+            if (!Number.isInteger(val) || val < 1 || val > activeSession.questionIds.length) {
+              jumpInput.focus();
+              return;
+            }
+            goToSessionPos(val - 1);
+            jumpInput.value = '';
+            if (drawer.isMobile()) {
+              drawer.close(false);
+              var sHeading = document.getElementById('active-question-text');
+              if (sHeading) { sHeading.tabIndex = -1; sHeading.focus(); }
+            }
+            return;
+          }
           if (!Number.isInteger(val) || val < 1 || val > total) {
             jumpInput.focus();
             return;
@@ -777,11 +1210,15 @@
         function onFilterChange() {
           state.categoryFilter = categorySelect.value;
           state.statusFilter = statusSelect.value;
-          var filtered = getFilteredIndices();
-          if (filtered.length > 0 && filtered.indexOf(state.currentQuestion) === -1) {
-            state.currentQuestion = filtered[0];
+          if (!activeSession) {
+            var filtered = getFilteredIndices();
+            if (filtered.length > 0 && filtered.indexOf(state.currentQuestion) === -1) {
+              state.currentQuestion = filtered[0];
+            }
+            renderQuestion();
+          } else {
+            updateSessionBarUI();
           }
-          renderQuestion();
           saveState();
         }
 
@@ -814,26 +1251,65 @@
           });
         }
 
-        // Submit confirmation
+        // Submit confirmation with explicit scope
         submitBtn.addEventListener('click', function () {
-          var stats = countStats();
-          if (stats.unanswered > 0) {
-            submitDialogSummary.textContent = 'You have answered ' + stats.answered + ' of ' + total +
-              ' questions. ' + stats.unanswered + ' question' + (stats.unanswered === 1 ? ' is' : 's are') +
-              ' still unanswered. Are you sure you want to submit and grade the quiz?';
-          } else {
-            submitDialogSummary.textContent = 'You have answered all ' + total + ' questions. Submit to view your final score and full review?';
+          var submitTitle = document.getElementById('submit-dialog-title');
+          if (activeSession && S) {
+            var sStats = countStats();
+            if (submitTitle) submitTitle.textContent = 'Submit Short Session?';
+            confirmSubmitBtn.textContent = 'Submit Session';
+            submitDialogSummary.textContent = S.formatSubmitSummary({
+              isSession: true,
+              total: sStats.total,
+              answered: sStats.answered
+            });
+            openDialog(submitDialog);
+            return;
           }
+
+          var stats = countFullBankStats();
+          var isFiltered = state.categoryFilter !== 'all' || state.statusFilter !== 'all';
+          var filtered = isFiltered ? getFilteredIndices() : [];
+          var fAnswered = 0;
+          if (isFiltered) {
+            for (var fi = 0; fi < filtered.length; fi++) {
+              var fIdx = filtered[fi];
+              var fAns = Object.prototype.hasOwnProperty.call(state.userAnswers, fIdx) ? state.userAnswers[fIdx] : null;
+              if (Q.isAnswered(fAns, quizData[fIdx])) fAnswered++;
+            }
+          }
+          var filterParts = [];
+          if (state.categoryFilter !== 'all') filterParts.push(state.categoryFilter);
+          if (state.statusFilter !== 'all') filterParts.push(state.statusFilter);
+          if (submitTitle) submitTitle.textContent = isFiltered ? 'Submit Full Quiz Bank?' : 'Submit Quiz?';
+          confirmSubmitBtn.textContent = isFiltered ? 'Submit Full Bank' : 'Submit Quiz';
+          submitDialogSummary.textContent = S
+            ? S.formatSubmitSummary({
+                isSession: false,
+                isFiltered: isFiltered,
+                filterLabel: filterParts.join(' · '),
+                filterTotal: filtered.length,
+                filterAnswered: fAnswered,
+                total: total,
+                answered: stats.answered
+              })
+            : ('You have answered ' + stats.answered + ' of ' + total + ' questions. Submit to view your final score?');
           openDialog(submitDialog);
         });
 
         confirmSubmitBtn.addEventListener('click', function () {
           closeDialog(submitDialog);
-          state.submitted = true;
           isTimerRunning = false;
-          state.isTimerRunning = false;
-          updateTimerButton();
-          saveState();
+          if (activeSession) {
+            activeSession.submitted = true;
+            updateTimerButton();
+            saveSession();
+          } else {
+            state.submitted = true;
+            state.isTimerRunning = false;
+            updateTimerButton();
+            saveState();
+          }
           showResultsView();
         });
 
@@ -849,6 +1325,10 @@
         });
 
         function resetQuizState() {
+          if (activeSession && S) {
+            S.clear(window.localStorage, 'cpp');
+            activeSession = null;
+          }
           state = defaultState();
           shuffleCache = {};
           isTimerRunning = true;
@@ -859,6 +1339,7 @@
           resultsShownCount = RESULTS_PAGE_SIZE;
           categorySelect.value = 'all';
           statusSelect.value = 'all';
+          showSessionNote('');
           updateTimerDisplay();
           updateTimerButton();
           showQuizView();
@@ -873,20 +1354,39 @@
         }
 
         function buildResultEntries() {
+          if (activeSession && S) {
+            var evalRes = S.evaluateSession(activeSession, quizData, Q.isAnswered, Q.evaluateAnswer);
+            return {
+              entries: evalRes.entries,
+              correct: evalRes.correct,
+              incorrect: evalRes.incorrect,
+              unanswered: evalRes.unanswered,
+              total: evalRes.total,
+              missedIds: evalRes.missedIds
+            };
+          }
+
           var entries = [];
           var correct = 0;
           var incorrect = 0;
           var unanswered = 0;
+          var incorrectIds = [];
+          var unansweredIds = [];
 
           for (var i = 0; i < total; i++) {
             var q = quizData[i];
-            var ans = getUserAnswer(i);
+            var ans = Object.prototype.hasOwnProperty.call(state.userAnswers, i) ? state.userAnswers[i] : null;
             var hasAns = Q.isAnswered(ans, q);
             var isRight = hasAns && Q.evaluateAnswer(ans, q);
             var status = !hasAns ? 'unanswered' : (isRight ? 'correct' : 'incorrect');
             if (status === 'correct') correct++;
-            else if (status === 'incorrect') incorrect++;
-            else unanswered++;
+            else if (status === 'incorrect') {
+              incorrect++;
+              incorrectIds.push(q.id);
+            } else {
+              unanswered++;
+              unansweredIds.push(q.id);
+            }
             entries.push({ idx: i, q: q, ans: ans, hasAns: hasAns, isRight: isRight, status: status });
           }
 
@@ -894,8 +1394,21 @@
             entries: entries,
             correct: correct,
             incorrect: incorrect,
-            unanswered: unanswered
+            unanswered: unanswered,
+            total: total,
+            missedIds: incorrectIds.concat(unansweredIds)
           };
+        }
+
+        function renderItemStudyLinksHtml(category) {
+          if (!S) return '';
+          var links = S.getReviewLinks('cpp', category);
+          if (!links.length) return '';
+          return '<div class="result-study-links"><span>Review topic:</span>' +
+            links.map(function (l) {
+              return '<a href="' + Q.escapeHtml(l.href) + '">' + Q.escapeHtml(l.label) + '</a>';
+            }).join('') +
+            '</div>';
         }
 
         function renderResultsList(data) {
@@ -928,10 +1441,13 @@
             var statusLabel = item.status === 'correct'
               ? 'Correct'
               : (item.status === 'incorrect' ? 'Incorrect' : 'Unanswered');
+            var qHeading = activeSession && typeof item.pos === 'number'
+              ? ('Session Q' + (item.pos + 1) + ' · Bank #' + (item.idx + 1))
+              : ('Question ' + (item.idx + 1));
 
             html += '<article class="result-item ' + item.status + '">' +
               '<div class="result-item-head">' +
-                '<span class="kicker">Question ' + (item.idx + 1) + '</span>' +
+                '<span class="kicker">' + qHeading + '</span>' +
                 '<div style="display:flex;flex-wrap:wrap;gap:0.35rem;">' +
                   '<span class="badge">' + Q.escapeHtml(item.q.category) + '</span>' +
                   '<span class="badge ' + badgeClass + '">' + statusLabel + '</span>' +
@@ -948,6 +1464,7 @@
               (item.q.explanation
                 ? '<div class="result-answer-line" style="margin-top:0.4rem;"><strong>Explanation:</strong> ' + Q.formatExplanation(item.q.explanation) + '</div>'
                 : '') +
+              (!item.isRight ? renderItemStudyLinksHtml(item.q.category) : '') +
             '</article>';
           }
 
@@ -974,20 +1491,70 @@
 
         function showResultsView() {
           var data = buildResultEntries();
-          var pct = total > 0 ? Math.round((data.correct / total) * 100) : 0;
+          var denom = data.total;
+          var pct = denom > 0 ? Math.round((data.correct / denom) * 100) : 0;
+          var elapsed = activeSession ? activeSession.timeElapsed : state.timeElapsed;
+          lastResultMissedIds = data.missedIds || [];
 
-          scoreEl.textContent = data.correct + ' / ' + total + ' (' + pct + '%)';
-          scoreDetailsEl.textContent = 'Completed in ' + formatTime(state.timeElapsed) + '.';
+          if (resultsKicker) {
+            resultsKicker.textContent = activeSession
+              ? ('Short Session Summary · ' + activeSession.label)
+              : 'Quiz Summary';
+          }
+          scoreEl.textContent = (activeSession ? 'Session Score: ' : '') + data.correct + ' / ' + denom + ' (' + pct + '%)';
+          scoreDetailsEl.textContent = activeSession
+            ? ('Completed in ' + formatTime(elapsed) + '. Full-bank progress stays separate.')
+            : ('Completed in ' + formatTime(elapsed) + '.');
           resultsStatsEl.innerHTML =
             '<div class="stat-box"><span class="stat-value">' + data.correct + '</span><span class="stat-label">Correct</span></div>' +
             '<div class="stat-box"><span class="stat-value">' + data.incorrect + '</span><span class="stat-label">Incorrect</span></div>' +
             '<div class="stat-box"><span class="stat-value">' + data.unanswered + '</span><span class="stat-label">Unanswered</span></div>' +
-            '<div class="stat-box"><span class="stat-value">' + formatTime(state.timeElapsed) + '</span><span class="stat-label">Time</span></div>';
+            '<div class="stat-box"><span class="stat-value">' + formatTime(elapsed) + '</span><span class="stat-label">Time</span></div>';
+
+          if (retryMissedBtn) {
+            if (lastResultMissedIds.length > 0) {
+              var retryCount = activeSession ? lastResultMissedIds.length : Math.min(S.DEFAULT_SESSION_SIZE, lastResultMissedIds.length);
+              retryMissedBtn.hidden = false;
+              retryMissedBtn.textContent = 'Retry Missed Questions (' + retryCount + ')';
+            } else {
+              retryMissedBtn.hidden = true;
+            }
+          }
+          if (newSessionBtn) newSessionBtn.hidden = !activeSession;
+          if (exitSessionResultsBtn) exitSessionResultsBtn.hidden = !activeSession;
+          if (retakeBtn) retakeBtn.hidden = Boolean(activeSession);
+          if (reviewBackBtn) reviewBackBtn.textContent = activeSession ? 'Back to Session' : 'Back to Questions';
+
+          if (resultsStudyLinks && S) {
+            var missedCats = [];
+            for (var mi = 0; mi < data.entries.length; mi++) {
+              if (!data.entries[mi].isRight) missedCats.push(data.entries[mi].q.category);
+            }
+            var links = S.collectReviewLinksForCategories('cpp', missedCats).slice(0, 6);
+            if (links.length > 0) {
+              resultsStudyLinks.innerHTML =
+                '<p class="results-study-links-title">Review matching study modules and interactive labs for missed topics</p>' +
+                '<div class="results-study-link-list">' +
+                  links.map(function (l) {
+                    return '<a href="' + Q.escapeHtml(l.href) + '">' + Q.escapeHtml(l.label) + '</a>';
+                  }).join('') +
+                '</div>';
+              resultsStudyLinks.hidden = false;
+            } else {
+              resultsStudyLinks.innerHTML = '';
+              resultsStudyLinks.hidden = true;
+            }
+          }
 
           quizView.hidden = true;
           resultsContainer.classList.add('active');
           renderResultsList(data);
-          window.scrollTo(0, 0);
+          updateProgressUI();
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          if (scoreEl) {
+            scoreEl.tabIndex = -1;
+            scoreEl.focus({ preventScroll: true });
+          }
         }
 
         var resultFilterBtns = document.querySelectorAll('[data-result-filter]');
@@ -1004,18 +1571,25 @@
         });
 
         reviewBackBtn.addEventListener('click', function () {
-          state.submitted = false;
           isTimerRunning = true;
-          state.isTimerRunning = true;
-          updateTimerButton();
-          saveState();
+          if (activeSession) {
+            activeSession.submitted = false;
+            updateTimerButton();
+            saveSession();
+          } else {
+            state.submitted = false;
+            state.isTimerRunning = true;
+            updateTimerButton();
+            saveState();
+          }
           showQuizView();
           renderQuestion();
         });
 
         // Timer
         function updateTimerDisplay() {
-          timerEl.textContent = formatTime(state.timeElapsed);
+          var elapsed = activeSession ? activeSession.timeElapsed : state.timeElapsed;
+          timerEl.textContent = formatTime(elapsed);
         }
 
         function updateTimerButton() {
@@ -1026,10 +1600,14 @@
           if (timerInterval) clearInterval(timerInterval);
           timerInterval = setInterval(function () {
             if (isTimerRunning) {
-              state.timeElapsed++;
-              updateTimerDisplay();
-              if (state.timeElapsed % 5 === 0) {
-                saveState();
+              if (activeSession) {
+                activeSession.timeElapsed++;
+                updateTimerDisplay();
+                if (activeSession.timeElapsed % 5 === 0) saveSession();
+              } else {
+                state.timeElapsed++;
+                updateTimerDisplay();
+                if (state.timeElapsed % 5 === 0) saveState();
               }
             }
           }, 1000);
@@ -1038,14 +1616,14 @@
         toggleTimerBtn.addEventListener('click', function () {
           modulePausedTimer = false;
           isTimerRunning = !isTimerRunning;
-          state.isTimerRunning = isTimerRunning;
+          if (!activeSession) state.isTimerRunning = isTimerRunning;
           updateTimerButton();
-          saveState();
+          saveActive();
         });
 
         window.addEventListener('quiz-storage-resolved', saveState);
         window.addEventListener('beforeunload', function () {
-          saveState();
+          saveActive();
         });
 
         // Initial paint
@@ -1059,7 +1637,7 @@
             isTimerRunning = false;
           } else if (!studyModules.some(function (module) { return module.open; }) && modulePausedTimer) {
             modulePausedTimer = false;
-            isTimerRunning = !state.submitted && state.isTimerRunning;
+            isTimerRunning = activeSession ? !activeSession.submitted : (!state.submitted && state.isTimerRunning);
           }
           updateTimerButton();
         }
@@ -1067,19 +1645,39 @@
           studyModules.forEach(function (module) { module.addEventListener('toggle', syncModuleTimer); });
           syncModuleTimer();
         }
-        if (state.submitted) {
-          updateProgressUI();
-          updateAllNavStates();
-          showResultsView();
-        } else {
-          renderQuestion();
-          if (requestedIndex >= 0 || firstInCategory >= 0) {
-            saveState();
-            var cleanUrl = new URL(window.location.href);
-            cleanUrl.searchParams.delete('question');
-            cleanUrl.searchParams.delete('category');
-            try { window.history.replaceState(null, '', cleanUrl); } catch (_) {}
+
+        var launchedFromQuery = false;
+        if (requestedSession && S) {
+          if (requestedSession === 'review') launchedFromQuery = startShortSession('review');
+          else if (requestedSession === 'path') launchedFromQuery = startShortSession('path');
+          else if (requestedSession === '10' || requestedSession === 'topic') launchedFromQuery = startShortSession('topic');
+        }
+
+        if (!launchedFromQuery) {
+          if (activeSession && activeSession.submitted) {
+            updateProgressUI();
+            updateAllNavStates();
+            showResultsView();
+          } else if (activeSession) {
+            renderQuestion();
+          } else if (state.submitted) {
+            updateProgressUI();
+            updateAllNavStates();
+            showResultsView();
+          } else {
+            renderQuestion();
+            if (requestedIndex >= 0 || firstInCategory >= 0) {
+              saveState();
+            }
           }
+        }
+
+        if (requestedIndex >= 0 || firstInCategory >= 0 || requestedSession) {
+          var cleanUrl = new URL(window.location.href);
+          cleanUrl.searchParams.delete('question');
+          cleanUrl.searchParams.delete('category');
+          cleanUrl.searchParams.delete('session');
+          try { window.history.replaceState(null, '', cleanUrl); } catch (_) {}
         }
       });
     })();

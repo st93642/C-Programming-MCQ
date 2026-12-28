@@ -6,7 +6,7 @@
     "targetOS": "linux"
   },
   "fingerprints": {
-    "cpp-questions.html": "f0b7537107761e38f5c0d76d815d1d63b472e9a84698e3553f7e537b1b09aefd",
+    "cpp-questions.html": "da665c65faf89c4e5ef3d59db3788fab117b382ffe922c97e61e3156b6283e3d",
     "docs/lab-example-cases.json": "5f85ecc96929c94df200ddd7ee736981c20fb0076d5ae58bdbd40a86d967230f",
     "scripts/lab-module-audit.mjs": "5468ebefc4d83b96fa7e6abfb0854bb6dae99aec4d45ef6dec9aeb0d3556f20d",
     "scripts/lab-example-inventory.mjs": "b1aa4d60b8a97261b433af83b454108c78fe8b05e69cfb0211e735a5b959f91d",

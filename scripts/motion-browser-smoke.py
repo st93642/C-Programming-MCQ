@@ -165,11 +165,21 @@ try:
             expect(page.locator("#soc3d-pause")).to_have_text("Resume Packets")
             if webgl:
                 expect(page.locator("#panel-soc3d .lab3d-effects-toggle")).to_be_disabled()
-                page.wait_for_function("window.__draws > 10", timeout=20000)
-                page.wait_for_timeout(1200)
+                page.wait_for_function(
+                    "() => window.__draws > 0 && document.querySelector('#soc3d-canvas-mount')?.dataset.renderState === 'idle'",
+                    timeout=20000
+                )
                 before = page.evaluate("window.__draws")
                 page.wait_for_timeout(900)
                 assert page.evaluate("window.__draws") == before, "Reduced-motion startup still draws"
+                page.locator("#soc3d-defense-toggle").click()
+                page.wait_for_function(
+                    "prev => window.__draws > prev && document.querySelector('#soc3d-canvas-mount')?.dataset.renderState === 'idle'",
+                    arg=before,
+                    timeout=10000
+                )
+                after_step = page.evaluate("window.__draws")
+                assert after_step > before, "Deliberate step did not draw under reduced motion"
             for lab, action in (("pointers", "ptr"), ("trace", "tr")):
                 page.goto(base + "/labs.html#" + lab)
                 panel = page.locator("#panel-" + lab)

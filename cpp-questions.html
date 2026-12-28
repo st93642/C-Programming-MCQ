@@ -65,6 +65,26 @@
           </div>
         </div>
 
+        <div class="session-bar no-print" aria-label="Short practice sessions">
+          <div id="session-launcher" class="session-launcher">
+            <span class="session-bar-label">Quick Session</span>
+            <button type="button" class="btn btn-secondary" id="start-topic-session-btn">10-Question Session</button>
+            <button type="button" class="btn btn-ghost" id="start-review-session-btn">Review Queue</button>
+            <button type="button" class="btn btn-ghost" id="start-path-session-btn">Path Session</button>
+          </div>
+          <div id="session-banner" class="session-banner" hidden>
+            <div class="session-banner-main">
+              <span class="badge badge-accent">Short Session</span>
+              <span class="session-banner-text" id="session-banner-text"></span>
+              <div class="session-banner-progress" aria-hidden="true">
+                <span class="session-banner-progress-fill" id="session-progress-fill"></span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary" id="exit-session-btn">Exit Session</button>
+          </div>
+          <p id="session-status-note" class="session-status-note" role="status" aria-live="polite" hidden></p>
+        </div>
+
         <div id="filter-notice" class="callout callout-note filter-notice no-print" hidden>
           <span id="filter-notice-text"></span>
           <button type="button" class="btn btn-secondary" id="clear-filters-btn">Show all questions</button>
@@ -84,13 +104,17 @@
 
         <section id="results-container" class="results-section" aria-label="Quiz results">
           <div class="card score-banner">
-            <span class="kicker kicker-conclusion">Quiz Summary</span>
+            <span class="kicker kicker-conclusion" id="results-kicker">Quiz Summary</span>
             <div class="score-big" id="score"></div>
             <p class="card-meta" id="score-details"></p>
             <div class="results-stats" id="results-stats"></div>
+            <div id="results-study-links" class="results-study-links" hidden></div>
             <div class="quiz-action-row no-print">
+              <button type="button" class="btn btn-primary" id="retry-missed-btn" hidden>Retry Missed Questions</button>
+              <button type="button" class="btn btn-secondary" id="new-session-btn" hidden>New 10-Question Session</button>
               <button type="button" class="btn btn-primary" id="retake-btn">Retake Quiz</button>
               <button type="button" class="btn btn-secondary" id="review-back-btn">Back to Questions</button>
+              <button type="button" class="btn btn-ghost" id="exit-session-results-btn" hidden>Return to Full Bank</button>
             </div>
           </div>
 
@@ -100,8 +124,8 @@
               <div class="results-filter-group" role="group" aria-label="Filter results">
                 <button type="button" class="btn btn-secondary" data-result-filter="all" aria-pressed="true">All</button>
                 <button type="button" class="btn btn-secondary" data-result-filter="incorrect" aria-pressed="false">Incorrect</button>
-                <button type="button" class="btn btn-secondary" data-result-filter="correct" aria-pressed="false">Correct</button>
                 <button type="button" class="btn btn-secondary" data-result-filter="unanswered" aria-pressed="false">Unanswered</button>
+                <button type="button" class="btn btn-secondary" data-result-filter="correct" aria-pressed="false">Correct</button>
               </div>
             </div>
             <div id="results-list"></div>
@@ -1358,9 +1382,9 @@ int main() {
           <h2 class="sidebar-card-title">Filters</h2>
           <div class="filter-stack">
             <div class="field">
-              <label for="category-filter">Section (34 topics)</label>
+              <label for="category-filter">Topic (34 topics)</label>
               <select id="category-filter">
-                <option value="all">All sections (1095)</option>
+                <option value="all">All topics (1095)</option>
               </select>
             </div>
             <div class="field">
@@ -1370,7 +1394,7 @@ int main() {
                 <option value="unanswered">Unanswered</option>
                 <option value="answered">Answered</option>
                 <option value="checked">Checked</option>
-                <option value="incorrect">Checked incorrect</option>
+                <option value="incorrect">Incorrect</option>
               </select>
             </div>
           </div>
@@ -1464,6 +1488,7 @@ int main() {
   <script src="assets/cpp-concurrency.js"></script>
   <script src="assets/cpp-version-features.js"></script>
   <script src="assets/cpp-versions.js"></script>
+  <script src="assets/quiz-session.js"></script>
   <script src="assets/cpp-quiz.js"></script>
   <script src="assets/quick-search-index.js"></script>
   <script src="assets/quick-search.js"></script>

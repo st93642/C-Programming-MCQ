@@ -11,7 +11,7 @@
     "build": "node scripts/validate.mjs && npm run test:all",
     "test": "node scripts/test-changed.mjs",
     "test:acceptance": "python scripts/acceptance-check.py",
-    "test:all": "node scripts/backup-bank-manifest.mjs --check && node --test scripts/lab-catalog.test.mjs scripts/server.test.mjs scripts/labs3d.test.mjs scripts/labs-loader.test.mjs scripts/quiz-common.test.mjs scripts/question-audit.test.mjs scripts/dsa-content.test.mjs scripts/exam-content.test.mjs scripts/quiz-progress.test.mjs scripts/test-cache.test.mjs scripts/provenance.test.mjs scripts/example-audit.test.mjs scripts/study-workflow.test.mjs scripts/cpp-ownership.test.mjs scripts/cpp-const.test.mjs scripts/cpp-templates.test.mjs scripts/cpp-algorithms.test.mjs scripts/cpp-errors.test.mjs scripts/cpp-concurrency.test.mjs scripts/cpp-versions.test.mjs scripts/systems-pipeline.test.mjs scripts/systems-vm.test.mjs scripts/dsa-kmp-exercise.test.mjs scripts/soc-investigation.test.mjs scripts/astar.test.mjs scripts/allocator.test.mjs scripts/optimizer.test.mjs scripts/guided-labs.test.mjs scripts/quick-search.test.mjs",
+    "test:all": "node scripts/test-all.mjs",
     "audit:questions": "node scripts/question-provenance.mjs",
     "measure:cpp-quiz": "python scripts/cpp-quiz-performance.py",
     "test:cpp-grid-browser": "python scripts/cpp-grid-browser-smoke.py",
@@ -45,7 +45,8 @@
     "test:view-focus": "python scripts/view-focus-smoke.py",
     "test:motion": "python scripts/motion-browser-smoke.py",
     "test:interaction-contrast": "python scripts/interaction-contrast-smoke.py",
-    "test:guided-labs": "python scripts/guided-labs-smoke.py"
+    "test:guided-labs": "python scripts/guided-labs-smoke.py",
+    "test:quick-search": "python scripts/quick-search-browser-smoke.py"
   },
   "dependencies": {
     "express": "^5.3.0",

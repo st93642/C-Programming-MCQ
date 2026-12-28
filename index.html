@@ -44,6 +44,18 @@
     <section class="card hero">
       <span class="kicker">Static Offline Study Hub</span>
       <h1>C &amp; C++ Study Compendium</h1>
+      <div class="home-next-action" id="home-next-action" aria-label="Recommended next study action">
+        <div class="home-next-action-copy">
+          <p class="home-next-action-eyebrow" id="home-next-eyebrow">Recommended starting point</p>
+          <p class="home-next-action-desc" id="home-next-desc">Start the guided Beginner track or jump directly into review.</p>
+        </div>
+        <div class="home-next-action-buttons">
+          <a class="btn btn-primary" id="home-primary-cta" href="cpp-questions.html?study=beginner#module-ownership">Start Beginner Path</a>
+          <a class="btn btn-secondary" id="home-review-cta" href="#study-review">Review mistakes</a>
+          <a class="btn btn-ghost" href="#study-paths">Change path</a>
+        </div>
+      </div>
+      <div class="home-progress-strip" id="home-progress-strip" aria-label="Saved local study progress"></div>
       <details class="hero-about">
         <summary>About this compendium</summary>
         <p class="hero-lead">
@@ -53,7 +65,6 @@
           Everything runs locally in your browser with saved local progress.
         </p>
       </details>
-      <div class="home-progress-strip" id="home-progress-strip" aria-label="Saved local study progress"></div>
     </section>
 
     <section aria-label="Featured practice hubs">
@@ -183,8 +194,8 @@
       </div>
     </section>
 
-    <section class="study-workspace" aria-label="Study workspace and local backup">
-      <p class="section-eyebrow">Study Workspace &amp; Local Backup</p>
+    <section class="study-workspace" aria-label="Study workspace">
+      <p class="section-eyebrow">Guided Paths &amp; Review Queue</p>
 
       <section class="card study-hub" id="study-paths" aria-labelledby="study-path-heading">
         <h2 id="study-path-heading">Guided study paths</h2>
@@ -217,37 +228,38 @@
         <noscript>Enable JavaScript to save path progress. All tutorial, quiz and lab links remain available above.</noscript>
       </section>
 
-      <div class="study-workspace-grid">
-        <section class="card study-hub" id="study-review" aria-labelledby="study-review-heading">
-          <h2 id="study-review-heading">Local review queue</h2>
-          <p>Review checked mistakes and questions you flagged in the C/C++, systems and DSA quizzes.</p>
-          <button type="button" class="btn btn-secondary" id="build-review">Load review queue</button>
-          <p id="review-status" class="study-status-msg" role="status" aria-live="polite"></p>
-          <ul id="study-review-list" class="study-review-list"></ul>
-          <button type="button" class="btn btn-ghost" id="review-more" hidden>Show more</button>
-        </section>
+      <section class="card study-hub" id="study-review" aria-labelledby="study-review-heading">
+        <h2 id="study-review-heading">Local review queue</h2>
+        <p>Review checked mistakes and questions you flagged in the C/C++, systems and DSA quizzes.</p>
+        <button type="button" class="btn btn-secondary" id="build-review">Load review queue</button>
+        <p id="review-status" class="study-status-msg" role="status" aria-live="polite"></p>
+        <ul id="study-review-list" class="study-review-list"></ul>
+        <button type="button" class="btn btn-ghost" id="review-more" hidden>Show more</button>
+      </section>
+    </section>
 
-        <section class="card study-hub" id="study-backup" aria-labelledby="study-backup-heading">
-          <h2 id="study-backup-heading">Export and import progress</h2>
-          <p>Save a local JSON backup of quiz, lab, SOC, path and review progress. Import lets you choose which sections to replace.</p>
-          <div class="backup-actions-row">
-            <button type="button" class="btn btn-secondary" id="export-study">Export backup</button>
+    <section class="study-backup-secondary" aria-label="Local backup and restore">
+      <p class="section-eyebrow">Local Data &amp; Backup</p>
+      <section class="card study-hub" id="study-backup" aria-labelledby="study-backup-heading">
+        <h2 id="study-backup-heading">Export and import progress</h2>
+        <p>Save a local JSON backup of quiz, lab, SOC, path and review progress. Import lets you choose which sections to replace.</p>
+        <div class="backup-actions-row">
+          <button type="button" class="btn btn-secondary" id="export-study">Export backup</button>
+        </div>
+        <div class="backup-file-field">
+          <label for="import-study">Choose a backup file</label>
+          <input type="file" id="import-study" accept=".json,application/json">
+        </div>
+        <div id="import-preview" hidden>
+          <p>Choose the sections to replace with the backup contents.</p>
+          <div id="import-sections"></div>
+          <div class="import-preview-actions">
+            <button type="button" class="btn btn-primary" id="confirm-import">Replace selected progress</button>
+            <button type="button" class="btn btn-ghost" id="cancel-import">Cancel import</button>
           </div>
-          <div class="backup-file-field">
-            <label for="import-study">Choose a backup file</label>
-            <input type="file" id="import-study" accept=".json,application/json">
-          </div>
-          <div id="import-preview" hidden>
-            <p>Choose the sections to replace with the backup contents.</p>
-            <div id="import-sections"></div>
-            <div class="import-preview-actions">
-              <button type="button" class="btn btn-primary" id="confirm-import">Replace selected progress</button>
-              <button type="button" class="btn btn-ghost" id="cancel-import">Cancel import</button>
-            </div>
-          </div>
-          <p id="backup-status" class="study-status-msg" role="status" aria-live="polite"></p>
-        </section>
-      </div>
+        </div>
+        <p id="backup-status" class="study-status-msg" role="status" aria-live="polite"></p>
+      </section>
     </section>
   </main>
 

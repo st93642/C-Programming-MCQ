@@ -11,7 +11,7 @@ export function initOptimizerLab(panel, { renderConceptCheck }) {
       '</div>' +
       '<span class="lab-meta-inline">Constant folding &middot; CSE &middot; Dead-code elimination</span>' +
     '</div>' +
-    '<p class="lab-guide"><strong>How to use:</strong> Follow a pure integer function from source expressions to a smaller intermediate representation (IR). Change inputs x and y and step across each optimization pass to confirm semantic equivalence.</p>' +
+    '<p class="lab-goal"><strong>Goal:</strong> Step through Combined passes to watch constant folding, CSE, and dead-code elimination shrink the IR while preserving the return value.</p>' +
     '<div class="lab-subcard">' +
       '<div class="optimizer-controls">' +
         '<label>Example <select id="optimizer-example"></select></label>' +
@@ -24,15 +24,16 @@ export function initOptimizerLab(panel, { renderConceptCheck }) {
         '<button class="btn btn-primary" type="button" id="optimizer-play">Play passes</button>' +
         '<button class="btn btn-secondary" type="button" id="optimizer-next">Next pass</button>' +
         '<button class="btn btn-secondary" type="button" id="optimizer-reset">Reset</button>' +
-      '</div><p id="optimizer-status" class="lab-status" role="status"></p>' +
+      '</div>' +
+      '<p id="optimizer-status" class="lab-status" role="status"></p>' +
+      '<div class="optimizer-graph-wrap"><svg id="optimizer-graph" aria-hidden="true"></svg></div>' +
+      '<p id="optimizer-result" class="lab-status"></p>' +
     '</div>' +
     '<div class="lab-split"><section class="lab-subcard"><h3 class="lab-subcard-title">Source function</h3><ol class="optimizer-source" id="optimizer-source"></ol></section>' +
       '<section class="lab-subcard"><h3 class="lab-subcard-title">Changes in this pass</h3><p id="optimizer-description"></p><ul id="optimizer-changes"></ul></section></div>' +
     '<div class="lab-subcard">' +
-      '<h3 class="lab-subcard-title">Value dependencies</h3><p class="card-meta">Each arrow carries a value to a later calculation. Select an IR instruction below to highlight its inputs and source line.</p>' +
-      '<div class="optimizer-graph-wrap"><svg id="optimizer-graph" aria-hidden="true"></svg></div>' +
+      '<h3 class="lab-subcard-title">Executed IR for current inputs</h3><p class="card-meta">Select an IR instruction below to highlight its inputs and source line in the dependency graph above.</p>' +
       '<div class="allocator-table-wrap"><table class="optimizer-table"><caption>Executed IR for the current inputs</caption><thead><tr><th scope="col">Instruction</th><th scope="col">Value</th><th scope="col">Source line</th></tr></thead><tbody id="optimizer-ir"></tbody></table></div>' +
-      '<p id="optimizer-result" class="lab-status"></p>' +
     '</div>' +
     '<div class="lab-subcard">' +
       '<h3 class="lab-subcard-title">Try a challenge</h3><ol class="lab-lesson-list"><li>Use Combined passes and advance to Fold and propagate. Find the constant that replaces the multiplication.</li>' +

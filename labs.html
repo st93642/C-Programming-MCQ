@@ -68,15 +68,30 @@
         </div>
       </div>
 
-      <p class="labs-lead">
-        Twenty-six interactive simulations covering C++ memory, OOP vtables, STL containers,
-        templates, Modern C++20/23 (concepts, ranges, coroutines, span, expected), compilation,
-        IR optimization, heap allocators, concurrency, Linux kernel internals (fork COW, pipes, epoll, namespaces), Data Structures
-        &amp; Algorithms (A* pathfinding, AVL, heaps, Dijkstra, BFS/DFS, Kruskal MST, topological sort, DSU,
-        Bellman-Ford, Floyd-Warshall, Max-Flow, DP, tries, segment trees), CPU pipelines, OS
-        scheduling, virtual memory, TCP/TLS, CIDR routing &amp; DNS, and SOC defense.
-      </p>
+      <details class="intro-details">
+        <summary>All 26 topics covered</summary>
+        <p class="labs-lead">
+          Twenty-six interactive simulations covering C++ memory, OOP vtables, STL containers,
+          templates, Modern C++20/23 (concepts, ranges, coroutines, span, expected), compilation,
+          IR optimization, heap allocators, concurrency, Linux kernel internals (fork COW, pipes, epoll, namespaces), Data Structures
+          &amp; Algorithms (A* pathfinding, AVL, heaps, Dijkstra, BFS/DFS, Kruskal MST, topological sort, DSU,
+          Bellman-Ford, Floyd-Warshall, Max-Flow, DP, tries, segment trees), CPU pipelines, OS
+          scheduling, virtual memory, TCP/TLS, CIDR routing &amp; DNS, and SOC defense.
+        </p>
+      </details>
 
+      <div class="labs-picker-bar" id="labs-picker-bar">
+        <div class="labs-picker-meta">
+          <strong id="labs-active-label">Active lab: Memory &amp; Call Stack</strong>
+          <span class="labs-picker-count" id="labs-match-count">All 26 labs</span>
+        </div>
+        <div class="labs-picker-actions">
+          <a href="#panel-memory3d" class="btn btn-ghost lab3d-btn-sm" id="labs-track-jump">Guided track &darr;</a>
+          <button type="button" class="btn btn-secondary lab3d-btn-sm" id="labs-picker-toggle" aria-expanded="true" aria-controls="labs-catalog-body">Hide catalog</button>
+        </div>
+      </div>
+
+      <div id="labs-catalog-body" class="labs-catalog-body">
       <div class="labs-filter-bar">
         <div class="labs-filter-group" role="group" aria-label="Filter labs by subject">
           <button type="button" class="lab-chip" data-lab-filter="all" aria-pressed="true">All Labs (26)</button>
@@ -714,6 +729,7 @@
           </span>
         </button>
       </div>
+      </div>
     </section>
 
     <section
@@ -904,7 +920,7 @@
       hidden
     ></section>
 
-    <section class="card tutorial-section" aria-label="Guided Tutorial Curriculum">
+    <section id="labs-tutorials" class="card tutorial-section" aria-label="Guided Tutorial Curriculum">
       <div class="tutorial-section-head">
         <div>
           <span class="kicker">Structured Learning Paths &amp; Deep-Dive Notes</span>

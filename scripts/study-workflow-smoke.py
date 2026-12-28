@@ -33,7 +33,9 @@ try:
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(base)
-        page.get_by_role("link", name="Study C++ object lifetime and ownership").click()
+        ownership_link = page.locator('a[href="cpp-questions.html#module-ownership"]').first
+        expect(ownership_link).to_have_accessible_name("Object lifetime & ownership")
+        ownership_link.click()
         module = page.locator("#module-ownership")
         expect(module).to_have_attribute("open", "")
         expect(page.locator("#toggle-timer-btn")).to_have_text("Resume Timer")
@@ -244,7 +246,9 @@ try:
         expect(page.locator("#panel-cpp203d")).to_be_visible()
         print("PASS version exercises, feature explorer and lab navigation")
         page.goto(f"{base}/cpp-questions.html?study=intermediate#module-ownership")
-        module.locator("a", has_text="Explore the memory").click()
+        memory_link = module.locator('a[href="labs.html#panel-memory3d"]').first
+        expect(memory_link).to_have_accessible_name("Explore the memory and RAII lab")
+        memory_link.click()
         expect(page.locator("#panel-memory3d")).to_be_visible()
         page.get_by_role("link", name="Return to study path").click()
         print("PASS ownership module exercises and lab navigation")
@@ -253,7 +257,9 @@ try:
         page.reload()
         expect(page.locator("#study-path-select")).to_have_value("intermediate")
         expect(page.locator("#study-path-content input[type=checkbox]").first).to_be_checked()
-        page.get_by_role("link", name="Resume Trace graph algorithms").click()
+        continue_link = page.locator('#study-path-content a[href*="dsa.html"][href*="#ch-graphs"]').first
+        expect(continue_link).to_have_accessible_name("Continue: Trace graph algorithms")
+        continue_link.click()
         expect(page.locator("#ch-graphs")).to_be_visible()
         page.get_by_role("link", name="Return to study path").click()
         expect(page.locator("#study-path-select")).to_have_value("intermediate")

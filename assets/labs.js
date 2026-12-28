@@ -244,26 +244,105 @@
     }
   }
 
+  var GUIDED_SUBTARGETS = {
+    'guided-addition': 'bits',
+    'guided-short-circuit': 'trace'
+  };
+
+  function parseHashInfo() {
+    var raw = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+    if (GUIDED_SUBTARGETS[raw]) {
+      return { lab: GUIDED_SUBTARGETS[raw], subTarget: raw, isPanel: false };
+    }
+    var isPanel = raw.indexOf('panel-') === 0;
+    var stripped = raw.replace(/^panel-/, '');
+    return {
+      lab: LAB_IDS.indexOf(stripped) !== -1 ? stripped : null,
+      subTarget: null,
+      isPanel: isPanel
+    };
+  }
+
   function parseHash() {
-    var raw = (window.location.hash || '').replace(/^#/, '').replace(/^panel-/, '').toLowerCase();
-    return LAB_IDS.indexOf(raw) !== -1 ? raw : null;
+    return parseHashInfo().lab;
+  }
+
+  function focusLabDestination(labId, subTarget) {
+    function attempt(triesLeft) {
+      var target = subTarget ? document.getElementById(subTarget) : document.getElementById('panel-' + labId);
+      if (!target && subTarget && triesLeft > 0) {
+        window.requestAnimationFrame(function () { attempt(triesLeft - 1); });
+        return;
+      }
+      if (!target) target = document.getElementById('panel-' + labId);
+      if (!target) return;
+      if (typeof window.mcqFocusDestination === 'function') {
+        window.mcqFocusDestination(target, { instant: true });
+      } else {
+        target.scrollIntoView();
+      }
+    }
+    window.requestAnimationFrame(function () { attempt(6); });
   }
 
   function notifyThemeChange() {
     document.dispatchEvent(new CustomEvent('mcq:labs-theme'));
   }
 
+  function updateCatalogCounts(filter, visibleCount) {
+    var total = LAB_IDS.length;
+    var matchEl = document.getElementById('labs-match-count');
+    if (matchEl) {
+      matchEl.textContent = filter === 'all'
+        ? 'All ' + total + ' labs'
+        : 'Showing ' + visibleCount + ' of ' + total + ' labs';
+    }
+    var gridToggle = document.getElementById('labs-grid-toggle');
+    var tablist = document.querySelector('.lab-tablist[role="tablist"]');
+    if (gridToggle && tablist) {
+      var expanded = tablist.classList.contains('is-expanded');
+      gridToggle.textContent = expanded ? 'Compact strip' : 'Show all ' + visibleCount;
+    }
+  }
+
+  function syncPickerSummary(id) {
+    var tab = document.getElementById('tab-' + id);
+    var titleEl = tab && tab.querySelector('.lab-tab-title');
+    var labelEl = document.getElementById('labs-active-label');
+    if (labelEl && titleEl) {
+      labelEl.textContent = 'Active lab: ' + titleEl.textContent.trim();
+    }
+    var trackJump = document.getElementById('labs-track-jump');
+    if (trackJump) {
+      if (id === 'bits') {
+        trackJump.textContent = 'Guided 8-bit prediction';
+        trackJump.setAttribute('href', '#guided-addition');
+      } else if (id === 'trace') {
+        trackJump.textContent = 'Guided short-circuit trace';
+        trackJump.setAttribute('href', '#guided-short-circuit');
+      } else {
+        trackJump.textContent = 'Matching guided track';
+        trackJump.setAttribute('href', '#labs-tutorials');
+      }
+    }
+  }
+
   function setLabFilter(filter, selectVisible) {
     var buttons = document.querySelectorAll('[data-lab-filter]');
     var first = null;
+    var visibleCount = 0;
     buttons.forEach(function (button) {
       button.setAttribute('aria-pressed', button.getAttribute('data-lab-filter') === filter ? 'true' : 'false');
     });
     document.querySelectorAll('.lab-tab[role="tab"]').forEach(function (tab) {
       var show = filter === 'all' || (tab.getAttribute('data-category') || 'core') === filter;
       tab.hidden = !show;
-      if (show && !first) first = tab.getAttribute('data-lab');
+      if (show) {
+        visibleCount++;
+        if (!first) first = tab.getAttribute('data-lab');
+      }
     });
+    updateCatalogCounts(filter, visibleCount);
     var activeTab = document.getElementById('tab-' + activeLab);
     if (selectVisible && first && (!activeTab || activeTab.hidden)) {
       selectLab(first, { updateHash: true });
@@ -276,6 +355,7 @@
     var requestedTab = document.getElementById('tab-' + id);
     if (requestedTab && requestedTab.hidden) setLabFilter('all', false);
     activeLab = id;
+    syncPickerSummary(id);
 
     var tabs = document.querySelectorAll('.lab-tab[role="tab"]');
     for (var i = 0; i < tabs.length; i++) {
@@ -335,7 +415,40 @@
       gridToggle.addEventListener('click', function () {
         var expanded = tablist.classList.toggle('is-expanded');
         gridToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-        gridToggle.textContent = expanded ? 'Compact strip' : 'Show all 26';
+        var visibleCount = tablist.querySelectorAll('.lab-tab[role="tab"]:not([hidden])').length;
+        gridToggle.textContent = expanded ? 'Compact strip' : 'Show all ' + visibleCount;
+      });
+    }
+
+    var pickerToggle = document.getElementById('labs-picker-toggle');
+    var catalogBody = document.getElementById('labs-catalog-body');
+    if (pickerToggle && catalogBody) {
+      pickerToggle.addEventListener('click', function () {
+        var collapsed = !catalogBody.hidden;
+        catalogBody.hidden = collapsed;
+        pickerToggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        pickerToggle.textContent = collapsed ? 'Switch lab' : 'Hide catalog';
+      });
+    }
+
+    var trackJump = document.getElementById('labs-track-jump');
+    if (trackJump) {
+      trackJump.addEventListener('click', function (ev) {
+        var href = trackJump.getAttribute('href') || '';
+        if (href === '#guided-addition' || href === '#guided-short-circuit') {
+          ev.preventDefault();
+          focusLabDestination(activeLab, href.slice(1));
+          return;
+        }
+        var card = document.querySelector('.tutorial-card[data-track-lab="' + activeLab + '"]');
+        if (card) {
+          ev.preventDefault();
+          if (typeof window.mcqFocusDestination === 'function') {
+            window.mcqFocusDestination(card, { instant: false });
+          } else {
+            card.scrollIntoView();
+          }
+        }
       });
     }
 
@@ -379,21 +492,25 @@
       lastFocusInLab = !!(ev.target.closest('.lab-tab[role="tab"]') || (panel && panel.contains(ev.target)));
     });
     function syncLocation(ev) {
-      var h = parseHash() || (!window.location.hash ? 'memory3d' : null);
-      if (!h || h === activeLab) return;
+      var info = parseHashInfo();
+      var h = info.lab || (!window.location.hash ? 'memory3d' : null);
+      if (!h) return;
       var focused = document.activeElement;
       var restore = focused && (focused.matches('.lab-tab[role="tab"]') ||
         (document.getElementById('panel-' + activeLab) || {}).contains?.(focused));
       if (ev.type === 'popstate' && lastFocusInLab) restore = true;
-      selectLab(h, { updateHash: false, focusTab: !!restore });
+      var changed = h !== activeLab;
+      if (changed) {
+        selectLab(h, { updateHash: false, focusTab: !!restore });
+      }
       if (restore && ev.type === 'popstate') {
         window.requestAnimationFrame(function () {
           if (activeLab === h) document.getElementById('tab-' + h)?.focus({ preventScroll: true });
         });
+        return;
       }
-      if (window.location.hash.indexOf('#panel-') === 0) {
-        var panel = document.getElementById('panel-' + h);
-        if (panel) panel.scrollIntoView();
+      if (info.subTarget || info.isPanel || ev.type === 'hashchange') {
+        focusLabDestination(h, info.subTarget);
       }
     }
     window.addEventListener('hashchange', syncLocation);
@@ -415,13 +532,18 @@
     booted = true;
     bindTabs();
     observeThemeClass();
-    var initial = parseHash() || 'memory3d';
+    var initialInfo = parseHashInfo();
+    var initial = initialInfo.lab || 'memory3d';
     selectLab(initial, { updateHash: false });
+    updateCatalogCounts('all', LAB_IDS.length);
     // Pre-mount lightweight core labs only; 3D WebGL labs lazy-mount when opened
     for (var i = 0; i < LAB_IDS.length; i++) {
       if (!LAZY_LABS[LAB_IDS[i]]) {
         mountIfNeeded(LAB_IDS[i]);
       }
+    }
+    if (initialInfo.lab || initialInfo.subTarget) {
+      focusLabDestination(initial, initialInfo.subTarget);
     }
   }
 

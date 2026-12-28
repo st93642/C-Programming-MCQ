@@ -592,6 +592,10 @@ export function createStudioViewport(mountEl, opts = {}) {
   let frameId = 0;
   let renderBusy = false;
   let renderDirty = false;
+  let inStepFrame = false;
+  let lastWidth = mountEl.clientWidth || 0;
+  let lastHeight = mountEl.clientHeight || 0;
+  mountEl.dataset.renderState = 'idle';
   let lastTime = performance.now();
   let animationTime = 0;
   let effectsPaused = false;
@@ -680,7 +684,12 @@ export function createStudioViewport(mountEl, opts = {}) {
       }
     }
 
-    controls.update();
+    inStepFrame = true;
+    try {
+      controls.update();
+    } finally {
+      inStepFrame = false;
+    }
     renderer.render(scene, camera);
     updateProjectedLabels();
     return stillAnimating && !still;
@@ -693,9 +702,11 @@ export function createStudioViewport(mountEl, opts = {}) {
       return;
     }
     renderBusy = true;
+    mountEl.dataset.renderState = 'busy';
     const schedule = () => {
       if (!active || contextLost || document.hidden) {
         renderBusy = false;
+        mountEl.dataset.renderState = 'idle';
         return;
       }
       renderDirty = false;
@@ -704,6 +715,8 @@ export function createStudioViewport(mountEl, opts = {}) {
         renderBusy = false;
         if (active && (keepGoing || renderDirty)) {
           requestRender();
+        } else {
+          mountEl.dataset.renderState = 'idle';
         }
       };
       if (isSoftwareGl) {
@@ -720,6 +733,7 @@ export function createStudioViewport(mountEl, opts = {}) {
   }
 
   controls.addEventListener('change', () => {
+    if (inStepFrame) return;
     requestRender();
   });
 
@@ -728,6 +742,7 @@ export function createStudioViewport(mountEl, opts = {}) {
       window.cancelAnimationFrame(frameId);
       window.clearTimeout(frameId);
       renderBusy = false;
+      mountEl.dataset.renderState = 'idle';
     } else {
       lastTime = performance.now();
       requestRender();
@@ -739,6 +754,9 @@ export function createStudioViewport(mountEl, opts = {}) {
     const w = mountEl.clientWidth;
     const h = mountEl.clientHeight;
     if (!w || !h) return;
+    if (w === lastWidth && h === lastHeight) return;
+    lastWidth = w;
+    lastHeight = h;
     camera.aspect = w / h;
     updateCameraFov();
     renderer.setSize(w, h, false);
@@ -943,6 +961,7 @@ export function createStudioViewport(mountEl, opts = {}) {
         window.cancelAnimationFrame(frameId);
         window.clearTimeout(frameId);
         renderBusy = false;
+        mountEl.dataset.renderState = 'idle';
       }
     },
     setContinuous(flag) {

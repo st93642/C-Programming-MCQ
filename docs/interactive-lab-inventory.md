@@ -81,3 +81,10 @@ The [binary addition exercise](../labs.html#bits) predicts the low byte of two u
 The [expression exercise](../labs.html#trace) predicts the result of built-in logical AND or OR. The AND example uses integer division and skips division when x is zero. The OR example uses a simulated Boolean-returning function. These rules do not describe overloaded logical operators.
 
 Both exercises support manual stepping, replay, speed selection and pause. Reduced motion disables timed playback. Changing inputs clears the prediction. Each track has its own concept check and a link to a related quiz question. Run `node --test scripts/guided-labs.test.mjs` to check all 65,536 byte pairs and the expression cases. Run `npm run test:guided-labs` with Playwright for Python and Chromium to check the interface.
+
+## Catalog picker and narrow-screen layout
+
+The Labs header now wraps the category filters and lab tab grid inside a collapsible picker (`#labs-picker-toggle` / `#labs-catalog-body`) with a persistent summary bar showing the active lab name, matching lab count (`Showing N of 26 labs`), a quick jump to Guided Tutorial Tracks (`#labs-tutorials`), and accurate filtered counts on the compact toggle button (for example, `Show all 6` under the DSA filter). Opening a direct lab hash such as `labs.html#astar`, `labs.html#allocator`, or `labs.html#optimizer` scrolls the active lab heading directly into view below the sticky header.
+
+In the A*, Memory Allocator, and Compiler Optimization labs, each lab now leads with a concise `.lab-goal` statement and groups the visual stage, active step narrative, and primary playback controls (`Prev`, `Play`, `Next`, `Reset`) together above the secondary scenario setup, trace tables, and concept check so controls stay reachable on 390px viewports.
+

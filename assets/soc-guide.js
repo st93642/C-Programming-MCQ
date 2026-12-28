@@ -1,7 +1,20 @@
     // Constants
-    const SCROLL_OFFSET = 120; // Offset to trigger section highlighting below sticky header
+    const DEFAULT_SCROLL_OFFSET = 120; // Fallback offset below sticky header
     const BOTTOM_THRESHOLD = 10; // Pixels from bottom to consider "at bottom"
     const MOBILE_BREAKPOINT = 960; // Matches assets/theme.css drawer breakpoint
+
+    function getScrollOffset() {
+      if (typeof window.mcqGetHeaderHeight === 'function') {
+        const h = window.mcqGetHeaderHeight();
+        if (h > 0) return h + 24;
+      }
+      const header = document.querySelector('.site-header');
+      if (header) {
+        const h = Math.ceil(header.getBoundingClientRect().height || 0);
+        if (h > 0) return h + 24;
+      }
+      return DEFAULT_SCROLL_OFFSET;
+    }
 
     // Cache DOM elements for better performance
     const state = {
@@ -67,7 +80,7 @@
       if (!state.sections || !state.navLinks) return;
       const sections = Array.from(state.sections).filter(function (section) { return !section.hidden; });
       if (!sections.length) { setActiveSection(null); return; }
-      const position = window.scrollY + SCROLL_OFFSET;
+      const position = window.scrollY + getScrollOffset();
       let current = sections[0].id;
       if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - BOTTOM_THRESHOLD) {
         current = sections[sections.length - 1].id;
@@ -101,7 +114,8 @@
         });
         if (current) setActiveSection(current.id);
       }
-      const bottomMargin = Math.max(0, window.innerHeight - SCROLL_OFFSET - 80);
+      const scrollOffset = getScrollOffset();
+      const bottomMargin = Math.max(0, window.innerHeight - scrollOffset - 80);
       const observer = new IntersectionObserver(function (entries) {
         if (sectionObserver !== observer) return;
         entries.forEach(function (entry) {
@@ -109,7 +123,7 @@
           else intersecting.delete(entry.target);
         });
         highlightVisibleSection();
-      }, { rootMargin: '-' + SCROLL_OFFSET + 'px 0px -' + bottomMargin + 'px 0px' });
+      }, { rootMargin: '-' + scrollOffset + 'px 0px -' + bottomMargin + 'px 0px' });
       sectionObserver = observer;
       const visible = Array.from(state.sections).filter(function (section) { return !section.hidden; });
       if (!visible.some(function (section) { return section.id === activeSection; })) {
@@ -129,6 +143,29 @@
       }
     }
 
+    function revealAndFocusSection(rawHash, opts) {
+      opts = opts || {};
+      const id = String(rawHash || '').replace(/^#/, '');
+      if (!id) return false;
+      const targetSection = document.getElementById(id);
+      if (!targetSection) return false;
+      if (targetSection.hidden && window.socGuideFilter && typeof window.socGuideFilter.clear === 'function') {
+        window.socGuideFilter.clear(false);
+      }
+      if (window.innerWidth <= MOBILE_BREAKPOINT) setSidebarOpen(false);
+      if (targetSection.classList.contains('section')) {
+        setActiveSection(targetSection.id);
+      }
+      if (typeof window.mcqFocusDestination === 'function') {
+        window.mcqFocusDestination(targetSection, { focusSelf: true, instant: opts.instant !== false });
+      } else {
+        targetSection.setAttribute('tabindex', '-1');
+        targetSection.focus({ preventScroll: true });
+        targetSection.scrollIntoView({ behavior: (opts.instant !== false || window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth' });
+      }
+      return true;
+    }
+
     // Update URL hash and smooth scroll to section
     function setupNavigationClick() {
       state.navLinks.forEach(function (link) {
@@ -136,13 +173,7 @@
           const targetId = this.getAttribute('href');
           if (targetId && targetId.startsWith('#')) {
             e.preventDefault();
-            const targetSection = document.querySelector(targetId);
-            if (targetSection) {
-              if (window.innerWidth <= MOBILE_BREAKPOINT) setSidebarOpen(false);
-              targetSection.setAttribute('tabindex', '-1');
-              targetSection.focus({ preventScroll: true });
-              setActiveSection(targetSection.id);
-              targetSection.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+            if (revealAndFocusSection(targetId, { instant: false })) {
               history.pushState(null, null, targetId);
             }
           }
@@ -205,6 +236,18 @@
       window.addEventListener('resize', observeSections);
       setupNavigationClick();
       setupSidebarDrawer();
+
+      window.addEventListener('hashchange', function () {
+        if (window.location.hash) revealAndFocusSection(window.location.hash, { instant: true });
+      });
+      window.addEventListener('popstate', function () {
+        if (window.location.hash) revealAndFocusSection(window.location.hash, { instant: true });
+      });
+      if (window.location.hash) {
+        window.requestAnimationFrame(function () {
+          revealAndFocusSection(window.location.hash, { instant: true });
+        });
+      }
 
       if (!('IntersectionObserver' in window)) {
         let isScrolling = false;

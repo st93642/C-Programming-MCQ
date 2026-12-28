@@ -20,6 +20,55 @@
   margin-bottom: 0.45rem;
 }
 
+.labs-picker-bar {
+  margin-top: 0.6rem;
+  margin-bottom: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
+  background-color: var(--surface-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.75rem;
+}
+
+.labs-picker-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.65rem;
+  font-size: 0.88rem;
+}
+
+.labs-picker-count {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.labs-picker-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.labs-catalog-body[hidden] {
+  display: none;
+}
+
+.lab-goal {
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  background-color: var(--surface-subtle);
+  font-size: 0.88rem;
+  color: var(--text);
+}
+
 /* Compact single-row scrollable lab switcher by default; expands to 4-column grid on toggle */
 .lab-tablist {
   display: flex;
@@ -161,13 +210,13 @@
   flex-direction: column;
   gap: 0.85rem;
   min-width: 0;
-  scroll-margin-top: calc(var(--header-height, 4rem) + 1rem);
+  scroll-margin-top: calc(var(--sticky-header-offset, var(--header-height, 4rem)) + 1rem);
 }
 
 .lab-panel [id],
 .lab-panel h2,
 .quiz-question {
-  scroll-margin-top: calc(var(--header-height, 4rem) + 1rem);
+  scroll-margin-top: calc(var(--sticky-header-offset, var(--header-height, 4rem)) + 1rem);
 }
 
 .lab-panel-head {

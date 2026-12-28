@@ -7,7 +7,7 @@
 
   var CATEGORIES = [
     { id: 'all', label: 'All' },
-    { id: 'labs', label: 'Labs (26)' },
+    { id: 'labs', label: 'Labs & Exercises' },
     { id: 'dsa', label: 'DSA' },
     { id: 'cpp', label: 'C++' },
     { id: 'systems', label: 'Systems' },
@@ -15,7 +15,12 @@
     { id: 'hubs', label: 'Hubs' }
   ];
 
-  var ITEMS = [
+  function isServerRequiredHref(href) {
+    var page = String(href || '').split('#')[0].split('?')[0];
+    return page === 'labs.html' || page === 'dsa.html';
+  }
+
+  var RAW_ITEMS = [
     /* Core Hubs */
     { title: 'Study Compendium Home', sub: 'Progress dashboard, featured hubs, guided paths, review queue, backup', href: 'index.html', category: 'hubs', catLabel: 'Hub', keywords: 'home dashboard study paths review queue backup export import' },
     { title: 'Data Structures & Algorithms (DSA) Studio', sub: '12 chapters, 8 animations, 5 labs, 80 quizzes', href: 'dsa.html', category: 'hubs', catLabel: 'Hub', keywords: 'dsa tutorial animations labs quizzes algorithms data structures' },
@@ -51,12 +56,18 @@
     { title: 'Pointers & Memory Trace Lab', sub: 'Step-by-step pointer arithmetic, pass-by-pointer, UB detection', href: 'labs.html#panel-pointers', category: 'labs', catLabel: 'Lab', keywords: 'pointers dereference address swap ub c' },
     { title: 'Bitwise & Two\'s Complement Lab', sub: '8-bit binary toggles, masks, shifts, signed overflow', href: 'labs.html#panel-bits', category: 'labs', catLabel: 'Lab', keywords: 'bitwise binary twos complement shift mask overflow' },
     { title: 'Logic Gates & Circuits Lab', sub: 'AND/OR/XOR/NAND gates, half/full adder, interactive truth tables', href: 'labs.html#panel-gates', category: 'labs', catLabel: 'Lab', keywords: 'logic gates boolean truth table adder circuit' },
-    { title: 'Expression Trace & STL Complexity Lab', sub: 'Operator precedence, short-circuit evaluation, container Big-O', href: 'labs.html#panel-trace', category: 'labs', catLabel: 'Lab', keywords: 'expression precedence short circuit complexity stl big o' },
+    { title: 'Expression Trace & STL Complexity Lab', sub: 'Operator precedence, evaluation order, container Big-O', href: 'labs.html#panel-trace', category: 'labs', catLabel: 'Lab', keywords: 'expression precedence evaluation order complexity stl big o' },
 
-    /* DSA Studio Views & 12 Chapters */
-    { title: 'DSA Live Animations (8 Visualizers)', sub: 'Sorting, binary search, BST/AVL, BFS/DFS, Dijkstra, DP, KMP', href: 'dsa.html#dsa-view-animations', category: 'dsa', catLabel: 'DSA', keywords: 'animations visualizer sorting binary search kmp' },
-    { title: 'DSA Interactive Labs (5 Sandboxes)', sub: 'Complexity plotter, KMP prefix table, hash collisions, heap, graph', href: 'dsa.html#dsa-view-labs', category: 'dsa', catLabel: 'DSA', keywords: 'dsa labs sandbox kmp practice' },
-    { title: 'DSA 80-Question Quiz Bank', sub: 'Topic filters, mistake review, explanations', href: 'dsa.html#dsa-view-quizzes', category: 'dsa', catLabel: 'DSA', keywords: 'dsa quiz 80 questions practice' },
+    /* Direct Guided Practice Exercises */
+    { title: 'Guided 8-Bit Binary Addition', sub: 'Predict the low byte and trace carry propagation bit by bit', href: 'labs.html#guided-addition', category: 'labs', catLabel: 'Exercise', keywords: '8-bit 8 bit addition binary sum carry out overflow guided practice' },
+    { title: 'Guided Short-Circuit Evaluation', sub: 'Predict && and || results and inspect skipped right operands', href: 'labs.html#guided-short-circuit', category: 'labs', catLabel: 'Exercise', keywords: 'short circuit short-circuit logical and or boolean evaluation guided practice' },
+
+    /* DSA Studio Views, Practice & 12 Chapters */
+    { title: 'DSA Tutorial (12 Chapters)', sub: 'Structured C++20 reference from Big-O through Max-Flow', href: 'dsa.html#tutorial', category: 'dsa', catLabel: 'DSA', keywords: 'dsa tutorial chapters reference guide' },
+    { title: 'DSA Live Animations (8 Visualizers)', sub: 'Sorting, binary search, BST/AVL, BFS/DFS, Dijkstra, DP, KMP', href: 'dsa.html#animations', category: 'dsa', catLabel: 'DSA', keywords: 'animations visualizer sorting binary search kmp' },
+    { title: 'DSA Guided KMP Exercise', sub: 'Custom text/pattern searches, match predictions, LPS fallback inspector', href: 'dsa.html#kmp-practice', category: 'dsa', catLabel: 'Exercise', keywords: 'kmp practice exercise knuth morris pratt lps fallback string matching' },
+    { title: 'DSA Interactive Labs (5 Sandboxes)', sub: 'Embedded 3D AVL, Graph, DP, Trie/SegTree, and DSU/Flow labs', href: 'dsa.html#labs', category: 'dsa', catLabel: 'DSA', keywords: 'dsa labs sandbox interactive' },
+    { title: 'DSA 80-Question Quiz Bank', sub: 'Topic filters, mistake review, explanations', href: 'dsa.html#quizzes', category: 'dsa', catLabel: 'DSA', keywords: 'dsa quiz 80 questions practice' },
     { title: 'DSA Ch 1: Big-O Complexity & Cache Locality', sub: 'Asymptotics, Master Theorem, amortized analysis, CPU cache', href: 'dsa.html#ch-complexity', category: 'dsa', catLabel: 'DSA', keywords: 'big o complexity recurrence master theorem amortized cache' },
     { title: 'DSA Ch 2: Arrays, Dynamic Vectors & Linked Lists', sub: 'Contiguous layout, geometric growth, pointer chasing', href: 'dsa.html#ch-linear', category: 'dsa', catLabel: 'DSA', keywords: 'arrays vector linked list linear' },
     { title: 'DSA Ch 3: Stacks, Queues & Monotonic Deques', sub: 'LIFO/FIFO, sliding window maximum, monotonic stack', href: 'dsa.html#ch-stack-deque', category: 'dsa', catLabel: 'DSA', keywords: 'stack queue deque monotonic sliding window' },
@@ -106,6 +117,12 @@
     { title: 'SOC: Guided Investigation Exercise', sub: 'Correlate auth logs, document audits, and user verification', href: 'soc_analyst_guide.html#soc-investigation', category: 'soc', catLabel: 'SOC', keywords: 'guided investigation session evidence timeline' }
   ];
 
+  var ITEMS = RAW_ITEMS.map(function (item) {
+    return Object.assign({}, item, {
+      requiresServer: isServerRequiredHref(item.href)
+    });
+  });
+
   function normalize(value) {
     return String(value || '')
       .toLowerCase()
@@ -141,20 +158,28 @@
       else score += 10;
     }
 
+    if (tokens.length > 1) {
+      var phrase = tokens.join(' ');
+      if (title.indexOf(phrase) !== -1) score += 50;
+      else if (keywords.indexOf(phrase) !== -1) score += 20;
+    }
+
     if (item.category === 'hubs') score += 3;
     return score;
   }
 
-  function searchItems(query, options) {
+  function searchWithMeta(query, options) {
     var opts = options || {};
     var category = opts.category || 'all';
     var limit = typeof opts.limit === 'number' ? opts.limit : 18;
     var tokens = tokenize(query);
     var scored = [];
+    var totalInCategory = 0;
 
     for (var i = 0; i < ITEMS.length; i++) {
       var item = ITEMS[i];
       if (category !== 'all' && item.category !== category) continue;
+      totalInCategory += 1;
       var s = scoreItem(item, tokens);
       if (s > 0) {
         scored.push({ item: item, score: s, order: i });
@@ -167,17 +192,32 @@
       });
     }
 
-    return scored.slice(0, limit).map(function (entry) {
+    var sliced = scored.slice(0, limit).map(function (entry) {
       return entry.item;
     });
+
+    return {
+      items: sliced,
+      totalMatches: scored.length,
+      totalInCategory: totalInCategory,
+      totalCatalog: ITEMS.length,
+      truncated: scored.length > sliced.length,
+      hasQuery: tokens.length > 0
+    };
+  }
+
+  function searchItems(query, options) {
+    return searchWithMeta(query, options).items;
   }
 
   root.compendiumSearch = {
     CATEGORIES: CATEGORIES,
     ITEMS: ITEMS,
+    isServerRequiredHref: isServerRequiredHref,
     normalize: normalize,
     tokenize: tokenize,
     scoreItem: scoreItem,
-    searchItems: searchItems
+    searchItems: searchItems,
+    searchWithMeta: searchWithMeta
   };
 })(typeof window !== 'undefined' ? window : globalThis);

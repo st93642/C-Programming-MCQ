@@ -282,14 +282,21 @@ function initGuideSearch() {
 
   input.addEventListener('input', () => applyFilter(input.value));
 
-  function clearSearch() {
+  function clearSearch(keepFocus) {
     input.value = '';
     applyFilter('');
-    input.focus();
+    if (keepFocus !== false) input.focus();
   }
 
-  if (clearBtn) clearBtn.addEventListener('click', clearSearch);
-  if (emptyResetBtn) emptyResetBtn.addEventListener('click', clearSearch);
+  window.socGuideFilter = {
+    clear: clearSearch,
+    isFiltered: function () {
+      return input.value.trim().length > 0;
+    }
+  };
+
+  if (clearBtn) clearBtn.addEventListener('click', () => clearSearch(true));
+  if (emptyResetBtn) emptyResetBtn.addEventListener('click', () => clearSearch(true));
 
   applyFilter('');
 }

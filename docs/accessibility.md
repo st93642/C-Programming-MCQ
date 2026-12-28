@@ -26,6 +26,9 @@ The 3D effects control pauses continuous rendering while leaving camera and step
 
 Run `npm run test:interaction-contrast` for representative selected and hovered controls, focus indicators, and the optimizer SVG's active edge, border and text. The [recorded ratios](../reports/interaction-contrast.json) cover both themes. The test does not measure rendered 3D pixels, disabled controls, every interaction state or overlapping graphics.
 
+Run `npm run test:quick-search` to verify the Quick Search ARIA combobox (`role="combobox"`, `aria-controls`, `aria-activedescendant`, `tabindex="-1"` on options, Escape focus restoration), destination focus and dynamic sticky-header clearance (`--sticky-header-offset`) at 390 pixels, hidden filter clearing on DSA and SOC pages, and `file://` server-required cues. Coarse-pointer touch checks in `npm run test:visual-accessibility` also cover Home `.study-links a` targets. Under reduced motion, `assets/labs3d/engine3d.mjs` suppresses re-entrant `controls.update()` redraws and unchanged `resize()` redraws and exposes `data-render-state="idle"` so `npm run test:motion` checks both idle stability and deliberate step redraws without fixed startup delays.
+
+
 ## Manual checklist
 
 Record the date, operating system, browser and version, viewport or zoom, theme, and assistive technology and version for each session.

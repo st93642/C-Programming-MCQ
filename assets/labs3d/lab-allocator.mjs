@@ -24,7 +24,30 @@ export function initAllocatorLab(panel, { renderConceptCheck }) {
       '</div>' +
       '<span class="lab-meta-inline">8-byte alignment &middot; First / Best / Worst fit &middot; Coalescing</span>' +
     '</div>' +
-    '<p class="lab-guide"><strong>How to use:</strong> Allocate and free blocks in a fixed 256-byte heap. Each block has an 8-byte header, requests round up to 8-byte alignment, and a split requires room for a header plus at least 8 payload bytes. Click any allocated block in the heap bar to select it for freeing.</p>' +
+    '<p class="lab-goal"><strong>Goal:</strong> Run the Fragmentation and merging workload to see an 80-byte request fail under external fragmentation and succeed after coalescing adjacent free blocks.</p>' +
+    '<div class="lab-subcard">' +
+      '<div class="allocator-controls">' +
+        '<label>Guided workload <select id="allocator-scenario"><option value="fragmentation">Fragmentation and merging</option><option value="policies">Compare fit policies</option></select></label>' +
+        '<button class="btn btn-secondary" type="button" id="allocator-load">Load workload</button>' +
+        '<button class="btn btn-primary" type="button" id="allocator-run">Run next workload action</button>' +
+        '<button class="btn btn-secondary" type="button" id="allocator-undo">Undo action</button>' +
+        '<button class="btn btn-secondary" type="button" id="allocator-reset">Clear heap</button>' +
+      '</div>' +
+      '<p id="allocator-progress" class="card-meta"></p>' +
+      '<div class="allocator-visual" aria-hidden="true" id="allocator-visual"></div>' +
+      '<p class="allocator-legend">Header (8 B) &middot; Used payload &middot; Free payload &middot; Highlighted block (click an allocated block to select it)</p>' +
+      '<div class="allocator-controls">' +
+        '<button class="btn btn-secondary" type="button" id="allocator-prev">Previous frame</button>' +
+        '<button class="btn btn-secondary" type="button" id="allocator-next">Next frame</button>' +
+        '<button class="btn btn-primary" type="button" id="allocator-play">Play trace</button>' +
+        '<label>Speed <select id="allocator-speed"><option value="1000">Slow</option><option value="600" selected>Normal</option><option value="300">Fast</option></select></label>' +
+        '<label>Operation trace <select id="allocator-operation"></select></label>' +
+      '</div>' +
+      '<label for="allocator-step">Trace frame</label><input id="allocator-step" type="range" min="0" max="1" value="0">' +
+      '<p id="allocator-status" class="lab-status" role="status"></p>' +
+      '<p id="allocator-metrics" class="card-meta"></p>' +
+      '<p id="allocator-notice" role="status"></p>' +
+    '</div>' +
     '<div class="lab-subcard">' +
       '<div class="allocator-controls">' +
         '<label>Placement <select id="allocator-policy"><option value="first">First fit</option><option value="best">Best fit</option><option value="worst">Worst fit</option></select></label>' +
@@ -35,30 +58,8 @@ export function initAllocatorLab(panel, { renderConceptCheck }) {
         '<button class="btn btn-secondary" type="button" id="allocator-free">Free</button>' +
         '<button class="btn btn-secondary" type="button" id="allocator-merge">Coalesce free blocks</button>' +
       '</div>' +
-      '<p id="allocator-preview" class="card-meta"></p><p id="allocator-notice" role="status"></p>' +
-      '<div class="allocator-controls">' +
-        '<label>Guided workload <select id="allocator-scenario"><option value="fragmentation">Fragmentation and merging</option><option value="policies">Compare fit policies</option></select></label>' +
-        '<button class="btn btn-secondary" type="button" id="allocator-load">Load workload</button>' +
-        '<button class="btn btn-secondary" type="button" id="allocator-run">Run next workload action</button>' +
-        '<button class="btn btn-secondary" type="button" id="allocator-undo">Undo action</button>' +
-        '<button class="btn btn-secondary" type="button" id="allocator-reset">Clear heap</button>' +
-      '</div>' +
-      '<p id="allocator-progress" class="card-meta"></p>' +
-    '</div>' +
-    '<div class="lab-subcard">' +
-      '<label>Operation trace <select id="allocator-operation"></select></label>' +
-      '<div class="allocator-visual" aria-hidden="true" id="allocator-visual"></div>' +
-      '<p class="allocator-legend">Header &middot; Used payload &middot; Free payload &middot; Highlighted block</p>' +
-      '<p id="allocator-metrics" class="card-meta"></p>' +
+      '<p id="allocator-preview" class="card-meta"></p>' +
       '<div class="allocator-table-wrap"><table><caption>Blocks in the displayed frame</caption><thead><tr><th scope="col">Offset</th><th scope="col">Total bytes</th><th scope="col">Payload bytes</th><th scope="col">State</th></tr></thead><tbody id="allocator-blocks"></tbody></table></div>' +
-      '<div class="allocator-controls">' +
-        '<button class="btn btn-secondary" type="button" id="allocator-prev">Previous frame</button>' +
-        '<button class="btn btn-secondary" type="button" id="allocator-next">Next frame</button>' +
-        '<button class="btn btn-primary" type="button" id="allocator-play">Play trace</button>' +
-        '<label>Speed <select id="allocator-speed"><option value="1000">Slow</option><option value="600" selected>Normal</option><option value="300">Fast</option></select></label>' +
-      '</div>' +
-      '<label for="allocator-step">Trace frame</label><input id="allocator-step" type="range" min="0" max="1" value="0">' +
-      '<p id="allocator-status" class="lab-status" role="status"></p>' +
     '</div>' +
     '<div class="lab-subcard">' +
       '<h3 class="lab-subcard-title">Try a challenge</h3><ol class="lab-lesson-list"><li>Load the fragmentation workload and run through the failed 80-byte request.</li>' +

@@ -36,6 +36,74 @@
     url.searchParams.set('study', path);
     return url.pathname.split('/').pop() + url.search + url.hash;
   }
+  function hasReturningProgress() {
+    try {
+      var anyStep = Object.keys(state.completed || {}).some(function (k) {
+        return Array.isArray(state.completed[k]) && state.completed[k].some(Boolean);
+      });
+      if (anyStep) return true;
+      var keys = ['mcq-cpp-quiz-state-v1', 'css-quiz-state-v1', 'dsa-quiz-progress-v1', 'soc-triage-progress-v1'];
+      for (var i = 0; i < keys.length; i++) {
+        var raw = localStorage.getItem(keys[i]);
+        if (raw && raw.length > 20) return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  function countFlaggedItems() {
+    try {
+      var flags = studyFlags.read();
+      return (flags.cpp ? flags.cpp.length : 0) + (flags.css ? flags.css.length : 0) + (flags.dsa ? flags.dsa.length : 0);
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  var heroEyebrow = document.getElementById('home-next-eyebrow');
+  var heroDesc = document.getElementById('home-next-desc');
+  var heroPrimaryCta = document.getElementById('home-primary-cta');
+  var heroReviewCta = document.getElementById('home-review-cta');
+
+  function syncHeroAction(pathId, path, done, nextIdx) {
+    if (!heroPrimaryCta) return;
+    var returning = done > 0 || hasReturningProgress();
+    var stepIdx = nextIdx >= 0 ? nextIdx : 0;
+    var step = path.steps[stepIdx];
+    var trackName = pathId === 'beginner' ? 'Beginner' : pathId === 'intermediate' ? 'Intermediate' : 'Exam Prep';
+
+    if (nextIdx < 0) {
+      if (heroEyebrow) heroEyebrow.textContent = trackName + ' track complete';
+      if (heroDesc) heroDesc.textContent = done + ' of ' + path.steps.length + ' sessions complete. Revisit ' + step.title + ' or review mistakes.';
+      heroPrimaryCta.textContent = 'Review ' + trackName + ' track';
+    } else if (returning) {
+      if (heroEyebrow) heroEyebrow.textContent = 'Continue ' + trackName + ' track';
+      if (heroDesc) heroDesc.textContent = done + ' of ' + path.steps.length + ' sessions complete · Next: ' + step.title;
+      heroPrimaryCta.textContent = 'Continue studying';
+    } else {
+      if (heroEyebrow) heroEyebrow.textContent = 'Start here · ' + trackName + ' track';
+      if (heroDesc) heroDesc.textContent = 'Step 1 of ' + path.steps.length + ': ' + step.title + ' (progress saves locally).';
+      heroPrimaryCta.textContent = 'Start studying';
+    }
+    heroPrimaryCta.href = pathLink(step.links[0][1], pathId);
+    heroPrimaryCta.onclick = function () {
+      state.last[pathId] = stepIdx;
+      savePath();
+    };
+
+    if (heroReviewCta) {
+      var flagged = countFlaggedItems();
+      heroReviewCta.textContent = flagged > 0 ? 'Review mistakes (' + flagged + ' flagged)' : 'Review mistakes';
+    }
+  }
+
+  if (heroReviewCta) {
+    heroReviewCta.addEventListener('click', function () {
+      var buildBtn = document.getElementById('build-review');
+      if (buildBtn && !banks) buildBtn.click();
+    });
+  }
+
   function renderPath() {
     var p = state.selected, path = paths[p];
     select.value = p;
@@ -54,6 +122,7 @@
       resume.addEventListener('click', function () { state.last[p] = next; savePath(); });
       meta.appendChild(resume);
     }
+    syncHeroAction(p, path, done, next);
     content.appendChild(meta);
     var list = node('ol', null, 'study-steps-list');
     path.steps.forEach(function (step, i) {
@@ -131,6 +200,25 @@
     queue = result;
     shown = 0;
     reviewList.replaceChildren();
+    var oldSessionLinks = document.getElementById('study-review-session-links');
+    if (oldSessionLinks) oldSessionLinks.remove();
+    var cppCount = result.filter(function (item) { return item.bank === 'cpp'; }).length;
+    var cssCount = result.filter(function (item) { return item.bank === 'css'; }).length;
+    if (cppCount > 0 || cssCount > 0) {
+      var linkRow = node('div', null, 'study-review-session-links');
+      linkRow.id = 'study-review-session-links';
+      if (cppCount > 0) {
+        var cppBtn = node('a', 'Start 10-Q C/C++ Review (' + Math.min(10, cppCount) + ')', 'btn btn-secondary');
+        cppBtn.href = 'cpp-questions.html?session=review';
+        linkRow.appendChild(cppBtn);
+      }
+      if (cssCount > 0) {
+        var cssBtn = node('a', 'Start 10-Q Systems Review (' + Math.min(10, cssCount) + ')', 'btn btn-secondary');
+        cssBtn.href = 'computer-systems-structure-quiz.html?session=review';
+        linkRow.appendChild(cssBtn);
+      }
+      reviewStatus.insertAdjacentElement('afterend', linkRow);
+    }
     showMore();
   }
   function showMore() {

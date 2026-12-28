@@ -11,12 +11,14 @@ const search = context.window.compendiumSearch;
 
 test('quick search index loads as classic script with expected catalogs', () => {
   assert.ok(search, 'compendiumSearch should be attached');
-  assert.ok(Array.isArray(search.ITEMS) && search.ITEMS.length >= 70);
-  const labItems = search.ITEMS.filter(item => item.category === 'labs');
-  assert.equal(labItems.length, 26, 'all 26 interactive labs should be indexed');
+  assert.ok(Array.isArray(search.ITEMS) && search.ITEMS.length >= 80);
+  const labPanels = search.ITEMS.filter(item => item.href.startsWith('labs.html#panel-'));
+  assert.equal(labPanels.length, 26, 'all 26 interactive labs should be indexed');
+  const guidedItems = search.ITEMS.filter(item => item.href.startsWith('labs.html#guided-'));
+  assert.equal(guidedItems.length, 2, 'both guided exercises should be indexed directly');
 });
 
-test('quick search ranks exact and topic matches accurately', () => {
+test('quick search ranks exact, guided exercise, and topic matches accurately', () => {
   const astar = search.searchItems('A*');
   assert.equal(astar[0].href, 'labs.html#panel-astar');
 
@@ -29,8 +31,39 @@ test('quick search ranks exact and topic matches accurately', () => {
   const ownership = search.searchItems('object lifetime ownership');
   assert.equal(ownership[0].href, 'cpp-questions.html#module-ownership');
 
+  const addition = search.searchItems('8-bit addition');
+  assert.equal(addition[0].href, 'labs.html#guided-addition');
+
+  const shortCircuit = search.searchItems('short circuit');
+  assert.equal(shortCircuit[0].href, 'labs.html#guided-short-circuit');
+
   const kmp = search.searchItems('kmp');
+  assert.ok(kmp.some(item => item.href === 'dsa.html#kmp-practice'));
   assert.ok(kmp.some(item => item.href === 'dsa.html#ch-strings'));
+
+  const dsaAnim = search.searchItems('DSA Live Animations');
+  assert.equal(dsaAnim[0].href, 'dsa.html#animations');
+});
+
+test('quick search marks server-required destinations and exposes scope metadata', () => {
+  const astar = search.searchItems('A*')[0];
+  assert.equal(astar.requiresServer, true);
+
+  const dsaTutorial = search.searchItems('DSA Tutorial')[0];
+  assert.equal(dsaTutorial.requiresServer, true);
+
+  const sentinel = search.searchItems('sentinel')[0];
+  assert.equal(sentinel.requiresServer, false);
+
+  const blankMeta = search.searchWithMeta('', { category: 'all', limit: 20 });
+  assert.equal(blankMeta.hasQuery, false);
+  assert.equal(blankMeta.items.length, 20);
+  assert.equal(blankMeta.totalMatches, search.ITEMS.length);
+  assert.equal(blankMeta.truncated, true);
+
+  const catMeta = search.searchWithMeta('', { category: 'soc', limit: 20 });
+  assert.equal(catMeta.truncated, false);
+  assert.equal(catMeta.items.length, catMeta.totalInCategory);
 });
 
 test('quick search supports category filters and empty states', () => {
@@ -48,6 +81,8 @@ test('quick search supports category filters and empty states', () => {
 test('every indexed href and hash anchor resolves on disk', () => {
   const fileCache = new Map();
   const dsaStudio = fs.readFileSync(new URL('../assets/dsa-studio.mjs', import.meta.url), 'utf8');
+  const guidedLabs = fs.readFileSync(new URL('../assets/guided-labs.js', import.meta.url), 'utf8');
+  const dsaViews = new Set(['tutorial', 'animations', 'labs', 'quizzes']);
 
   for (const item of search.ITEMS) {
     const [file, hash] = item.href.split('#');
@@ -58,8 +93,14 @@ test('every indexed href and hash anchor resolves on disk', () => {
     const html = fileCache.get(file);
     if (hash) {
       const inHtml = html.includes(`id="${hash}"`) || html.includes(`id='${hash}'`);
-      const inDsa = file === 'dsa.html' && dsaStudio.includes(`id: '${hash}'`);
-      assert.ok(inHtml || inDsa, `anchor #${hash} must exist in ${file}`);
+      const inDsaView = file === 'dsa.html' && dsaViews.has(hash) && html.includes(`id="dsa-view-${hash}"`);
+      const inDsaChapter = file === 'dsa.html' && dsaStudio.includes(`id: '${hash}'`);
+      const inDsaPractice = file === 'dsa.html' && hash === 'kmp-practice' && dsaStudio.includes(`id = '${hash}'`);
+      const inGuided = file === 'labs.html' && guidedLabs.includes(`'${hash}'`);
+      assert.ok(
+        inHtml || inDsaView || inDsaChapter || inDsaPractice || inGuided,
+        `anchor #${hash} must exist in ${file}`
+      );
     }
   }
 });

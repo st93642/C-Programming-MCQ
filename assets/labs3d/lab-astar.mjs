@@ -9,7 +9,7 @@ export function initAstarLab(panel, { renderConceptCheck }) {
       '</div>' +
       '<span class="lab-meta-inline">4-neighbor grid &middot; Manhattan vs Dijkstra (h = 0)</span>' +
     '</div>' +
-    '<p class="lab-guide"><strong>How to use:</strong> Build a grid, compare Manhattan distance with a zero heuristic, and inspect how the search chooses its next cell. Moves are horizontal or vertical (cost 1). Walls cannot be crossed. Coordinates start at (0, 0) in the top left.</p>' +
+    '<p class="lab-goal"><strong>Goal:</strong> Compare how Manhattan distance focuses the open frontier versus Dijkstra (h = 0) on the Barrier detour preset.</p>' +
     '<div class="lab-subcard">' +
       '<div class="astar-controls">' +
         '<label>Map <select id="astar-map"><option value="barrier">Barrier detour</option><option value="open">Open field</option><option value="sealed">Sealed goal</option><option value="custom">Custom map</option></select></label>' +
@@ -17,14 +17,7 @@ export function initAstarLab(panel, { renderConceptCheck }) {
         '<label>Grid tool <select id="astar-tool"><option value="inspect">Inspect</option><option value="wall">Toggle wall</option><option value="start">Move start</option><option value="goal">Move goal</option></select></label>' +
         '<button type="button" class="btn btn-secondary" id="astar-restore">Restore map</button>' +
       '</div>' +
-      '<p class="astar-legend">Legend &middot; S start &middot; G goal &middot; # wall &middot; O open &middot; X expanded &middot; C current &middot; P final path</p>' +
-      '<p class="card-meta">Use arrow keys to move around the grid. Press Enter or Space to apply the selected tool.</p>' +
       '<div class="astar-scroll" role="region" aria-label="Scrollable pathfinding grid" tabindex="0"><div id="astar-grid" role="grid" aria-label="Pathfinding cells"></div></div>' +
-      '<p id="astar-notice" role="status"></p>' +
-      '<p id="astar-inspect" class="astar-inspect"></p>' +
-      '<h3 class="lab-subcard-title">Next open cells in priority order</h3><ol id="astar-frontier" class="astar-frontier"></ol>' +
-    '</div>' +
-    '<div class="lab-subcard">' +
       '<div class="astar-controls">' +
         '<button type="button" class="btn btn-secondary" id="astar-prev">Previous</button>' +
         '<button type="button" class="btn btn-secondary" id="astar-next">Next</button>' +
@@ -35,6 +28,13 @@ export function initAstarLab(panel, { renderConceptCheck }) {
       '<label for="astar-step">Search step</label><input id="astar-step" type="range" min="0" max="1" value="0">' +
       '<p id="astar-status" class="lab-status" role="status"></p>' +
       '<p id="astar-comparison" class="card-meta"></p>' +
+      '<p class="astar-legend">Legend &middot; S start &middot; G goal &middot; # wall &middot; O open &middot; X expanded &middot; C current &middot; P final path</p>' +
+      '<p id="astar-notice" role="status"></p>' +
+      '<p id="astar-inspect" class="astar-inspect"></p>' +
+      '<p class="card-meta">Arrow keys move across the grid; Enter or Space applies the selected tool. Moves are 4-neighbor (cost 1) starting from (0, 0) at top left.</p>' +
+    '</div>' +
+    '<div class="lab-subcard">' +
+      '<h3 class="lab-subcard-title">Next open cells in priority order</h3><ol id="astar-frontier" class="astar-frontier"></ol>' +
     '</div>' +
     '<div class="lab-subcard">' +
       '<h3 class="lab-subcard-title">Try a challenge</h3>' +

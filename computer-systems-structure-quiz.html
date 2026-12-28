@@ -80,7 +80,7 @@
             </div>
             <div class="stat-box">
               <span class="stat-value" id="stat-unanswered">210</span>
-              <span class="stat-label">Left</span>
+              <span class="stat-label">Unanswered</span>
             </div>
             <div class="stat-box">
               <span class="stat-value" id="stat-checked">0</span>
@@ -124,9 +124,12 @@
       <main id="main" class="main-content">
         <section class="card quiz-topbar">
           <div class="quiz-title-group">
-            <span class="kicker">Module 02 &middot; Computer Systems Structure</span>
+            <span class="kicker">Module 02 &middot; <span id="header-total-count">210</span> Questions</span>
             <h1>Computer Systems Structure Quiz</h1>
-            <p class="quiz-subtitle"><span id="header-total-count">210</span> multiple-choice questions with saved progress, instant checking, and reconstructed exam diagrams.</p>
+            <details class="intro-details">
+              <summary>About this quiz bank</summary>
+              <p class="quiz-subtitle">210 multiple-choice questions with saved progress, instant checking, reconstructed exam diagrams, and two systems study modules below.</p>
+            </details>
           </div>
           <div class="quiz-controls no-print">
             <a href="#systems-modules" class="btn btn-ghost">2 Study Modules &darr;</a>
@@ -137,6 +140,26 @@
             <button type="button" class="btn btn-secondary" id="toggle-timer">Pause</button>
           </div>
         </section>
+
+        <div class="session-bar no-print" aria-label="Short practice sessions">
+          <div id="session-launcher" class="session-launcher">
+            <span class="session-bar-label">Quick Session</span>
+            <button type="button" class="btn btn-secondary" id="start-topic-session-btn">10-Question Session</button>
+            <button type="button" class="btn btn-ghost" id="start-review-session-btn">Review Queue</button>
+            <button type="button" class="btn btn-ghost" id="start-path-session-btn">Path Session</button>
+          </div>
+          <div id="session-banner" class="session-banner" hidden>
+            <div class="session-banner-main">
+              <span class="badge badge-accent">Short Session</span>
+              <span class="session-banner-text" id="session-banner-text"></span>
+              <div class="session-banner-progress" aria-hidden="true">
+                <span class="session-banner-progress-fill" id="session-progress-fill"></span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary" id="exit-session-btn">Exit Session</button>
+          </div>
+          <p id="session-status-note" class="session-status-note" role="status" aria-live="polite" hidden></p>
+        </div>
 
         <section class="card" id="quiz-card" aria-label="Active question">
           <div class="card-header">
@@ -152,7 +175,7 @@
           <div id="options-mount"></div>
 
           <div class="question-actions no-print">
-            <button type="button" class="btn btn-secondary" id="check-btn">Check Answer</button>
+            <button type="button" class="btn btn-primary btn-check" id="check-btn">Check Answer</button>
             <button type="button" class="btn btn-ghost" id="clear-answer-btn">Clear Selection</button>
           </div>
 
@@ -170,16 +193,20 @@
         <section class="results-section" id="results-section" hidden aria-label="Quiz results">
           <div class="card">
             <div class="card-header">
-              <span class="kicker kicker-conclusion">Quiz Results</span>
+              <span class="kicker kicker-conclusion" id="results-kicker">Quiz Results</span>
               <h2 class="score-big" id="score-heading">Your Score: 0 / 210 (0%)</h2>
             </div>
             <div class="score-banner">
               <p class="quiz-subtitle" id="score-details"></p>
               <div class="btn-group no-print">
+                <button type="button" class="btn btn-primary" id="retry-missed-btn" hidden>Retry Missed Questions</button>
+                <button type="button" class="btn btn-secondary" id="new-session-btn" hidden>New 10-Question Session</button>
                 <button type="button" class="btn btn-secondary" id="review-back-btn">Back to Questions</button>
                 <button type="button" class="btn btn-primary" id="retake-btn">Retake Quiz</button>
+                <button type="button" class="btn btn-ghost" id="exit-session-results-btn" hidden>Return to Full Bank</button>
               </div>
             </div>
+            <div id="results-study-links" class="results-study-links" hidden></div>
           </div>
 
           <div class="card">
@@ -491,6 +518,7 @@
   <script src="assets/systems-pipeline.js"></script>
   <script src="assets/systems-vm-model.js"></script>
   <script src="assets/systems-vm.js"></script>
+  <script src="assets/quiz-session.js"></script>
   <script src="assets/css-quiz.js"></script>
   <script src="assets/quick-search-index.js"></script>
   <script src="assets/quick-search.js"></script>

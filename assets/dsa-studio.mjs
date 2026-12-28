@@ -1062,7 +1062,11 @@ function initDsaStudio() {
       const nextHash = `#${viewId}`;
       if (window.location.hash !== nextHash) {
         try {
-          window.history.replaceState(null, '', nextHash);
+          if (opts.replaceHash) {
+            window.history.replaceState(null, '', nextHash);
+          } else {
+            window.history.pushState(null, '', nextHash);
+          }
         } catch {
           window.location.hash = nextHash;
         }
@@ -2527,41 +2531,120 @@ function initDsaStudio() {
   selectAnimTab('bigo');
   renderQuiz();
 
-  const initialHash = (window.location.hash || '').replace(/^#(?:dsa-view-)?/, '');
-  const requestedId = new URLSearchParams(window.location.search).get('question');
-  const requestedTopic = new URLSearchParams(window.location.search).get('topic');
+  const DSA_VIEWS = ['tutorial', 'animations', 'labs', 'quizzes'];
+
+  function normalizeDsaHash(rawHash) {
+    const clean = String(rawHash || '').replace(/^#/, '');
+    if (clean.startsWith('dsa-view-')) {
+      const candidate = clean.slice('dsa-view-'.length);
+      if (DSA_VIEWS.includes(candidate)) {
+        return { raw: clean, normalized: candidate, wasPrefixed: true };
+      }
+    }
+    return { raw: clean, normalized: clean, wasPrefixed: false };
+  }
+
+  function focusDsaTarget(el, opts = {}) {
+    if (!el) return;
+    window.requestAnimationFrame(() => {
+      if (typeof window.mcqFocusDestination === 'function') {
+        window.mcqFocusDestination(el, { instant: true, focusSelf: !!opts.focusSelf });
+      } else {
+        el.scrollIntoView();
+      }
+    });
+  }
+
+  function revealTutorialChapter(chapterId) {
+    selectView('tutorial', { updateHash: false });
+    let chapterEl = document.getElementById(chapterId);
+    if (!chapterEl) {
+      const searchInput = document.getElementById('dsa-toc-search');
+      if (searchInput && searchInput.value.trim() !== '') {
+        searchInput.value = '';
+      }
+      renderTutorial('');
+      chapterEl = document.getElementById(chapterId);
+    }
+    if (chapterEl) {
+      document.querySelectorAll('.dsa-toc-link').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.getAttribute('data-toc-target') === chapterId);
+      });
+      focusDsaTarget(chapterEl);
+    }
+  }
+
   function openKmpPractice() {
     selectView('animations', { updateHash: false });
     selectAnimTab('kmp');
-    window.requestAnimationFrame(() => kmpPracticeRoot.scrollIntoView());
+    focusDsaTarget(kmpPracticeRoot);
   }
-  window.addEventListener('hashchange', () => {
-    const hash = window.location.hash.slice(1);
-    if (hash === 'kmp-practice') openKmpPractice();
-    else if (hash.startsWith('ch-')) {
-      selectView('tutorial', { updateHash: false });
-      window.requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView());
+
+  function routeFromHash(opts = {}) {
+    const { normalized, wasPrefixed } = normalizeDsaHash(window.location.hash);
+    if (wasPrefixed) {
+      try {
+        window.history.replaceState(null, '', `#${normalized}`);
+      } catch {}
     }
+
+    if (normalized === 'kmp-practice') {
+      openKmpPractice();
+      return true;
+    }
+
+    if (normalized.startsWith('ch-')) {
+      revealTutorialChapter(normalized);
+      return true;
+    }
+
+    if (DSA_VIEWS.includes(normalized)) {
+      selectView(normalized, { updateHash: false });
+      if (opts.focusDestination) {
+        const panel = document.getElementById(`dsa-view-${normalized}`);
+        focusDsaTarget(panel);
+      }
+      return true;
+    }
+
+    if (opts.fallbackToTutorial) {
+      selectView('tutorial', { updateHash: false });
+      if (opts.focusDestination) {
+        const panel = document.getElementById('dsa-view-tutorial');
+        focusDsaTarget(panel);
+      }
+    }
+    return false;
+  }
+
+  window.addEventListener('hashchange', () => {
+    routeFromHash({ focusDestination: true, fallbackToTutorial: true });
   });
+  window.addEventListener('popstate', () => {
+    routeFromHash({ focusDestination: true, fallbackToTutorial: true });
+  });
+
+  const initialParsed = normalizeDsaHash(window.location.hash);
+  const requestedId = new URLSearchParams(window.location.search).get('question');
+  const requestedTopic = new URLSearchParams(window.location.search).get('topic');
+
   if (requestedId && DSA_QUIZ_BANK.some((q) => q.id === requestedId)) {
     quizTopic = 'all';
     quizOnlyMistakes = false;
     renderQuiz();
     selectView('quizzes', { updateHash: false });
     document.querySelectorAll('.dsa-q-card').forEach((card) => {
-      if (card.dataset.questionId === requestedId) card.scrollIntoView();
+      if (card.dataset.questionId === requestedId) focusDsaTarget(card);
     });
-  } else if (initialHash === 'quizzes' && requestedTopic && DSA_TOPICS.some((t) => t.id === requestedTopic)) {
+  } else if (initialParsed.normalized === 'quizzes' && requestedTopic && DSA_TOPICS.some((t) => t.id === requestedTopic)) {
     quizTopic = requestedTopic;
     renderQuiz();
     selectView('quizzes', { updateHash: false });
-  } else if (initialHash === 'kmp-practice') {
-    openKmpPractice();
-  } else if (['tutorial', 'animations', 'labs', 'quizzes'].includes(initialHash)) {
-    selectView(initialHash, { updateHash: false });
-  } else if (initialHash.startsWith('ch-')) {
-    selectView('tutorial', { updateHash: false });
-    document.getElementById(initialHash)?.scrollIntoView();
+    if (initialParsed.wasPrefixed) {
+      try { window.history.replaceState(null, '', '#quizzes'); } catch {}
+    }
+  } else if (initialParsed.normalized) {
+    routeFromHash({ focusDestination: true, fallbackToTutorial: true });
   } else {
     selectView('tutorial', { updateHash: false });
   }

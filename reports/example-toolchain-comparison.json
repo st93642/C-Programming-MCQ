@@ -4,10 +4,10 @@
     "Ubuntu clang version 21.1.8 (6ubuntu1)"
   ],
   "fingerprints": {
-    "reports/example-audit.json": "7c0f1226346cf59180d34dd43e18faacb6a42448e898014437a26afd082758cd",
-    "reports/example-audit-clang.json": "9898637a6ab000ac5ffa910abfea000c56de6d4518207ab2de7a582a38ba1581",
-    "reports/lab-module-audit.json": "d915d09bff725702536d0877aa2b8c7ce8824abcf79933dfaab4586f5b0fdf50",
-    "reports/lab-module-audit-clang.json": "69dfdd2973097fffda824bb0e4854721e1297ec0de539de32afc401b3837951c",
+    "reports/example-audit.json": "6bea9e83be2253ce0b05d638fcbf5607123c2a7103a4fd23c031d2b2eaabb9c4",
+    "reports/example-audit-clang.json": "b56b901a739c0aef6e70ec697fb415dd153a5f1827d4f2b00a7ec237a2210ea9",
+    "reports/lab-module-audit.json": "17751e0c18a189d58e153122e7fe688841832ee14ae03cfdf6a11ab0b83f673c",
+    "reports/lab-module-audit-clang.json": "f319565291de5a2c6a39117a8a0050995b0f5c31fca932611c1ed636ddf45c8a",
     "scripts/example-toolchain-comparison.mjs": "32e7d3ab0edd25853f5bd21342195e17a15b19ee063d139656b607eda91456c1"
   },
   "differences": [

@@ -3,7 +3,7 @@
   "platform": "win32",
   "arch": "x64",
   "fingerprints": {
-    "assets/cpp-quiz-data.js": "8f8d77a5a470d58880bad6e668d5582f93d53ef595caa19b4dba89b2abdd894b",
+    "assets/cpp-quiz-data.js": "41a3b9ed49e575b142d4cf93e45699f441bf1ca1b561f56f694e96dd0f67f774",
     "assets/dsa-studio.mjs": "68e2a83a7eb15ab0001ccb24cf4423c4cefc649a3d57d640413727f14db5113b",
     "assets/dsa-quiz-data.mjs": "317f0b340ed959aff886b334548681fb66a5903e619e1aa794704e83768f1406",
     "exam_answers_all_questions.html": "75237bff7f105f6cd146e2947ee2be34f99a7918317092cef5458f1f7284e69c",

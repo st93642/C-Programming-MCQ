@@ -20,3 +20,5 @@ Compiler evidence describes the recorded compiler check. A syntax pass alone doe
 5. Run `npm run audit:questions -- --write`, then `npm run audit:questions` and `npm run test:all`. Review the generated changes.
 
 After changing the C++ bank, the compiler report may be stale. Run the compiler audit when appropriate and regenerate the question inventory. Compiler checks can take several minutes. Use the README instructions for compiler setup.
+
+For changes limited to questions outside the compiler audit's candidate set, `node scripts/refresh-unchanged-compiler-audit.mjs` can refresh the bank fingerprint using the committed audit. It checks the baseline compiler and bank, audit dependencies and audited question inputs. If those checks fail, run `node scripts/compiler-audit.mjs` for a full audit. This shortcut reuses existing results and does not compile changed examples.

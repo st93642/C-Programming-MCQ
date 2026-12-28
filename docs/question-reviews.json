@@ -163,5 +163,105 @@
     "fingerprint": "813e06e54b7e31b1d44a278479ac52314f4ad1e9523c1281aedc5299a521e73b",
     "version": "C++11 and later",
     "notes": "wchar_t is the built-in wide-character type. char16_t and char32_t represent UTF-16 and UTF-32 code units, and char is the ordinary character type."
+  },
+  "cpp-0021": {
+    "fingerprint": "3fc3f643c0a621a9f6ce07d9d608efcfef59011d5afa872164fc353b2fa8cb1d",
+    "version": "C++",
+    "notes": "Pointer subtraction within one array, including one-past, yields a representable element difference of type std::ptrdiff_t."
+  },
+  "cpp-0022": {
+    "fingerprint": "4e384681f84d78d3e04daa7e544230284dc779b9c8ef52cb5520b14605b167d7",
+    "version": "C++",
+    "notes": "A mutable data member can be modified through a const object. The keyword does not generally enable calls or allocation."
+  },
+  "cpp-0023": {
+    "fingerprint": "0e2bffa4b529f7f91401838912804cf233516f32be3f3ab31486ef078d6fd2d4",
+    "version": "C++",
+    "notes": "A static local retains its value across calls because it has static storage duration. Ordinary automatic locals have a new lifetime on each call."
+  },
+  "cpp-0024": {
+    "fingerprint": "155a0371a638cab89e4a90352e3656fa69802d81726369d6e6cd1d2d98d97705",
+    "version": "C++",
+    "notes": "An ordinary character literal such as a is delimited by single quotes and has type char in C++. Double quotes delimit string literals."
+  },
+  "cpp-0025": {
+    "fingerprint": "fdc7cedc7583c6ab70e43dd0ec21eda0d2965f1925b9b46779298d20d3eefc9c",
+    "version": "C++",
+    "notes": "sizeof returns a size in bytes with type std::size_t. An array operand gives the size of the whole array."
+  },
+  "cpp-0026": {
+    "fingerprint": "2e89b877e1785702d35b1bf149bc59f6b0254d57cea8505ad5202b3fcfa9c3b5",
+    "version": "C++",
+    "notes": "Assignment is right-associative. a = b = c groups as a = (b = c)."
+  },
+  "cpp-0027": {
+    "fingerprint": "b4473204fa6b152d5edf65f3371a26f5a8a017d5c70a55947099e78c6eb53cc3",
+    "version": "C++",
+    "notes": "For eight-bit char, signed and unsigned plain char have the stated respective ranges. The implementation chooses signedness."
+  },
+  "cpp-0028": {
+    "fingerprint": "32adbdee6251aa611ada83ec9523791d1443a6723a314b829942b15457b1f6a3",
+    "version": "C++",
+    "notes": "A writable nonzero-initialized global int typically occupies initialized data storage. C++ does not mandate executable sections."
+  },
+  "cpp-0029": {
+    "fingerprint": "9f1351bf958f217e5a98fc5d7020c6d96931935cd55f4bdf4772d69999ae48d9",
+    "version": "C++",
+    "notes": "BSS commonly represents zero-initialized static-storage objects, including uninitialized globals. Nonzero initialized data is usually stored separately."
+  },
+  "cpp-0030": {
+    "fingerprint": "79d58aa0e483658333f11c734c25491a9dbbc237ad0f1e0d3db383a78ba620af",
+    "version": "C++",
+    "notes": "long long has a minimum width of 64 bits. The number of bytes depends on CHAR_BIT and the implementation."
+  },
+  "cpp-0031": {
+    "fingerprint": "2a58a086e3d86b94bfda36e84244f7d2fef26bc813073fedb45a7471eedafa54",
+    "version": "C++",
+    "notes": "The scope resolution operator :: qualifies names in namespaces or classes and can refer to global names."
+  },
+  "cpp-0032": {
+    "fingerprint": "5e9086046b0c56dff528a5e5dd92631419fa5b248db2713c3a1ef66fc3b5dcdd",
+    "version": "C++",
+    "notes": "Both prefix and postfix increment bind more tightly than binary multiplication and addition."
+  },
+  "cpp-0033": {
+    "fingerprint": "84b1e9519033b1c0e26c1c84adda1dd8971945a0e644d79dd2e83fec2efb4a45",
+    "version": "C++",
+    "notes": "The prefixes 0x and 0X introduce hexadecimal integer literals. Leading zero and 0b have different meanings."
+  },
+  "cpp-0034": {
+    "fingerprint": "082983a9f08a7e2be7fe862fc8c308d2d0649b8b1d6566936cb4e5aa8446fab3",
+    "version": "C++",
+    "notes": "R followed by a raw string delimiter introduces a raw string literal. Backslashes are preserved as literal characters."
+  },
+  "cpp-0035": {
+    "fingerprint": "139d93155caeb0c00ae4131494e0e5d6d99fde4abbd0738058f51339de547250",
+    "version": "C++",
+    "notes": "The U or u suffix specifies an unsigned integer literal type. The exact type also depends on the value and other suffixes."
+  },
+  "cpp-0036": {
+    "fingerprint": "d0724baac77d636ea61a975b940288f2d9ad564c0c376c10a1bf342100d08cef",
+    "version": "C++",
+    "notes": "Automatic locals commonly use a stack frame, although registers and optimization can eliminate a stack slot. The question asks for the typical implementation."
+  },
+  "cpp-0037": {
+    "fingerprint": "cc23ef41033b8c19a831972fafc94b37853c0c38b13df58ec88ddcefaa380de1",
+    "version": "C++",
+    "notes": "nullptr is a null pointer literal of type std::nullptr_t and converts to null pointer values. It is not the integer zero."
+  },
+  "cpp-0038": {
+    "fingerprint": "b340aa75560a830f895a71759bcf4edcbf9679418e8188954d687b1ea7b6b947",
+    "version": "C++",
+    "notes": "float, double and long double are the standard floating-point types. Their relative precision is implementation-defined."
+  },
+  "cpp-0039": {
+    "fingerprint": "8460d230300fabf894d883762bb76bff412f6c05b8ec2a8bc73377e26f7b4ae7",
+    "version": "C++",
+    "notes": "External linkage permits declarations in other translation units to refer to the same entity. Scope and visibility still depend on declarations."
+  },
+  "cpp-0040": {
+    "fingerprint": "7674edd9977e797c9e67ed4d12127c58054ebd289822e3bc54870c2e5cd167ac",
+    "version": "C++",
+    "notes": "A definition of const int requires an initializer. An extern declaration that is not a definition can omit it."
   }
 }

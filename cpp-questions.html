@@ -1372,6 +1372,11 @@ int main() {
         <section class="card sidebar-card" aria-label="Question grid">
           <h2 class="sidebar-card-title">Questions</h2>
           <p class="progress-caption grid-help-spacing">Arrow keys move across the grid. Enter jumps to a question.</p>
+          <div class="question-grid-pages" id="question-grid-pages" hidden>
+            <button type="button" class="btn btn-secondary" id="question-grid-prev" aria-controls="question-nav">Previous numbers</button>
+            <span id="question-grid-status" role="status"></span>
+            <button type="button" class="btn btn-secondary" id="question-grid-next" aria-controls="question-nav">Next numbers</button>
+          </div>
           <div class="question-grid-wrap">
             <div class="question-nav" id="question-nav" role="group" aria-label="Question numbers"></div>
             <p class="empty-filter-msg" id="grid-empty-msg" hidden>No questions match the current filters.</p>

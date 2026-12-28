@@ -1,0 +1,196 @@
+{
+  "environment": {
+    "browser": "159.0.8154.6",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "viewport": "1280x900",
+    "network": "localhost, unthrottled, fresh contexts",
+    "cpuRate": 4,
+    "runs": 3
+  },
+  "median": {
+    "domMs": 704,
+    "loadMs": 704,
+    "resourceBytes": 716662,
+    "navButtons": 1095,
+    "domElements": 2369,
+    "tenNextMs": 317,
+    "filterRoundTripMs": 148
+  },
+  "samples": [
+    {
+      "domMs": 780,
+      "loadMs": 781,
+      "resourceBytes": 716662,
+      "navButtons": 1095,
+      "domElements": 2369,
+      "tenNextMs": 317,
+      "filterRoundTripMs": 143
+    },
+    {
+      "domMs": 601,
+      "loadMs": 601,
+      "resourceBytes": 716662,
+      "navButtons": 1095,
+      "domElements": 2369,
+      "tenNextMs": 349,
+      "filterRoundTripMs": 161
+    },
+    {
+      "domMs": 704,
+      "loadMs": 704,
+      "resourceBytes": 716662,
+      "navButtons": 1095,
+      "domElements": 2369,
+      "tenNextMs": 295,
+      "filterRoundTripMs": 148
+    }
+  ],
+  "startupProfile": [
+    {
+      "function": "updateAllNavStates",
+      "file": "cpp-quiz.js",
+      "line": 393,
+      "sampleMs": 148.9
+    },
+    {
+      "function": "(anonymous)",
+      "file": "cpp-quiz.js",
+      "line": 258,
+      "sampleMs": 21.7
+    },
+    {
+      "function": "updateNavButtonState",
+      "file": "cpp-quiz.js",
+      "line": 366,
+      "sampleMs": 7.8
+    },
+    {
+      "function": "applyTheme",
+      "file": "theme.js",
+      "line": 99,
+      "sampleMs": 3.2
+    },
+    {
+      "function": "(anonymous)",
+      "file": "cpp-templates.js",
+      "line": 1,
+      "sampleMs": 3.2
+    },
+    {
+      "function": "getVisibleItems",
+      "file": "quiz-common.js",
+      "line": 694,
+      "sampleMs": 3.1
+    },
+    {
+      "function": "sync",
+      "file": "quiz-common.js",
+      "line": 705,
+      "sampleMs": 3.0
+    },
+    {
+      "function": "getShuffledOrder",
+      "file": "quiz-common.js",
+      "line": 195,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "renderCodeBlock",
+      "file": "quiz-common.js",
+      "line": 537,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "record",
+      "file": "cpp-unwind-traces.js",
+      "line": 5,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "(anonymous)",
+      "file": "quiz-progress.js",
+      "line": 2,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "(anonymous)",
+      "file": "theme.js",
+      "line": 4,
+      "sampleMs": 1.6
+    }
+  ],
+  "navigationProfile": [
+    {
+      "function": "getVisibleItems",
+      "file": "quiz-common.js",
+      "line": 694,
+      "sampleMs": 12.6
+    },
+    {
+      "function": "updateNavButtonState",
+      "file": "cpp-quiz.js",
+      "line": 366,
+      "sampleMs": 11.7
+    },
+    {
+      "function": "renderQuestion",
+      "file": "cpp-quiz.js",
+      "line": 482,
+      "sampleMs": 9.7
+    },
+    {
+      "function": "updateAllNavStates",
+      "file": "cpp-quiz.js",
+      "line": 393,
+      "sampleMs": 7.8
+    },
+    {
+      "function": "sync",
+      "file": "quiz-common.js",
+      "line": 705,
+      "sampleMs": 6.3
+    },
+    {
+      "function": "safeStorageSet",
+      "file": "quiz-common.js",
+      "line": 29,
+      "sampleMs": 6.2
+    },
+    {
+      "function": "(anonymous)",
+      "file": "cpp-quiz.js",
+      "line": 592,
+      "sampleMs": 4.6
+    },
+    {
+      "function": "isAnswered",
+      "file": "quiz-common.js",
+      "line": 116,
+      "sampleMs": 3.1
+    },
+    {
+      "function": "encode",
+      "file": "quiz-progress.js",
+      "line": 9,
+      "sampleMs": 3.1
+    },
+    {
+      "function": "saveState",
+      "file": "cpp-quiz.js",
+      "line": 144,
+      "sampleMs": 3.1
+    },
+    {
+      "function": "countStats",
+      "file": "cpp-quiz.js",
+      "line": 174,
+      "sampleMs": 2.5
+    },
+    {
+      "function": "getFilteredIndices",
+      "file": "cpp-quiz.js",
+      "line": 215,
+      "sampleMs": 1.6
+    }
+  ]
+}

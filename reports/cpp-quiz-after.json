@@ -1,0 +1,112 @@
+{
+  "environment": {
+    "browser": "159.0.8154.6",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "viewport": "1280x900",
+    "network": "localhost, unthrottled, fresh contexts",
+    "cpuRate": 1,
+    "runs": 3
+  },
+  "median": {
+    "domMs": 146,
+    "loadMs": 146,
+    "resourceBytes": 718868,
+    "navButtons": 100,
+    "domElements": 1378,
+    "tenNextMs": 31,
+    "filterRoundTripMs": 6
+  },
+  "samples": [
+    {
+      "domMs": 168,
+      "loadMs": 168,
+      "resourceBytes": 718868,
+      "navButtons": 100,
+      "domElements": 1378,
+      "tenNextMs": 32,
+      "filterRoundTripMs": 6
+    },
+    {
+      "domMs": 139,
+      "loadMs": 139,
+      "resourceBytes": 718868,
+      "navButtons": 100,
+      "domElements": 1378,
+      "tenNextMs": 31,
+      "filterRoundTripMs": 7
+    },
+    {
+      "domMs": 146,
+      "loadMs": 146,
+      "resourceBytes": 718868,
+      "navButtons": 100,
+      "domElements": 1378,
+      "tenNextMs": 31,
+      "filterRoundTripMs": 6
+    }
+  ],
+  "startupProfile": [
+    {
+      "function": "updateAllNavStates",
+      "file": "cpp-quiz.js",
+      "line": 408,
+      "sampleMs": 14.0
+    },
+    {
+      "function": "formatQuestionText",
+      "file": "quiz-common.js",
+      "line": 544,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "(anonymous)",
+      "file": "cpp-templates.js",
+      "line": 1,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "(anonymous)",
+      "file": "cpp-concurrency.js",
+      "line": 1,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "renderQuestion",
+      "file": "cpp-quiz.js",
+      "line": 514,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "hasPositionalReference",
+      "file": "quiz-common.js",
+      "line": 168,
+      "sampleMs": 1.6
+    }
+  ],
+  "navigationProfile": [
+    {
+      "function": "formatCodeBlock",
+      "file": "quiz-common.js",
+      "line": 363,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "safeStorageSet",
+      "file": "quiz-common.js",
+      "line": 29,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "getVisibleItems",
+      "file": "quiz-common.js",
+      "line": 694,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "updateProgressUI",
+      "file": "cpp-quiz.js",
+      "line": 370,
+      "sampleMs": 0.7
+    }
+  ]
+}

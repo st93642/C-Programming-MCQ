@@ -3,6 +3,7 @@
 
       var STORAGE_KEY = 'mcq-cpp-quiz-state-v1';
       var RESULTS_PAGE_SIZE = 50;
+      var GRID_PAGE_SIZE = 100;
       var Q = window.mcqQuiz;
 
       function loadQuizData() {
@@ -319,21 +320,35 @@
         categorySelect.value = state.categoryFilter;
         statusSelect.value = state.statusFilter;
 
-        // Build question number grid buttons
+        // Keep the number grid bounded while preserving the original question order.
         var navButtons = [];
-        var gridFrag = document.createDocumentFragment();
-        for (var gi = 0; gi < total; gi++) {
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'q-nav-btn';
-          btn.textContent = String(gi + 1);
-          btn.setAttribute('data-q-index', String(gi));
-          btn.setAttribute('aria-label', 'Go to question ' + (gi + 1));
-          btn.setAttribute('tabindex', gi === state.currentQuestion ? '0' : '-1');
-          gridFrag.appendChild(btn);
-          navButtons.push(btn);
+        var navIndices = [], navPage = 0;
+        var gridPages = document.getElementById('question-grid-pages');
+        var gridStatus = document.getElementById('question-grid-status');
+        var gridPrev = document.getElementById('question-grid-prev');
+        var gridNext = document.getElementById('question-grid-next');
+
+        function buildNavPage(indices) {
+          if (indices.length === navIndices.length && indices.every(function (idx, i) { return idx === navIndices[i]; })) return;
+          navIndices = indices;
+          navButtons = [];
+          var fragment = document.createDocumentFragment();
+          indices.forEach(function (idx) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'q-nav-btn';
+            btn.textContent = String(idx + 1);
+            btn.setAttribute('data-q-index', String(idx));
+            btn.setAttribute('aria-label', 'Go to question ' + (idx + 1));
+            btn.setAttribute('tabindex', idx === state.currentQuestion ? '0' : '-1');
+            fragment.appendChild(btn);
+            navButtons[idx] = btn;
+          });
+          questionNav.replaceChildren(fragment);
         }
-        questionNav.appendChild(gridFrag);
+
+        gridPrev.addEventListener('click', function () { navPage--; updateAllNavStates(false); });
+        gridNext.addEventListener('click', function () { navPage++; updateAllNavStates(false); });
 
         // Event delegation for grid clicks
         questionNav.addEventListener('click', function (ev) {
@@ -390,12 +405,24 @@
           btn.setAttribute('aria-label', desc);
         }
 
-        function updateAllNavStates() {
-          var visibleCount = 0;
-          for (var i = 0; i < total; i++) {
-            updateNavButtonState(i);
-            if (!navButtons[i].hidden) visibleCount++;
+        function updateAllNavStates(followCurrent) {
+          var filtered = getFilteredIndices();
+          var pageCount = Math.max(1, Math.ceil(filtered.length / GRID_PAGE_SIZE));
+          if (followCurrent !== false) {
+            var currentPosition = filtered.indexOf(state.currentQuestion);
+            if (currentPosition >= 0) navPage = Math.floor(currentPosition / GRID_PAGE_SIZE);
           }
+          navPage = Math.max(0, Math.min(navPage, pageCount - 1));
+          var first = navPage * GRID_PAGE_SIZE;
+          buildNavPage(filtered.slice(first, first + GRID_PAGE_SIZE));
+          navIndices.forEach(updateNavButtonState);
+          gridPages.hidden = pageCount <= 1;
+          gridPrev.disabled = navPage === 0;
+          gridNext.disabled = navPage === pageCount - 1;
+          var label = filtered.length ? 'Showing ' + (first + 1) + '–' +
+            Math.min(first + GRID_PAGE_SIZE, filtered.length) + ' of ' + filtered.length : 'No numbers';
+          if (gridStatus.textContent !== label) gridStatus.textContent = label;
+          var visibleCount = filtered.length;
           gridEmptyMsg.hidden = visibleCount > 0;
           roving.sync(navButtons[state.currentQuestion]);
 
@@ -411,6 +438,11 @@
           } else {
             filterNotice.hidden = true;
           }
+        }
+
+        function refreshAnswerInGrid(idx) {
+          if (state.statusFilter === 'all') updateNavButtonState(idx);
+          else updateAllNavStates(false);
         }
 
         function updatePrevNext() {
@@ -567,7 +599,7 @@
                 var cb = document.getElementById('check-answer-btn');
                 if (cb) cb.textContent = 'Check Answer';
               }
-              updateNavButtonState(qIndex);
+              refreshAnswerInGrid(qIndex);
               updateProgressUI();
               saveState();
             });
@@ -627,7 +659,7 @@
                     if (cb) cb.textContent = 'Check Answer';
                   }
                   highlightOptionStates(qIndex);
-                  updateNavButtonState(qIndex);
+                  refreshAnswerInGrid(qIndex);
                   updateProgressUI();
                   saveState();
                 });
@@ -679,7 +711,7 @@
             }
             state.checked[qIndex] = true;
             renderFeedback(qIndex, feedbackDiv, checkBtn);
-            updateNavButtonState(qIndex);
+            refreshAnswerInGrid(qIndex);
             updateProgressUI();
             saveState();
           });

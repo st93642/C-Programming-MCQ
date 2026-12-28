@@ -1,0 +1,196 @@
+{
+  "environment": {
+    "browser": "159.0.8154.6",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "viewport": "1280x900",
+    "network": "localhost, unthrottled, fresh contexts",
+    "cpuRate": 4,
+    "runs": 3
+  },
+  "median": {
+    "domMs": 620,
+    "loadMs": 620,
+    "resourceBytes": 718868,
+    "navButtons": 100,
+    "domElements": 1378,
+    "tenNextMs": 206,
+    "filterRoundTripMs": 41
+  },
+  "samples": [
+    {
+      "domMs": 652,
+      "loadMs": 652,
+      "resourceBytes": 718868,
+      "navButtons": 100,
+      "domElements": 1378,
+      "tenNextMs": 228,
+      "filterRoundTripMs": 41
+    },
+    {
+      "domMs": 579,
+      "loadMs": 580,
+      "resourceBytes": 718868,
+      "navButtons": 100,
+      "domElements": 1378,
+      "tenNextMs": 204,
+      "filterRoundTripMs": 34
+    },
+    {
+      "domMs": 620,
+      "loadMs": 620,
+      "resourceBytes": 718868,
+      "navButtons": 100,
+      "domElements": 1378,
+      "tenNextMs": 206,
+      "filterRoundTripMs": 42
+    }
+  ],
+  "startupProfile": [
+    {
+      "function": "updateAllNavStates",
+      "file": "cpp-quiz.js",
+      "line": 408,
+      "sampleMs": 80.5
+    },
+    {
+      "function": "(anonymous)",
+      "file": "cpp-quiz.js",
+      "line": 259,
+      "sampleMs": 4.7
+    },
+    {
+      "function": "looksLikeCodeSnippet",
+      "file": "quiz-common.js",
+      "line": 231,
+      "sampleMs": 3.2
+    },
+    {
+      "function": "(anonymous)",
+      "file": "cpp-quiz.js",
+      "line": 336,
+      "sampleMs": 3.1
+    },
+    {
+      "function": "(anonymous)",
+      "file": "theme.js",
+      "line": 4,
+      "sampleMs": 3.1
+    },
+    {
+      "function": "(anonymous)",
+      "file": "cpp-quiz.js",
+      "line": 1,
+      "sampleMs": 3.1
+    },
+    {
+      "function": "getShuffledOrder",
+      "file": "quiz-common.js",
+      "line": 195,
+      "sampleMs": 3.1
+    },
+    {
+      "function": "renderQuestion",
+      "file": "cpp-quiz.js",
+      "line": 514,
+      "sampleMs": 3.1
+    },
+    {
+      "function": "(anonymous)",
+      "file": "cpp-algorithms.js",
+      "line": 1,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "splitQuestionText",
+      "file": "quiz-common.js",
+      "line": 263,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "formatInlineText",
+      "file": "quiz-common.js",
+      "line": 326,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "getUserAnswer",
+      "file": "cpp-quiz.js",
+      "line": 156,
+      "sampleMs": 1.6
+    }
+  ],
+  "navigationProfile": [
+    {
+      "function": "renderQuestion",
+      "file": "cpp-quiz.js",
+      "line": 514,
+      "sampleMs": 9.4
+    },
+    {
+      "function": "encode",
+      "file": "quiz-progress.js",
+      "line": 9,
+      "sampleMs": 6.2
+    },
+    {
+      "function": "updateAllNavStates",
+      "file": "cpp-quiz.js",
+      "line": 408,
+      "sampleMs": 4.7
+    },
+    {
+      "function": "(anonymous)",
+      "file": "cpp-quiz.js",
+      "line": 624,
+      "sampleMs": 4.7
+    },
+    {
+      "function": "safeStorageSet",
+      "file": "quiz-common.js",
+      "line": 29,
+      "sampleMs": 4.7
+    },
+    {
+      "function": "sync",
+      "file": "quiz-common.js",
+      "line": 705,
+      "sampleMs": 4.4
+    },
+    {
+      "function": "highlightOptionStates",
+      "file": "cpp-quiz.js",
+      "line": 493,
+      "sampleMs": 3.2
+    },
+    {
+      "function": "getVisibleItems",
+      "file": "quiz-common.js",
+      "line": 694,
+      "sampleMs": 3.1
+    },
+    {
+      "function": "(anonymous)",
+      "file": "theme.js",
+      "line": 150,
+      "sampleMs": 3.1
+    },
+    {
+      "function": "formatCodeBlock",
+      "file": "quiz-common.js",
+      "line": 363,
+      "sampleMs": 3.1
+    },
+    {
+      "function": "(anonymous)",
+      "file": "cpp-quiz.js",
+      "line": 753,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "buildNavPage",
+      "file": "cpp-quiz.js",
+      "line": 331,
+      "sampleMs": 1.6
+    }
+  ]
+}

@@ -260,6 +260,17 @@
       gap: 0.35rem;
     }
 
+    .question-grid-pages:not([hidden]) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      margin: 0.5rem 0;
+    }
+
+    .question-grid-pages .btn { font-size: 0.8rem; }
+    #question-grid-status { font-size: 0.8rem; color: var(--text-muted); }
+
     @media (max-width: 960px) {
       .question-grid-wrap {
         max-height: 45vh;

@@ -41,8 +41,27 @@ The 2D entry points used about 91% fewer resource bytes. The first switch from a
 
 The loader waits for the selected panel before creating its viewport. Tutorial links retain the requested scenario while the module loads. Failed imports offer a reload. Run `npm run test:labs-lazy-browser` to check deep links, all lab panels, scenario selection, navigation during loading and recovery. Run `npm run measure:labs -- --runs 3 --output reports/labs-loading-local.json` to repeat the measurements.
 
+## C/C++ quiz navigation
+
+The [native CPU baseline](../reports/cpp-quiz-before.json) and [result](../reports/cpp-quiz-after.json) show the cost of the question-number grid. The [4× CPU baseline](../reports/cpp-quiz-before-cpu4.json) and [result](../reports/cpp-quiz-after-cpu4.json) use Chromium's CPU throttling. Each median covers three fresh contexts on Windows 11 at 1280 by 900 on localhost. A separate sampled CPU profile points to grid state updates and roving focus as major startup and navigation costs.
+
+| Metric | Before | After |
+| --- | ---: | ---: |
+| Question number buttons | 1,095 | 100 |
+| Initial DOM elements | 2,369 | 1,378 |
+| DOM ready, native CPU | 158 ms | 146 ms |
+| Ten Next clicks, native CPU | 54 ms | 31 ms |
+| Ten Next clicks, 4× CPU | 317 ms | 206 ms |
+| Filter round trip, 4× CPU | 148 ms | 41 ms |
+
+Click times measure synchronous event handling in the page and exclude paint. The grid shows up to 100 matching numbers at a time. Previous and Next numbers browse the grid without changing the active question. Moving to a question brings its number page into view. The jump field, filters and keyboard navigation remain available.
+
+The 544 KB question bank remains a classic script with the same IDs and ordering. The change reduces DOM and navigation work. It does not reduce the bank download or change the saved-progress format. Keeping the bank intact preserves direct-file use and the existing audit inputs.
+
+Run `npm run test:cpp-grid-browser` for server and direct-file checks of paging, filters, keyboard navigation, deep links and restored answers. Run `npm run measure:cpp-quiz -- --runs 3 --cpu-rate 4 --output reports/cpp-quiz-local.json` to repeat the profile.
+
 ## Follow-up
 
-The C/C++ quiz bank is about 544 KB and supports direct-file use. Any future split needs a compatible file-based loading strategy and stable question IDs and ordering. The SOC guide has a 369 KB HTML document. Profile its rendering and search before splitting its content. Retain the five static pages' direct-file behavior and the server requirement for DSA and labs.
+The C/C++ quiz bank still accounts for about 544 KB. Any future representation change needs to preserve direct-file use, audit inputs, stable question IDs and ordering. The SOC guide has a 369 KB HTML document. Profile its rendering and search before splitting its content. Retain the five static pages' direct-file behavior and the server requirement for DSA and labs.
 
 The SOC guide now loads its search and drills as a classic script so they also work directly from disk. The [static file check](../scripts/static-file-smoke.py) verifies the five pages and exercises the SOC search and a drill. Run `npm run test:static-files`. An ES module adapter exposes the same SOC functions to the Node test suite.

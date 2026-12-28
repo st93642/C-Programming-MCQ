@@ -1,0 +1,154 @@
+{
+  "environment": {
+    "browser": "159.0.8154.6",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "viewport": "1280x900",
+    "network": "localhost, unthrottled, fresh contexts",
+    "cpuRate": 1,
+    "runs": 3
+  },
+  "median": {
+    "domMs": 158,
+    "loadMs": 158,
+    "resourceBytes": 716662,
+    "navButtons": 1095,
+    "domElements": 2369,
+    "tenNextMs": 54,
+    "filterRoundTripMs": 25
+  },
+  "samples": [
+    {
+      "domMs": 173,
+      "loadMs": 173,
+      "resourceBytes": 716662,
+      "navButtons": 1095,
+      "domElements": 2369,
+      "tenNextMs": 54,
+      "filterRoundTripMs": 25
+    },
+    {
+      "domMs": 149,
+      "loadMs": 149,
+      "resourceBytes": 716662,
+      "navButtons": 1095,
+      "domElements": 2369,
+      "tenNextMs": 54,
+      "filterRoundTripMs": 25
+    },
+    {
+      "domMs": 158,
+      "loadMs": 158,
+      "resourceBytes": 716662,
+      "navButtons": 1095,
+      "domElements": 2369,
+      "tenNextMs": 53,
+      "filterRoundTripMs": 24
+    }
+  ],
+  "startupProfile": [
+    {
+      "function": "updateAllNavStates",
+      "file": "cpp-quiz.js",
+      "line": 393,
+      "sampleMs": 23.3
+    },
+    {
+      "function": "readPref",
+      "file": "theme.js",
+      "line": 59,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "updateNavButtonState",
+      "file": "cpp-quiz.js",
+      "line": 366,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "load",
+      "file": "cpp-algorithms.js",
+      "line": 56,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "getVisibleItems",
+      "file": "quiz-common.js",
+      "line": 694,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "countStats",
+      "file": "cpp-quiz.js",
+      "line": 174,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "(anonymous)",
+      "file": "cpp-versions.js",
+      "line": 32,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "(anonymous)",
+      "file": "cpp-quiz.js",
+      "line": 258,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "renderCodeBlock",
+      "file": "quiz-common.js",
+      "line": 537,
+      "sampleMs": 1.6
+    }
+  ],
+  "navigationProfile": [
+    {
+      "function": "getVisibleItems",
+      "file": "quiz-common.js",
+      "line": 694,
+      "sampleMs": 4.7
+    },
+    {
+      "function": "updateAllNavStates",
+      "file": "cpp-quiz.js",
+      "line": 393,
+      "sampleMs": 3.2
+    },
+    {
+      "function": "updateProgressUI",
+      "file": "cpp-quiz.js",
+      "line": 355,
+      "sampleMs": 2.7
+    },
+    {
+      "function": "(anonymous)",
+      "file": "cpp-quiz.js",
+      "line": 592,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "safeStorageSet",
+      "file": "quiz-common.js",
+      "line": 29,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "getShuffledOrder",
+      "file": "quiz-common.js",
+      "line": 195,
+      "sampleMs": 1.6
+    },
+    {
+      "function": "sync",
+      "file": "quiz-common.js",
+      "line": 705,
+      "sampleMs": 1.5
+    },
+    {
+      "function": "updateNavButtonState",
+      "file": "cpp-quiz.js",
+      "line": 366,
+      "sampleMs": 0.3
+    }
+  ]
+}

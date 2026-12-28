@@ -263,5 +263,105 @@
     "fingerprint": "7674edd9977e797c9e67ed4d12127c58054ebd289822e3bc54870c2e5cd167ac",
     "version": "C++",
     "notes": "A definition of const int requires an initializer. An extern declaration that is not a definition can omit it."
+  },
+  "cpp-0041": {
+    "fingerprint": "5c31eaf1fdb29af771687be132177e05b83a14aa6e6b548d91d9c41dbdd3b96d",
+    "version": "C++ / C as specified",
+    "notes": "The conditional operator ?: cannot be overloaded. +, - and << can be overloaded for suitable class or enumeration operands."
+  },
+  "cpp-0042": {
+    "fingerprint": "d6e30acf6ef42b5e628bbccea2441d0519afb84d4fb5325d2b43290e3bbae6a9",
+    "version": "C++ / C as specified",
+    "notes": "A nonthrowing exception specification prevents exceptions from escaping the function. Internal throws and catches are permitted; an escaping exception calls terminate."
+  },
+  "cpp-0043": {
+    "fingerprint": "1de721e91b5272ec68cf460845f4a1b5fb98d1cd77c36f07de843f5d7f73ecb1",
+    "version": "C++ / C as specified",
+    "notes": "Alias templates use a template declaration and using Name = Type. A typedef cannot directly declare an alias template."
+  },
+  "cpp-0044": {
+    "fingerprint": "33d633790b6276c2f6bd4d4eab3454b1594e71d506608a4ea920d702fb82a659",
+    "version": "C++ / C as specified",
+    "notes": "L or l can select long or long long for an integer literal, depending on its value and base. Uppercase L avoids confusion with 1."
+  },
+  "cpp-0045": {
+    "fingerprint": "d980864ddbd793687612c1f5b1d5b700b095f410bfbbe1be11f8d3ba49ab9c95",
+    "version": "C++ / C as specified",
+    "notes": "sizeof(char) is 1 by definition. Other types can also occupy one byte on some implementations."
+  },
+  "cpp-0046": {
+    "fingerprint": "023b6544cac54baa52ecb98b55b2c5a72c8133066346ab6a93e14f405a4cd34f",
+    "version": "C++ / C as specified",
+    "notes": "An extern declaration can name a variable defined in another translation unit. Prior declarations and context can affect linkage."
+  },
+  "cpp-0047": {
+    "fingerprint": "60b940c3a4d235a523213f0d688ed2abd85c7a147748e56486939df57b71e25b",
+    "version": "C++ / C as specified",
+    "notes": "A namespace-scope definition of int x without an initializer has static storage duration and is zero-initialized."
+  },
+  "cpp-0048": {
+    "fingerprint": "4f5c911aea717ed3daa384ad27cd6aa6395649754c3315c02da5145d5113fb2a",
+    "version": "C++ / C as specified",
+    "notes": "final on a class prevents derivation from that class. On a virtual member function it prevents further overriding."
+  },
+  "cpp-0049": {
+    "fingerprint": "b8b798703ca16873c693cf36dc16d44836c3327b30cacddd55e98f93874e5d17",
+    "version": "C++ / C as specified",
+    "notes": "The escape sequence backslash n denotes newline. Backslash zero denotes a zero-valued character, often used as a string terminator."
+  },
+  "cpp-0050": {
+    "fingerprint": "502887245fd4bbcafdf43bde48464a3c54e72a00f3171f43ed8ebf11a55f0afb",
+    "version": "C++ / C as specified",
+    "notes": "Static-storage objects retain storage for the program duration. Dynamic initialization of a function-local static occurs on first passage through its declaration."
+  },
+  "cpp-0051": {
+    "fingerprint": "712d63fbbb578fe7a43a2f16de5d9e0f739e74b669c63e3085d009f589578454",
+    "version": "C++ / C as specified",
+    "notes": "override requires a matching virtual base-class function. A mismatch is ill-formed. virtual alone does not require an override."
+  },
+  "cpp-0052": {
+    "fingerprint": "07eb0cbed9b04ba85a0902c468ac052e1db2c385ab9eeffe411ae1bb477f3898",
+    "version": "C++ / C as specified",
+    "notes": "The size of wchar_t is implementation-defined. char16_t and char32_t express encoding-oriented types whose byte sizes depend on CHAR_BIT."
+  },
+  "cpp-0053": {
+    "fingerprint": "d83cbd2f40a88e2ccaa3f6c142a3c46383ec560dea3ef4af93d357164957fa7b",
+    "version": "C++ / C as specified",
+    "notes": "A constexpr object is const and must satisfy constant-initialization requirements. Its use in a constant expression is subject to the language rules."
+  },
+  "cpp-0054": {
+    "fingerprint": "85c159420c6aa44aa7bf5dc41e963cba3d25885c4e438a40e0047e859e5f484c",
+    "version": "C++ / C as specified",
+    "notes": "static_assert checks a compile-time condition and diagnoses a failed assertion. Runtime assert checks during execution when enabled."
+  },
+  "cpp-0055": {
+    "fingerprint": "938fe04cabffec68e387d1b7a093e98970d62daf879b12dc5fa8edf049ffd23f",
+    "version": "C++ / C as specified",
+    "notes": "Before C++17, register suggested fast access to a local object. It did not require a CPU register and was removed as a storage-class specifier in C++17."
+  },
+  "cpp-0056": {
+    "fingerprint": "d205832ed7e2c13bb0873342a1ed54d217dbf9fecbce6107d214e48d1c7fc2b1",
+    "version": "C++ / C as specified",
+    "notes": "A namespace-scope int without thread_local has static storage duration. An ordinary local has automatic duration; new creates a dynamic-storage object."
+  },
+  "cpp-0057": {
+    "fingerprint": "0be918cbedacffd0c91a219a218b1aaea3781ddda135f0e53dfc42945a7b5a9e",
+    "version": "C++ / C as specified",
+    "notes": "Each thread has its own thread_local instance. Sharing access to an instance through a pointer can still require synchronization."
+  },
+  "cpp-0058": {
+    "fingerprint": "a7ba1623733d046c9bed96d3f63079e25f23407efca220b427df34459e300fa3",
+    "version": "C++ / C as specified",
+    "notes": "Index 2 selects the third array element, 3. The %d conversion matches its int type."
+  },
+  "cpp-0059": {
+    "fingerprint": "73da7618210a86442fc7081bc4a3425d8be5277ec052b1404a5807d0a582acdc",
+    "version": "C++ / C as specified",
+    "notes": "C arrays use zero-based indexing and contiguous elements. C99 supports block-scope variable-length arrays, so bounds need not all be compile-time constants."
+  },
+  "cpp-0060": {
+    "fingerprint": "c803256dfe326b90d072538d4fed34b197e2cdec4ce5d3b507587b322b26cbc2",
+    "version": "C++ / C as specified",
+    "notes": "An array of pointers can contain nulls and addresses of distinct compatible objects. Its elements can hold links used in dynamic structures."
   }
 }

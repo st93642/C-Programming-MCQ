@@ -1,6 +1,6 @@
 {
   "compiler": "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r1) 16.2.0",
-  "questionFingerprint": "44f15ccbb62ac573f48912adce07fb51038a5ac49d5595b3b8b52e1107c9f499",
+  "questionFingerprint": "b2f308bec2562a246a7f8ad131bdd955b0ad4afdfac3384d4eff2a601c9a81a7",
   "tutorial": [
     {
       "id": "ch-complexity",
@@ -1277,5 +1277,5 @@
       "expectedInvalid": false
     }
   ],
-  "bankSha256": "41a3b9ed49e575b142d4cf93e45699f441bf1ca1b561f56f694e96dd0f67f774"
+  "bankSha256": "3087b05c2dde1a126b696caa2a801fec8da3982af94bf144fb1572654ad45945"
 }

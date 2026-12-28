@@ -3,7 +3,7 @@
   "platform": "win32",
   "arch": "x64",
   "fingerprints": {
-    "assets/cpp-quiz-data.js": "41a3b9ed49e575b142d4cf93e45699f441bf1ca1b561f56f694e96dd0f67f774",
+    "assets/cpp-quiz-data.js": "3087b05c2dde1a126b696caa2a801fec8da3982af94bf144fb1572654ad45945",
     "assets/dsa-studio.mjs": "68e2a83a7eb15ab0001ccb24cf4423c4cefc649a3d57d640413727f14db5113b",
     "assets/dsa-quiz-data.mjs": "317f0b340ed959aff886b334548681fb66a5903e619e1aa794704e83768f1406",
     "exam_answers_all_questions.html": "75237bff7f105f6cd146e2947ee2be34f99a7918317092cef5458f1f7284e69c",
@@ -16,7 +16,7 @@
   "counts": {
     "syntax-pass": 251,
     "output-match": 4,
-    "manual-review": 92,
+    "manual-review": 94,
     "expected-error": 2
   },
   "failures": [],
@@ -475,6 +475,26 @@
       "file": "assets/cpp-quiz-data.js",
       "location": "cpp-0025",
       "hash": "e4327a24181f57fbc13adeded257b250af5aae250340c2b7bf7e7be7b0ad0d43",
+      "kind": "illustration-or-unresolved",
+      "outcome": "manual-review",
+      "reason": "Conceptual prompt or fragment could not be extracted"
+    },
+    {
+      "group": "cpp-quiz",
+      "id": "cpp-0045",
+      "file": "assets/cpp-quiz-data.js",
+      "location": "cpp-0045",
+      "hash": "a7098c4eff49d2bfd800d8ae1feea3fd88351325da68fa20940b4b6453534ea0",
+      "kind": "illustration-or-unresolved",
+      "outcome": "manual-review",
+      "reason": "Conceptual prompt or fragment could not be extracted"
+    },
+    {
+      "group": "cpp-quiz",
+      "id": "cpp-0047",
+      "file": "assets/cpp-quiz-data.js",
+      "location": "cpp-0047",
+      "hash": "08e07f3e41cb013d9d5910d083804721e8a7a97e1fb5ff5df2879e1cb61bf944",
       "kind": "illustration-or-unresolved",
       "outcome": "manual-review",
       "reason": "Conceptual prompt or fragment could not be extracted"

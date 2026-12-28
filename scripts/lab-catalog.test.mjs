@@ -9,13 +9,16 @@ const catalog = context.window.labCatalog;
 
 test('lab and track counts use only current checks and distinguish shared labs', () => {
   assert.equal(Object.keys(catalog.labs).length, 26);
-  assert.equal(catalog.tracks.length, 25);
+  assert.equal(catalog.tracks.length, 27);
   const state = { 'memory3d-recursion': true, 'memory3d-raii': true, 'pat3d-trie': true,
     'memory3d-retired': true, 'unknown-check': true };
   assert.equal(catalog.countLabs(state), 2);
   assert.equal(catalog.trackComplete('pat-trees', state), true);
   assert.equal(catalog.trackComplete('pat-search', state), false);
   assert.equal(catalog.countLabs({ 'memory3d-retired': true }), 0);
+  assert.equal(catalog.trackComplete('bit-addition', { 'core-bits': true }), false);
+  assert.equal(catalog.trackComplete('bit-addition', { 'guided-addition': true }), true);
+  assert.equal(catalog.trackComplete('short-circuit', { 'guided-short-circuit': true }), true);
 });
 
 test('each tutorial card has a unique catalog track', () => {

@@ -35,8 +35,12 @@
         const focusClose = function () {
           if (!state.sidebar.classList.contains('is-open')) return;
           if (state.sidebar.contains(document.activeElement)) return;
-          if (state.sidebarClose && getComputedStyle(state.sidebarClose).visibility === 'visible') state.sidebarClose.focus();
-          else if (performance.now() < deadline) window.requestAnimationFrame(focusClose);
+          if (state.sidebarClose && getComputedStyle(state.sidebarClose).visibility === 'visible') {
+            state.sidebarClose.focus();
+            if (state.sidebar.contains(document.activeElement)) return;
+          }
+          // Visibility can change before the browser makes the drawer focusable.
+          if (performance.now() < deadline) window.requestAnimationFrame(focusClose);
         };
         window.requestAnimationFrame(focusClose);
       }

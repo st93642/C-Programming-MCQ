@@ -1,0 +1,144 @@
+{
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "browserChecksIncluded": true,
+  "passed": true,
+  "checks": [
+    {
+      "name": "validation",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 0.41
+    },
+    {
+      "name": "node tests",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 1.69
+    },
+    {
+      "name": "question provenance",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 0.27
+    },
+    {
+      "name": "example audit fingerprints",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 0.14
+    },
+    {
+      "name": "browser-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 20.58
+    },
+    {
+      "name": "static-file-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 1.86
+    },
+    {
+      "name": "accessibility-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 8.88
+    },
+    {
+      "name": "visual-accessibility-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 46.15
+    },
+    {
+      "name": "lab-keyboard-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 32.58
+    },
+    {
+      "name": "view-focus-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 6.9
+    },
+    {
+      "name": "motion-browser-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 32.73
+    },
+    {
+      "name": "interaction-contrast-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 3.42
+    },
+    {
+      "name": "guided-labs-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 7.62
+    },
+    {
+      "name": "study-workflow-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 69.69
+    },
+    {
+      "name": "cpp-grid-browser-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 6.98
+    },
+    {
+      "name": "soc-guide-browser-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 2.7
+    },
+    {
+      "name": "dsa-lazy-browser-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 3.4
+    },
+    {
+      "name": "labs-lazy-browser-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 12.05
+    },
+    {
+      "name": "astar-browser-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 6.18
+    },
+    {
+      "name": "allocator-browser-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 6
+    },
+    {
+      "name": "optimizer-browser-smoke.py",
+      "status": "pass",
+      "exitCode": 0,
+      "seconds": 5.72
+    }
+  ],
+  "environment": {
+    "distribution": "Ubuntu 26.04.1 LTS on WSL 2",
+    "node": "22.24.0",
+    "npm": "10.9.9",
+    "bun": "1.5.0",
+    "python": "3.14.4",
+    "playwright": "1.66.1",
+    "chromium": "161.0.8219.4",
+    "install": "bun install --frozen-lockfile in a fresh copy",
+    "device": "WSL virtual environment"
+  }
+}

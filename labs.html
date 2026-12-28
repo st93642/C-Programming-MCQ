@@ -9,7 +9,7 @@
   <link rel="canonical" href="labs.html">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <meta property="og:title" content="Interactive Labs">
-  <meta property="og:description" content="Explore 26 interactive C/C++20/23, DSA (DSU, Bellman-Ford, Floyd-Warshall, Max-Flow, graphs, DP, tries, segment trees, AVL), Linux kernel, routing/DNS, systems, and SOC labs plus 25 guided tutorial tracks.">
+    <meta property="og:description" content="Explore 26 interactive C/C++20/23, DSA (DSU, Bellman-Ford, Floyd-Warshall, Max-Flow, graphs, DP, tries, segment trees, AVL), Linux kernel, routing/DNS, systems, and SOC labs plus 27 guided tutorial tracks.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="assets/theme.css">
   <link rel="stylesheet" href="assets/labs.css">
@@ -887,15 +887,15 @@
           <span class="kicker">Structured Learning Paths &amp; Deep-Dive Notes</span>
           <h2>Guided Tutorial Tracks</h2>
         </div>
-        <span class="lab-meta-inline">25 structured tracks &middot; Expandable C/C++, Linux, Networking &amp; DSA lessons &amp; exam traps</span>
+        <span class="lab-meta-inline">27 structured tracks &middot; Expandable C/C++, Linux, Networking &amp; DSA lessons &amp; exam traps</span>
       </div>
 
       <div class="labs-filter-bar" style="margin-bottom:0.85rem">
         <div class="labs-filter-group" role="group" aria-label="Filter tutorial tracks by topic">
-          <button type="button" class="lab-chip" data-track-filter="all" aria-pressed="true">All Tracks (25)</button>
+          <button type="button" class="lab-chip" data-track-filter="all" aria-pressed="true">All Tracks (27)</button>
           <button type="button" class="lab-chip" data-track-filter="dsa" aria-pressed="false">DSA &amp; Algorithms (7)</button>
           <button type="button" class="lab-chip" data-track-filter="cpp" aria-pressed="false">C++ &amp; OOP (8)</button>
-          <button type="button" class="lab-chip" data-track-filter="systems" aria-pressed="false">Systems &amp; OS (7)</button>
+          <button type="button" class="lab-chip" data-track-filter="systems" aria-pressed="false">Systems &amp; OS (9)</button>
           <button type="button" class="lab-chip" data-track-filter="net-soc" aria-pressed="false">Net &amp; SOC (3)</button>
         </div>
       </div>
@@ -1667,6 +1667,20 @@ for (int k = 0; k &lt; n; ++k)
             <a class="tutorial-card-link" href="cpp-questions.html?category=Memory%20Management">Memory Practice &rarr;</a>
           </div>
         </article>
+        <article class="tutorial-card" data-track-lab="bits" data-track-cat="systems" data-track-id="bit-addition">
+          <div class="tutorial-card-meta"><span>Track 26 &middot; Binary Arithmetic</span><span class="tutorial-card-status">Interactive Lab</span></div>
+          <h3>Predict an 8-bit Sum</h3>
+          <p>Follow carry propagation from the least significant bit and inspect the final carry out.</p>
+          <div class="tutorial-card-actions"><button type="button" class="btn btn-secondary lab3d-btn-sm" data-jump-lab="bits" data-jump-guided="guided-addition">Open Addition Practice</button>
+            <a class="tutorial-card-link" href="cpp-questions.html?question=cpp-0094">Related bitwise question &rarr;</a></div>
+        </article>
+        <article class="tutorial-card" data-track-lab="trace" data-track-cat="systems" data-track-id="short-circuit">
+          <div class="tutorial-card-meta"><span>Track 27 &middot; Expression Evaluation</span><span class="tutorial-card-status">Interactive Lab</span></div>
+          <h3>Predict Short-Circuit Evaluation</h3>
+          <p>Trace built-in logical operators and see when the right operand is skipped.</p>
+          <div class="tutorial-card-actions"><button type="button" class="btn btn-secondary lab3d-btn-sm" data-jump-lab="trace" data-jump-guided="guided-short-circuit">Open Short-Circuit Practice</button>
+            <a class="tutorial-card-link" href="cpp-questions.html?question=cpp-0418">Related logical operator question &rarr;</a></div>
+        </article>
       </div>
     </section>
   </main>
@@ -1682,6 +1696,8 @@ for (int k = 0; k &lt; n; ++k)
   <script src="assets/lab-bits.js"></script>
   <script src="assets/lab-gates.js"></script>
   <script src="assets/lab-trace.js"></script>
+  <script src="assets/guided-lab-models.js"></script>
+  <script src="assets/guided-labs.js"></script>
   <script src="assets/lab-load-status.js"></script>
   <script type="module" src="assets/labs3d/boot3d.mjs"></script>
 </body>

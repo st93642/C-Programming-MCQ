@@ -225,7 +225,7 @@ function bindCurriculumJumpLinks(selectScenario) {
         }
         window.mcqLabs.selectLab(target, { updateHash: true });
         if (scenario) selectScenario(target, scenario);
-        const panel = document.getElementById(`panel-${target}`);
+        const panel = document.getElementById(btn.getAttribute('data-jump-guided') || `panel-${target}`);
         if (panel) panel.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 'instant' : 'smooth', block: 'start' });
       }
     });
@@ -341,6 +341,13 @@ function boot3d() {
   bindTutorialFilterBar();
   bindCurriculumJumpLinks((id, scenario) => { scenarios.set(id, scenario); applyScenario(id); });
   attachCoreLabChecks();
+  // Classic core labs mount on DOMContentLoaded. Keep guided practice after
+  // their exploratory controls even when this module runs before that event.
+  if (document.readyState === 'interactive') {
+    document.addEventListener('DOMContentLoaded', () => window.mountGuidedLabs?.(renderConceptCheck), { once: true });
+  } else {
+    window.mountGuidedLabs?.(renderConceptCheck);
+  }
   updateMasteryUI();
 
   // Sync initial active lab

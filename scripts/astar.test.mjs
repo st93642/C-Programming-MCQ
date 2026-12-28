@@ -77,7 +77,7 @@ test('lab and tutorial counts agree with the navigation', () => {
   const tabs = [...html.matchAll(/data-lab="([^"]+)"\s+data-category="([^"]+)"/g)];
   const tracks = [...html.matchAll(/data-track-lab="([^"]+)"\s+data-track-cat="([^"]+)"/g)];
   assert.equal(new Set(tabs.map(match => match[1])).size, 26);
-  assert.equal(tracks.length, 25);
+  assert.equal(tracks.length, 27);
   assert.ok(tabs.some(match => match[1] === 'astar' && match[2] === 'dsa'));
   assert.ok(tracks.some(match => match[1] === 'astar' && match[2] === 'dsa'));
   for (const [kind, matches] of [['lab', tabs], ['track', tracks]]) {

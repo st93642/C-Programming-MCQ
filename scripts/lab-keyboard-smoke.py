@@ -27,7 +27,7 @@ actions = {
     "stl3d": r"^push_back\(\)$", "ds3d": r"^Insert Key$",
     "pat3d": r"^Search Prefix$", "soc3d": r"^Send Attack Burst$",
     "allocator": r"^Allocate$", "bits": r"^Operand A bit 0\b",
-    "gates": r"^Input A\b",
+    "gates": r"^Input A\b", "trace": r"^Next$",
 }
 try:
     for _ in range(60):
@@ -116,10 +116,10 @@ try:
                 assert after != before, (width, lab, "status did not change")
                 if lab in ("pointers", "trace"):
                     assert panel.locator('[data-lab-status-audit="persistent"]').count() == 1, (lab, "live region replaced")
-                check_id = panel.locator(".concept-check").get_attribute("data-check-id")
+                check_id = panel.locator(".concept-check").first.get_attribute("data-check-id")
                 assert page.evaluate("([lab, id]) => window.labCatalog.labs[lab].includes(id)", [lab, check_id]), (lab, check_id)
                 if lab in ("pointers", "bits", "gates", "trace", "memory3d"):
-                    check = panel.locator(".concept-check")
+                    check = panel.locator(".concept-check").first
                     expect(check).to_have_count(1)
                     option = check.locator(".concept-opt-btn").first
                     option.click()

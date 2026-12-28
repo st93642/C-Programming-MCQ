@@ -1,5 +1,17 @@
 # Page performance
 
+## Device interaction measurements
+
+Run `npm run measure:device-interactions -- --runs 3 --output reports/device-interactions-local.json` with Playwright for Python and Chromium installed. The script starts a local server and measures the first switch from A* to the memory 3D lab, a 1.2-second idle sample, a 1.2-second playback sample and twelve SOC guide scroll jumps separately. It records the WebGL renderer, animation frame intervals and draw calls. The browser must support WebGL for this measurement.
+
+Use `--width` and `--height` to change the viewport. These options emulate viewport size only. Record the device, browser, renderer, power mode and any throttling when collecting physical-device results. Repeat the same runs before and after a performance change. The script runs a local browser, so a phone-sized viewport on a desktop does not establish phone performance.
+
+The [desktop sample](../reports/device-interactions-desktop.json) and [narrow sample](../reports/device-interactions-narrow.json) each cover three runs on Windows 11 with Chromium 159 and SwiftShader. The browser used localhost without throttling. Median first 3D opening took 2,112 ms at 1280 by 900 and 2,021 ms at 390 by 844. Both idle samples recorded zero draw calls. Playback recorded 17 draw calls in 1.2 seconds at each size. The twelve SOC scroll jumps took 396 ms and 397 ms respectively. These samples include browser automation and software rendering. No physical-device comparison or performance improvement is established by these results.
+
+## Linux portability
+
+A fresh copy installed with Bun 1.5.0 using the frozen lockfile on Ubuntu 26.04.1 LTS under WSL 2. Node 22.24.0, Python 3.14.4, Playwright 1.66.1 and Chromium 161 ran the full acceptance suite successfully. The [report](../reports/portability-ubuntu-acceptance.json) includes individual checks and timings. The suite exercised the five direct-file pages and the server-backed study pages. WSL provides a Linux userland and kernel environment on the Windows host. Native Linux hardware and physical mobile devices remain unmeasured.
+
 ## Measurement method
 
 Run `npm run measure:pages -- --runs 3 --output reports/page-performance-local.json` with Playwright for Python and Chromium installed. Set `CHROMIUM_EXECUTABLE` to use an existing Chromium executable. The script starts the Express server on an available local port.

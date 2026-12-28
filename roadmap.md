@@ -13,17 +13,14 @@ Keep only open work here. When a task passes its acceptance check, record the ev
 
 ## Expansion and release quality
 
-### E1 · Add guided visual practice where tracks are missing
+### E1 · Collect learner feedback on visual labs
 
-- [ ] Collect learner feedback on A*, allocator and optimization exercises. Use the [lab inventory](docs/interactive-lab-inventory.md) to plan dedicated Bits and Expression Trace tracks after L1 and L2.
-- [ ] Start with a prediction exercise that animates carry propagation through eight bits. Then show which operands short-circuit evaluation skips. Synchronize highlights, values and a text trace with one deterministic step sequence.
-- [ ] Add step, replay, speed, pause and reset controls, a reduced-motion path, and links to matching quiz items. Check edge cases and keyboard completion before publishing each track.
+- [ ] Collect learner feedback on A*, allocator and optimization exercises. Record the tasks attempted, points of confusion and any changes that follow.
 
-**Accept when** learners can predict, replay and explain each result without relying on motion or color. Tests compare every frame with the model and verify track-specific progress.
+**Accept when** feedback from actual learners is recorded and reviewed. The guided Bits and Expression Trace exercises and their automated evidence are in the [lab inventory](docs/interactive-lab-inventory.md).
 
-### E2 · Verify portability and device performance
+### E2 · Verify physical-device performance
 
-- [ ] Run a clean install and `npm run test:acceptance` on another operating system. Exercise the five direct-file pages and both server-backed pages. Record versions and isolate platform-specific failures.
 - [ ] Repeat the [performance measurements](docs/page-performance.md) on a physical phone and a desktop with WebGL enabled. Measure first 3D opening, playback, idle rendering and SOC scrolling separately. Compare the same interactions before and after any optimization.
 
-**Accept when** the clean run is reproducible and the device report identifies measurable regressions, conditions and tradeoffs. Keep compiler runs and manual accessibility results separate from automated acceptance.
+**Accept when** the device report identifies measurable regressions, conditions and tradeoffs. The clean Ubuntu WSL install and full acceptance run are recorded in the [portability report](reports/portability-ubuntu-acceptance.json). Keep compiler runs and manual accessibility results separate from automated acceptance.

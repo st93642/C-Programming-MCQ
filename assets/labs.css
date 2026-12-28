@@ -1868,3 +1868,62 @@ html:not(.dark) .lab3d-dock {
 @media (prefers-reduced-motion: reduce) {
   .optimizer-edge.is-active { animation: none; }
 }
+/* Guided arithmetic and expression practice */
+.guided-practice {
+  margin-block: 2rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--border, #64748b);
+}
+.guided-inputs, .guided-controls, .guided-prediction {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .75rem;
+  margin-block: 1rem;
+}
+.guided-practice label { display: grid; gap: .3rem; font-weight: 600; }
+.guided-practice input, .guided-practice select {
+  max-width: 100%;
+  min-height: 2.5rem;
+  padding: .35rem .55rem;
+  border: 1px solid #64748b;
+  border-radius: .4rem;
+  background: var(--surface, #fff);
+  color: inherit;
+}
+.dark .guided-practice input, .dark .guided-practice select { background: #172033; }
+.guided-visual {
+  display: grid;
+  gap: .5rem;
+  padding: .8rem;
+  border: 1px solid #64748b;
+  border-radius: .6rem;
+}
+.guided-bit-row {
+  display: grid;
+  grid-template-columns: minmax(2.5rem, 1fr) repeat(8, minmax(1.35rem, 1fr));
+  align-items: center;
+  gap: .2rem;
+}
+.guided-bit, .guided-expression {
+  border: 1px solid #64748b;
+  border-radius: .3rem;
+  padding: .35rem .15rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.guided-bit.is-current, .guided-expression.is-current {
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+  font-weight: 800;
+}
+.dark .guided-bit.is-current, .dark .guided-expression.is-current { outline-color: #93c5fd; }
+.guided-trace .is-current { font-weight: 700; text-decoration: underline; }
+.guided-practice [data-feedback], .guided-practice [data-step] { min-height: 1.5em; }
+.guided-practice :focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+.dark .guided-practice :focus-visible { outline-color: #93c5fd; }
+@media (max-width: 420px) {
+  .guided-visual { padding: .35rem; }
+  .guided-bit-row { gap: .1rem; grid-template-columns: 2.2rem repeat(8, minmax(0, 1fr)); }
+  .guided-practice select { width: 100%; }
+}

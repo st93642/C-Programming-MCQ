@@ -72,4 +72,12 @@ Collect learner feedback on grid editing, policy comparison, allocator traces an
 
 Core lab challenges remain outside the simulator redraw area. Scenario challenges retain their controls and feedback until the challenge ID changes, including in the DSA studio. The keyboard smoke test checks core redraws and focus during Memory playback at mobile and desktop widths.
 
-The current catalog has 26 labs and 25 guided tracks. [The shared catalog](../assets/lab-catalog.js) counts each lab once after any current check is solved. The two specialized-tree tracks use separate scenario lists. Retired checks do not contribute to totals. The Home and Labs browser test checks these counts together.
+The current catalog has 26 labs and 27 guided tracks. [The shared catalog](../assets/lab-catalog.js) counts each lab once after any current check is solved. The specialized-tree and new guided practice tracks use separate checks. Retired checks do not contribute to totals. The Home and Labs browser test checks these counts together.
+
+## Guided binary addition and short-circuit evaluation
+
+The [binary addition exercise](../labs.html#bits) predicts the low byte of two unsigned inputs. Its ten frames show the initial state, each of eight bit additions with carry in and out, and the final low byte and carry out. The model uses arithmetic modulo 256 for the low byte. The carry out is shown separately.
+
+The [expression exercise](../labs.html#trace) predicts the result of built-in logical AND or OR. The AND example uses integer division and skips division when x is zero. The OR example uses a simulated Boolean-returning function. These rules do not describe overloaded logical operators.
+
+Both exercises support manual stepping, replay, speed selection and pause. Reduced motion disables timed playback. Changing inputs clears the prediction. Each track has its own concept check and a link to a related quiz question. Run `node --test scripts/guided-labs.test.mjs` to check all 65,536 byte pairs and the expression cases. Run `npm run test:guided-labs` with Playwright for Python and Chromium to check the interface.

@@ -27,11 +27,15 @@
     ids[lab] = checks[lab].map(function (scenario) { return lab + '-' + scenario; });
   });
   ['pointers', 'bits', 'gates', 'trace'].forEach(function (lab) { ids[lab] = ['core-' + lab]; });
+  ids.bits.push('guided-addition');
+  ids.trace.push('guided-short-circuit');
   ['astar', 'allocator', 'optimizer'].forEach(function (lab) { ids[lab] = [lab + '-check']; });
   var tracks = Object.keys(ids).filter(function (lab) { return lab !== 'bits' && lab !== 'trace' && lab !== 'pat3d'; })
     .map(function (lab) { return { id: lab, lab: lab, checks: ids[lab] }; });
   tracks.push({ id: 'pat-trees', lab: 'pat3d', checks: ['pat3d-trie', 'pat3d-segtree'] },
-    { id: 'pat-search', lab: 'pat3d', checks: ['pat3d-window', 'pat3d-bsearch'] });
+    { id: 'pat-search', lab: 'pat3d', checks: ['pat3d-window', 'pat3d-bsearch'] },
+    { id: 'bit-addition', lab: 'bits', checks: ['guided-addition'] },
+    { id: 'short-circuit', lab: 'trace', checks: ['guided-short-circuit'] });
   function complete(list, state) {
     return list.some(function (id) { return state && state[id] === true; });
   }

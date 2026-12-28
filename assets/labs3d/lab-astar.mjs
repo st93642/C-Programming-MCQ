@@ -2,38 +2,48 @@ import { astarPreset, gridHeuristic, runAstar } from './sim-astar.mjs';
 
 export function initAstarLab(panel, { renderConceptCheck }) {
   panel.innerHTML =
-    '<h2>A* Pathfinding Lab</h2>' +
-    '<p>Build a grid, compare Manhattan distance with a zero heuristic, and inspect how the search chooses its next cell.</p>' +
-    '<p>Moves are horizontal or vertical, each with cost 1. Walls cannot be crossed. Coordinates start at (0, 0) in the top left.</p>' +
-    '<div class="astar-controls">' +
-      '<label>Map <select id="astar-map"><option value="barrier">Barrier detour</option><option value="open">Open field</option><option value="sealed">Sealed goal</option><option value="custom">Custom map</option></select></label>' +
-      '<label>Heuristic <select id="astar-mode"><option value="manhattan">Manhattan</option><option value="zero">Zero (Dijkstra)</option></select></label>' +
-      '<label>Grid tool <select id="astar-tool"><option value="inspect">Inspect</option><option value="wall">Toggle wall</option><option value="start">Move start</option><option value="goal">Move goal</option></select></label>' +
-      '<button type="button" class="btn btn-secondary" id="astar-restore">Restore map</button>' +
+    '<div class="lab-panel-head">' +
+      '<div>' +
+        '<span class="kicker">DSA &amp; Graph Search &middot; Interactive 2D Grid</span>' +
+        '<h2>A* Pathfinding Lab</h2>' +
+      '</div>' +
+      '<span class="lab-meta-inline">4-neighbor grid &middot; Manhattan vs Dijkstra (h = 0)</span>' +
     '</div>' +
-    '<p class="astar-legend">Legend · S start · G goal · # wall · O open · X expanded · C current · P final path</p>' +
-    '<p>Use arrow keys to move around the grid. Press Enter or Space to apply the selected tool.</p>' +
-    '<div class="astar-scroll" role="region" aria-label="Scrollable pathfinding grid" tabindex="0"><div id="astar-grid" role="grid" aria-label="Pathfinding cells"></div></div>' +
-    '<p id="astar-notice" role="status"></p>' +
-    '<p id="astar-inspect" class="astar-inspect"></p>' +
-    '<h3>Next open cells in priority order</h3><ol id="astar-frontier" class="astar-frontier"></ol>' +
-    '<div class="astar-controls">' +
-      '<button type="button" class="btn btn-secondary" id="astar-prev">Previous</button>' +
-      '<button type="button" class="btn btn-secondary" id="astar-next">Next</button>' +
-      '<button type="button" class="btn" id="astar-play">Play</button>' +
-      '<button type="button" class="btn btn-secondary" id="astar-reset">Reset search</button>' +
-      '<label>Speed <select id="astar-speed"><option value="1000">Slow</option><option value="600" selected>Normal</option><option value="300">Fast</option></select></label>' +
+    '<p class="lab-guide"><strong>How to use:</strong> Build a grid, compare Manhattan distance with a zero heuristic, and inspect how the search chooses its next cell. Moves are horizontal or vertical (cost 1). Walls cannot be crossed. Coordinates start at (0, 0) in the top left.</p>' +
+    '<div class="lab-subcard">' +
+      '<div class="astar-controls">' +
+        '<label>Map <select id="astar-map"><option value="barrier">Barrier detour</option><option value="open">Open field</option><option value="sealed">Sealed goal</option><option value="custom">Custom map</option></select></label>' +
+        '<label>Heuristic <select id="astar-mode"><option value="manhattan">Manhattan</option><option value="zero">Zero (Dijkstra)</option></select></label>' +
+        '<label>Grid tool <select id="astar-tool"><option value="inspect">Inspect</option><option value="wall">Toggle wall</option><option value="start">Move start</option><option value="goal">Move goal</option></select></label>' +
+        '<button type="button" class="btn btn-secondary" id="astar-restore">Restore map</button>' +
+      '</div>' +
+      '<p class="astar-legend">Legend &middot; S start &middot; G goal &middot; # wall &middot; O open &middot; X expanded &middot; C current &middot; P final path</p>' +
+      '<p class="card-meta">Use arrow keys to move around the grid. Press Enter or Space to apply the selected tool.</p>' +
+      '<div class="astar-scroll" role="region" aria-label="Scrollable pathfinding grid" tabindex="0"><div id="astar-grid" role="grid" aria-label="Pathfinding cells"></div></div>' +
+      '<p id="astar-notice" role="status"></p>' +
+      '<p id="astar-inspect" class="astar-inspect"></p>' +
+      '<h3 class="lab-subcard-title">Next open cells in priority order</h3><ol id="astar-frontier" class="astar-frontier"></ol>' +
     '</div>' +
-    '<label for="astar-step">Search step</label><input id="astar-step" type="range" min="0" max="1" value="0">' +
-    '<p id="astar-status" role="status"></p>' +
-    '<p id="astar-comparison"></p>' +
-    '<h3>Try a challenge</h3>' +
-    '<ol><li>On the barrier map, predict the shortest path length before playing.</li>' +
-    '<li>Compare the number of expanded cells with both heuristics. The goal counts as expanded.</li>' +
-    '<li>Seal the goal or move it into a reachable area. Explain why the search stops.</li></ol>' +
-    '<details><summary>Worked guidance</summary><p>The barrier map requires a detour through the bottom row. Both heuristics find a shortest path. A zero heuristic orders cells by distance already traveled. Manhattan distance estimates the remaining moves without crossing walls.</p></details>' +
-    '<p><a href="dsa.html#ch-graphs">Graph algorithms tutorial</a> · <a href="dsa.html?topic=graphs#quizzes">Graph quiz practice</a></p>' +
-    '<p>Reference <a href="https://web.stanford.edu/class/ee365/lectures/astar.pdf">Stanford EE365 A* lecture</a>.</p>';
+    '<div class="lab-subcard">' +
+      '<div class="astar-controls">' +
+        '<button type="button" class="btn btn-secondary" id="astar-prev">Previous</button>' +
+        '<button type="button" class="btn btn-secondary" id="astar-next">Next</button>' +
+        '<button type="button" class="btn btn-primary" id="astar-play">Play</button>' +
+        '<button type="button" class="btn btn-secondary" id="astar-reset">Reset search</button>' +
+        '<label>Speed <select id="astar-speed"><option value="1000">Slow</option><option value="600" selected>Normal</option><option value="300">Fast</option></select></label>' +
+      '</div>' +
+      '<label for="astar-step">Search step</label><input id="astar-step" type="range" min="0" max="1" value="0">' +
+      '<p id="astar-status" class="lab-status" role="status"></p>' +
+      '<p id="astar-comparison" class="card-meta"></p>' +
+    '</div>' +
+    '<div class="lab-subcard">' +
+      '<h3 class="lab-subcard-title">Try a challenge</h3>' +
+      '<ol class="lab-lesson-list"><li>On the barrier map, predict the shortest path length before playing.</li>' +
+      '<li>Compare the number of expanded cells with both heuristics. The goal counts as expanded.</li>' +
+      '<li>Seal the goal or move it into a reachable area. Explain why the search stops.</li></ol>' +
+      '<details class="tutorial-deep"><summary>Worked guidance</summary><div class="tutorial-deep-body"><p>The barrier map requires a detour through the bottom row. Both heuristics find a shortest path. A zero heuristic orders cells by distance already traveled. Manhattan distance estimates the remaining moves without crossing walls.</p></div></details>' +
+      '<p class="card-meta"><a href="dsa.html#ch-graphs">Graph algorithms tutorial</a> &middot; <a href="dsa.html?topic=graphs#quizzes">Graph quiz practice</a> &middot; <a href="labs.html#panel-graph3d">3D Graph Algorithms lab</a> &middot; Reference: <a href="https://web.stanford.edu/class/ee365/lectures/astar.pdf" target="_blank" rel="noopener noreferrer">Stanford EE365 A* lecture</a></p>' +
+    '</div>';
   const el = id => panel.querySelector('#astar-' + id);
   let baseMap = 'barrier', map = astarPreset(baseMap), mode = 'manhattan';
   let result, comparison, step = 0, selected = map.start, timer = null, visible = !panel.hidden;

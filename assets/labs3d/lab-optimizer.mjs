@@ -4,32 +4,43 @@ const svgNS = 'http://www.w3.org/2000/svg';
 
 export function initOptimizerLab(panel, { renderConceptCheck }) {
   panel.innerHTML =
-    '<h2>Compiler Optimization Lab</h2>' +
-    '<p>Follow a pure integer function from source expressions to a smaller intermediate representation (IR). Change the inputs and inspect how each pass preserves the return value.</p>' +
-    '<p>This teaching model uses straight-line, signed integer arithmetic with no side effects. It does not generate machine code or model branches, memory or undefined overflow.</p>' +
-    '<div class="optimizer-controls">' +
-      '<label>Example <select id="optimizer-example"></select></label>' +
-      '<label>Input x <input id="optimizer-x" type="number" min="-20" max="20" step="1" value="4"></label>' +
-      '<label>Input y <input id="optimizer-y" type="number" min="-20" max="20" step="1" value="3"></label>' +
-    '</div><p id="optimizer-input-status" role="status"></p>' +
-    '<div class="optimizer-stages" role="group" aria-label="Optimization stages" id="optimizer-stages"></div>' +
-    '<div class="optimizer-controls">' +
-      '<button class="btn btn-secondary" type="button" id="optimizer-prev">Previous pass</button>' +
-      '<button class="btn" type="button" id="optimizer-play">Play passes</button>' +
-      '<button class="btn btn-secondary" type="button" id="optimizer-next">Next pass</button>' +
-      '<button class="btn btn-secondary" type="button" id="optimizer-reset">Reset</button>' +
-    '</div><p id="optimizer-status" role="status"></p>' +
-    '<div class="lab-split"><section class="lab-subcard"><h3>Source function</h3><ol class="optimizer-source" id="optimizer-source"></ol></section>' +
-      '<section class="lab-subcard"><h3>Changes in this pass</h3><p id="optimizer-description"></p><ul id="optimizer-changes"></ul></section></div>' +
-    '<h3>Value dependencies</h3><p>Each arrow carries a value to a later calculation. Select an IR instruction below to highlight its inputs and source line.</p>' +
-    '<div class="optimizer-graph-wrap"><svg id="optimizer-graph" aria-hidden="true"></svg></div>' +
-    '<div class="allocator-table-wrap"><table class="optimizer-table"><caption>Executed IR for the current inputs</caption><thead><tr><th scope="col">Instruction</th><th scope="col">Value</th><th scope="col">Source line</th></tr></thead><tbody id="optimizer-ir"></tbody></table></div>' +
-    '<p id="optimizer-result"></p>' +
-    '<h3>Try a challenge</h3><ol><li>Use Combined passes and advance to Fold and propagate. Find the constant that replaces the multiplication.</li>' +
-      '<li>Advance to Reuse expressions and identify the reused temporary.</li>' +
-      '<li>Advance to Remove dead code. Change y and check that the return value still matches the original.</li></ol>' +
-    '<details><summary>Worked guidance</summary><p>The scale becomes 12. The two instances of x + 12 share one temporary. The unused multiplication is removed because it has no effect on the return value.</p></details>' +
-    '<p><a href="labs.html#panel-comp3d">Build and linker lab</a> · <a href="https://opencs.aalto.fi/en/courses/programming-languages/part-7/3-compiler-optimization-techniques">Aalto compiler optimization techniques</a></p>' +
+    '<div class="lab-panel-head">' +
+      '<div>' +
+        '<span class="kicker">Compilers &amp; IR &middot; Pass Pipeline Visualizer</span>' +
+        '<h2>Compiler Optimization Lab</h2>' +
+      '</div>' +
+      '<span class="lab-meta-inline">Constant folding &middot; CSE &middot; Dead-code elimination</span>' +
+    '</div>' +
+    '<p class="lab-guide"><strong>How to use:</strong> Follow a pure integer function from source expressions to a smaller intermediate representation (IR). Change inputs x and y and step across each optimization pass to confirm semantic equivalence.</p>' +
+    '<div class="lab-subcard">' +
+      '<div class="optimizer-controls">' +
+        '<label>Example <select id="optimizer-example"></select></label>' +
+        '<label>Input x <input id="optimizer-x" type="number" min="-20" max="20" step="1" value="4"></label>' +
+        '<label>Input y <input id="optimizer-y" type="number" min="-20" max="20" step="1" value="3"></label>' +
+      '</div><p id="optimizer-input-status" role="status"></p>' +
+      '<div class="optimizer-stages" role="group" aria-label="Optimization stages" id="optimizer-stages"></div>' +
+      '<div class="optimizer-controls">' +
+        '<button class="btn btn-secondary" type="button" id="optimizer-prev">Previous pass</button>' +
+        '<button class="btn btn-primary" type="button" id="optimizer-play">Play passes</button>' +
+        '<button class="btn btn-secondary" type="button" id="optimizer-next">Next pass</button>' +
+        '<button class="btn btn-secondary" type="button" id="optimizer-reset">Reset</button>' +
+      '</div><p id="optimizer-status" class="lab-status" role="status"></p>' +
+    '</div>' +
+    '<div class="lab-split"><section class="lab-subcard"><h3 class="lab-subcard-title">Source function</h3><ol class="optimizer-source" id="optimizer-source"></ol></section>' +
+      '<section class="lab-subcard"><h3 class="lab-subcard-title">Changes in this pass</h3><p id="optimizer-description"></p><ul id="optimizer-changes"></ul></section></div>' +
+    '<div class="lab-subcard">' +
+      '<h3 class="lab-subcard-title">Value dependencies</h3><p class="card-meta">Each arrow carries a value to a later calculation. Select an IR instruction below to highlight its inputs and source line.</p>' +
+      '<div class="optimizer-graph-wrap"><svg id="optimizer-graph" aria-hidden="true"></svg></div>' +
+      '<div class="allocator-table-wrap"><table class="optimizer-table"><caption>Executed IR for the current inputs</caption><thead><tr><th scope="col">Instruction</th><th scope="col">Value</th><th scope="col">Source line</th></tr></thead><tbody id="optimizer-ir"></tbody></table></div>' +
+      '<p id="optimizer-result" class="lab-status"></p>' +
+    '</div>' +
+    '<div class="lab-subcard">' +
+      '<h3 class="lab-subcard-title">Try a challenge</h3><ol class="lab-lesson-list"><li>Use Combined passes and advance to Fold and propagate. Find the constant that replaces the multiplication.</li>' +
+        '<li>Advance to Reuse expressions and identify the reused temporary.</li>' +
+        '<li>Advance to Remove dead code. Change y and check that the return value still matches the original.</li></ol>' +
+      '<details class="tutorial-deep"><summary>Worked guidance</summary><div class="tutorial-deep-body"><p>The scale becomes 12. The two instances of x + 12 share one temporary. The unused multiplication is removed because it has no effect on the return value.</p></div></details>' +
+      '<p class="card-meta"><a href="labs.html#panel-comp3d">Build and linker lab</a> &middot; <a href="cpp-questions.html#module-templates">C++ templates &amp; deduction module</a> &middot; Reference: <a href="https://opencs.aalto.fi/en/courses/programming-languages/part-7/3-compiler-optimization-techniques" target="_blank" rel="noopener noreferrer">Aalto compiler optimization techniques</a></p>' +
+    '</div>' +
     '<div id="optimizer-check"></div>';
   const el = name => panel.querySelector('#optimizer-' + name);
   for (const [id, example] of Object.entries(OPTIMIZER_EXAMPLES)) {

@@ -284,8 +284,16 @@
       var isActive = tabId === id;
       tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
       tab.setAttribute('tabindex', isActive ? '0' : '-1');
-      if (isActive && opts.focusTab) {
-        tab.focus();
+      if (isActive) {
+        if (opts.focusTab) {
+          tab.focus();
+        }
+        var tablistEl = tab.parentElement;
+        if (tablistEl && !tablistEl.classList.contains('is-expanded') && typeof tab.scrollIntoView === 'function') {
+          try {
+            tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          } catch (e) {}
+        }
       }
     }
 
@@ -321,6 +329,15 @@
   function bindTabs() {
     var tablist = document.querySelector('.lab-tablist[role="tablist"]');
     if (!tablist) return;
+
+    var gridToggle = document.getElementById('labs-grid-toggle');
+    if (gridToggle) {
+      gridToggle.addEventListener('click', function () {
+        var expanded = tablist.classList.toggle('is-expanded');
+        gridToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        gridToggle.textContent = expanded ? 'Compact strip' : 'Show all 26';
+      });
+    }
 
     tablist.addEventListener('click', function (ev) {
       var btn = ev.target && ev.target.closest ? ev.target.closest('.lab-tab[role="tab"]') : null;

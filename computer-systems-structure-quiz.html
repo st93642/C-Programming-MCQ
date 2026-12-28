@@ -129,6 +129,7 @@
             <p class="quiz-subtitle"><span id="header-total-count">210</span> multiple-choice questions with saved progress, instant checking, and reconstructed exam diagrams.</p>
           </div>
           <div class="quiz-controls no-print">
+            <a href="#systems-modules" class="btn btn-ghost">2 Study Modules &darr;</a>
             <div class="timer-pill" aria-label="Elapsed quiz time">
               <span aria-hidden="true">Time</span>
               <span id="timer">00:00</span>
@@ -136,204 +137,6 @@
             <button type="button" class="btn btn-secondary" id="toggle-timer">Pause</button>
           </div>
         </section>
-
-        <details class="card systems-study" id="module-pipeline">
-          <summary>Study module · Five-stage pipeline data hazards</summary>
-          <div class="systems-study-body">
-            <p><strong>Suggested time 25–40 minutes.</strong> This supplemental lesson uses a simplified in-order RISC-V pipeline.</p>
-            <h2>Learning objectives</h2>
-            <ul>
-              <li>Identify a read-after-write dependency between instructions.</li>
-              <li>Trace forwarding and load-use stalls across five stages.</li>
-              <li>Compare total cycles under the same assumptions.</li>
-            </ul>
-            <h2>Stages and assumptions</h2>
-            <p>The stages are instruction fetch (IF), decode and register read (ID), execute (EX), memory access (MEM), and writeback (WB). Different instructions can occupy different stages in the same cycle.</p>
-            <p>This model issues at most one instruction per cycle, writes the register file before a same-cycle ID read, and assumes one-cycle stages with separate instruction and data access. It excludes branch, structural and cache-miss stalls. Real processors can use different pipelines.</p>
-            <h2>Read-after-write dependencies</h2>
-            <p>A later instruction has a read-after-write dependency when it needs a register value produced by an earlier instruction. With forwarding, an ALU result can reach the next instruction’s EX stage from the intervening pipeline register. A load value becomes available after MEM, so an immediately dependent EX stage waits one cycle in this model.</p>
-            <p>Without forwarding, ID must wait for the producer’s WB. A stall holds the front of the pipeline and inserts a bubble into EX. The held instruction can read the register file in the cycle the producer writes it.</p>
-            <h2>Explore the cycle schedule</h2>
-            <p>Choose an instruction sequence, then compare forwarding on and off. Step through the schedule or play it. An asterisk marks a held fetch or decode stage.</p>
-            <div class="pipeline-lab" id="pipeline-lab">
-              <div class="pipeline-options">
-                <div>
-                  <label for="pipeline-case">Instruction sequence</label>
-                  <select id="pipeline-case">
-                    <option value="alu">Dependent ALU operations</option>
-                    <option value="load">Immediate load-use</option>
-                    <option value="separated">Load with independent instruction</option>
-                  </select>
-                </div>
-                <label class="pipeline-check"><input type="checkbox" id="pipeline-forward" checked> Enable forwarding</label>
-              </div>
-              <p id="pipeline-metrics"></p>
-              <div class="pipeline-table-wrap" tabindex="0" role="region" aria-label="Pipeline cycle schedule">
-                <table id="pipeline-table"></table>
-              </div>
-              <label for="pipeline-step">Current cycle</label>
-              <input type="range" id="pipeline-step" min="1" max="1" value="1">
-              <div class="pipeline-controls">
-                <button type="button" class="btn btn-secondary" id="pipeline-prev">Previous cycle</button>
-                <button type="button" class="btn btn-secondary" id="pipeline-next">Next cycle</button>
-                <button type="button" class="btn btn-secondary" id="pipeline-play">Play</button>
-                <button type="button" class="btn btn-secondary" id="pipeline-reset">Reset</button>
-                <label for="pipeline-speed">Speed</label>
-                <select id="pipeline-speed">
-                  <option value="1400">Slow</option>
-                  <option value="800" selected>Normal</option>
-                  <option value="400">Fast</option>
-                </select>
-              </div>
-              <p id="pipeline-status" role="status" aria-live="polite"></p>
-            </div>
-            <h2>Worked load-use example</h2>
-            <p>With forwarding enabled, the load enters EX in cycle 3 and completes MEM in cycle 4. Its consumer holds in ID for one extra cycle, then enters EX in cycle 5. The final ALU instruction enters EX in cycle 6. The three instructions finish in cycle 8, including pipeline fill and drain.</p>
-            <p>Place the independent instruction between the load and its consumer in the third sequence. The load then finishes MEM before the consumer needs its EX input, so the model needs no stall with forwarding.</p>
-            <h2>Guided checks</h2>
-            <p>Use the model settings named in each question. These checks do not change the quiz score.</p>
-            <fieldset class="pipeline-exercise" data-pipeline-exercise="alu">
-              <legend>1. With forwarding on, how many stall cycles does the dependent ALU sequence need?</legend>
-              <label><input type="radio" name="pipeline-1" value="0"> Zero</label>
-              <label><input type="radio" name="pipeline-1" value="1"> One</label>
-              <label><input type="radio" name="pipeline-1" value="2"> Two</label>
-              <button type="button" class="btn btn-secondary">Check answer</button>
-              <p role="status" class="pipeline-feedback"></p>
-            </fieldset>
-            <fieldset class="pipeline-exercise" data-pipeline-exercise="load">
-              <legend>2. With forwarding on, how many stall cycles does the immediate load-use sequence need?</legend>
-              <label><input type="radio" name="pipeline-2" value="0"> Zero</label>
-              <label><input type="radio" name="pipeline-2" value="1"> One</label>
-              <label><input type="radio" name="pipeline-2" value="2"> Two</label>
-              <button type="button" class="btn btn-secondary">Check answer</button>
-              <p role="status" class="pipeline-feedback"></p>
-            </fieldset>
-            <fieldset class="pipeline-exercise" data-pipeline-exercise="off">
-              <legend>3. With forwarding off, when can a consumer read the producer’s register?</legend>
-              <label><input type="radio" name="pipeline-3" value="0"> In the producer’s EX cycle</label>
-              <label><input type="radio" name="pipeline-3" value="1"> In the producer’s WB cycle</label>
-              <label><input type="radio" name="pipeline-3" value="2"> Before the producer is fetched</label>
-              <button type="button" class="btn btn-secondary">Check answer</button>
-              <p role="status" class="pipeline-feedback"></p>
-            </fieldset>
-            <fieldset class="pipeline-exercise" data-pipeline-exercise="separated">
-              <legend>4. Why does the separated load sequence need no stall with forwarding?</legend>
-              <label><input type="radio" name="pipeline-4" value="0"> Loads never create dependencies.</label>
-              <label><input type="radio" name="pipeline-4" value="1"> The independent instruction gives the load time to finish MEM.</label>
-              <label><input type="radio" name="pipeline-4" value="2"> The consumer reads the old value.</label>
-              <button type="button" class="btn btn-secondary">Check answer</button>
-              <p role="status" class="pipeline-feedback"></p>
-            </fieldset>
-            <h2>Continue studying</h2>
-            <p><a href="labs.html#panel-cpu3d">Explore the CPU pipeline lab</a> · <a href="#module-vm">Study virtual memory next</a> · <a href="#quiz-card">Return to quiz</a></p>
-            <h2>References</h2>
-            <ul>
-              <li><a href="https://notes.cs61c.org/content/pipeline/five-stage-pipeline/">UC Berkeley CS 61C · Five-stage pipeline</a></li>
-              <li><a href="https://notes.cs61c.org/content/pipeline-hazards/data-hazards/">UC Berkeley CS 61C · Data hazards</a></li>
-              <li><a href="https://docs.riscv.org/reference/isa/unpriv/rv32.html">RISC-V RV32I · Instruction semantics</a></li>
-            </ul>
-            <p>These are supplemental architecture examples. Course-specific quiz claims still require their original course sources.</p>
-          </div>
-        </details>
-
-        <details class="card systems-study" id="module-vm">
-          <summary>Study lesson · Virtual memory and address translation</summary>
-          <div class="systems-study-body">
-            <p>Practice splitting an address, consulting a translation lookaside buffer (TLB), checking permissions and forming a physical address.</p>
-            <h2>Model and assumptions</h2>
-            <p>This teaching model uses 16-bit virtual addresses, 256-byte pages and 6-bit physical page numbers (PPNs). The high 8 bits select the virtual page number (VPN). The low 8 bits are the offset and stay unchanged during translation. Physical addresses use 14 bits.</p>
-            <p>The fully associative, two-entry TLB caches successful mappings and uses least-recently-used replacement. A miss triggers a page-table lookup. An unmapped page or denied write produces a fault in this model. Real machines have architecture-specific page tables, permissions, fault handling and replacement policies.</p>
-            <div class="pipeline-table-wrap">
-              <table class="vm-pages">
-                <caption>Fixed page table</caption>
-                <thead><tr><th scope="col">VPN</th><th scope="col">PPN</th><th scope="col">Permission</th></tr></thead>
-                <tbody>
-                  <tr data-vpn="18"><th scope="row">0x12</th><td>0x05</td><td>Read/write</td></tr>
-                  <tr data-vpn="52"><th scope="row">0x34</th><td>0x1A</td><td>Read only</td></tr>
-                  <tr data-vpn="120"><th scope="row">0x78</th><td>0x09</td><td>Read/write</td></tr>
-                  <tr data-vpn="154"><th scope="row">0x9A</th><td>0x2A</td><td>Read/write</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p>For a read of 0x1234, VPN 0x12 maps to PPN 0x05. Combining it with offset 0x34 gives physical address 0x0534. A write to 0x3408 is denied because VPN 0x34 is read only.</p>
-            <h2>Translation lab</h2>
-            <div class="pipeline-lab">
-              <div class="pipeline-options">
-                <div><label for="vm-address">Virtual address (hex)</label><input id="vm-address" type="text" value="1234" maxlength="6" spellcheck="false" autocomplete="off"></div>
-                <div><label for="vm-access">Access</label><select id="vm-access"><option value="read">Read</option><option value="write">Write</option></select></div>
-                <label class="pipeline-check"><input id="vm-tlb" type="checkbox" checked> Enable TLB</label>
-              </div>
-              <div class="pipeline-controls">
-                <button type="button" class="btn" id="vm-translate">Translate</button>
-                <button type="button" class="btn btn-secondary" id="vm-example">Next example</button>
-                <button type="button" class="btn btn-secondary" id="vm-reset">Clear TLB and reset</button>
-              </div>
-              <p id="vm-error" role="status"></p>
-              <div class="vm-address-parts" aria-label="Address fields">
-                <div><span>Virtual address</span><strong id="vm-va"></strong></div>
-                <div><span>VPN · 8 bits</span><strong id="vm-vpn"></strong></div>
-                <div><span>Offset · 8 bits</span><strong id="vm-offset"></strong></div>
-                <div><span>Physical address</span><strong id="vm-pa"></strong></div>
-              </div>
-              <ol class="vm-stages" aria-label="Translation stages">
-                <li data-stage="split">Split</li><li data-stage="lookup">Lookup</li>
-                <li data-stage="permission">Permission</li><li data-stage="update">Cache</li>
-                <li data-stage="result">Result</li>
-              </ol>
-              <p id="vm-bits" class="vm-bits"></p>
-              <h3>TLB contents</h3>
-              <p>Entries appear most recently used first. Each translation updates the cache after a permitted access. Replaying a trace leaves the cache unchanged.</p>
-              <ol id="vm-entries" class="vm-entries"></ol>
-              <label for="vm-step">Trace step</label>
-              <input id="vm-step" type="range" min="1" max="1" value="1">
-              <div class="pipeline-controls">
-                <button type="button" class="btn btn-secondary" id="vm-prev">Previous</button>
-                <button type="button" class="btn btn-secondary" id="vm-next">Next</button>
-                <button type="button" class="btn btn-secondary" id="vm-play">Play</button>
-                <label for="vm-speed">Speed</label><select id="vm-speed"><option value="1200">Slow</option><option value="700" selected>Normal</option><option value="350">Fast</option></select>
-              </div>
-              <p id="vm-status" role="status"></p>
-            </div>
-            <h2>Check your understanding</h2>
-            <fieldset class="pipeline-exercise" data-vm-exercise="offset">
-              <legend>1. What is the offset of 0x78AB?</legend>
-              <label><input type="radio" name="vm-1" value="0"> 0x78</label>
-              <label><input type="radio" name="vm-1" value="1"> 0xAB</label>
-              <label><input type="radio" name="vm-1" value="2"> 0x09</label>
-              <button type="button" class="btn btn-secondary">Check answer</button><p role="status"></p>
-            </fieldset>
-            <fieldset class="pipeline-exercise" data-vm-exercise="miss">
-              <legend>2. What happens on a TLB miss for a mapped, readable page?</legend>
-              <label><input type="radio" name="vm-2" value="0"> The page table supplies the mapping.</label>
-              <label><input type="radio" name="vm-2" value="1"> The access always faults.</label>
-              <label><input type="radio" name="vm-2" value="2"> The offset becomes zero.</label>
-              <button type="button" class="btn btn-secondary">Check answer</button><p role="status"></p>
-            </fieldset>
-            <fieldset class="pipeline-exercise" data-vm-exercise="write">
-              <legend>3. What happens on a write to 0x3408?</legend>
-              <label><input type="radio" name="vm-3" value="0"> It writes to 0x1A08.</label>
-              <label><input type="radio" name="vm-3" value="1"> It faults because the page is read only.</label>
-              <label><input type="radio" name="vm-3" value="2"> It evicts the page from physical memory.</label>
-              <button type="button" class="btn btn-secondary">Check answer</button><p role="status"></p>
-            </fieldset>
-            <fieldset class="pipeline-exercise" data-vm-exercise="lru">
-              <legend>4. After reads of 0x1234, 0x3408 and 0x7802, which VPN is evicted?</legend>
-              <label><input type="radio" name="vm-4" value="0"> 0x34</label>
-              <label><input type="radio" name="vm-4" value="1"> 0x78</label>
-              <label><input type="radio" name="vm-4" value="2"> 0x12</label>
-              <button type="button" class="btn btn-secondary">Check answer</button><p role="status"></p>
-            </fieldset>
-            <h2>Continue studying</h2>
-            <p><a href="labs.html#panel-os3d">Explore the operating systems lab</a> · <a href="#quiz-card">Return to quiz</a></p>
-            <h2>References</h2>
-            <ul>
-              <li><a href="https://notes.cs61c.org/content/vm/address-translation/">UC Berkeley CS 61C · Address translation</a></li>
-              <li><a href="https://notes.cs61c.org/content/vm/tlb/">UC Berkeley CS 61C · TLBs</a></li>
-              <li><a href="https://pdos.csail.mit.edu/6.1810/2025/xv6/book-riscv-rev5.pdf">MIT xv6 book · Chapters 3 and 4</a></li>
-            </ul>
-            <p>This supplemental model does not change the scored quiz or establish course-specific answers.</p>
-          </div>
-        </details>
 
         <section class="card" id="quiz-card" aria-label="Active question">
           <div class="card-header">
@@ -418,6 +221,211 @@
           </div>
         </section>
 
+        <section class="study-modules-section" id="systems-modules" aria-labelledby="systems-modules-heading">
+          <div class="study-modules-head">
+            <h2 id="systems-modules-heading">Supplemental Systems Study Modules</h2>
+            <span class="card-meta">Interactive pipeline hazard and TLB address-translation walkthroughs</span>
+          </div>
+
+          <details class="card systems-study" id="module-pipeline">
+            <summary>Study module · Five-stage pipeline data hazards</summary>
+            <div class="systems-study-body">
+              <p><strong>Suggested time 25–40 minutes.</strong> This supplemental lesson uses a simplified in-order RISC-V pipeline.</p>
+              <h2>Learning objectives</h2>
+              <ul>
+                <li>Identify a read-after-write dependency between instructions.</li>
+                <li>Trace forwarding and load-use stalls across five stages.</li>
+                <li>Compare total cycles under the same assumptions.</li>
+              </ul>
+              <h2>Stages and assumptions</h2>
+              <p>The stages are instruction fetch (IF), decode and register read (ID), execute (EX), memory access (MEM), and writeback (WB). Different instructions can occupy different stages in the same cycle.</p>
+              <p>This model issues at most one instruction per cycle, writes the register file before a same-cycle ID read, and assumes one-cycle stages with separate instruction and data access. It excludes branch, structural and cache-miss stalls. Real processors can use different pipelines.</p>
+              <h2>Read-after-write dependencies</h2>
+              <p>A later instruction has a read-after-write dependency when it needs a register value produced by an earlier instruction. With forwarding, an ALU result can reach the next instruction’s EX stage from the intervening pipeline register. A load value becomes available after MEM, so an immediately dependent EX stage waits one cycle in this model.</p>
+              <p>Without forwarding, ID must wait for the producer’s WB. A stall holds the front of the pipeline and inserts a bubble into EX. The held instruction can read the register file in the cycle the producer writes it.</p>
+              <h2>Explore the cycle schedule</h2>
+              <p>Choose an instruction sequence, then compare forwarding on and off. Step through the schedule or play it. An asterisk marks a held fetch or decode stage.</p>
+              <div class="pipeline-lab" id="pipeline-lab">
+                <div class="pipeline-options">
+                  <div>
+                    <label for="pipeline-case">Instruction sequence</label>
+                    <select id="pipeline-case">
+                      <option value="alu">Dependent ALU operations</option>
+                      <option value="load">Immediate load-use</option>
+                      <option value="separated">Load with independent instruction</option>
+                    </select>
+                  </div>
+                  <label class="pipeline-check"><input type="checkbox" id="pipeline-forward" checked> Enable forwarding</label>
+                </div>
+                <p id="pipeline-metrics"></p>
+                <div class="pipeline-table-wrap" tabindex="0" role="region" aria-label="Pipeline cycle schedule">
+                  <table id="pipeline-table"></table>
+                </div>
+                <label for="pipeline-step">Current cycle</label>
+                <input type="range" id="pipeline-step" min="1" max="1" value="1">
+                <div class="pipeline-controls">
+                  <button type="button" class="btn btn-secondary" id="pipeline-prev">Previous cycle</button>
+                  <button type="button" class="btn btn-secondary" id="pipeline-next">Next cycle</button>
+                  <button type="button" class="btn btn-secondary" id="pipeline-play">Play</button>
+                  <button type="button" class="btn btn-secondary" id="pipeline-reset">Reset</button>
+                  <label for="pipeline-speed">Speed</label>
+                  <select id="pipeline-speed">
+                    <option value="1400">Slow</option>
+                    <option value="800" selected>Normal</option>
+                    <option value="400">Fast</option>
+                  </select>
+                </div>
+                <p id="pipeline-status" role="status" aria-live="polite"></p>
+              </div>
+              <h2>Worked load-use example</h2>
+              <p>With forwarding enabled, the load enters EX in cycle 3 and completes MEM in cycle 4. Its consumer holds in ID for one extra cycle, then enters EX in cycle 5. The final ALU instruction enters EX in cycle 6. The three instructions finish in cycle 8, including pipeline fill and drain.</p>
+              <p>Place the independent instruction between the load and its consumer in the third sequence. The load then finishes MEM before the consumer needs its EX input, so the model needs no stall with forwarding.</p>
+              <h2>Guided checks</h2>
+              <p>Use the model settings named in each question. These checks do not change the quiz score.</p>
+              <fieldset class="pipeline-exercise" data-pipeline-exercise="alu">
+                <legend>1. With forwarding on, how many stall cycles does the dependent ALU sequence need?</legend>
+                <label><input type="radio" name="pipeline-1" value="0"> Zero</label>
+                <label><input type="radio" name="pipeline-1" value="1"> One</label>
+                <label><input type="radio" name="pipeline-1" value="2"> Two</label>
+                <button type="button" class="btn btn-secondary">Check answer</button>
+                <p role="status" class="pipeline-feedback"></p>
+              </fieldset>
+              <fieldset class="pipeline-exercise" data-pipeline-exercise="load">
+                <legend>2. With forwarding on, how many stall cycles does the immediate load-use sequence need?</legend>
+                <label><input type="radio" name="pipeline-2" value="0"> Zero</label>
+                <label><input type="radio" name="pipeline-2" value="1"> One</label>
+                <label><input type="radio" name="pipeline-2" value="2"> Two</label>
+                <button type="button" class="btn btn-secondary">Check answer</button>
+                <p role="status" class="pipeline-feedback"></p>
+              </fieldset>
+              <fieldset class="pipeline-exercise" data-pipeline-exercise="off">
+                <legend>3. With forwarding off, when can a consumer read the producer’s register?</legend>
+                <label><input type="radio" name="pipeline-3" value="0"> In the producer’s EX cycle</label>
+                <label><input type="radio" name="pipeline-3" value="1"> In the producer’s WB cycle</label>
+                <label><input type="radio" name="pipeline-3" value="2"> Before the producer is fetched</label>
+                <button type="button" class="btn btn-secondary">Check answer</button>
+                <p role="status" class="pipeline-feedback"></p>
+              </fieldset>
+              <fieldset class="pipeline-exercise" data-pipeline-exercise="separated">
+                <legend>4. Why does the separated load sequence need no stall with forwarding?</legend>
+                <label><input type="radio" name="pipeline-4" value="0"> Loads never create dependencies.</label>
+                <label><input type="radio" name="pipeline-4" value="1"> The independent instruction gives the load time to finish MEM.</label>
+                <label><input type="radio" name="pipeline-4" value="2"> The consumer reads the old value.</label>
+                <button type="button" class="btn btn-secondary">Check answer</button>
+                <p role="status" class="pipeline-feedback"></p>
+              </fieldset>
+              <h2>Continue studying</h2>
+              <p><a href="labs.html#panel-cpu3d">Explore the CPU pipeline lab</a> · <a href="#module-vm">Study virtual memory next</a> · <a href="#quiz-card">Return to quiz</a></p>
+              <h2>References</h2>
+              <ul>
+                <li><a href="https://notes.cs61c.org/content/pipeline/five-stage-pipeline/" target="_blank" rel="noopener noreferrer">UC Berkeley CS 61C · Five-stage pipeline</a></li>
+                <li><a href="https://notes.cs61c.org/content/pipeline-hazards/data-hazards/" target="_blank" rel="noopener noreferrer">UC Berkeley CS 61C · Data hazards</a></li>
+                <li><a href="https://docs.riscv.org/reference/isa/unpriv/rv32.html" target="_blank" rel="noopener noreferrer">RISC-V RV32I · Instruction semantics</a></li>
+              </ul>
+              <p>These are supplemental architecture examples. Course-specific quiz claims still require their original course sources.</p>
+            </div>
+          </details>
+
+          <details class="card systems-study" id="module-vm">
+            <summary>Study lesson · Virtual memory and address translation</summary>
+            <div class="systems-study-body">
+              <p>Practice splitting an address, consulting a translation lookaside buffer (TLB), checking permissions and forming a physical address.</p>
+              <h2>Model and assumptions</h2>
+              <p>This teaching model uses 16-bit virtual addresses, 256-byte pages and 6-bit physical page numbers (PPNs). The high 8 bits select the virtual page number (VPN). The low 8 bits are the offset and stay unchanged during translation. Physical addresses use 14 bits.</p>
+              <p>The fully associative, two-entry TLB caches successful mappings and uses least-recently-used replacement. A miss triggers a page-table lookup. An unmapped page or denied write produces a fault in this model. Real machines have architecture-specific page tables, permissions, fault handling and replacement policies.</p>
+              <div class="pipeline-table-wrap">
+                <table class="vm-pages">
+                  <caption>Fixed page table</caption>
+                  <thead><tr><th scope="col">VPN</th><th scope="col">PPN</th><th scope="col">Permission</th></tr></thead>
+                  <tbody>
+                    <tr data-vpn="18"><th scope="row">0x12</th><td>0x05</td><td>Read/write</td></tr>
+                    <tr data-vpn="52"><th scope="row">0x34</th><td>0x1A</td><td>Read only</td></tr>
+                    <tr data-vpn="120"><th scope="row">0x78</th><td>0x09</td><td>Read/write</td></tr>
+                    <tr data-vpn="154"><th scope="row">0x9A</th><td>0x2A</td><td>Read/write</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>For a read of 0x1234, VPN 0x12 maps to PPN 0x05. Combining it with offset 0x34 gives physical address 0x0534. A write to 0x3408 is denied because VPN 0x34 is read only.</p>
+              <h2>Translation lab</h2>
+              <div class="pipeline-lab">
+                <div class="pipeline-options">
+                  <div><label for="vm-address">Virtual address (hex)</label><input id="vm-address" type="text" value="1234" maxlength="6" spellcheck="false" autocomplete="off"></div>
+                  <div><label for="vm-access">Access</label><select id="vm-access"><option value="read">Read</option><option value="write">Write</option></select></div>
+                  <label class="pipeline-check"><input id="vm-tlb" type="checkbox" checked> Enable TLB</label>
+                </div>
+                <div class="pipeline-controls">
+                  <button type="button" class="btn" id="vm-translate">Translate</button>
+                  <button type="button" class="btn btn-secondary" id="vm-example">Next example</button>
+                  <button type="button" class="btn btn-secondary" id="vm-reset">Clear TLB and reset</button>
+                </div>
+                <p id="vm-error" role="status"></p>
+                <div class="vm-address-parts" aria-label="Address fields">
+                  <div><span>Virtual address</span><strong id="vm-va"></strong></div>
+                  <div><span>VPN · 8 bits</span><strong id="vm-vpn"></strong></div>
+                  <div><span>Offset · 8 bits</span><strong id="vm-offset"></strong></div>
+                  <div><span>Physical address</span><strong id="vm-pa"></strong></div>
+                </div>
+                <ol class="vm-stages" aria-label="Translation stages">
+                  <li data-stage="split">Split</li><li data-stage="lookup">Lookup</li>
+                  <li data-stage="permission">Permission</li><li data-stage="update">Cache</li>
+                  <li data-stage="result">Result</li>
+                </ol>
+                <p id="vm-bits" class="vm-bits"></p>
+                <h3>TLB contents</h3>
+                <p>Entries appear most recently used first. Each translation updates the cache after a permitted access. Replaying a trace leaves the cache unchanged.</p>
+                <ol id="vm-entries" class="vm-entries"></ol>
+                <label for="vm-step">Trace step</label>
+                <input id="vm-step" type="range" min="1" max="1" value="1">
+                <div class="pipeline-controls">
+                  <button type="button" class="btn btn-secondary" id="vm-prev">Previous</button>
+                  <button type="button" class="btn btn-secondary" id="vm-next">Next</button>
+                  <button type="button" class="btn btn-secondary" id="vm-play">Play</button>
+                  <label for="vm-speed">Speed</label><select id="vm-speed"><option value="1200">Slow</option><option value="700" selected>Normal</option><option value="350">Fast</option></select>
+                </div>
+                <p id="vm-status" role="status"></p>
+              </div>
+              <h2>Check your understanding</h2>
+              <fieldset class="pipeline-exercise" data-vm-exercise="offset">
+                <legend>1. What is the offset of 0x78AB?</legend>
+                <label><input type="radio" name="vm-1" value="0"> 0x78</label>
+                <label><input type="radio" name="vm-1" value="1"> 0xAB</label>
+                <label><input type="radio" name="vm-1" value="2"> 0x09</label>
+                <button type="button" class="btn btn-secondary">Check answer</button><p role="status"></p>
+              </fieldset>
+              <fieldset class="pipeline-exercise" data-vm-exercise="miss">
+                <legend>2. What happens on a TLB miss for a mapped, readable page?</legend>
+                <label><input type="radio" name="vm-2" value="0"> The page table supplies the mapping.</label>
+                <label><input type="radio" name="vm-2" value="1"> The access always faults.</label>
+                <label><input type="radio" name="vm-2" value="2"> The offset becomes zero.</label>
+                <button type="button" class="btn btn-secondary">Check answer</button><p role="status"></p>
+              </fieldset>
+              <fieldset class="pipeline-exercise" data-vm-exercise="write">
+                <legend>3. What happens on a write to 0x3408?</legend>
+                <label><input type="radio" name="vm-3" value="0"> It writes to 0x1A08.</label>
+                <label><input type="radio" name="vm-3" value="1"> It faults because the page is read only.</label>
+                <label><input type="radio" name="vm-3" value="2"> It evicts the page from physical memory.</label>
+                <button type="button" class="btn btn-secondary">Check answer</button><p role="status"></p>
+              </fieldset>
+              <fieldset class="pipeline-exercise" data-vm-exercise="lru">
+                <legend>4. After reads of 0x1234, 0x3408 and 0x7802, which VPN is evicted?</legend>
+                <label><input type="radio" name="vm-4" value="0"> 0x34</label>
+                <label><input type="radio" name="vm-4" value="1"> 0x78</label>
+                <label><input type="radio" name="vm-4" value="2"> 0x12</label>
+                <button type="button" class="btn btn-secondary">Check answer</button><p role="status"></p>
+              </fieldset>
+              <h2>Continue studying</h2>
+              <p><a href="labs.html#panel-os3d">Explore the operating systems lab</a> · <a href="labs.html#panel-allocator">Explore the memory allocator lab</a> · <a href="#quiz-card">Return to quiz</a></p>
+              <h2>References</h2>
+              <ul>
+                <li><a href="https://notes.cs61c.org/content/vm/address-translation/" target="_blank" rel="noopener noreferrer">UC Berkeley CS 61C · Address translation</a></li>
+                <li><a href="https://notes.cs61c.org/content/vm/tlb/" target="_blank" rel="noopener noreferrer">UC Berkeley CS 61C · TLBs</a></li>
+                <li><a href="https://pdos.csail.mit.edu/6.1810/2025/xv6/book-riscv-rev5.pdf" target="_blank" rel="noopener noreferrer">MIT xv6 book · Chapters 3 and 4</a></li>
+              </ul>
+              <p>This supplemental model does not change the scored quiz or establish course-specific answers.</p>
+            </div>
+          </details>
+        </section>
+
         <section class="card callout callout-note" aria-label="Quiz note on excluded source item">
           <span class="callout-label">Data Note</span>
           <p class="excluded-note no-bottom-margin">
@@ -484,5 +492,7 @@
   <script src="assets/systems-vm-model.js"></script>
   <script src="assets/systems-vm.js"></script>
   <script src="assets/css-quiz.js"></script>
+  <script src="assets/quick-search-index.js"></script>
+  <script src="assets/quick-search.js"></script>
 </body>
 </html>

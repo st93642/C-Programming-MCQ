@@ -20,23 +20,61 @@
   margin-bottom: 0.45rem;
 }
 
-/* Tabbed lab picker (4 cards x 3 balanced rows on desktop, 2 on tablet, 1 on phone) */
+/* Compact single-row scrollable lab switcher by default; expands to 4-column grid on toggle */
 .lab-tablist {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.45rem;
+  overflow-x: auto;
+  padding: 0.15rem 0.05rem 0.4rem;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+
+.lab-tablist .lab-tab {
+  flex: 0 0 14.5rem;
+  width: 14.5rem;
+  scroll-snap-align: start;
+}
+
+.lab-tablist.is-expanded {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.45rem;
+  overflow-x: visible;
+  padding: 0;
+}
+
+.lab-tablist.is-expanded .lab-tab {
+  flex: initial;
+  width: 100%;
 }
 
 @media (max-width: 1080px) {
-  .lab-tablist {
+  .lab-tablist.is-expanded {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 560px) {
-  .lab-tablist {
+  .lab-tablist .lab-tab {
+    flex: 0 0 13rem;
+    width: 13rem;
+  }
+
+  .lab-tablist.is-expanded {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.labs-filter-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.labs-track-filter-bar {
+  margin-bottom: 0.85rem;
 }
 
 .lab-tab {
@@ -1811,33 +1849,42 @@ html:not(.dark) .lab3d-dock {
 .astar-cell.is-expanded { background: #dbeafe; color: #1e3a8a; }
 .astar-cell.is-current { background: #6d28d9; color: #fff; transform: scale(0.92); }
 .astar-cell.is-path { background: #047857; color: #fff; }
+html.dark .astar-cell { background: #1e293b; color: #e2e8f0; border-color: var(--border-strong); }
+html.dark .astar-cell.is-wall { background: #475569; color: #f8fafc; }
+html.dark .astar-cell.is-open { background: rgba(180, 83, 9, 0.42); color: #fde68a; border-color: #d97706; }
+html.dark .astar-cell.is-expanded { background: rgba(30, 58, 138, 0.5); color: #bfdbfe; border-color: #3b82f6; }
+html.dark .astar-cell.is-current { background: #7c3aed; color: #ffffff; }
+html.dark .astar-cell.is-path { background: #059669; color: #ffffff; }
 .astar-cell.is-selected { box-shadow: inset 0 0 0 2px currentColor; }
 .astar-cell:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
-.astar-controls + .astar-legend, .astar-legend, .astar-inspect { font-family: var(--font-mono); }
-.astar-controls + .astar-legend { margin: 0.8rem 0; }
-.astar-frontier { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; list-style: none; }
-.astar-frontier li { border: 1px solid var(--border); border-radius: var(--radius-control); padding: 0.3rem 0.55rem; font-family: var(--font-mono); }
-#panel-astar .astar-controls:not(:first-child) { margin-top: 0.8rem; }
+.astar-controls + .astar-legend, .astar-legend, .astar-inspect { font-family: var(--font-mono); font-size: 0.84rem; }
+.astar-controls + .astar-legend { margin: 0.6rem 0; }
+.astar-frontier { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; list-style: none; margin: 0.35rem 0 0; }
+.astar-frontier li { border: 1px solid var(--border); border-radius: var(--radius-control); padding: 0.3rem 0.55rem; font-family: var(--font-mono); font-size: 0.82rem; background: var(--surface-subtle); }
+#panel-astar .astar-controls:not(:first-child) { margin-top: 0.6rem; }
 #astar-step { display: block; width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .astar-cell { transition: none; }
 }
-.allocator-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 0.6rem; margin: 0.8rem 0; }
+.allocator-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 0.6rem; margin: 0.6rem 0; }
 .allocator-controls label, .allocator-controls input, .allocator-controls select { display: block; min-width: 0; max-width: 100%; }
-.allocator-visual { display: flex; height: 5rem; border: 1px solid var(--border-strong); border-radius: var(--radius-control); overflow: hidden; margin-top: 1rem; }
-.allocator-segment { display: flex; flex-basis: 0; min-width: 0; overflow: hidden; box-shadow: inset 0 0 0 1px var(--border-strong); }
+.allocator-visual { display: flex; height: 5rem; border: 1px solid var(--border-strong); border-radius: var(--radius-control); overflow: hidden; margin-top: 0.75rem; }
+.allocator-segment { display: flex; flex-basis: 0; min-width: 0; overflow: hidden; box-shadow: inset 0 0 0 1px var(--border-strong); cursor: pointer; }
 .allocator-segment span { flex-basis: 0; min-width: 0; display: grid; place-items: center; overflow: hidden; font-family: var(--font-mono); font-size: 0.8rem; }
-.allocator-header { background: #475569; color: white; }
-.allocator-used { background: #1d4ed8; color: white; }
+.allocator-header { background: #475569; color: #ffffff; }
+.allocator-used { background: #1d4ed8; color: #ffffff; }
 .allocator-free { background: #d1fae5; color: #065f46; }
+html.dark .allocator-header { background: #334155; color: #e2e8f0; }
+html.dark .allocator-used { background: #2563eb; color: #ffffff; }
+html.dark .allocator-free { background: rgba(6, 78, 59, 0.55); color: #a7f3d0; }
 .allocator-segment.is-highlight { outline: 3px solid #f59e0b; outline-offset: -3px; animation: allocator-highlight 300ms ease-out; }
 @keyframes allocator-highlight { from { opacity: 0.55; } to { opacity: 1; } }
-.allocator-legend { font-size: 0.85rem; }
+.allocator-legend { font-size: 0.85rem; color: var(--text-muted); }
 .allocator-table-wrap { max-width: 100%; overflow-x: auto; }
 .allocator-table-wrap table { width: 100%; border-collapse: collapse; }
-.allocator-table-wrap th, .allocator-table-wrap td { padding: 0.4rem; border: 1px solid var(--border); text-align: left; }
+.allocator-table-wrap th, .allocator-table-wrap td { padding: 0.45rem 0.65rem; border: 1px solid var(--border); text-align: left; }
 .allocator-table-wrap caption { text-align: left; font-weight: 700; padding: 0.5rem 0; }
-.allocator-table-wrap .is-highlight { background: var(--surface-subtle); outline: 2px solid currentColor; outline-offset: -2px; }
+.allocator-table-wrap .is-highlight { background: var(--surface-subtle); outline: 2px solid var(--accent); outline-offset: -2px; }
 #allocator-step { display: block; width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .allocator-segment.is-highlight { animation: none; }

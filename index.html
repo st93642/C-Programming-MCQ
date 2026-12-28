@@ -14,160 +14,6 @@
   <link rel="stylesheet" href="assets/theme.css">
   <link rel="stylesheet" href="assets/study-hub.css">
   <script src="assets/theme.js"></script>
-  <style>
-    .hero-about {
-      margin-top: 0.75rem;
-      max-width: 100%;
-    }
-
-    .hero-about summary {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      width: fit-content;
-      max-width: 100%;
-      min-height: var(--tap-min);
-      padding: 0.35rem 0.7rem;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-control);
-      background-color: var(--surface-subtle);
-      color: var(--accent-text);
-      cursor: pointer;
-      font-size: 0.875rem;
-      font-weight: 600;
-      list-style: none;
-    }
-
-    .hero-about summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .hero-about summary::before {
-      content: "+";
-      color: var(--accent-text);
-      font-size: 1rem;
-      line-height: 1;
-    }
-
-    .hero-about[open] summary::before {
-      content: "−";
-    }
-
-    .hero-about summary:focus-visible {
-      outline: 2px solid var(--focus-ring);
-      outline-offset: 2px;
-    }
-
-    .hero-about .hero-lead {
-      margin: 0.65rem 0 0;
-      color: var(--text-muted);
-      max-width: 65ch;
-    }
-
-    .home-progress-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.75rem;
-      margin-top: 1.15rem;
-      padding-top: 1.05rem;
-      border-top: 1px solid var(--border);
-      font-variant-numeric: tabular-nums;
-    }
-
-    @media (max-width: 760px) {
-      .home-progress-strip {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    .home-stat-item {
-      display: flex;
-      flex-direction: column;
-      gap: 0.18rem;
-      padding: 0.65rem 0.8rem;
-      border-radius: var(--radius-control);
-      border: 1px solid var(--border);
-      background-color: var(--surface-subtle);
-      text-decoration: none;
-      color: var(--text);
-      transition: border-color 0.16s ease, background-color 0.16s ease;
-    }
-
-    .home-stat-item:hover {
-      border-color: var(--accent-border);
-      background-color: var(--surface);
-      color: var(--text);
-    }
-
-    .home-stat-label {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .home-stat-value {
-      font-family: var(--font-mono);
-      font-size: 1rem;
-      color: var(--accent-text);
-    }
-
-    .featured-hub-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.1rem;
-      margin-bottom: 1.25rem;
-    }
-
-    @media (max-width: 900px) {
-      .featured-hub-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    .featured-hub-grid .card-featured {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .featured-hub-grid .card-featured .card-link {
-      height: auto;
-      flex: 1 1 auto;
-    }
-
-    .hub-quick-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-      margin-top: 0.75rem;
-      padding-top: 0.35rem;
-      font-size: 0.84rem;
-    }
-
-    .hub-quick-sep {
-      display: none;
-    }
-
-    .hub-quick-links a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 2rem;
-      padding-inline: 0.4rem;
-    }
-
-    @media (pointer: coarse) {
-      .hub-quick-links a {
-        min-height: var(--tap-min);
-      }
-    }
-
-    .section-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin: 0 0 0.65rem;
-    }
-  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -203,50 +49,11 @@
         <p class="hero-lead">
           Six self-contained study modules covering Data Structures &amp; Algorithms (DSA), C and C++20/23
           programming, computer systems and Linux internals, an annotated C++ exam reference, SOC
-          analyst SIEM workflows and triage drills, and twenty-three interactive practice simulations.
+          analyst SIEM workflows and triage drills, and twenty-six interactive practice simulations.
           Everything runs locally in your browser with saved local progress.
         </p>
       </details>
       <div class="home-progress-strip" id="home-progress-strip" aria-label="Saved local study progress"></div>
-    </section>
-
-    <section class="card study-hub" id="study-paths" aria-labelledby="study-path-heading">
-      <h2 id="study-path-heading">Guided study paths</h2>
-      <p>Choose a path, open its lessons and mark sessions complete as you work. Progress stays in this browser.</p>
-      <p><a href="cpp-questions.html#module-ownership">Study C++ object lifetime and ownership</a> · <a href="cpp-questions.html#module-const">Study C++ const correctness</a> · <a href="cpp-questions.html#module-templates">Study C++ templates and deduction</a> · <a href="cpp-questions.html#module-algorithms">Study C++ standard algorithms</a> · <a href="cpp-questions.html#module-errors">Study C++ error handling</a> · <a href="cpp-questions.html#module-concurrency">Study C++ concurrency</a> · <a href="cpp-questions.html#module-versions">Study C++ language versions</a></p>
-      <label for="study-path-select">Study path</label>
-      <select id="study-path-select">
-        <option value="beginner">Beginner</option>
-        <option value="intermediate">Intermediate</option>
-        <option value="exam">Exam preparation</option>
-      </select>
-      <div id="study-path-content"></div>
-      <p id="study-path-status" role="status" aria-live="polite"></p>
-      <noscript>Enable JavaScript to save path progress. The tutorial, quiz and lab links remain available below.</noscript>
-    </section>
-
-    <section class="card study-hub" id="study-review" aria-labelledby="study-review-heading">
-      <h2 id="study-review-heading">Local review queue</h2>
-      <p>Review checked mistakes and questions you flagged in the C/C++, systems and DSA quizzes.</p>
-      <button type="button" class="btn btn-secondary" id="build-review">Load review queue</button>
-      <p id="review-status" role="status" aria-live="polite"></p>
-      <ul id="study-review-list"></ul>
-      <button type="button" class="btn btn-ghost" id="review-more" hidden>Show more</button>
-    </section>
-
-    <section class="card study-hub" id="study-backup" aria-labelledby="study-backup-heading">
-      <h2 id="study-backup-heading">Export and import progress</h2>
-      <p>Save a local backup of quiz, lab, SOC, path and review progress. Import lets you choose which sections to replace.</p>
-      <button type="button" class="btn btn-secondary" id="export-study">Export backup</button>
-      <label for="import-study">Choose a backup file</label>
-      <input type="file" id="import-study" accept=".json,application/json">
-      <div id="import-preview" hidden>
-        <p>Choose the sections to replace with the backup contents.</p>
-        <div id="import-sections"></div>
-        <button type="button" class="btn btn-primary" id="confirm-import">Replace selected progress</button>
-        <button type="button" class="btn btn-ghost" id="cancel-import">Cancel import</button>
-      </div>
-      <p id="backup-status" role="status" aria-live="polite"></p>
     </section>
 
     <section aria-label="Featured practice hubs">
@@ -281,13 +88,13 @@
           <a class="card-link" href="labs.html">
             <div class="card-meta-row">
               <span class="kicker">Featured &middot; Hands-On Practice</span>
-              <span class="card-meta">26 interactive labs &middot; 25 guided tutorials</span>
+              <span class="card-meta">26 interactive labs &middot; 27 guided tutorials</span>
             </div>
             <h2 class="card-link-title">Interactive Labs: C++20, Linux, DSA &amp; Net</h2>
             <p class="card-link-desc">
-              Explore twenty-three interactive simulations covering C++ memory, OOP vtables, STL
+              Explore twenty-six interactive simulations covering C++ memory, OOP vtables, STL
               containers, templates, Modern C++20/23, Linux kernel internals (fork COW, epoll,
-              namespaces), DSA (A* pathfinding, DSU, Max-Flow, DP, tries, AVL), CPU pipelines, CIDR/DNS, and SOC.
+              namespaces), DSA (A* pathfinding, DSU, Max-Flow, DP, tries, AVL), allocator, compiler IR, CPU pipelines, CIDR/DNS, and SOC.
             </p>
             <span class="card-link-foot">Launch All 26 Interactive Labs &rarr;</span>
           </a>
@@ -316,13 +123,13 @@
       </div>
     </section>
 
-    <section aria-label="Study modules">
+    <section class="modules-section" aria-label="Study modules">
       <p class="section-eyebrow">Question Banks &amp; Reference Guides</p>
       <div class="card-grid">
         <a class="card card-link" href="cpp-questions.html">
           <div class="card-meta-row">
             <span class="kicker">Module 01</span>
-            <span class="card-meta">1,095 questions</span>
+            <span class="card-meta">1,095 questions &middot; 7 C++17 modules</span>
           </div>
           <h2 class="card-link-title">C/C++ Interview Questions Quiz</h2>
           <p class="card-link-desc">
@@ -336,7 +143,7 @@
         <a class="card card-link" href="computer-systems-structure-quiz.html">
           <div class="card-meta-row">
             <span class="kicker">Module 02</span>
-            <span class="card-meta">210 questions</span>
+            <span class="card-meta">210 questions &middot; 2 systems lessons</span>
           </div>
           <h2 class="card-link-title">Computer Systems Structure Quiz</h2>
           <p class="card-link-desc">
@@ -375,7 +182,87 @@
         </a>
       </div>
     </section>
+
+    <section class="study-workspace" aria-label="Study workspace and local backup">
+      <p class="section-eyebrow">Study Workspace &amp; Local Backup</p>
+
+      <section class="card study-hub" id="study-paths" aria-labelledby="study-path-heading">
+        <h2 id="study-path-heading">Guided study paths</h2>
+        <p>Choose a track, open its lessons and mark sessions complete as you work. Progress stays in this browser.</p>
+
+        <div class="cpp-module-chips" aria-label="C++17 study modules">
+          <span class="cpp-module-chips-label">C++17 Deep Dives:</span>
+          <a href="cpp-questions.html#module-ownership">Object lifetime &amp; ownership</a>
+          <a href="cpp-questions.html#module-const">Const correctness</a>
+          <a href="cpp-questions.html#module-templates">Templates &amp; deduction</a>
+          <a href="cpp-questions.html#module-algorithms">Standard algorithms</a>
+          <a href="cpp-questions.html#module-errors">Error handling</a>
+          <a href="cpp-questions.html#module-concurrency">Concurrency</a>
+          <a href="cpp-questions.html#module-versions">Language versions</a>
+        </div>
+
+        <div class="study-hub-toolbar">
+          <div class="study-hub-select-field">
+            <label for="study-path-select">Study path</label>
+            <select id="study-path-select">
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="exam">Exam preparation</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="study-path-content"></div>
+        <p id="study-path-status" class="study-status-msg" role="status" aria-live="polite"></p>
+        <noscript>Enable JavaScript to save path progress. All tutorial, quiz and lab links remain available above.</noscript>
+      </section>
+
+      <div class="study-workspace-grid">
+        <section class="card study-hub" id="study-review" aria-labelledby="study-review-heading">
+          <h2 id="study-review-heading">Local review queue</h2>
+          <p>Review checked mistakes and questions you flagged in the C/C++, systems and DSA quizzes.</p>
+          <button type="button" class="btn btn-secondary" id="build-review">Load review queue</button>
+          <p id="review-status" class="study-status-msg" role="status" aria-live="polite"></p>
+          <ul id="study-review-list" class="study-review-list"></ul>
+          <button type="button" class="btn btn-ghost" id="review-more" hidden>Show more</button>
+        </section>
+
+        <section class="card study-hub" id="study-backup" aria-labelledby="study-backup-heading">
+          <h2 id="study-backup-heading">Export and import progress</h2>
+          <p>Save a local JSON backup of quiz, lab, SOC, path and review progress. Import lets you choose which sections to replace.</p>
+          <div class="backup-actions-row">
+            <button type="button" class="btn btn-secondary" id="export-study">Export backup</button>
+          </div>
+          <div class="backup-file-field">
+            <label for="import-study">Choose a backup file</label>
+            <input type="file" id="import-study" accept=".json,application/json">
+          </div>
+          <div id="import-preview" hidden>
+            <p>Choose the sections to replace with the backup contents.</p>
+            <div id="import-sections"></div>
+            <div class="import-preview-actions">
+              <button type="button" class="btn btn-primary" id="confirm-import">Replace selected progress</button>
+              <button type="button" class="btn btn-ghost" id="cancel-import">Cancel import</button>
+            </div>
+          </div>
+          <p id="backup-status" class="study-status-msg" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </section>
   </main>
+
+  <dialog id="import-confirm-dialog" aria-labelledby="import-confirm-title">
+    <div class="dialog-header">
+      <h2 id="import-confirm-title" class="dialog-title">Replace selected progress?</h2>
+    </div>
+    <div class="dialog-body">
+      <p id="import-confirm-summary">Replace the selected study progress sections in this browser with the backup file? Other sections remain untouched.</p>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" class="btn btn-secondary" id="cancel-import-modal-btn">Cancel</button>
+      <button type="button" class="btn btn-primary" id="confirm-import-modal-btn">Replace progress</button>
+    </div>
+  </dialog>
 
   <footer class="site-footer no-print">
     <span>Offline static study pages. Theme preference and study progress are saved locally in your browser.</span>
@@ -390,5 +277,7 @@
   <script src="assets/quiz-common.js"></script>
   <script src="assets/quiz-progress.js"></script>
   <script src="assets/study-hub.js"></script>
+  <script src="assets/quick-search-index.js"></script>
+  <script src="assets/quick-search.js"></script>
 </body>
 </html>

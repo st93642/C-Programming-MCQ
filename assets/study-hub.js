@@ -40,18 +40,22 @@
     var p = state.selected, path = paths[p];
     select.value = p;
     content.replaceChildren();
-    content.appendChild(node('p', path.scope));
-    content.appendChild(node('p', path.prerequisite));
+    var meta = node('div', null, 'study-path-meta');
+    var metaText = node('div', null, 'study-path-meta-text');
+    metaText.appendChild(node('p', path.scope));
+    metaText.appendChild(node('p', path.prerequisite));
     var done = state.completed[p].filter(Boolean).length;
-    content.appendChild(node('p', done + ' of ' + path.steps.length + ' sessions complete'));
+    metaText.appendChild(node('p', done + ' of ' + path.steps.length + ' sessions complete', 'study-path-count'));
+    meta.appendChild(metaText);
     var next = !state.completed[p][state.last[p]] ? state.last[p] : state.completed[p].indexOf(false);
     if (next >= 0) {
-      var resume = node('a', 'Resume ' + path.steps[next].title, 'btn btn-secondary');
+      var resume = node('a', 'Continue: ' + path.steps[next].title, 'btn btn-primary');
       resume.href = pathLink(path.steps[next].links[0][1], p);
       resume.addEventListener('click', function () { state.last[p] = next; savePath(); });
-      content.appendChild(resume);
+      meta.appendChild(resume);
     }
-    var list = node('ol');
+    content.appendChild(meta);
+    var list = node('ol', null, 'study-steps-list');
     path.steps.forEach(function (step, i) {
       var item = node('li');
       var label = node('label', null, 'study-step');
@@ -230,10 +234,13 @@
     clearPreview();
     backupStatus.textContent = 'Import canceled.';
   });
-  document.getElementById('confirm-import').addEventListener('click', function () {
-    var keys = Array.from(sections.querySelectorAll('input:checked')).map(function (el) { return el.value; });
-    if (!pending || !keys.length) { backupStatus.textContent = 'Select at least one section.'; return; }
-    if (!window.confirm('Replace the selected study progress with this backup?')) return;
+  var confirmDialog = document.getElementById('import-confirm-dialog');
+  var confirmSummary = document.getElementById('import-confirm-summary');
+  var confirmModalBtn = document.getElementById('confirm-import-modal-btn');
+  var cancelModalBtn = document.getElementById('cancel-import-modal-btn');
+  var pendingKeys = [];
+
+  function runSelectedImport(keys) {
     try {
       studyBackup.replaceSelected(localStorage, pending, keys);
       clearPreview();
@@ -243,5 +250,36 @@
       if (banks) buildQueue();
       backupStatus.textContent = 'Selected progress imported. Reload other open study tabs before continuing. Quizzes with changed saved progress will pause saving.';
     } catch (e) { backupStatus.textContent = e.message; }
+  }
+
+  document.getElementById('confirm-import').addEventListener('click', function () {
+    var keys = Array.from(sections.querySelectorAll('input:checked')).map(function (el) { return el.value; });
+    if (!pending || !keys.length) { backupStatus.textContent = 'Select at least one section.'; return; }
+    pendingKeys = keys;
+    if (confirmDialog && typeof confirmDialog.showModal === 'function') {
+      if (confirmSummary) {
+        confirmSummary.textContent = 'Replace ' + keys.length + ' selected study progress ' +
+          (keys.length === 1 ? 'section' : 'sections') + ' in this browser with the backup file? Unselected sections stay untouched.';
+      }
+      confirmDialog.showModal();
+      return;
+    }
+    runSelectedImport(keys);
   });
+
+  if (confirmModalBtn) {
+    confirmModalBtn.addEventListener('click', function () {
+      var keys = pendingKeys.slice();
+      pendingKeys = [];
+      if (confirmDialog && confirmDialog.open) confirmDialog.close();
+      if (pending && keys.length) runSelectedImport(keys);
+    });
+  }
+  if (cancelModalBtn) {
+    cancelModalBtn.addEventListener('click', function () {
+      pendingKeys = [];
+      if (confirmDialog && confirmDialog.open) confirmDialog.close();
+      document.getElementById('confirm-import').focus();
+    });
+  }
 })();

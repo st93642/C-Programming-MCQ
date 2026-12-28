@@ -484,8 +484,8 @@ try:
         checkbox = page.locator("#import-sections input[value='mcq-study-flags-v1']")
         checkbox.check()
         page.evaluate("localStorage.setItem('mcq-study-flags-v1', JSON.stringify({cpp:[],css:[],dsa:[]}))")
-        page.on("dialog", lambda dialog: dialog.accept())
         page.locator("#confirm-import").click()
+        page.locator("#confirm-import-modal-btn").click()
         expect(page.locator("#backup-status")).to_contain_text("imported")
         assert page.evaluate("localStorage.getItem('css-quiz-state-v1')") == before
         assert json.loads(page.evaluate("localStorage.getItem('mcq-study-flags-v1')")) == backup["entries"]["mcq-study-flags-v1"]
@@ -524,8 +524,8 @@ try:
                     "name": "restore.json", "mimeType": "application/json",
                     "buffer": json.dumps(backup).encode()})
                 home.locator(f"#import-sections input[value='{key}']").check()
-                home.once("dialog", lambda dialog: dialog.accept())
                 home.locator("#confirm-import").click()
+                home.locator("#confirm-import-modal-btn").click()
                 expect(quiz.get_by_role("alert")).to_contain_text("Saving is paused")
                 quiz.wait_for_timeout(5500 if not paused else 300)
                 quiz.reload()

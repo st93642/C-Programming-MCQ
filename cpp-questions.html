@@ -56,6 +56,7 @@
         <div class="quiz-topbar">
           <h1 class="quiz-page-title">C/C++ Interview Questions Quiz</h1>
           <div class="quiz-topbar-meta">
+            <a href="#study-modules" class="btn btn-ghost quiz-modules-jump">7 C++17 Modules &darr;</a>
             <span class="badge badge-accent" id="top-answered-badge">0 / 1095 answered</span>
             <span class="timer-pill" aria-label="Elapsed quiz time">
               <span aria-hidden="true">Time</span>
@@ -64,6 +65,55 @@
           </div>
         </div>
 
+        <div id="filter-notice" class="callout callout-note filter-notice no-print" hidden>
+          <span id="filter-notice-text"></span>
+          <button type="button" class="btn btn-secondary" id="clear-filters-btn">Show all questions</button>
+        </div>
+
+        <section id="quiz-view" class="card question-card" aria-label="Active question">
+          <div id="questions-container"></div>
+
+          <div class="quiz-nav-bar no-print">
+            <div class="nav-btn-group">
+              <button type="button" class="btn btn-secondary" id="prev-btn" disabled>Previous</button>
+              <button type="button" class="btn btn-secondary" id="next-btn">Next</button>
+            </div>
+            <button type="button" class="btn btn-primary" id="submit-btn">Submit Quiz</button>
+          </div>
+        </section>
+
+        <section id="results-container" class="results-section" aria-label="Quiz results">
+          <div class="card score-banner">
+            <span class="kicker kicker-conclusion">Quiz Summary</span>
+            <div class="score-big" id="score"></div>
+            <p class="card-meta" id="score-details"></p>
+            <div class="results-stats" id="results-stats"></div>
+            <div class="quiz-action-row no-print">
+              <button type="button" class="btn btn-primary" id="retake-btn">Retake Quiz</button>
+              <button type="button" class="btn btn-secondary" id="review-back-btn">Back to Questions</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="results-toolbar no-print review-toolbar-spacing">
+              <h2 class="review-heading">Detailed Review</h2>
+              <div class="results-filter-group" role="group" aria-label="Filter results">
+                <button type="button" class="btn btn-secondary" data-result-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="btn btn-secondary" data-result-filter="incorrect" aria-pressed="false">Incorrect</button>
+                <button type="button" class="btn btn-secondary" data-result-filter="correct" aria-pressed="false">Correct</button>
+                <button type="button" class="btn btn-secondary" data-result-filter="unanswered" aria-pressed="false">Unanswered</button>
+              </div>
+            </div>
+            <div id="results-list"></div>
+            <div class="results-pager no-print" id="results-pager"></div>
+          </div>
+        </section>
+
+        <section class="study-modules-section" id="study-modules" aria-labelledby="cpp-modules-heading">
+          <div class="study-modules-head">
+            <h2 id="cpp-modules-heading">C++17 / Modern C++ Study Modules</h2>
+            <span class="card-meta">7 interactive modules with compiled examples, traces, and guided checks</span>
+          </div>
         <details class="card cpp-module" id="module-ownership">
           <summary>Study module · C++ object lifetime and ownership</summary>
           <div class="cpp-module-body">
@@ -183,16 +233,16 @@ int main() {
 
             <h2>Continue studying</h2>
             <p><a href="#module-const" data-module-link>Continue to const correctness</a></p>
-            <p><a href="labs.html#panel-memory3d" data-module-link>Explore the memory and RAII lab</a> · <a href="labs.html#panel-oop3d" data-module-link>Explore the object model lab</a> · <a href="cpp-questions.html?category=Memory%20Management#main" data-module-link>Practice memory questions</a></p>
+            <p><a href="labs.html#panel-memory3d" data-module-link>Explore the memory and RAII lab</a> · <a href="labs.html#panel-allocator" data-module-link>Explore the memory allocator lab</a> · <a href="labs.html#panel-oop3d" data-module-link>Explore the object model lab</a> · <a href="cpp-questions.html?category=Memory%20Management#main" data-module-link>Practice memory questions</a></p>
             <h2>References</h2>
             <ul>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/basic.life">C++17 working draft · Object lifetime</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/class.dtor">C++17 working draft · Destructors</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/except.ctor">C++17 working draft · Exception unwinding</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/unique.ptr">C++17 working draft · Unique ownership</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/util.smartptr.shared">C++17 working draft · Shared ownership</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/util.smartptr.weak">C++17 working draft · Weak pointers</a></li>
-              <li><a href="https://en.cppreference.com/c/memory/free">C reference · Freeing allocated memory</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/basic.life" target="_blank" rel="noopener noreferrer">C++17 working draft · Object lifetime</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/class.dtor" target="_blank" rel="noopener noreferrer">C++17 working draft · Destructors</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/except.ctor" target="_blank" rel="noopener noreferrer">C++17 working draft · Exception unwinding</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/unique.ptr" target="_blank" rel="noopener noreferrer">C++17 working draft · Unique ownership</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/util.smartptr.shared" target="_blank" rel="noopener noreferrer">C++17 working draft · Shared ownership</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/util.smartptr.weak" target="_blank" rel="noopener noreferrer">C++17 working draft · Weak pointers</a></li>
+              <li><a href="https://en.cppreference.com/c/memory/free" target="_blank" rel="noopener noreferrer">C reference · Freeing allocated memory</a></li>
             </ul>
           </div>
         </details>
@@ -311,12 +361,12 @@ int main() {
             <p><a href="cpp-questions.html?category=Pointers%20%26%20References#main" data-const-link>Pointer and reference practice</a> · <a href="labs.html#panel-oop3d" data-const-link>Object model lab</a> · <a href="#module-ownership">Ownership module</a></p>
             <h2>References</h2>
             <ul>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/dcl.type.cv">C++17 working draft · CV qualifiers</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/dcl.ptr">C++17 working draft · Pointers</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/dcl.ref">C++17 working draft · References</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/class.this">C++17 working draft · Const member functions</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/dcl.constexpr">C++17 working draft · Constexpr</a></li>
-              <li><a href="https://en.cppreference.com/c/language/const">C reference · Const qualification</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/dcl.type.cv" target="_blank" rel="noopener noreferrer">C++17 working draft · CV qualifiers</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/dcl.ptr" target="_blank" rel="noopener noreferrer">C++17 working draft · Pointers</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/dcl.ref" target="_blank" rel="noopener noreferrer">C++17 working draft · References</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/class.this" target="_blank" rel="noopener noreferrer">C++17 working draft · Const member functions</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/dcl.constexpr" target="_blank" rel="noopener noreferrer">C++17 working draft · Constexpr</a></li>
+              <li><a href="https://en.cppreference.com/c/language/const" target="_blank" rel="noopener noreferrer">C reference · Const qualification</a></li>
             </ul>
           </div>
         </details>
@@ -488,16 +538,16 @@ int main() {
             </fieldset>
             <h2>Continue studying</h2>
             <p><a href="#module-algorithms">Continue to standard algorithms</a></p>
-            <p><a href="cpp-questions.html?category=Templates#main" data-template-link>Template practice</a> · <a href="labs.html#panel-templ3d" data-template-link>Templates and move lab</a> · <a href="#module-const">Const correctness</a></p>
+            <p><a href="cpp-questions.html?category=Templates#main" data-template-link>Template practice</a> · <a href="labs.html#panel-templ3d" data-template-link>Templates and move lab</a> · <a href="labs.html#panel-optimizer" data-template-link>Compiler optimization lab</a> · <a href="#module-const">Const correctness</a></p>
             <h2>References</h2>
             <ul>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/temp.deduct.call">C++17 working draft · Function call deduction</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/temp.arg.explicit">C++17 working draft · Explicit template arguments</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/dcl.spec.auto">C++17 working draft · Auto deduction</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/dcl.type.simple">C++17 working draft · Decltype</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/temp.deduct.guide">C++17 working draft · Deduction guides</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/over.match.best">C++17 working draft · Best viable function</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/forward">C++17 working draft · Forwarding</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/temp.deduct.call" target="_blank" rel="noopener noreferrer">C++17 working draft · Function call deduction</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/temp.arg.explicit" target="_blank" rel="noopener noreferrer">C++17 working draft · Explicit template arguments</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/dcl.spec.auto" target="_blank" rel="noopener noreferrer">C++17 working draft · Auto deduction</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/dcl.type.simple" target="_blank" rel="noopener noreferrer">C++17 working draft · Decltype</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/temp.deduct.guide" target="_blank" rel="noopener noreferrer">C++17 working draft · Deduction guides</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/over.match.best" target="_blank" rel="noopener noreferrer">C++17 working draft · Best viable function</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/forward" target="_blank" rel="noopener noreferrer">C++17 working draft · Forwarding</a></li>
             </ul>
           </div>
         </details>
@@ -646,12 +696,12 @@ int main() {
             <p><a href="cpp-questions.html?category=STL%20%26%20Standard%20Library#main" data-algorithm-link>Standard library practice</a> · <a href="labs.html#panel-stl3d" data-algorithm-link>Container lab</a> · <a href="dsa.html#dsa-view-tutorial" data-algorithm-link>DSA tutorial</a> · <a href="#module-templates">Templates module</a></p>
             <h2>References</h2>
             <ul>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/iterator.requirements">C++17 working draft · Iterator requirements</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/alg.sorting">C++17 working draft · Ordering requirements</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/alg.sort">C++17 working draft · Sorting</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/lower.bound">C++17 working draft · Lower bound</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/alg.remove">C++17 working draft · Remove</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/vector.modifiers">C++17 working draft · Vector modifiers</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/iterator.requirements" target="_blank" rel="noopener noreferrer">C++17 working draft · Iterator requirements</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/alg.sorting" target="_blank" rel="noopener noreferrer">C++17 working draft · Ordering requirements</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/alg.sort" target="_blank" rel="noopener noreferrer">C++17 working draft · Sorting</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/lower.bound" target="_blank" rel="noopener noreferrer">C++17 working draft · Lower bound</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/alg.remove" target="_blank" rel="noopener noreferrer">C++17 working draft · Remove</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/vector.modifiers" target="_blank" rel="noopener noreferrer">C++17 working draft · Vector modifiers</a></li>
             </ul>
           </div>
         </details>
@@ -843,13 +893,13 @@ int main() {
             <p><a href="cpp-questions.html?category=Exception%20Handling#main" data-error-link>Exception handling practice</a> · <a href="labs.html#panel-memory3d" data-error-link>Memory lab</a> · <a href="#module-ownership">Ownership module</a></p>
             <h2>References</h2>
             <ul>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/except.throw">C++17 working draft · Throwing</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/except.ctor">C++17 working draft · Stack unwinding</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/except.handle">C++17 working draft · Handlers</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/except.spec">C++17 working draft · Exception specifications</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/except.terminate">C++17 working draft · Termination</a></li>
-              <li><a href="https://en.cppreference.com/c/error/errno">C reference · errno</a></li>
-              <li><a href="https://en.cppreference.com/c/string/byte/strtol">C reference · strtol</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/except.throw" target="_blank" rel="noopener noreferrer">C++17 working draft · Throwing</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/except.ctor" target="_blank" rel="noopener noreferrer">C++17 working draft · Stack unwinding</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/except.handle" target="_blank" rel="noopener noreferrer">C++17 working draft · Handlers</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/except.spec" target="_blank" rel="noopener noreferrer">C++17 working draft · Exception specifications</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/except.terminate" target="_blank" rel="noopener noreferrer">C++17 working draft · Termination</a></li>
+              <li><a href="https://en.cppreference.com/c/error/errno" target="_blank" rel="noopener noreferrer">C reference · errno</a></li>
+              <li><a href="https://en.cppreference.com/c/string/byte/strtol" target="_blank" rel="noopener noreferrer">C reference · strtol</a></li>
             </ul>
           </div>
         </details>
@@ -1054,11 +1104,11 @@ int main() {
             <p><a href="cpp-questions.html?category=Multithreading#main" data-concurrency-link>Multithreading practice</a> · <a href="labs.html#panel-conc3d" data-concurrency-link>Concurrency lab</a> · <a href="#module-errors">Exception safety</a></p>
             <h2>References</h2>
             <ul>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/intro.races">C++17 working draft · Data races</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/thread.thread.class">C++17 working draft · Threads</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/thread.mutex.requirements">C++17 working draft · Mutexes</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/thread.condition.condvar">C++17 working draft · Condition variables</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/atomics.order">C++17 working draft · Atomic ordering</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/intro.races" target="_blank" rel="noopener noreferrer">C++17 working draft · Data races</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/thread.thread.class" target="_blank" rel="noopener noreferrer">C++17 working draft · Threads</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/thread.mutex.requirements" target="_blank" rel="noopener noreferrer">C++17 working draft · Mutexes</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/thread.condition.condvar" target="_blank" rel="noopener noreferrer">C++17 working draft · Condition variables</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/atomics.order" target="_blank" rel="noopener noreferrer">C++17 working draft · Atomic ordering</a></li>
             </ul>
           </div>
         </details>
@@ -1252,63 +1302,20 @@ int main() {
             <p><a href="cpp-questions.html?category=Modern%20C%2B%2B%20%28C%2B%2B11%E2%80%9320%29#main" data-version-link>Modern C++ practice</a> · <a href="labs.html#panel-cpp203d" data-version-link>Modern C++ lab</a> · <a href="#module-concurrency">Concurrency module</a></p>
             <h2>References</h2>
             <ul>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/dcl.struct.bind">C++17 working draft · Structured bindings</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/optional">C++17 working draft · Optional</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4861/temp.concept">C++20 working draft · Concepts</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4861/expr.prim.req">C++20 working draft · Requires expressions</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4861/ranges">C++20 working draft · Ranges</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4861/views.span">C++20 working draft · Span</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4861/thread.jthread.class">C++20 working draft · Jthread</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4861/dcl.fct.def.coroutine">C++20 working draft · Coroutines</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4950/version.syn">C++23 working draft · Feature-test macros</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4950/cpp.predefined">C++23 working draft · Predefined macros</a></li>
-              <li><a href="https://timsong-cpp.github.io/cppwp/n4950/expected">C++23 working draft · Expected</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/dcl.struct.bind" target="_blank" rel="noopener noreferrer">C++17 working draft · Structured bindings</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4659/optional" target="_blank" rel="noopener noreferrer">C++17 working draft · Optional</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4861/temp.concept" target="_blank" rel="noopener noreferrer">C++20 working draft · Concepts</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4861/expr.prim.req" target="_blank" rel="noopener noreferrer">C++20 working draft · Requires expressions</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4861/ranges" target="_blank" rel="noopener noreferrer">C++20 working draft · Ranges</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4861/views.span" target="_blank" rel="noopener noreferrer">C++20 working draft · Span</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4861/thread.jthread.class" target="_blank" rel="noopener noreferrer">C++20 working draft · Jthread</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4861/dcl.fct.def.coroutine" target="_blank" rel="noopener noreferrer">C++20 working draft · Coroutines</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4950/version.syn" target="_blank" rel="noopener noreferrer">C++23 working draft · Feature-test macros</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4950/cpp.predefined" target="_blank" rel="noopener noreferrer">C++23 working draft · Predefined macros</a></li>
+              <li><a href="https://timsong-cpp.github.io/cppwp/n4950/expected" target="_blank" rel="noopener noreferrer">C++23 working draft · Expected</a></li>
             </ul>
           </div>
         </details>
-
-        <div id="filter-notice" class="callout callout-note filter-notice no-print" hidden>
-          <span id="filter-notice-text"></span>
-          <button type="button" class="btn btn-secondary" id="clear-filters-btn">Show all questions</button>
-        </div>
-
-        <section id="quiz-view" class="card question-card" aria-label="Active question">
-          <div id="questions-container"></div>
-
-          <div class="quiz-nav-bar no-print">
-            <div class="nav-btn-group">
-              <button type="button" class="btn btn-secondary" id="prev-btn" disabled>Previous</button>
-              <button type="button" class="btn btn-secondary" id="next-btn">Next</button>
-            </div>
-            <button type="button" class="btn btn-primary" id="submit-btn">Submit Quiz</button>
-          </div>
-        </section>
-
-        <section id="results-container" class="results-section" aria-label="Quiz results">
-          <div class="card score-banner">
-            <span class="kicker kicker-conclusion">Quiz Summary</span>
-            <div class="score-big" id="score"></div>
-            <p class="card-meta" id="score-details"></p>
-            <div class="results-stats" id="results-stats"></div>
-            <div class="quiz-action-row" class="no-print">
-              <button type="button" class="btn btn-primary" id="retake-btn">Retake Quiz</button>
-              <button type="button" class="btn btn-secondary" id="review-back-btn">Back to Questions</button>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="results-toolbar no-print review-toolbar-spacing">
-              <h2 class="review-heading">Detailed Review</h2>
-              <div class="results-filter-group" role="group" aria-label="Filter results">
-                <button type="button" class="btn btn-secondary" data-result-filter="all" aria-pressed="true">All</button>
-                <button type="button" class="btn btn-secondary" data-result-filter="incorrect" aria-pressed="false">Incorrect</button>
-                <button type="button" class="btn btn-secondary" data-result-filter="correct" aria-pressed="false">Correct</button>
-                <button type="button" class="btn btn-secondary" data-result-filter="unanswered" aria-pressed="false">Unanswered</button>
-              </div>
-            </div>
-            <div id="results-list"></div>
-            <div class="results-pager no-print" id="results-pager"></div>
-          </div>
         </section>
       </main>
 
@@ -1458,5 +1465,7 @@ int main() {
   <script src="assets/cpp-version-features.js"></script>
   <script src="assets/cpp-versions.js"></script>
   <script src="assets/cpp-quiz.js"></script>
+  <script src="assets/quick-search-index.js"></script>
+  <script src="assets/quick-search.js"></script>
 </body>
 </html>

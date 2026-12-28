@@ -17,47 +17,56 @@ const scenarios = {
 
 export function initAllocatorLab(panel, { renderConceptCheck }) {
   panel.innerHTML =
-    '<h2>Memory Allocator Lab</h2>' +
-    '<p>Allocate and free blocks in a fixed 256-byte heap. Compare placement policies and inspect how adjacent free blocks merge.</p>' +
-    '<p>Each block has an 8-byte header. Requests are rounded up to 8-byte alignment. A split needs room for a header and at least 8 payload bytes. The model does not grow the heap.</p>' +
-    '<p>Actions use the latest heap while you review earlier frames. Changing placement or merging policy replays the action history from an empty heap.</p>' +
-    '<div class="allocator-controls">' +
-      '<label>Placement <select id="allocator-policy"><option value="first">First fit</option><option value="best">Best fit</option><option value="worst">Worst fit</option></select></label>' +
-      '<label>Free blocks <select id="allocator-coalescing"><option value="immediate">Merge on free</option><option value="deferred">Merge manually</option></select></label>' +
-      '<label>Request bytes <input id="allocator-size" type="number" min="1" max="256" step="1" value="48"></label>' +
-      '<button class="btn" type="button" id="allocator-allocate">Allocate</button>' +
-      '<label>Live allocation <select id="allocator-live"></select></label>' +
-      '<button class="btn btn-secondary" type="button" id="allocator-free">Free</button>' +
-      '<button class="btn btn-secondary" type="button" id="allocator-merge">Coalesce free blocks</button>' +
+    '<div class="lab-panel-head">' +
+      '<div>' +
+        '<span class="kicker">Systems &amp; Memory &middot; 256-Byte Heap Model</span>' +
+        '<h2>Memory Allocator Lab</h2>' +
+      '</div>' +
+      '<span class="lab-meta-inline">8-byte alignment &middot; First / Best / Worst fit &middot; Coalescing</span>' +
     '</div>' +
-    '<p id="allocator-preview"></p><p id="allocator-notice" role="status"></p>' +
-    '<div class="allocator-controls">' +
-      '<label>Guided workload <select id="allocator-scenario"><option value="fragmentation">Fragmentation and merging</option><option value="policies">Compare fit policies</option></select></label>' +
-      '<button class="btn btn-secondary" type="button" id="allocator-load">Load workload</button>' +
-      '<button class="btn btn-secondary" type="button" id="allocator-run">Run next workload action</button>' +
-      '<button class="btn btn-secondary" type="button" id="allocator-undo">Undo action</button>' +
-      '<button class="btn btn-secondary" type="button" id="allocator-reset">Clear heap</button>' +
+    '<p class="lab-guide"><strong>How to use:</strong> Allocate and free blocks in a fixed 256-byte heap. Each block has an 8-byte header, requests round up to 8-byte alignment, and a split requires room for a header plus at least 8 payload bytes. Click any allocated block in the heap bar to select it for freeing.</p>' +
+    '<div class="lab-subcard">' +
+      '<div class="allocator-controls">' +
+        '<label>Placement <select id="allocator-policy"><option value="first">First fit</option><option value="best">Best fit</option><option value="worst">Worst fit</option></select></label>' +
+        '<label>Free blocks <select id="allocator-coalescing"><option value="immediate">Merge on free</option><option value="deferred">Merge manually</option></select></label>' +
+        '<label>Request bytes <input id="allocator-size" type="number" min="1" max="256" step="1" value="48"></label>' +
+        '<button class="btn btn-primary" type="button" id="allocator-allocate">Allocate</button>' +
+        '<label>Live allocation <select id="allocator-live"></select></label>' +
+        '<button class="btn btn-secondary" type="button" id="allocator-free">Free</button>' +
+        '<button class="btn btn-secondary" type="button" id="allocator-merge">Coalesce free blocks</button>' +
+      '</div>' +
+      '<p id="allocator-preview" class="card-meta"></p><p id="allocator-notice" role="status"></p>' +
+      '<div class="allocator-controls">' +
+        '<label>Guided workload <select id="allocator-scenario"><option value="fragmentation">Fragmentation and merging</option><option value="policies">Compare fit policies</option></select></label>' +
+        '<button class="btn btn-secondary" type="button" id="allocator-load">Load workload</button>' +
+        '<button class="btn btn-secondary" type="button" id="allocator-run">Run next workload action</button>' +
+        '<button class="btn btn-secondary" type="button" id="allocator-undo">Undo action</button>' +
+        '<button class="btn btn-secondary" type="button" id="allocator-reset">Clear heap</button>' +
+      '</div>' +
+      '<p id="allocator-progress" class="card-meta"></p>' +
     '</div>' +
-    '<p id="allocator-progress"></p>' +
-    '<label>Operation trace <select id="allocator-operation"></select></label>' +
-    '<div class="allocator-visual" aria-hidden="true" id="allocator-visual"></div>' +
-    '<p class="allocator-legend">Header · Used payload · Free payload · Highlighted block</p>' +
-    '<p id="allocator-metrics"></p>' +
-    '<div class="allocator-table-wrap"><table><caption>Blocks in the displayed frame</caption><thead><tr><th scope="col">Offset</th><th scope="col">Total bytes</th><th scope="col">Payload bytes</th><th scope="col">State</th></tr></thead><tbody id="allocator-blocks"></tbody></table></div>' +
-    '<div class="allocator-controls">' +
-      '<button class="btn btn-secondary" type="button" id="allocator-prev">Previous frame</button>' +
-      '<button class="btn btn-secondary" type="button" id="allocator-next">Next frame</button>' +
-      '<button class="btn" type="button" id="allocator-play">Play trace</button>' +
-      '<label>Speed <select id="allocator-speed"><option value="1000">Slow</option><option value="600" selected>Normal</option><option value="300">Fast</option></select></label>' +
+    '<div class="lab-subcard">' +
+      '<label>Operation trace <select id="allocator-operation"></select></label>' +
+      '<div class="allocator-visual" aria-hidden="true" id="allocator-visual"></div>' +
+      '<p class="allocator-legend">Header &middot; Used payload &middot; Free payload &middot; Highlighted block</p>' +
+      '<p id="allocator-metrics" class="card-meta"></p>' +
+      '<div class="allocator-table-wrap"><table><caption>Blocks in the displayed frame</caption><thead><tr><th scope="col">Offset</th><th scope="col">Total bytes</th><th scope="col">Payload bytes</th><th scope="col">State</th></tr></thead><tbody id="allocator-blocks"></tbody></table></div>' +
+      '<div class="allocator-controls">' +
+        '<button class="btn btn-secondary" type="button" id="allocator-prev">Previous frame</button>' +
+        '<button class="btn btn-secondary" type="button" id="allocator-next">Next frame</button>' +
+        '<button class="btn btn-primary" type="button" id="allocator-play">Play trace</button>' +
+        '<label>Speed <select id="allocator-speed"><option value="1000">Slow</option><option value="600" selected>Normal</option><option value="300">Fast</option></select></label>' +
+      '</div>' +
+      '<label for="allocator-step">Trace frame</label><input id="allocator-step" type="range" min="0" max="1" value="0">' +
+      '<p id="allocator-status" class="lab-status" role="status"></p>' +
     '</div>' +
-    '<label for="allocator-step">Trace frame</label><input id="allocator-step" type="range" min="0" max="1" value="0">' +
-    '<p id="allocator-status" role="status"></p>' +
-    '<h3>Try a challenge</h3><ol><li>Load the fragmentation workload and run through the failed 80-byte request.</li>' +
-    '<li>Free B and inspect the merge. Try the next 80-byte request.</li>' +
-    '<li>Load the policy workload. Change placement after its final action and compare the selected offset.</li></ol>' +
-    '<details><summary>Worked guidance</summary><p>Freeing A and C leaves two separated 48-byte payloads. The 80-byte request cannot fit. Freeing B lets the three adjacent blocks merge. Changing policy replays the same action history from an empty heap.</p></details>' +
-    '<p><a href="cpp-questions.html?category=Memory%20Management">Memory management practice</a> · <a href="labs.html#memory3d">Memory and call stack lab</a></p>' +
-    '<p>Reference <a href="https://web.stanford.edu/class/archive/cs/cs107/cs107.1224/lectures/14/14-ManagingTheHeap1.html">Stanford CS107 · Managing the heap</a>.</p>';
+    '<div class="lab-subcard">' +
+      '<h3 class="lab-subcard-title">Try a challenge</h3><ol class="lab-lesson-list"><li>Load the fragmentation workload and run through the failed 80-byte request.</li>' +
+      '<li>Free B and inspect the merge. Try the next 80-byte request.</li>' +
+      '<li>Load the policy workload. Change placement after its final action and compare the selected offset.</li></ol>' +
+      '<details class="tutorial-deep"><summary>Worked guidance</summary><div class="tutorial-deep-body"><p>Freeing A and C leaves two separated 48-byte payloads. The 80-byte request cannot fit. Freeing B lets the three adjacent blocks merge. Changing policy replays the same action history from an empty heap.</p></div></details>' +
+      '<p class="card-meta"><a href="cpp-questions.html#module-ownership">C++ lifetime &amp; ownership module</a> &middot; <a href="cpp-questions.html?category=Memory%20Management">Memory management practice</a> &middot; <a href="labs.html#memory3d">Memory and call stack lab</a> &middot; Reference: <a href="https://web.stanford.edu/class/archive/cs/cs107/cs107.1224/lectures/14/14-ManagingTheHeap1.html" target="_blank" rel="noopener noreferrer">Stanford CS107 Managing the heap</a></p>' +
+    '</div>';
   const el = id => panel.querySelector('#allocator-' + id);
   let history = [], replay = replayHeap([]), operation = -1, frame = 0, timer = null;
   let scenario = 'fragmentation', cursor = 0, visible = !panel.hidden;
@@ -103,6 +112,19 @@ export function initAllocatorLab(panel, { renderConceptCheck }) {
       payload.className = block.id ? 'allocator-used' : 'allocator-free';
       payload.style.flexGrow = block.size - HEADER;
       payload.textContent = block.id || 'Free';
+      segment.title = block.id
+        ? 'Block ' + block.id + ' at offset ' + block.start + ' (' + block.requested + ' B requested, ' + block.size + ' B total)'
+        : 'Free block at offset ' + block.start + ' (' + (block.size - HEADER) + ' B payload)';
+      segment.addEventListener('click', () => {
+        if (block.id && [...el('live').options].some(opt => opt.value === block.id)) {
+          el('live').value = block.id;
+          el('notice').textContent = 'Selected live block ' + block.id + ' at offset ' + block.start + '. Click Free to release it.';
+        } else {
+          el('notice').textContent = block.id
+            ? 'Block ' + block.id + ' (offset ' + block.start + ') is not live in the latest heap frame.'
+            : 'Free region at offset ' + block.start + ' (' + (block.size - HEADER) + ' B payload available).';
+        }
+      });
       segment.append(header, payload); visual.appendChild(segment);
       const row = document.createElement('tr');
       [block.start, block.size, block.size - HEADER,

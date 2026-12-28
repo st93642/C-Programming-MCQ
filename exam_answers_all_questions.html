@@ -84,7 +84,7 @@
         <div class="table-wrap" tabindex="0" role="region" aria-label="Question 1 matching table"><table class="match-table"><thead><tr><th scope="col">Term</th><th scope="col">Definition</th></tr></thead><tbody>
           <tr>
             <td><strong>Compiler</strong></td>
-            <td>Special program that translates a program written in a high-level language to an equivalent program in machine language.</td>
+            <td>A program that translates source code into another representation, often object or machine code.</td>
           </tr>
           <tr>
             <td><strong>Interpreter</strong></td>
@@ -95,7 +95,7 @@
         <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
         <div class="explanation">
           <h3>Explanation</h3>
-          <p>A compiler translates the entire source program into machine code (object files and executables) before execution, whereas an interpreter evaluates source instructions directly at runtime.</p>
+          <p>A compiler translates code into another representation. An interpreter executes code through a runtime system. Implementations may combine compilation and interpretation, for example by compiling to bytecode.</p>
         </div>
       </article>
 
@@ -158,7 +158,7 @@
           <h2 class="question-number">Question 4</h2>
           <span class="question-topic">Arrays &amp; Scope &middot; Multi-select</span>
         </div>
-        <div class="question-text">How to declare a static array of real numbers correctly?</div>
+        <div class="question-text">Which declarations give a built-in array a valid fixed bound in standard C++?</div>
 
         <div class="answer-option is-correct">float arr[10];</div>
         <div class="answer-option">const double n=10; double arr[n];</div>
@@ -168,7 +168,7 @@
         <div class="reveal-row no-print"><button type="button" class="btn btn-secondary reveal-btn">Reveal Answer &amp; Explanation</button></div>
         <div class="explanation">
           <h3>Explanation</h3>
-          <p>Static (fixed-size) array dimensions in standard C++ must be compile-time <strong>integer</strong> constant expressions:</p>
+          <p>Fixed-size array dimensions in standard C++ must be compile-time <strong>integer</strong> constant expressions:</p>
           <ul>
             <li><code>float arr[10];</code> uses a positive integer literal.</li>
             <li><code>const int n=10; double arr[n];</code> uses an integral constant expression.</li>
@@ -462,7 +462,7 @@ cout &lt;&lt; sum;</div>
           <h2 class="question-number">Question 16</h2>
           <span class="question-topic">Control Flow &amp; Loops &middot; Multi-select</span>
         </div>
-        <div class="question-text">Which code fragment (or fragments) match the given block-diagram (read 5 values, skip sqrt for negative inputs)?</div>
+        <div class="question-text">Which fragments read five values and print the square root only for nonnegative inputs? Assume a, i where needed, and the stream and math names are available.</div>
 
         <div class="answer-option is-correct code-option"><pre tabindex="0" role="region" aria-label="Question 16 code option 1"><code>for (int i = 1; i &lt;= 5; i++)
 {
@@ -534,7 +534,7 @@ else
           <h2 class="question-number">Question 18</h2>
           <span class="question-topic">Control Flow &amp; Loops &middot; Multi-select</span>
         </div>
-        <div class="question-text">Which code fragment (or fragments) match the given block-diagram (read up to 5 inputs, stop early if a == 0)?</div>
+        <div class="question-text">Which fragments read up to five values and stop early when a == 0? Assume a and the stream names are available.</div>
 
         <div class="answer-option is-correct code-option"><pre tabindex="0" role="region" aria-label="Question 18 code option 1"><code>for (int i = 1; i &lt;= 5; i++)
 {
@@ -840,7 +840,7 @@ else
           <ul>
             <li><code>int i = 0; while (i &lt; 2) i++;</code> runs for <code>i = 0</code> and <code>i = 1</code>, then stops at <code>i = 2</code> (2 iterations).</li>
             <li><code>int i = 2; while (i &gt;= 1) --i;</code> runs for <code>i = 2</code> (becomes 1) and <code>i = 1</code> (becomes 0), then stops because <code>0 &gt;= 1</code> is false (2 iterations).</li>
-            <li>The other two loops step away from their termination conditions (incrementing from 100 away from 98, or decrementing below 0 while checking <code>i &lt; 2</code>), causing infinite loops (or signed integer overflow UB).</li>
+            <li>The other two loops step away from their termination conditions (incrementing from 100 away from 98, or decrementing below 0 while checking <code>i &lt; 2</code>), so they do not finish through the intended condition; if continued, signed integer overflow causes undefined behavior.</li>
           </ul>
         </div>
       </article>
@@ -1069,7 +1069,7 @@ else
 
         <div class="table-wrap" tabindex="0" role="region" aria-label="Question 39 matching table"><table class="match-table"><thead><tr><th scope="col">Definition</th><th scope="col">Correct Term</th></tr></thead><tbody>
           <tr><td>Define language elements meaning</td><td><strong>Semantics</strong></td></tr>
-          <tr><td>A minimal meaningful unit of a language</td><td><strong>Lexeme</strong></td></tr>
+          <tr><td>A character sequence that matches a token</td><td><strong>Lexeme</strong></td></tr>
           <tr><td>Language symbols</td><td><strong>Alphabet</strong></td></tr>
           <tr><td>Defines value calculation</td><td><strong>Expression</strong></td></tr>
           <tr><td>Defines action to be performed</td><td><strong>Operator</strong></td></tr>

@@ -31,6 +31,8 @@ test('correctness reviews do not require external references', () => {
   } };
   const report = buildReport(root, withoutSources, null);
   assert.equal(report.find(q => q.id === id).status, 'reviewed');
-  assert.equal(report.find(q => q.id === 'sys-0048').status, 'pending');
+  const pending = { ...withoutSources };
+  delete pending['sys-0048'];
+  assert.equal(buildReport(root, pending, null).find(q => q.id === 'sys-0048').status, 'pending');
   assert.throws(() => buildReport(root, { ...withoutSources, [id]: { fingerprint: 'x' } }, null), /Incomplete review/);
 });

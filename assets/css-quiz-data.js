@@ -1,6 +1,6 @@
     const quizData = [
     {"id":"sys-0001",
-        "question": "According to the course introduction, what is Part 1 of the course plan?",
+        "question": "Which topic covers Boolean gates and the circuits built from them?",
         "options": [
             "Computer Logic and Circuitry",
             "Computer Intercommunication",
@@ -10,10 +10,11 @@
         "correct": 0,
         "category": "Course Intro",
         "type": "single",
-        "explanation": "The introduction presentation lists Part 1 as Computer Logic and Circuitry, followed by instruction set and hardware programming, and then computer intercommunication."
+        "explanation": "Computer logic and circuitry covers Boolean functions and digital circuits; the other options describe communication, storage or OS topics.",
+        "revision": 2
     },
     {"id":"sys-0002",
-        "question": "What kind of signals do digital computers process directly?",
+        "question": "What form of signal does a digital computer directly represent and process?",
         "options": [
             "Only continuous analog signals",
             "Only digital signals",
@@ -23,7 +24,8 @@
         "correct": 1,
         "category": "Course Intro",
         "type": "single",
-        "explanation": "Digital computers represent and process information using discrete signal levels."
+        "explanation": "Digital computers operate on discrete representations; analog quantities require conversion for ordinary digital processing.",
+        "revision": 2
     },
     {"id":"sys-0003",
         "question": "Before analog information can be processed in a computer, what must happen to it?",
@@ -36,10 +38,10 @@
         "correct": 2,
         "category": "Course Intro",
         "type": "single",
-        "explanation": "Both the introduction presentation and the first conspect explain that analog information must be transformed into a discrete form, that is, digitized."
+        "explanation": "Sampling and quantization convert an analog signal into a discrete representation."
     },
     {"id":"sys-0004",
-        "question": "Which person is most strongly associated in the course materials with the stored-program computer concept?",
+        "question": "Which name is conventionally associated with the von Neumann stored-program architecture?",
         "options": [
             "Blaise Pascal",
             "George Boole",
@@ -49,10 +51,11 @@
         "correct": 2,
         "category": "Course Intro",
         "type": "single",
-        "explanation": "The first handout attributes the stored-program computer concept to the ENIAC designers, most notably John von Neumann."
+        "explanation": "The stored-program architecture is conventionally associated with John von Neumann; the design history involved multiple contributors.",
+        "revision": 2
     },
     {"id":"sys-0005",
-        "question": "In the von Neumann proposal summarized in the course material, which three main parts form the computer architecture?",
+        "question": "In the simplified von Neumann model, which three components form the core architecture?",
         "options": [
             "CPU, cache, and compiler",
             "CPU, memory, and a connecting device or data bus",
@@ -62,7 +65,8 @@
         "correct": 1,
         "category": "Course Intro",
         "type": "single",
-        "explanation": "The materials describe three main parts: CPU, memory, and a connecting device that can transmit a single data word at a time between them."
+        "explanation": "The simplified architecture consists of a processor, memory and a connecting communication path.",
+        "revision": 2
     },
     {"id":"sys-0006",
         "question": "Which architecture uses the same memory for both instructions and data?",
@@ -75,7 +79,7 @@
         "correct": 0,
         "category": "Course Intro",
         "type": "single",
-        "explanation": "Von Neumann architecture stores instructions and data in the same memory, while Harvard architecture separates them."
+        "explanation": "A von Neumann model shares memory for instructions and data; Harvard separates their stores."
     },
     {"id":"sys-0007",
         "question": "In a positional number system, what determines the value of a digit?",
@@ -88,7 +92,7 @@
         "correct": 2,
         "category": "Number Systems",
         "type": "single",
-        "explanation": "The arithmetic handout defines a positional system as one in which a digit value depends on both its own value and its position."
+        "explanation": "A digit's contribution is its digit value multiplied by the power of the radix for its position."
     },
     {"id":"sys-0008",
         "question": "What is the radix or base of a positional number system?",
@@ -101,7 +105,7 @@
         "correct": 1,
         "category": "Number Systems",
         "type": "single",
-        "explanation": "The radix is defined as the number of various digits used in the positional system."
+        "explanation": "The radix is the number of distinct digit symbols used for ordinary positional digits."
     },
     {"id":"sys-0009",
         "question": "What is a bit?",
@@ -114,7 +118,7 @@
         "correct": 1,
         "category": "Number Systems",
         "type": "single",
-        "explanation": "The handout states that a binary digit is called a bit."
+        "explanation": "A bit is a binary digit, either 0 or 1."
     },
     {"id":"sys-0010",
         "question": "How many binary bits correspond to one octal digit?",
@@ -127,7 +131,7 @@
         "correct": 1,
         "category": "Number Systems",
         "type": "single",
-        "explanation": "Since 8 = 2^3, each octal digit maps to a three-bit binary group."
+        "explanation": "One octal digit represents 8 = 2^3 possibilities, so it corresponds to three bits."
     },
     {"id":"sys-0011",
         "question": "How many binary bits correspond to one hexadecimal digit?",
@@ -140,10 +144,10 @@
         "correct": 2,
         "category": "Number Systems",
         "type": "single",
-        "explanation": "Since 16 = 2^4, each hexadecimal digit maps to a four-bit binary group."
+        "explanation": "One hexadecimal digit represents 16 = 2^4 possibilities."
     },
     {"id":"sys-0012",
-        "question": "Which limitation of the Roman numeral system is explicitly mentioned in the materials?",
+        "question": "Which limitation applies to traditional Roman numeral notation?",
         "options": [
             "It lacks positional place values",
             "It lacks a symbol for zero and convenient fractions",
@@ -153,7 +157,8 @@
         "correct": 1,
         "category": "Number Systems",
         "type": "single",
-        "explanation": "The course notes state that the Roman system lacks a zero symbol and ordinary or decimal fractions, which makes it unsuitable for digital computing."
+        "explanation": "Traditional Roman numerals have no standard zero digit or general positional fraction notation.",
+        "revision": 2
     },
     {"id":"sys-0013",
         "question": "Boolean variables in the course logic notes can take values only from which set?",
@@ -166,7 +171,7 @@
         "correct": 1,
         "category": "Boolean Logic",
         "type": "single",
-        "explanation": "The logic handout defines Boolean functions over arguments that may take values only from the set {0, 1}."
+        "explanation": "A Boolean variable has the two values 0 and 1."
     },
     {"id":"sys-0014",
         "question": "How many rows does a truth table for n Boolean variables have?",
@@ -179,7 +184,7 @@
         "correct": 3,
         "category": "Boolean Logic",
         "type": "single",
-        "explanation": "The handout states that all n-bit binary combinations are listed, so a truth table has 2^n rows."
+        "explanation": "Each of n independent Boolean inputs has two values, giving 2^n combinations."
     },
     {"id":"sys-0015",
         "question": "What is the output of the NOT function when its input is 0?",
@@ -192,7 +197,7 @@
         "correct": 1,
         "category": "Boolean Logic",
         "type": "single",
-        "explanation": "The NOT or inversion function complements the input, so 0 becomes 1."
+        "explanation": "NOT inverts 0 to 1."
     },
     {"id":"sys-0016",
         "question": "When does the AND function produce 1?",
@@ -205,7 +210,7 @@
         "correct": 2,
         "category": "Boolean Logic",
         "type": "single",
-        "explanation": "The truth table in the notes shows conjunction equals 1 only for input pair 1 and 1."
+        "explanation": "Two-input AND is 1 only when both inputs are 1."
     },
     {"id":"sys-0017",
         "question": "When does XOR produce 1?",
@@ -218,10 +223,10 @@
         "correct": 1,
         "category": "Boolean Logic",
         "type": "single",
-        "explanation": "The XOR truth table shows output 1 for 0,1 and 1,0, meaning the inputs differ."
+        "explanation": "Two-input XOR is 1 when the inputs differ."
     },
     {"id":"sys-0018",
-        "question": "Which set is identified in the notes as the common Boolean basis?",
+        "question": "Which set is a common functionally complete Boolean basis?",
         "options": [
             "NOT, AND, OR",
             "XOR, NAND, NOR",
@@ -231,7 +236,8 @@
         "correct": 0,
         "category": "Boolean Logic",
         "type": "single",
-        "explanation": "The handout says the most common full-function set is the Boolean basis containing NOT, AND, and OR."
+        "explanation": "NOT, AND and OR form a common functionally complete Boolean basis.",
+        "revision": 2
     },
     {"id":"sys-0019",
         "question": "What does the program counter store?",
@@ -244,7 +250,7 @@
         "correct": 1,
         "category": "Functional Organization",
         "type": "single",
-        "explanation": "The functional organization notes describe the program counter as the binary counter that keeps the address of the next instruction."
+        "explanation": "The program counter conventionally identifies the next instruction to fetch."
     },
     {"id":"sys-0020",
         "question": "What is the main role of the instruction register?",
@@ -257,7 +263,7 @@
         "correct": 0,
         "category": "Functional Organization",
         "type": "single",
-        "explanation": "The instruction register receives the instruction fetched from memory and holds it during execution."
+        "explanation": "The instruction register holds the instruction currently being decoded or executed in the simple model."
     },
     {"id":"sys-0021",
         "question": "What does the stack pointer keep?",
@@ -270,7 +276,7 @@
         "correct": 1,
         "category": "Functional Organization",
         "type": "single",
-        "explanation": "Both the functional organization and control-unit notes describe the stack pointer as storing the address of the top of stack."
+        "explanation": "The stack pointer tracks the current stack position, with exact convention architecture-dependent."
     },
     {"id":"sys-0022",
         "question": "What information is kept in the flags register?",
@@ -283,10 +289,10 @@
         "correct": 0,
         "category": "Functional Organization",
         "type": "single",
-        "explanation": "The flags register stores status bits such as zero, sign, carry, and overflow resulting from arithmetic or logic operations."
+        "explanation": "Status flags describe results such as zero, carry, sign or overflow."
     },
     {"id":"sys-0023",
-        "question": "In the control-unit notes, what is a microoperation?",
+        "question": "What is a microoperation in a synchronous datapath?",
         "options": [
             "A sequence of complete machine instructions",
             "An elementary action executed during one synchronization cycle",
@@ -296,7 +302,8 @@
         "correct": 1,
         "category": "Control Unit",
         "type": "single",
-        "explanation": "A microoperation is defined as an elementary action executed during one clock or synchronization cycle."
+        "explanation": "A microoperation is an elementary datapath action, often performed in one control cycle.",
+        "revision": 2
     },
     {"id":"sys-0024",
         "question": "What is a sequence of microinstructions called?",
@@ -309,20 +316,16 @@
         "correct": 1,
         "category": "Control Unit",
         "type": "single",
-        "explanation": "The control-unit handout defines the sequence of microinstructions implementing an instruction cycle as a microprogram."
+        "explanation": "A sequence of microinstructions implementing a machine operation is a microprogram."
     },
     {"id":"sys-0025",
-        "question": "Which of the following is listed as an input to the microprogrammed automaton?",
-        "options": [
-            "Clock signal",
-            "The contents of an output data register",
-            "The address of a cache line",
-            "The value of an arithmetic result"
-        ],
+        "question": "What coordinates state changes in a synchronous microprogrammed control unit?",
+        "options": ["Clock signal","Output data register contents","Cache line address","Arithmetic result value"],
         "correct": 0,
         "category": "Control Unit",
         "type": "single",
-        "explanation": "The MPA input list in the notes includes the clock, instruction register, flags, and control signals from the control bus."
+        "explanation": "A clock coordinates state transitions in a synchronous control unit.",
+        "revision": 2
     },
     {"id":"sys-0026",
         "question": "The difference between hardwired and microprogrammed control is mainly in the implementation of what?",
@@ -335,7 +338,7 @@
         "correct": 1,
         "category": "Control Unit",
         "type": "single",
-        "explanation": "The notes state that hardwired and microprogrammed approaches differ in how the control signal creator is realized."
+        "explanation": "Hardwired and microprogrammed control differ in how control signals are generated."
     },
     {"id":"sys-0027",
         "question": "What does random access mean for internal memory?",
@@ -348,7 +351,7 @@
         "correct": 1,
         "category": "Internal Memory",
         "type": "single",
-        "explanation": "The memory notes define random access as access in which the time to reach a location is constant and independent of prior accesses."
+        "explanation": "Random access permits access without traversing preceding locations; timing is approximately independent of address order."
     },
     {"id":"sys-0028",
         "question": "Associative access retrieves a word based on what?",
@@ -361,7 +364,7 @@
         "correct": 1,
         "category": "Internal Memory",
         "type": "single",
-        "explanation": "Associative memory compares contents and retrieves a word based on matching data rather than a supplied address."
+        "explanation": "Associative memory searches by content rather than solely by address."
     },
     {"id":"sys-0029",
         "question": "What is access time for random-access memory?",
@@ -374,7 +377,7 @@
         "correct": 0,
         "category": "Internal Memory",
         "type": "single",
-        "explanation": "The notes define access time as the time from presenting an address until data are written or made available."
+        "explanation": "Access time measures the delay from initiating an access until data are available or the write completes."
     },
     {"id":"sys-0030",
         "question": "What is memory cycle time?",
@@ -387,7 +390,7 @@
         "correct": 2,
         "category": "Internal Memory",
         "type": "single",
-        "explanation": "The handout defines cycle time as access time plus any extra time required before the next access can start."
+        "explanation": "Cycle time includes access time and any recovery needed before another access."
     },
     {"id":"sys-0031",
         "question": "What is true of volatile memory?",
@@ -400,7 +403,7 @@
         "correct": 1,
         "category": "Internal Memory",
         "type": "single",
-        "explanation": "Volatile memory loses stored information when electrical power is removed."
+        "explanation": "Volatile memory loses stored information when power is removed."
     },
     {"id":"sys-0032",
         "question": "What is the common name for nonerasable semiconductor memory mentioned in the notes?",
@@ -413,7 +416,7 @@
         "correct": 2,
         "category": "Internal Memory",
         "type": "single",
-        "explanation": "The notes explicitly identify nonerasable semiconductor memory as read-only memory, or ROM."
+        "explanation": "ROM is the common category for read-only nonvolatile semiconductor storage."
     },
     {"id":"sys-0033",
         "question": "What are the concentric rings on a magnetic disk called?",
@@ -426,20 +429,16 @@
         "correct": 1,
         "category": "External Memory",
         "type": "single",
-        "explanation": "The external memory chapter says disk data are organized in a concentric set of rings called tracks."
+        "explanation": "Concentric recording rings on a disk surface are tracks."
     },
     {"id":"sys-0034",
-        "question": "In the illustrated disk-track format example, how much user data does each sector hold?",
-        "options": [
-            "64 bytes",
-            "128 bytes",
-            "512 bytes",
-            "4096 words"
-        ],
+        "question": "A disk format has 8 sectors per track and 512 user bytes per sector. How many user bytes are on one track?",
+        "options": ["512","1024","4096","8192"],
         "correct": 2,
         "category": "External Memory",
         "type": "single",
-        "explanation": "In the example format, each sector stores 512 bytes of user data plus additional control information."
+        "explanation": "Eight sectors of 512 bytes contain 4096 bytes of user data.",
+        "revision": 3
     },
     {"id":"sys-0035",
         "question": "What is a main advantage of constant angular velocity disk layout?",
@@ -452,7 +451,7 @@
         "correct": 1,
         "category": "External Memory",
         "type": "single",
-        "explanation": "With CAV, individual blocks can be directly addressed by track and sector, enabling fast positioning and access."
+        "explanation": "Track and sector addressing allows direct location of blocks in the simplified layout."
     },
     {"id":"sys-0036",
         "question": "What is the purpose of multiple zone recording in hard disks?",
@@ -465,7 +464,7 @@
         "correct": 1,
         "category": "External Memory",
         "type": "single",
-        "explanation": "Multiple zone recording allows tracks farther from the center to hold more bits, increasing overall storage capacity."
+        "explanation": "Zone recording places more sectors on longer outer tracks, increasing capacity."
     },
     {"id":"sys-0037",
         "question": "Which benefit of glass disk substrates is listed in the materials?",
@@ -478,7 +477,7 @@
         "correct": 1,
         "category": "External Memory",
         "type": "single",
-        "explanation": "The chapter lists several benefits of glass substrates, including reduced surface defects and the ability to support lower fly heights."
+        "explanation": "Smooth glass substrates can support lower flying heights and reduce defects."
     },
     {"id":"sys-0038",
         "question": "How does the magnetoresistive read head detect recorded data?",
@@ -491,10 +490,10 @@
         "correct": 0,
         "category": "External Memory",
         "type": "single",
-        "explanation": "The MR sensor has electrical resistance that depends on the direction of magnetization of the medium moving under it."
+        "explanation": "A magnetoresistive head senses resistance changes in response to magnetic fields."
     },
     {"id":"sys-0039",
-        "question": "Which statement matches a RISC characteristic from the ISA presentation?",
+        "question": "Which statement is characteristic of a RISC instruction set?",
         "options": [
             "Instructions generally require many microinstructions",
             "Instructions are simple, often one word, and aimed at fast execution",
@@ -504,10 +503,11 @@
         "correct": 1,
         "category": "ISA",
         "type": "single",
-        "explanation": "The presentation describes RISC as using simpler instructions, often fitting in one word and targeting fast execution, often one clock cycle."
+        "explanation": "RISC designs emphasize relatively simple instructions; exact encodings and timing vary.",
+        "revision": 2
     },
     {"id":"sys-0040",
-        "question": "Which statement matches a CISC characteristic from the ISA presentation?",
+        "question": "Which statement is characteristic of a CISC instruction set?",
         "options": [
             "Instructions are always fixed at one word",
             "It uses only register-to-register operations",
@@ -517,7 +517,8 @@
         "correct": 2,
         "category": "ISA",
         "type": "single",
-        "explanation": "The CISC slides describe complex instructions, more complex decoding, variable or larger instruction sizes, and execution that may take more than one cycle."
+        "explanation": "CISC designs may include complex instructions requiring multiple internal operations.",
+        "revision": 2
     },
     {"id":"sys-0041",
         "question": "Which four lines are identified in the SPI presentation?",
@@ -530,10 +531,10 @@
         "correct": 1,
         "category": "I/O Interfaces",
         "type": "single",
-        "explanation": "The SPI slides list MOSI, MISO, SCLK, and SS or CS as the basic signal lines."
+        "explanation": "Conventional SPI uses MOSI, MISO, SCLK and chip select."
     },
     {"id":"sys-0042",
-        "question": "Why is SPI communication always initiated by the master?",
+        "question": "In conventional SPI, why does the controller initiate a transfer?",
         "options": [
             "Only the master can generate the clock signal",
             "Only the master can receive data",
@@ -543,7 +544,8 @@
         "correct": 0,
         "category": "I/O Interfaces",
         "type": "single",
-        "explanation": "The presentation states that SPI is always initiated by the master because the master configures and generates the clock signal."
+        "explanation": "The SPI controller normally supplies the clock and selects the peripheral.",
+        "revision": 2
     },
     {"id":"sys-0043",
         "question": "Which SPI feature allows simultaneous sending and receiving of data?",
@@ -556,23 +558,19 @@
         "correct": 2,
         "category": "I/O Interfaces",
         "type": "single",
-        "explanation": "Separate MOSI and MISO lines allow SPI to support full-duplex communication."
+        "explanation": "Separate MOSI and MISO lines permit simultaneous bidirectional transfers."
     },
     {"id":"sys-0044",
-        "question": "How many modes or stages of UART communication are listed in the presentation?",
-        "options": [
-            "3",
-            "4",
-            "5",
-            "8"
-        ],
+        "question": "How many bits are in a UART frame with one start bit, eight data bits, no parity and one stop bit?",
+        "options": ["3","8","10","12"],
         "correct": 2,
         "category": "I/O Interfaces",
         "type": "single",
-        "explanation": "The UART presentation lists five stages: initialization, transmitting characters, transmitting strings, receiving characters, and receiving strings."
+        "explanation": "A UART frame with one start bit, eight data bits and one stop bit contains ten bits.",
+        "revision": 2
     },
     {"id":"sys-0045",
-        "question": "In the UART transmit example, what flag is checked before sending a character?",
+        "question": "In the AVR UART example, which flag indicates the transmit data register is ready for another byte?",
         "options": [
             "RXEN0",
             "UDRE0",
@@ -582,10 +580,11 @@
         "correct": 1,
         "category": "I/O Interfaces",
         "type": "single",
-        "explanation": "The putc routine waits for the transmit buffer to become empty by checking the UDRE0 bit."
+        "explanation": "UDRE0 indicates the transmit data register can accept another byte on the illustrated AVR UART.",
+        "revision": 2
     },
     {"id":"sys-0046",
-        "question": "Why does the presentation load 2 * myStr into the Z pointer before calling puts?",
+        "question": "In an AVR example where a program label is word-addressed and LPM needs a byte address, why load 2 * myStr into Z?",
         "options": [
             "Because the string contains two copies",
             "Because program memory is word addressed",
@@ -595,7 +594,8 @@
         "correct": 1,
         "category": "I/O Interfaces",
         "type": "single",
-        "explanation": "The UART presentation explains that program memory is word addressed, so the label address is multiplied by two when loading Z."
+        "explanation": "For the word-addressed program label in this AVR example, multiplying by two converts to the byte address needed for LPM.",
+        "revision": 2
     },
     {"id":"sys-0047",
         "question": "According to the intercommunications presentation, every data transmission includes which three elements?",
@@ -608,7 +608,7 @@
         "correct": 1,
         "category": "Intercommunications",
         "type": "single",
-        "explanation": "The presentation states that every data transmission includes a transmitter, a receiver, and a transmission medium."
+        "explanation": "A transmission involves a sender, receiver and medium."
     },
     {"id":"sys-0048",
         "question": "What do protocols describe in data communication?",
@@ -621,7 +621,7 @@
         "correct": 1,
         "category": "Intercommunications",
         "type": "single",
-        "explanation": "The slide explicitly says that protocols describe transmission rules."
+        "explanation": "A protocol specifies rules governing communication."
     },
     {"id":"sys-0049",
         "question": "Which transmission mode is unidirectional, with data flowing in only one direction?",
@@ -634,7 +634,7 @@
         "correct": 0,
         "category": "Intercommunications",
         "type": "single",
-        "explanation": "Simplex mode is defined as one-way or unidirectional communication."
+        "explanation": "Simplex communication flows in one direction."
     },
     {"id":"sys-0050",
         "question": "Which transmission mode allows data to flow in both directions, but only one direction at a time?",
@@ -647,7 +647,7 @@
         "correct": 1,
         "category": "Intercommunications",
         "type": "single",
-        "explanation": "Half-duplex supports two-way communication, but not simultaneously."
+        "explanation": "Half-duplex communication supports both directions at different times."
     },
     {"id":"sys-0051",
         "question": "Which transmission mode allows simultaneous two-way communication?",
@@ -660,36 +660,28 @@
         "correct": 2,
         "category": "Intercommunications",
         "type": "single",
-        "explanation": "Full-duplex is bi-directional and allows data to flow in both directions at the same time."
+        "explanation": "Full-duplex communication supports both directions simultaneously."
     },
     {"id":"sys-0052",
-        "question": "What distinguishes synchronous transmission in the presentation?",
-        "options": [
-            "Each bit has its own start and stop bit",
-            "Bits are sent without start/stop bits or gaps, paced by the same clock",
-            "Each character uses independent start and stop framing",
-            "The receiver derives timing solely from start bits"
-        ],
+        "question": "What distinguishes synchronous transmission from asynchronous UART framing?",
+        "options": ["Each bit has its own start and stop bit","Timing is coordinated by a shared or recovered clock","Each character uses independent start and stop framing","Timing is derived solely from start bits"],
         "correct": 1,
         "category": "Intercommunications",
         "type": "single",
-        "explanation": "The slides describe synchronous communication as sending bits without start/stop bits or gaps, with sender and receiver paced by the same clock."
+        "explanation": "Synchronous transmission coordinates timing with a shared or recovered clock.",
+        "revision": 2
     },
     {"id":"sys-0053",
-        "question": "What distinguishes asynchronous transmission in the presentation?",
-        "options": [
-            "It relies on a continuously shared clock line",
-            "It introduces start and stop bits into the message",
-            "It uses a common clock without per-character framing",
-            "It sends each character on a separate wire"
-        ],
+        "question": "What distinguishes asynchronous UART transmission?",
+        "options": ["It requires a continuously shared clock line","Characters use start and stop framing","It uses a common clock without per-character framing","It sends each character on a separate wire"],
         "correct": 1,
         "category": "Intercommunications",
         "type": "single",
-        "explanation": "The asynchronous mode slide states that a start bit and a stop bit are introduced during transmission."
+        "explanation": "An asynchronous UART character uses start and stop bits to establish framing.",
+        "revision": 2
     },
     {"id":"sys-0054",
-        "question": "What is one stated advantage of serial transmission?",
+        "question": "What is an advantage of serial transmission over a comparable parallel link at long distances?",
         "options": [
             "It requires one data wire per bit",
             "It is reliable for long-distance transmission",
@@ -699,10 +691,11 @@
         "correct": 1,
         "category": "Intercommunications",
         "type": "single",
-        "explanation": "The serial transmission slide notes that it is reliable and suitable for long-distance data transmission."
+        "explanation": "Serial transmission avoids parallel-line skew and can be suitable for long distances.",
+        "revision": 2
     },
     {"id":"sys-0055",
-        "question": "For n-bit parallel transmission, how many transmission lines are needed according to the slides?",
+        "question": "Ignoring control lines, how many data lines does a straightforward n-bit parallel path use?",
         "options": [
             "1",
             "2",
@@ -712,7 +705,8 @@
         "correct": 2,
         "category": "Intercommunications",
         "type": "single",
-        "explanation": "The presentation states that for n bits, n transmission lines are required in parallel transmission."
+        "explanation": "A straightforward n-bit parallel data path uses n data lines, excluding control lines.",
+        "revision": 2
     },
     {"id":"sys-0056",
         "question": "What is line coding?",
@@ -725,10 +719,10 @@
         "correct": 0,
         "category": "Intercommunications",
         "type": "single",
-        "explanation": "The line-coding slide defines line coding as converting digital data into digital signals."
+        "explanation": "Line coding maps digital data into signals suitable for transmission."
     },
     {"id":"sys-0057",
-        "question": "In the presentation, bitrate refers to what?",
+        "question": "What does bit rate measure?",
         "options": [
             "The number of signal elements sent per second",
             "The number of data elements sent per second",
@@ -738,10 +732,11 @@
         "correct": 1,
         "category": "Intercommunications",
         "type": "single",
-        "explanation": "The slide defines data rate as the number of data elements sent in one second, measured in bits per second or bitrate."
+        "explanation": "Bit rate counts transmitted data bits per second.",
+        "revision": 2
     },
     {"id":"sys-0058",
-        "question": "In the presentation, baudrate refers to what?",
+        "question": "What does baud rate measure?",
         "options": [
             "The number of data elements sent per second",
             "The number of signal elements sent per second",
@@ -751,10 +746,11 @@
         "correct": 1,
         "category": "Intercommunications",
         "type": "single",
-        "explanation": "The slide defines signal rate as the number of signal elements sent in one second, measured in baud."
+        "explanation": "Baud rate counts signal symbols per second.",
+        "revision": 2
     },
     {"id":"sys-0059",
-        "question": "What is the role of an assembler according to the AVR ASM introduction?",
+        "question": "What is the role of an assembler?",
         "options": [
             "It converts assembly language source into machine-readable object code",
             "It converts machine code back into assembly source",
@@ -764,20 +760,17 @@
         "correct": 0,
         "category": "AVR ASM",
         "type": "single",
-        "explanation": "The AVR ASM presentation explains that the assembler converts assembly-language source code into object code that the processor can execute."
+        "explanation": "An assembler translates assembly source into machine code or object code.",
+        "revision": 2
     },
     {"id":"sys-0060",
-        "question": "What does the presentation say assemblers essentially perform?",
-        "options": [
-            "A many-to-one translation of complete programs",
-            "A one-to-one translation of mnemonics and operands into machine code",
-            "A translation from machine code to source",
-            "A link step that resolves external symbols"
-        ],
+        "question": "How does a basic assembly mnemonic typically map to machine code?",
+        "options": ["A complete program maps to one instruction","One instruction mnemonic maps to a machine instruction","Machine code maps back to source","The assembler resolves all external symbols like a linker"],
         "correct": 1,
         "category": "AVR ASM",
         "type": "single",
-        "explanation": "The slide says assemblers essentially perform a one-to-one translation of instruction mnemonics and operands into machine code."
+        "explanation": "A basic instruction mnemonic maps to a machine instruction; pseudo-instructions may expand to several.",
+        "revision": 2
     },
     {"id":"sys-0061",
         "question": "What does the .cseg directive indicate in the AVR example?",
@@ -790,7 +783,7 @@
         "correct": 0,
         "category": "AVR ASM",
         "type": "single",
-        "explanation": "The presentation states that .cseg marks what follows as part of the code segment and places it in flash memory."
+        "explanation": "AVR .cseg selects the program code segment."
     },
     {"id":"sys-0062",
         "question": "Why is .org 0x00 used in the AVR example?",
@@ -803,7 +796,7 @@
         "correct": 0,
         "category": "AVR ASM",
         "type": "single",
-        "explanation": "The .org directive sets the assembler location counter. Code at the reset vector can be entered on reset, subject to the device configuration."
+        "explanation": ".org sets the location counter to the specified origin."
     },
     {"id":"sys-0063",
         "question": "Which registers can ldi load directly according to the presentation?",
@@ -816,7 +809,7 @@
         "correct": 2,
         "category": "AVR ASM",
         "type": "single",
-        "explanation": "The AVR slides state that ldi loads an 8-bit constant into one of the general-purpose working registers between 16 and 31."
+        "explanation": "AVR LDI encodes only registers r16 through r31."
     },
     {"id":"sys-0064",
         "question": "Why can the example not write a constant directly to DDRB using the out instruction?",
@@ -829,7 +822,7 @@
         "correct": 0,
         "category": "AVR ASM",
         "type": "single",
-        "explanation": "The presentation explicitly notes that out cannot take an immediate constant; the value must first be loaded into a working register."
+        "explanation": "OUT transfers a register value to an I/O register, so an immediate must first be loaded into a register."
     },
     {"id":"sys-0065",
         "question": "What does the instruction sequence loop: rjmp loop create?",
@@ -842,7 +835,7 @@
         "correct": 1,
         "category": "AVR ASM",
         "type": "single",
-        "explanation": "The slide explains that defining a label and jumping back to it with rjmp creates an infinite loop."
+        "explanation": "An unconditional relative jump to its own label repeats indefinitely."
     },
     {"id":"sys-0066",
         "question": "How large is the status register in the AVR status-register presentation?",
@@ -855,7 +848,7 @@
         "correct": 1,
         "category": "AVR Status",
         "type": "single",
-        "explanation": "The slide describes the status register as an 8-bit register in the microcontroller's I/O memory space."
+        "explanation": "AVR SREG contains eight bits."
     },
     {"id":"sys-0067",
         "question": "What relationship defines the Sign Flag (S) in the presentation?",
@@ -868,7 +861,7 @@
         "correct": 2,
         "category": "AVR Status",
         "type": "single",
-        "explanation": "The slide states that the Sign Flag is the exclusive OR of the Negative and Two's Complement Overflow flags."
+        "explanation": "The AVR S flag is N XOR V."
     },
     {"id":"sys-0068",
         "question": "Which instruction pair is used to enable and disable global interrupts?",
@@ -881,7 +874,7 @@
         "correct": 1,
         "category": "AVR Status",
         "type": "single",
-        "explanation": "The presentation shows sei for enabling interrupts and cli for disabling them."
+        "explanation": "SEI sets and CLI clears the global interrupt enable bit."
     },
     {"id":"sys-0069",
         "question": "What is the T flag used for in AVR status-register operations?",
@@ -894,7 +887,7 @@
         "correct": 1,
         "category": "AVR Status",
         "type": "single",
-        "explanation": "The BST and BLD instructions transfer a bit between a register and the T flag."
+        "explanation": "T is a temporary bit used by instructions such as BST and BLD."
     },
     {"id":"sys-0070",
         "question": "What does the cp instruction do according to the controlling-program-flow slides?",
@@ -907,10 +900,10 @@
         "correct": 1,
         "category": "AVR Status",
         "type": "single",
-        "explanation": "The cp instruction is described as comparing two registers to set status flags while leaving the register values unchanged."
+        "explanation": "CP sets flags as if subtracting the second register from the first without storing the result."
     },
     {"id":"sys-0071",
-        "question": "When should cpc be used according to the slides?",
+        "question": "When is AVR CPC useful after a CP instruction?",
         "options": [
             "When comparing values that span more than one byte",
             "When comparing a register to an immediate value only",
@@ -920,10 +913,11 @@
         "correct": 0,
         "category": "AVR Status",
         "type": "single",
-        "explanation": "The presentation says cpc compares with carry and is used when more than one byte must be compared."
+        "explanation": "CPC includes the carry from a preceding comparison, enabling multi-byte comparisons.",
+        "revision": 2
     },
     {"id":"sys-0072",
-        "question": "Which two main types of control unit are listed in the control-units presentation?",
+        "question": "What are the two conventional types of control-unit implementation?",
         "options": [
             "Analog and digital",
             "Hardwired and microprogrammed",
@@ -933,10 +927,11 @@
         "correct": 1,
         "category": "Control Unit Slides",
         "type": "single",
-        "explanation": "The presentation lists hardwired and micro programmable control units as the two main types."
+        "explanation": "The conventional control-unit categories are hardwired and microprogrammed.",
+        "revision": 2
     },
     {"id":"sys-0073",
-        "question": "What is the main limitation of a hardwired control unit according to the slides?",
+        "question": "What is a typical limitation of hardwired control?",
         "options": [
             "It cannot fetch instructions",
             "Its signal-generation method cannot be modified without physically changing the circuit",
@@ -946,10 +941,11 @@
         "correct": 1,
         "category": "Control Unit Slides",
         "type": "single",
-        "explanation": "The hardwired-control slide says the signal-generation method cannot be modified without physical changes to the circuit structure."
+        "explanation": "Changing a hardwired control design generally requires changing its logic implementation.",
+        "revision": 2
     },
     {"id":"sys-0074",
-        "question": "In a microprogrammed control unit, what does the opcode provide according to the presentation?",
+        "question": "In a microprogrammed control unit, what can the opcode select?",
         "options": [
             "The initial address of a microprogram in the control store",
             "The size of main memory",
@@ -959,10 +955,11 @@
         "correct": 0,
         "category": "Control Unit Slides",
         "type": "single",
-        "explanation": "The slides state that the opcode is not directly decoded into control signals, but gives the initial address of a microprogram in the control store."
+        "explanation": "The opcode can select the entry address of the corresponding microprogram.",
+        "revision": 2
     },
     {"id":"sys-0075",
-        "question": "Which extra memory is mentioned in the two-level microprogrammed control unit?",
+        "question": "In a two-level microprogrammed design, what additional store can encode lower-level control signals?",
         "options": [
             "Cache-tag memory",
             "Nano-instruction memory",
@@ -972,10 +969,11 @@
         "correct": 1,
         "category": "Control Unit Slides",
         "type": "single",
-        "explanation": "The two-level control-store slide mentions a nano-instruction memory containing combinations of control signals."
+        "explanation": "A two-level control store may use nanoinstructions to encode lower-level control signals.",
+        "revision": 2
     },
     {"id":"sys-0076",
-        "question": "Which control-unit type is described as faster in operation in the comparison table?",
+        "question": "Which control-unit design is often faster in a simple comparison?",
         "options": [
             "Microprogrammed only",
             "Hardwired",
@@ -985,10 +983,11 @@
         "correct": 1,
         "category": "Control Unit Slides",
         "type": "single",
-        "explanation": "The comparison table marks hardwired control units as fast, while microprogrammed units are slower due to microcode decoding."
+        "explanation": "Hardwired control is often faster because it avoids a control-store lookup, though implementations vary.",
+        "revision": 2
     },
     {"id":"sys-0077",
-        "question": "How large is the instruction register in the basic-computer example from the control-unit presentation?",
+        "question": "A basic computer uses 16-bit instructions. How wide is its instruction register if it holds one instruction?",
         "options": [
             "8 bits",
             "12 bits",
@@ -998,10 +997,11 @@
         "correct": 2,
         "category": "Control Unit Slides",
         "type": "single",
-        "explanation": "The presentation explicitly says the instruction register of the basic computer is 16 bits."
+        "explanation": "The specified basic computer uses a 16-bit instruction register.",
+        "revision": 2
     },
     {"id":"sys-0078",
-        "question": "In the presented instruction format, what does the mode field indicate?",
+        "question": "What does an addressing-mode field indicate?",
         "options": [
             "How the operand address is determined",
             "How many ALUs are enabled",
@@ -1011,23 +1011,20 @@
         "correct": 0,
         "category": "Control Unit Slides",
         "type": "single",
-        "explanation": "The slide states that the mode field indicates how the memory address of the operand is determined."
+        "explanation": "An addressing-mode field specifies how to determine the operand address.",
+        "revision": 2
     },
     {"id":"sys-0079",
-        "question": "For a register-reference instruction in the control-unit slide deck, what is the opcode?",
-        "options": [
-            "000",
-            "101",
-            "111",
-            "Depends on the register"
-        ],
-        "correct": 2,
+        "question": "In a basic-computer format where opcode 111 selects register-reference or I/O, which I bit selects register-reference?",
+        "options": ["0","1","Either value","The I bit is unused"],
+        "correct": 0,
         "category": "Control Unit Slides",
         "type": "single",
-        "explanation": "The presentation states that the opcode for a register-reference instruction is always 111."
+        "explanation": "Register-reference instructions use I=0 when the opcode is 111 in this format.",
+        "revision": 3
     },
     {"id":"sys-0080",
-        "question": "For an input-output instruction in the same presentation, what is the value of the last bit?",
+        "question": "In a basic-computer format where I/O uses opcode 111 and I=1, what is the I bit for an I/O instruction?",
         "options": [
             "It is always 0",
             "It is always 1",
@@ -1037,10 +1034,11 @@
         "correct": 1,
         "category": "Control Unit Slides",
         "type": "single",
-        "explanation": "The I/O instruction format slide says the last bit specifies the addressing mode and is always 1."
+        "explanation": "In that format I/O instructions have opcode 111 and I=1.",
+        "revision": 2
     },
     {"id":"sys-0081",
-        "question": "Moving from top to bottom of the memory hierarchy, what happens to capacity according to the internal-memory presentation?",
+        "question": "What generally happens to capacity when moving down the memory hierarchy?",
         "options": [
             "It decreases",
             "It stays fixed",
@@ -1050,10 +1048,11 @@
         "correct": 2,
         "category": "Memory Slides",
         "type": "single",
-        "explanation": "The slide says that from top to bottom in the memory hierarchy, capacity increases."
+        "explanation": "Lower levels generally provide greater capacity and longer access times.",
+        "revision": 2
     },
     {"id":"sys-0082",
-        "question": "Moving from top to bottom of the memory hierarchy, what happens to cost per bit?",
+        "question": "What generally happens to cost per bit when moving down the memory hierarchy?",
         "options": [
             "It increases",
             "It decreases",
@@ -1063,10 +1062,11 @@
         "correct": 1,
         "category": "Memory Slides",
         "type": "single",
-        "explanation": "The slide explicitly lists decreasing cost per bit as one of the top-to-bottom trends in the hierarchy."
+        "explanation": "Cost per bit generally decreases toward the larger, slower levels.",
+        "revision": 2
     },
     {"id":"sys-0083",
-        "question": "What is cache memory according to the presentation?",
+        "question": "What is cache memory?",
         "options": [
             "A storage device that retains data without power",
             "A chip-based component that makes retrieving data from memory more efficient",
@@ -1076,10 +1076,11 @@
         "correct": 1,
         "category": "Memory Slides",
         "type": "single",
-        "explanation": "The internal-memory presentation defines cache memory as a chip-based component that makes retrieving data from memory more efficient."
+        "explanation": "A cache retains frequently or recently used data to reduce average access time.",
+        "revision": 2
     },
     {"id":"sys-0084",
-        "question": "What is main memory in the internal-memory presentation?",
+        "question": "What is main memory in the usual computer hierarchy?",
         "options": [
             "Storage locations directly accessible by the processor",
             "Any removable USB drive",
@@ -1089,10 +1090,11 @@
         "correct": 0,
         "category": "Memory Slides",
         "type": "single",
-        "explanation": "The slide defines main memory as storage locations directly accessible by the processor."
+        "explanation": "Main memory holds programs and data accessible through the processor's memory system.",
+        "revision": 2
     },
     {"id":"sys-0085",
-        "question": "What does RAID stand for in the internal-memory presentation?",
+        "question": "What does RAID stand for?",
         "options": [
             "Rapid Access Integrated Drive",
             "Redundant Array of Independent Disks",
@@ -1102,10 +1104,11 @@
         "correct": 1,
         "category": "Memory Slides",
         "type": "single",
-        "explanation": "The slide expands RAID as Redundant Array of Independent Disks."
+        "explanation": "RAID expands to Redundant Array of Independent Disks.",
+        "revision": 2
     },
     {"id":"sys-0086",
-        "question": "Which physical types of memory are listed in the internal-memory presentation?",
+        "question": "Which are common physical storage technologies?",
         "options": [
             "Semiconductor, magnetic, optical",
             "Electronic, hydraulic, optical",
@@ -1115,7 +1118,8 @@
         "correct": 0,
         "category": "Memory Slides",
         "type": "single",
-        "explanation": "The physical-types slide lists semiconductor, magnetic, and optical memory."
+        "explanation": "Semiconductor, magnetic and optical are common physical storage technologies.",
+        "revision": 2
     },
     {"id":"sys-0087",
         "question": "What hardware elements commonly form a DRAM cell?",
@@ -1128,10 +1132,10 @@
         "correct": 1,
         "category": "Memory Slides",
         "type": "single",
-        "explanation": "A conventional DRAM cell uses a transistor and a capacitor to store a bit."
+        "explanation": "A conventional DRAM cell uses a transistor and capacitor."
     },
     {"id":"sys-0088",
-        "question": "Which statement matches SRAM in the presentation?",
+        "question": "Which statement describes SRAM?",
         "options": [
             "It is the usual large-capacity main-memory technology",
             "It is used as cache memory and is the fastest among the listed memories",
@@ -1141,10 +1145,11 @@
         "correct": 1,
         "category": "Memory Slides",
         "type": "single",
-        "explanation": "The slides state that SRAM is used as cache memory and is the fastest among the listed memories."
+        "explanation": "SRAM is commonly used for caches and needs no periodic refresh while powered.",
+        "revision": 2
     },
     {"id":"sys-0089",
-        "question": "Which statement matches DRAM in the presentation?",
+        "question": "Which statement describes conventional DRAM?",
         "options": [
             "It is typically used for CPU caches without refresh",
             "It is used as main memory and uses capacitors that must be recharged periodically",
@@ -1154,10 +1159,11 @@
         "correct": 1,
         "category": "Memory Slides",
         "type": "single",
-        "explanation": "The DRAM slide says the memory cells are made using capacitors and data must be refreshed periodically, and DRAM is used as main memory."
+        "explanation": "DRAM stores charge in capacitors that require periodic refresh.",
+        "revision": 2
     },
     {"id":"sys-0090",
-        "question": "In the RAM block-addressing scheme, what do the higher two address bits contain?",
+        "question": "In a four-bank scheme where the high two address bits select the bank, what do those bits contain?",
         "options": [
             "The parity code",
             "The bank number",
@@ -1167,7 +1173,8 @@
         "correct": 1,
         "category": "Memory Slides",
         "type": "single",
-        "explanation": "In the block-addressing arrangement, the higher address bits select the memory bank."
+        "explanation": "In the specified scheme the high two address bits select one of four banks.",
+        "revision": 2
     },
     {"id":"sys-0091",
         "question": "What logic operation is used in Hamming-code comparison logic?",
@@ -1180,10 +1187,10 @@
         "correct": 2,
         "category": "Memory Slides",
         "type": "single",
-        "explanation": "Hamming-code comparison checks the stored check bits against newly computed check bits bit by bit using exclusive OR to form the syndrome."
+        "explanation": "XOR detects differences between bits and is used in parity calculations."
     },
     {"id":"sys-0092",
-        "question": "In the operational-units presentation, the ALU in modern computers is divided into which two parts?",
+        "question": "What two kinds of operations does an ALU perform?",
         "options": [
             "Input Unit and Output Unit",
             "Arithmetic Unit and Logic Unit",
@@ -1193,10 +1200,11 @@
         "correct": 1,
         "category": "Operational Units",
         "type": "single",
-        "explanation": "The slide states that the ALU is divided into the Arithmetic Unit and the Logic Unit."
+        "explanation": "An ALU provides arithmetic and logical operations.",
+        "revision": 2
     },
     {"id":"sys-0093",
-        "question": "Which of the following is listed as an ALU function?",
+        "question": "Which operation is commonly supported by an ALU or associated shifter?",
         "options": [
             "Address translation",
             "Bit shift operations",
@@ -1206,10 +1214,11 @@
         "correct": 1,
         "category": "Operational Units",
         "type": "single",
-        "explanation": "The ALU functions slide includes bit shift operations among the listed ALU responsibilities."
+        "explanation": "Bit shifts are commonly provided by the ALU or an associated shifter.",
+        "revision": 2
     },
     {"id":"sys-0094",
-        "question": "What special outputs are mentioned as commonly produced by the ALU for program branching?",
+        "question": "Which are common arithmetic status flags?",
         "options": [
             "Z, C, N, and V",
             "Z, C, N, and V are the instruction opcodes",
@@ -1219,10 +1228,11 @@
         "correct": 0,
         "category": "Operational Units",
         "type": "single",
-        "explanation": "The presentation lists Z, C, N, and V as traditional distinct ALU outputs used to regulate branching."
+        "explanation": "Z, C, N and V commonly denote zero, carry, negative and overflow flags.",
+        "revision": 2
     },
     {"id":"sys-0095",
-        "question": "How is the ALU described electrically in the presentation?",
+        "question": "How is the basic ALU datapath commonly modeled electrically?",
         "options": [
             "A sequential logic circuit only",
             "A combinational logic circuit",
@@ -1232,10 +1242,11 @@
         "correct": 1,
         "category": "Operational Units",
         "type": "single",
-        "explanation": "The slide says the ALU is a combinational logic circuit whose outputs change asynchronously in response to inputs."
+        "explanation": "An ALU's core operation is commonly modeled as combinational logic.",
+        "revision": 2
     },
     {"id":"sys-0096",
-        "question": "In the minimal ALU version described in the slides, which hardware operations must be present?",
+        "question": "Which operations can a basic fixed-point ALU support?",
         "options": [
             "Only floating-point multiplication",
             "Boolean operations, shifts, addition, and subtraction of fixed-point numbers",
@@ -1245,10 +1256,11 @@
         "correct": 1,
         "category": "Operational Units",
         "type": "single",
-        "explanation": "The presentation states that a minimal ALU must support basic Boolean operations, shifts, and addition/subtraction of fixed-point numbers."
+        "explanation": "A basic fixed-point ALU can support Boolean operations, shifts, addition and subtraction.",
+        "revision": 2
     },
     {"id":"sys-0097",
-        "question": "In the fixed-point signed representation described, what does the most significant bit represent?",
+        "question": "In a common signed fixed-point representation, what does the most significant bit indicate?",
         "options": [
             "The smallest fractional part",
             "The sign of the number",
@@ -1258,10 +1270,11 @@
         "correct": 1,
         "category": "Operational Units",
         "type": "single",
-        "explanation": "The slide states that in signed fixed-point form, the most significant digit is occupied by the sign: 0 for plus and 1 for minus."
+        "explanation": "In common signed fixed-point formats the most significant bit carries the sign.",
+        "revision": 2
     },
     {"id":"sys-0098",
-        "question": "When adding signed numbers, when does overflow occur according to the slide rule?",
+        "question": "When does two's-complement signed addition overflow?",
         "options": [
             "Whenever the operands have different signs",
             "Only when both operands have the same sign and the result sign is opposite",
@@ -1271,10 +1284,11 @@
         "correct": 1,
         "category": "Operational Units",
         "type": "single",
-        "explanation": "The presentation says overflow occurs when two numbers with the same sign are added and the result has the opposite sign."
+        "explanation": "Two's-complement addition overflows when same-sign operands produce the opposite sign.",
+        "revision": 2
     },
     {"id":"sys-0099",
-        "question": "How is subtraction carried out according to the addition/subtraction slide?",
+        "question": "How can a two's-complement ALU perform subtraction?",
         "options": [
             "By repeated division",
             "By adding the subtrahend with opposite sign in two's-complement form to the minuend",
@@ -1284,10 +1298,11 @@
         "correct": 1,
         "category": "Operational Units",
         "type": "single",
-        "explanation": "The slide explains subtraction as addition of the subtrahend with opposite sign represented in two's complement form."
+        "explanation": "Subtraction can be implemented by adding the two's complement of the subtrahend.",
+        "revision": 2
     },
     {"id":"sys-0100",
-        "question": "What two basic operations does the multiplication algorithm rely on according to the presentation?",
+        "question": "Which operations underlie basic shift-and-add multiplication?",
         "options": [
             "Addition and shifts",
             "Multiplication and division",
@@ -1297,10 +1312,11 @@
         "correct": 0,
         "category": "Operational Units",
         "type": "single",
-        "explanation": "The multiplication slide says the algorithm assumes consecutive implementation of two operations: additions and shifts."
+        "explanation": "Shift-and-add multiplication combines additions with shifts.",
+        "revision": 2
     },
     {"id":"sys-0101",
-        "question": "Which digit of the multiplier is analyzed first in the multiplication algorithm?",
+        "question": "In an LSB-first shift-and-add multiplication algorithm, which multiplier digit is examined first?",
         "options": [
             "The most significant digit",
             "The sign digit in every case",
@@ -1310,10 +1326,11 @@
         "correct": 2,
         "category": "Operational Units",
         "type": "single",
-        "explanation": "The algorithm description says analysis begins with the younger digit of the multiplier."
+        "explanation": "The specified least-significant-bit-first shift-and-add method examines the low bit first.",
+        "revision": 2
     },
     {"id":"sys-0102",
-        "question": "What general technique is integer division reduced to in the presentation?",
+        "question": "What simple operation underlies repeated-subtraction integer division?",
         "options": [
             "Repeated subtraction",
             "Table lookup",
@@ -1323,33 +1340,26 @@
         "correct": 0,
         "category": "Operational Units",
         "type": "single",
-        "explanation": "The division slide states that integer division in computers is generally reduced to repeated subtraction."
+        "explanation": "Basic integer division can be understood as repeated subtraction.",
+        "revision": 2
     },
     {"id":"sys-0103",
-        "question": "Which division method is said to allow an ALU with a single-length adder?",
-        "options": [
-            "Fixed dividend with divisor shifted right",
-            "Fixed divisor with dividend shifted left",
-            "Only floating-point restoring division",
-            "Wallace-tree multiplication"
-        ],
+        "question": "In a division scheme that keeps the divisor fixed and advances the partial dividend by shifting left, which value shifts?",
+        "options": ["The divisor right","The partial dividend left","Both values right","Neither value"],
         "correct": 1,
         "category": "Operational Units",
         "type": "single",
-        "explanation": "The slide says division with a fixed divisor and a dividend shifted to the left allows building an ALU with a single-length adder."
+        "explanation": "With the divisor fixed, shifting the partial dividend or remainder left advances the division step.",
+        "revision": 3
     },
     {"id":"sys-0104",
-        "question": "What is the Intel 8085 according to the presentation?",
-        "options": [
-            "A 16-bit microprocessor introduced in 1985",
-            "An 8-bit microprocessor introduced in March 1976",
-            "A 32-bit microcontroller introduced in 1991",
-            "A Harvard-architecture DSP only"
-        ],
+        "question": "Which statement describes the Intel 8085?",
+        "options": ["A 16-bit microprocessor introduced in 1985","An 8-bit microprocessor introduced in 1976","A 32-bit microcontroller introduced in 1991","A Harvard-architecture DSP only"],
         "correct": 1,
         "category": "Intel 8085",
         "type": "single",
-        "explanation": "The 8085 presentation describes it as an 8-bit microprocessor produced by Intel and introduced in March 1976."
+        "explanation": "The Intel 8085 is an 8-bit microprocessor introduced in 1976.",
+        "revision": 3
     },
     {"id":"sys-0105",
         "question": "What is the width of the 8085 address bus?",
@@ -1362,7 +1372,7 @@
         "correct": 2,
         "category": "Intel 8085",
         "type": "single",
-        "explanation": "The presentation states that the 8085 has a 16-bit address bus."
+        "explanation": "The 8085 exposes a 16-bit address space."
     },
     {"id":"sys-0106",
         "question": "How much memory can the 16-bit address bus of the 8085 address?",
@@ -1375,7 +1385,7 @@
         "correct": 2,
         "category": "Intel 8085",
         "type": "single",
-        "explanation": "The slide explicitly says the 16-bit address bus can address up to 64 KB."
+        "explanation": "A 16-bit byte address selects 2^16 bytes, or 64 KiB."
     },
     {"id":"sys-0107",
         "question": "Which register pairs are formed from the six general-purpose 8-bit registers of the 8085?",
@@ -1388,7 +1398,7 @@
         "correct": 1,
         "category": "Intel 8085",
         "type": "single",
-        "explanation": "The six 8-bit registers B, C, D, E, H, and L are arranged in the pairs BC, DE, and HL."
+        "explanation": "B/C, D/E and H/L form the BC, DE and HL register pairs."
     },
     {"id":"sys-0108",
         "question": "What is the role of the accumulator in the 8085?",
@@ -1401,7 +1411,7 @@
         "correct": 1,
         "category": "Intel 8085",
         "type": "single",
-        "explanation": "The presentation says the accumulator, or register A, is an 8-bit register used in arithmetic, logical, I/O, and load/store operations."
+        "explanation": "The 8-bit accumulator participates in arithmetic, logic and several transfer operations."
     },
     {"id":"sys-0109",
         "question": "Which five flags are listed for the 8085 flag register?",
@@ -1414,7 +1424,7 @@
         "correct": 0,
         "category": "Intel 8085",
         "type": "single",
-        "explanation": "The 8085 flag register is described with five flags: Sign, Zero, Auxiliary Carry, Parity, and Carry."
+        "explanation": "The five flags are sign, zero, auxiliary carry, parity and carry."
     },
     {"id":"sys-0110",
         "question": "Which 8085 interrupt has the highest priority and cannot be disabled?",
@@ -1427,7 +1437,7 @@
         "correct": 3,
         "category": "Intel 8085",
         "type": "single",
-        "explanation": "The presentation states that TRAP is a non-maskable interrupt with the highest priority and cannot be disabled."
+        "explanation": "TRAP is the highest-priority non-maskable 8085 interrupt."
     },
     {"id":"sys-0111",
         "question": "Which 8085 interrupt is described as having the lowest priority?",
@@ -1440,10 +1450,10 @@
         "correct": 3,
         "category": "Intel 8085",
         "type": "single",
-        "explanation": "The slide identifies INTR as the lowest-priority maskable interrupt."
+        "explanation": "INTR is the lowest-priority maskable interrupt in the usual 8085 priority order."
     },
     {"id":"sys-0112",
-        "question": "In the 8085 presentation, what is true about the data bus and address bus?",
+        "question": "In the 8085, what are the usual directions of the data and address buses?",
         "options": [
             "Both are unidirectional",
             "Data bus is bidirectional, address bus is unidirectional",
@@ -1453,10 +1463,11 @@
         "correct": 1,
         "category": "Intel 8085",
         "type": "single",
-        "explanation": "The presentation states that the data bus is bidirectional while the address bus is unidirectional."
+        "explanation": "The address bus sends addresses outward and the data bus transfers data in both directions.",
+        "revision": 2
     },
     {"id":"sys-0113",
-        "question": "How many bytes are used by a three-byte instruction in the 8085 assembler slides?",
+        "question": "Which layout can a three-byte 8085 instruction use?",
         "options": [
             "One opcode byte only",
             "One opcode byte and one data byte",
@@ -1466,10 +1477,11 @@
         "correct": 2,
         "category": "Intel 8085",
         "type": "single",
-        "explanation": "The assembler-directives slide says a three-byte instruction uses the first byte for opcode and the second and third bytes for a 16-bit address."
+        "explanation": "A three-byte 8085 instruction can contain an opcode and a two-byte address or immediate operand.",
+        "revision": 2
     },
     {"id":"sys-0114",
-        "question": "Which addressing mode is used by the instruction MVI B, 08H in the 8085 slides?",
+        "question": "Which addressing mode does the 8085 instruction MVI B, 08H use?",
         "options": [
             "Direct addressing",
             "Register addressing",
@@ -1479,10 +1491,11 @@
         "correct": 2,
         "category": "Intel 8085",
         "type": "single",
-        "explanation": "The presentation lists MVI B, 08H as an example of immediate addressing, where the operand is specified in the instruction itself."
+        "explanation": "MVI B, 08H supplies the immediate value 08H.",
+        "revision": 2
     },
     {"id":"sys-0115",
-        "question": "Which addressing mode is used by CMA in the 8085 slides?",
+        "question": "Which addressing mode does the 8085 instruction CMA use?",
         "options": [
             "Direct addressing",
             "Register addressing",
@@ -1492,7 +1505,8 @@
         "correct": 3,
         "category": "Intel 8085",
         "type": "single",
-        "explanation": "The assembler-directives slide places CMA under implied addressing because it operates on the accumulator implicitly."
+        "explanation": "CMA implicitly complements the accumulator.",
+        "revision": 2
     },
     {"id":"sys-0116",
         "question": "What is the core idea of Von Neumann architecture in the functional-organization presentation?",
@@ -1505,10 +1519,10 @@
         "correct": 1,
         "category": "Functional Organization Slides",
         "type": "single",
-        "explanation": "The presentation defines Von Neumann architecture as a stored-program design where program data and instruction data are in the same memory."
+        "explanation": "The von Neumann model stores instructions and data in the same memory."
     },
     {"id":"sys-0117",
-        "question": "What is the main reason Harvard architecture was developed according to the slides?",
+        "question": "What advantage can separate instruction and data paths provide?",
         "options": [
             "To lower the CPU clock frequency",
             "To overcome the Von Neumann bottleneck",
@@ -1518,10 +1532,11 @@
         "correct": 1,
         "category": "Functional Organization Slides",
         "type": "single",
-        "explanation": "The Harvard-architecture slide says it was basically developed to overcome the bottleneck of Von Neumann architecture."
+        "explanation": "Separate instruction and data paths can reduce contention on the shared path.",
+        "revision": 2
     },
     {"id":"sys-0118",
-        "question": "Which statement about Harvard architecture is given in the presentation?",
+        "question": "Which statement describes a classical Harvard architecture?",
         "options": [
             "It uses a common bus for data and instructions",
             "It uses separate storage and separate buses for data and instructions",
@@ -1531,7 +1546,8 @@
         "correct": 1,
         "category": "Functional Organization Slides",
         "type": "single",
-        "explanation": "The presentation says Harvard architecture uses separate storage and separate buses for instruction and data paths."
+        "explanation": "A classical Harvard architecture separates instruction and data storage and paths.",
+        "revision": 2
     },
     {"id":"sys-0119",
         "question": "What is the Von Neumann bottleneck?",
@@ -1544,10 +1560,10 @@
         "correct": 1,
         "category": "Functional Organization Slides",
         "type": "single",
-        "explanation": "Instruction and data transfers contend for the shared memory path in the basic Von Neumann model."
+        "explanation": "The shared CPU-memory path can limit throughput."
     },
     {"id":"sys-0120",
-        "question": "Which three main parts of a Von Neumann machine are listed in the presentation?",
+        "question": "Which three components form the simplified von Neumann machine?",
         "options": [
             "CPU, main memory, and input/output device",
             "ALU, cache, and disk",
@@ -1557,10 +1573,11 @@
         "correct": 0,
         "category": "Functional Organization Slides",
         "type": "single",
-        "explanation": "The slide on functional organization names the CPU, the main memory unit, and the input/output device as the three main parts."
+        "explanation": "The simplified machine comprises CPU, main memory and I/O.",
+        "revision": 2
     },
     {"id":"sys-0121",
-        "question": "What does the program counter pass to the memory address register in the functional-organization presentation?",
+        "question": "What does the program counter supply to the MAR during instruction fetch?",
         "options": [
             "The current ALU flags",
             "The next instruction address",
@@ -1570,10 +1587,11 @@
         "correct": 1,
         "category": "Functional Organization Slides",
         "type": "single",
-        "explanation": "The presentation says the program counter keeps track of the next instruction location and passes this address to the MAR."
+        "explanation": "The PC supplies the address of the next instruction to fetch.",
+        "revision": 2
     },
     {"id":"sys-0122",
-        "question": "What is the role of the memory data register in the functional-organization slides?",
+        "question": "What is the role of the memory data register?",
         "options": [
             "It stores only opcodes permanently",
             "It stores instructions fetched from memory or data to be transferred to memory",
@@ -1583,10 +1601,11 @@
         "correct": 1,
         "category": "Functional Organization Slides",
         "type": "single",
-        "explanation": "The MDR stores instructions fetched from memory or any data that is to be transferred to and stored in memory."
+        "explanation": "The MDR holds data transferred to or from memory, including fetched instruction bits.",
+        "revision": 2
     },
     {"id":"sys-0123",
-        "question": "Which register stores the most recently fetched instruction while it waits to be decoded and executed?",
+        "question": "Which register holds the current instruction for decoding and execution?",
         "options": [
             "MAR",
             "MDR",
@@ -1596,10 +1615,11 @@
         "correct": 2,
         "category": "Functional Organization Slides",
         "type": "single",
-        "explanation": "The Current Instruction Register, or CIR, stores the most recently fetched instruction while it waits to be decoded and executed."
+        "explanation": "The current instruction register holds the instruction being decoded or executed.",
+        "revision": 2
     },
     {"id":"sys-0124",
-        "question": "What does the instruction buffer register hold according to the slide deck?",
+        "question": "What can an instruction buffer register hold?",
         "options": [
             "The instruction not to be executed immediately",
             "Only arithmetic flags",
@@ -1609,7 +1629,8 @@
         "correct": 0,
         "category": "Functional Organization Slides",
         "type": "single",
-        "explanation": "The IBR is described as holding an instruction that is not to be executed immediately."
+        "explanation": "An instruction buffer can hold a fetched instruction awaiting execution.",
+        "revision": 2
     },
     {"id":"sys-0125",
         "question": "Which bus carries control commands from the CPU and status signals from devices?",
@@ -1622,10 +1643,10 @@
         "correct": 2,
         "category": "Functional Organization Slides",
         "type": "single",
-        "explanation": "The functional-organization presentation states that the control bus carries control commands from the CPU and status signals from other devices."
+        "explanation": "The control bus carries commands and status signals."
     },
     {"id":"sys-0126",
-        "question": "Which stage is listed first in the VNM instruction cycle?",
+        "question": "Which stage normally begins the instruction cycle?",
         "options": [
             "Operand fetch",
             "Instruction fetch",
@@ -1635,10 +1656,11 @@
         "correct": 1,
         "category": "Functional Organization Slides",
         "type": "single",
-        "explanation": "The instruction-cycle slides list instruction fetch as the first stage."
+        "explanation": "The instruction cycle begins by fetching the instruction.",
+        "revision": 2
     },
     {"id":"sys-0127",
-        "question": "In the fetch cycle, which register receives the address from the program counter first?",
+        "question": "During a simple fetch cycle, which register first receives the address from the PC?",
         "options": [
             "MDR",
             "IR",
@@ -1648,10 +1670,11 @@
         "correct": 2,
         "category": "Functional Organization Slides",
         "type": "single",
-        "explanation": "Step 1 of the fetch cycle moves the address in the program counter to the memory address register."
+        "explanation": "The instruction address is first placed in the MAR from the PC.",
+        "revision": 2
     },
     {"id":"sys-0128",
-        "question": "Which register receives the fetched instruction after the MBR in step 3 of the fetch cycle?",
+        "question": "After memory supplies the fetched instruction to the MBR, which register receives it?",
         "options": [
             "Stack pointer",
             "Instruction register",
@@ -1661,10 +1684,11 @@
         "correct": 1,
         "category": "Functional Organization Slides",
         "type": "single",
-        "explanation": "The step-3 slide states that the contents of the MBR are moved to the instruction register."
+        "explanation": "The fetched instruction is transferred from the memory buffer to the instruction register.",
+        "revision": 2
     },
     {"id":"sys-0129",
-        "question": "How is external memory described in the external-memory presentation?",
+        "question": "How is secondary memory usually characterized?",
         "options": [
             "Volatile storage directly accessible by the CPU",
             "Non-volatile secondary memory not directly accessible through the CPU",
@@ -1674,10 +1698,11 @@
         "correct": 1,
         "category": "External Memory Slides",
         "type": "single",
-        "explanation": "The slide defines external or secondary memory as non-volatile and not directly accessible through the CPU."
+        "explanation": "Secondary storage is generally nonvolatile and accessed through I/O mechanisms.",
+        "revision": 2
     },
     {"id":"sys-0130",
-        "question": "Which of the following is listed as removable secondary storage in the presentation?",
+        "question": "Which devices are removable secondary storage?",
         "options": [
             "CPU registers and cache",
             "Optical discs and memory cards",
@@ -1687,23 +1712,20 @@
         "correct": 1,
         "category": "External Memory Slides",
         "type": "single",
-        "explanation": "The removable-storage slide includes optical discs, memory cards, floppy disks, magnetic tapes, disk packs, and paper storage."
+        "explanation": "Optical discs and memory cards are removable secondary storage.",
+        "revision": 2
     },
     {"id":"sys-0131",
-        "question": "What is the usual substrate named in the magnetic-disk slide of the external-memory presentation?",
-        "options": [
-            "Copper",
-            "Glass",
-            "Aluminum",
-            "Plastic"
-        ],
+        "question": "Which listed material is commonly used as a nonmagnetic magnetic-disk substrate?",
+        "options": ["Copper","Glass","Magnetized iron","Plastic foam"],
         "correct": 1,
         "category": "External Memory Slides",
         "type": "single",
-        "explanation": "The slide says the substrate is usually glass, coated with a magnetizable material."
+        "explanation": "Glass is a common nonmagnetic substrate for magnetic disks.",
+        "revision": 3
     },
     {"id":"sys-0132",
-        "question": "In the external-memory slides, how are magnetic-disk tracks organized?",
+        "question": "How are magnetic-disk tracks arranged?",
         "options": [
             "As a grid of squares",
             "As a concentric set of rings",
@@ -1713,10 +1735,11 @@
         "correct": 1,
         "category": "External Memory Slides",
         "type": "single",
-        "explanation": "The magnetic-disks presentation states that data are organized as a concentric set of rings called tracks."
+        "explanation": "Disk tracks are concentric rings on a recording surface.",
+        "revision": 2
     },
     {"id":"sys-0133",
-        "question": "What does the SYNCH byte do in the Winchester track-format example?",
+        "question": "What is the purpose of a synchronization byte in a disk field format?",
         "options": [
             "Stores the parity of the whole disk",
             "Delimits the beginning of the field",
@@ -1726,10 +1749,11 @@
         "correct": 1,
         "category": "External Memory Slides",
         "type": "single",
-        "explanation": "The slide says the SYNCH byte is a special bit pattern that delimits the beginning of the field."
+        "explanation": "A synchronization field helps identify the start of the following field.",
+        "revision": 2
     },
     {"id":"sys-0134",
-        "question": "What is true of SSDs according to the external-memory presentation?",
+        "question": "Which statement describes a typical SSD?",
         "options": [
             "They rely on spinning platters",
             "They use solid-state memory and typically non-volatile flash memory",
@@ -1739,10 +1763,11 @@
         "correct": 1,
         "category": "External Memory Slides",
         "type": "single",
-        "explanation": "The SSD slides define a solid-state drive as a storage device using solid-state memory, with most manufacturers using non-volatile flash memory."
+        "explanation": "SSDs use solid-state storage, commonly nonvolatile flash.",
+        "revision": 2
     },
     {"id":"sys-0135",
-        "question": "Which SSD flash type stores only one bit in a cell according to the presentation?",
+        "question": "Which flash type stores one bit per cell?",
         "options": [
             "MLC",
             "TLC",
@@ -1752,10 +1777,11 @@
         "correct": 3,
         "category": "External Memory Slides",
         "type": "single",
-        "explanation": "The presentation says Single-Level Cell flash stores only one bit per cell."
+        "explanation": "SLC stores one bit per cell.",
+        "revision": 2
     },
     {"id":"sys-0136",
-        "question": "According to the SSD slide, what happens as more bits are stored in a flash cell?",
+        "question": "What typically happens when more bits are stored per flash cell?",
         "options": [
             "Fewer threshold voltages are needed and access gets faster",
             "More threshold voltages are needed and read/write takes longer",
@@ -1765,10 +1791,11 @@
         "correct": 1,
         "category": "External Memory Slides",
         "type": "single",
-        "explanation": "The slide states that more bits per cell require more threshold voltages and more time to identify the signal, so reads and writes take longer."
+        "explanation": "More bits require distinguishing more voltage levels, typically increasing access time.",
+        "revision": 2
     },
     {"id":"sys-0137",
-        "question": "What are the indented and unindented parts of an optical disk called in the presentation?",
+        "question": "What are the physical features traditionally used to describe optical-disc recording?",
         "options": [
             "Tracks and sectors",
             "Pits and lands",
@@ -1778,10 +1805,11 @@
         "correct": 1,
         "category": "External Memory Slides",
         "type": "single",
-        "explanation": "The optical-memory slides say the indented parts are pits and the unindented parts are lands."
+        "explanation": "Optical media use pits and lands as physical recording features.",
+        "revision": 2
     },
     {"id":"sys-0138",
-        "question": "What is the total thickness of the CD given in the optical-memory slides?",
+        "question": "Approximately how thick is a standard compact disc?",
         "options": [
             "0.12 mm",
             "1.2 mm",
@@ -1791,7 +1819,8 @@
         "correct": 1,
         "category": "External Memory Slides",
         "type": "single",
-        "explanation": "The optical-memory presentation states that the total thickness of a CD is 1.2 mm."
+        "explanation": "A standard compact disc is about 1.2 mm thick.",
+        "revision": 2
     },
     {"id":"sys-0139",
         "question": "Which Boolean-operator precedence order is correct?",
@@ -1804,7 +1833,7 @@
         "correct": 1,
         "category": "Boolean Algebra",
         "type": "single",
-        "explanation": "In Boolean algebra, NOT has the highest precedence, followed by AND, then OR."
+        "explanation": "In the usual notation NOT precedes AND, which precedes OR."
     },
     {"id":"sys-0140",
         "question": "Which Boolean identity law is correct?",
@@ -1817,7 +1846,7 @@
         "correct": 2,
         "category": "Boolean Algebra",
         "type": "single",
-        "explanation": "The identity law gives A + 0 = A and A . 1 = A."
+        "explanation": "OR with zero leaves A unchanged."
     },
     {"id":"sys-0141",
         "question": "Which expression is equivalent to A . (B + C)?",
@@ -1830,10 +1859,10 @@
         "correct": 1,
         "category": "Boolean Algebra",
         "type": "single",
-        "explanation": "By the distributive law, A . (B + C) = A . B + A . C."
+        "explanation": "Distributing A across B + C gives AB + AC."
     },
     {"id":"sys-0142",
-        "question": "Which formula is De Morgan's first theorem?",
+        "question": "Which expression is equivalent to `(P . Q)'`?",
         "options": [
             "(P . Q)' = P' + Q'",
             "(P + Q)' = P + Q",
@@ -1843,7 +1872,8 @@
         "correct": 0,
         "category": "Boolean Algebra",
         "type": "single",
-        "explanation": "De Morgan's first theorem states that the complement of a product equals the sum of the complements."
+        "explanation": "De Morgan's law transforms the complement of a product into the sum of complements.",
+        "revision": 2
     },
     {"id":"sys-0143",
         "question": "In digital-circuit logic levels, what can logic 1 represent?",
@@ -1856,7 +1886,7 @@
         "correct": 2,
         "category": "Logic Gates",
         "type": "single",
-        "explanation": "Logic 1 can represent a closed switch, a high voltage, or an on state."
+        "explanation": "In positive logic, 1 commonly corresponds to a high voltage or asserted switch state."
     },
     {"id":"sys-0144",
         "question": "When does a NAND gate produce 0?",
@@ -1869,7 +1899,7 @@
         "correct": 1,
         "category": "Logic Gates",
         "type": "single",
-        "explanation": "A NAND gate is the complement of AND, so it produces 0 only when all inputs are high."
+        "explanation": "NAND is low only when all inputs are high."
     },
     {"id":"sys-0145",
         "question": "Which transistor terminal controls switching between collector and emitter?",
@@ -1882,7 +1912,7 @@
         "correct": 0,
         "category": "Logic Gates",
         "type": "single",
-        "explanation": "A small current at the base controls conduction between the collector and emitter."
+        "explanation": "The base terminal controls conduction in a bipolar junction transistor."
     },
     {"id":"sys-0146",
         "question": "What is a defining property of a combinational logic circuit?",
@@ -1895,7 +1925,7 @@
         "correct": 1,
         "category": "Combinational Circuits",
         "type": "single",
-        "explanation": "Combinational circuits are memoryless, so their outputs depend only on current inputs."
+        "explanation": "A combinational circuit's outputs depend on current inputs."
     },
     {"id":"sys-0147",
         "question": "Why are NAND and NOR called universal gates?",
@@ -1908,7 +1938,7 @@
         "correct": 1,
         "category": "Combinational Circuits",
         "type": "single",
-        "explanation": "NAND alone or NOR alone can implement NOT, AND and OR, and therefore any combinational Boolean function."
+        "explanation": "NAND alone or NOR alone can implement NOT, AND and OR."
     },
     {"id":"sys-0148",
         "question": "Which set lists the three main ways to specify a combinational circuit?",
@@ -1921,7 +1951,7 @@
         "correct": 0,
         "category": "Combinational Circuits",
         "type": "single",
-        "explanation": "A combinational circuit is commonly specified by a Boolean expression, a truth table, or a logic diagram."
+        "explanation": "Expressions, truth tables and logic diagrams can each specify combinational behavior."
     },
     {"id":"sys-0149",
         "question": "What are the two outputs of a half adder?",
@@ -1934,7 +1964,7 @@
         "correct": 2,
         "category": "Combinational Circuits",
         "type": "single",
-        "explanation": "A half adder adds two one-bit inputs and produces a sum output and a carry output."
+        "explanation": "A half adder outputs the sum and carry of two bits."
     },
     {"id":"sys-0150",
         "question": "What extra input does a full adder have compared with a half adder?",
@@ -1947,7 +1977,7 @@
         "correct": 1,
         "category": "Combinational Circuits",
         "type": "single",
-        "explanation": "A full adder includes a carry-in input in addition to the two data inputs."
+        "explanation": "A full adder additionally accepts a carry-in."
     },
     {"id":"sys-0151",
         "question": "What is the main advantage of a carry look-ahead adder over a ripple-carry adder?",
@@ -1960,10 +1990,10 @@
         "correct": 1,
         "category": "Combinational Circuits",
         "type": "single",
-        "explanation": "Carry look-ahead logic generates carry signals directly, avoiding long ripple delays."
+        "explanation": "Look-ahead computes carries without waiting for each preceding stage to ripple."
     },
     {"id":"sys-0152",
-        "question": "How many output terminals does a magnitude comparator have?",
+        "question": "How many relation outputs does a standard magnitude comparator provide?",
         "options": [
             "1",
             "2",
@@ -1973,7 +2003,8 @@
         "correct": 2,
         "category": "Combinational Circuits",
         "type": "single",
-        "explanation": "A magnitude comparator provides outputs for A > B, A = B, and A < B."
+        "explanation": "A standard magnitude comparator reports less than, equal and greater than.",
+        "revision": 2
     },
     {"id":"sys-0153",
         "question": "What distinguishes a sequential circuit from a combinational circuit?",
@@ -1986,7 +2017,7 @@
         "correct": 1,
         "category": "Sequential Circuits",
         "type": "single",
-        "explanation": "Sequential circuits use stored state information, so previous state affects the next output or state."
+        "explanation": "A sequential circuit uses stored state as well as current inputs."
     },
     {"id":"sys-0154",
         "question": "What is true of an asynchronous sequential circuit?",
@@ -1999,10 +2030,10 @@
         "correct": 2,
         "category": "Sequential Circuits",
         "type": "single",
-        "explanation": "Asynchronous sequential circuits do not use a common clock and can change state immediately when inputs change."
+        "explanation": "An asynchronous sequential circuit can change state in response to input changes without a shared clock."
     },
     {"id":"sys-0155",
-        "question": "Why are asynchronous sequential circuits harder to design?",
+        "question": "Why is asynchronous sequential-circuit timing difficult to design?",
         "options": [
             "Their timing is determined by one shared clock",
             "Their behavior can be uncertain and timing is more difficult",
@@ -2012,7 +2043,8 @@
         "correct": 1,
         "category": "Sequential Circuits",
         "type": "single",
-        "explanation": "Asynchronous circuits can be fast, but timing is harder to control and the outputs can be less predictable."
+        "explanation": "Input timing and races make asynchronous sequential circuits harder to analyze.",
+        "revision": 2
     },
     {"id":"sys-0156",
         "question": "When is the input condition of an active-high NOR SR latch prohibited?",
@@ -2025,7 +2057,7 @@
         "correct": 3,
         "category": "Sequential Circuits",
         "type": "single",
-        "explanation": "For an active-high NOR SR latch, S = R = 1 is the prohibited input condition."
+        "explanation": "For an active-high NOR SR latch, asserting both inputs is prohibited."
     },
     {"id":"sys-0157",
         "question": "Why is a D latch also called a transparent latch?",
@@ -2038,7 +2070,7 @@
         "correct": 1,
         "category": "Sequential Circuits",
         "type": "single",
-        "explanation": "A D latch is called transparent because its output reflects the input data while the enable input is active."
+        "explanation": "An enabled D latch follows D, making it transparent during the enable level."
     },
     {"id":"sys-0158",
         "question": "What are preset and clear used for in flip-flops?",
@@ -2051,7 +2083,7 @@
         "correct": 1,
         "category": "Sequential Circuits",
         "type": "single",
-        "explanation": "Preset and clear are used to force an initial state, such as set or reset, when needed."
+        "explanation": "Preset and clear set or reset the stored bit, often asynchronously."
     },
     {"id":"sys-0159",
         "question": "What are the two broad categories of counters?",
@@ -2064,7 +2096,7 @@
         "correct": 2,
         "category": "Registers and Counters",
         "type": "single",
-        "explanation": "Counters are broadly divided into asynchronous counters and synchronous counters."
+        "explanation": "Counters are commonly classified by synchronous or asynchronous clocking."
     },
     {"id":"sys-0160",
         "question": "What is another common name for an asynchronous counter?",
@@ -2077,7 +2109,7 @@
         "correct": 1,
         "category": "Registers and Counters",
         "type": "single",
-        "explanation": "An asynchronous counter is also called a ripple counter because the state change ripples through the flip-flops."
+        "explanation": "In a ripple counter, each stage clocks a subsequent stage."
     },
     {"id":"sys-0161",
         "question": "Why can a synchronous counter operate at higher frequency than an asynchronous counter?",
@@ -2090,7 +2122,7 @@
         "correct": 1,
         "category": "Registers and Counters",
         "type": "single",
-        "explanation": "A synchronous counter clocks all flip-flops simultaneously, so it does not suffer from cumulative ripple delay."
+        "explanation": "A common clock avoids cumulative stage-to-stage ripple delay."
     },
     {"id":"sys-0162",
         "question": "What does a decade counter do?",
@@ -2103,10 +2135,10 @@
         "correct": 1,
         "category": "Registers and Counters",
         "type": "single",
-        "explanation": "A decade counter goes through ten states before returning to its initial state."
+        "explanation": "A decade counter cycles through ten states."
     },
     {"id":"sys-0163",
-        "question": "In a one-hot straight ring counter with n flip-flops, how many states are used?",
+        "question": "In a one-hot straight ring counter with n flip-flops, how many distinct one-hot states are used?",
         "options": [
             "2n",
             "n",
@@ -2116,10 +2148,11 @@
         "correct": 1,
         "category": "Registers and Counters",
         "type": "single",
-        "explanation": "A one-hot ring counter circulates a single 1 through its n flip-flops, giving n states."
+        "explanation": "A one-hot straight ring counter circulates one set bit through n positions.",
+        "revision": 2
     },
     {"id":"sys-0164",
-        "question": "How many clock cycles are needed to load a 4-bit word into a SIPO shift register?",
+        "question": "Starting empty, how many shifts load four serial bits into a SIPO register?",
         "options": [
             "1",
             "2",
@@ -2129,10 +2162,11 @@
         "correct": 2,
         "category": "Registers and Counters",
         "type": "single",
-        "explanation": "In serial-in parallel-out mode, bits are loaded one at a time, so a 4-bit word needs four clock cycles."
+        "explanation": "A serial-in parallel-out register needs four shifts to load four bits from empty.",
+        "revision": 2
     },
     {"id":"sys-0165",
-        "question": "Which two operating modes are mentioned for a PISO shift register?",
+        "question": "What are the two usual modes of a PISO register?",
         "options": [
             "Add and subtract",
             "Shift and load",
@@ -2142,7 +2176,8 @@
         "correct": 1,
         "category": "Registers and Counters",
         "type": "single",
-        "explanation": "A parallel-in serial-out register is described as working in either load mode or shift mode."
+        "explanation": "A parallel-in serial-out register loads in parallel and shifts out serially.",
+        "revision": 2
     },
     {"id":"sys-0166",
         "question": "What is the binary form of decimal 168?",
@@ -2155,7 +2190,7 @@
         "correct": 0,
         "category": "Number Systems",
         "type": "single",
-        "explanation": "Decimal 168 equals 128 + 32 + 8, so its 8-bit binary form is 10101000."
+        "explanation": "168 = 128 + 32 + 8, giving 10101000."
     },
     {"id":"sys-0167",
         "question": "What is the decimal value of binary 10101100?",
@@ -2168,7 +2203,7 @@
         "correct": 1,
         "category": "Number Systems",
         "type": "single",
-        "explanation": "10101100 equals 128 + 32 + 8 + 4, which is 172."
+        "explanation": "10101100 is 128 + 32 + 8 + 4 = 172."
     },
     {"id":"sys-0168",
         "question": "What is the hexadecimal form of decimal 168?",
@@ -2181,7 +2216,7 @@
         "correct": 1,
         "category": "Number Systems",
         "type": "single",
-        "explanation": "168 in binary is 10101000, which groups as 1010 1000, or A8 in hexadecimal."
+        "explanation": "168 is 10×16 + 8, or A8."
     },
     {"id":"sys-0169",
         "question": "What is the decimal value of hexadecimal D2?",
@@ -2194,7 +2229,7 @@
         "correct": 2,
         "category": "Number Systems",
         "type": "single",
-        "explanation": "Hex D2 corresponds to binary 11010010, which equals 210 in decimal."
+        "explanation": "D2 is 13×16 + 2 = 210."
     },
     {"id":"sys-0170",
         "question": "Which value matches the binary number 11110000?",
@@ -2207,7 +2242,7 @@
         "correct": 0,
         "category": "Number Systems",
         "type": "single",
-        "explanation": "11110000 in binary is 240 in decimal and F0 in hexadecimal."
+        "explanation": "11110000 equals 240 and groups into hexadecimal F0."
     },
     {"id":"sys-0171",
         "question": "In a positional number system, what does the sequence x(r-1)...x0 represent?",
@@ -2220,7 +2255,7 @@
         "correct": 1,
         "category": "Number Systems",
         "type": "single",
-        "explanation": "In positional notation, the digits from x(r-1) down to x0 form the integer part of the number."
+        "explanation": "Nonnegative digit positions describe the integer part."
     },
     {"id":"sys-0172",
         "question": "In a positional number system, what does the sequence x(-1)...x(-p) represent?",
@@ -2233,7 +2268,7 @@
         "correct": 2,
         "category": "Number Systems",
         "type": "single",
-        "explanation": "Digits with negative indices form the fractional part in positional notation."
+        "explanation": "Negative powers of the radix describe the fractional part."
     },
     {"id":"sys-0173",
         "question": "How is 2013 written as a sum of powers of 10?",
@@ -2246,7 +2281,7 @@
         "correct": 1,
         "category": "Number Systems",
         "type": "single",
-        "explanation": "The decimal number 2013 expands as 2 x 10^3 + 0 x 10^2 + 1 x 10^1 + 3 x 10^0."
+        "explanation": "The digits multiply the thousands, hundreds, tens and units powers respectively."
     },
     {"id":"sys-0174",
         "question": "What is the radix of the decimal number system?",
@@ -2259,7 +2294,7 @@
         "correct": 2,
         "category": "Number Systems",
         "type": "single",
-        "explanation": "The decimal system has radix 10 and uses the digits 0 through 9."
+        "explanation": "Decimal has radix 10."
     },
     {"id":"sys-0175",
         "question": "What is the radix of the binary number system?",
@@ -2272,7 +2307,7 @@
         "correct": 0,
         "category": "Number Systems",
         "type": "single",
-        "explanation": "The binary system has radix 2 and uses only the digits 0 and 1."
+        "explanation": "Binary has radix 2."
     },
     {"id":"sys-0176",
         "question": "When converting an 8-bit binary number to hexadecimal, how should the bits be grouped?",
@@ -2285,7 +2320,7 @@
         "correct": 1,
         "category": "Number Systems",
         "type": "single",
-        "explanation": "Binary-to-hex conversion groups bits into 4-bit chunks, starting from the rightmost side."
+        "explanation": "Four bits encode one hexadecimal digit; group from the radix point."
     },
     {"id":"sys-0177",
         "question": "What is shown in the diagram?",
@@ -2299,7 +2334,7 @@
         "correct": 1,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "The AND Gate produces a HIGH output only when both inputs are HIGH. It performs logical multiplication of its inputs.",
+        "explanation": "The flat input side and rounded output side without inversion identify an AND gate.",
         "diagram": {
             "kind": "svg",
             "caption": "Reconstructed diagram",
@@ -2316,7 +2351,7 @@
         "correct": 1,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "A synchronous counter uses a common clock signal to trigger all flip-flops simultaneously, ensuring synchronized state changes throughout the counter.",
+        "explanation": "The outputs change on common clock edges rather than rippling through stages.",
         "diagram": {
             "kind": "svg",
             "caption": "Reconstructed diagram",
@@ -2325,7 +2360,7 @@
         }
     },
     {"id":"sys-0179",
-        "question": "What circuit corresponds to the truth table below?",
+        "question": "The table shows difference and borrow for X − Y. Which circuit produces these outputs?",
         "options": [
             "Half Adder",
             "Full Subtractor",
@@ -2335,7 +2370,7 @@
         "correct": 2,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "A Half Subtractor performs subtraction of two bits without considering a borrow input, producing a difference and borrow output as shown in the truth table.",
+        "explanation": "The difference is X XOR Y and borrow is Y AND NOT X, identifying a half subtractor for X−Y.",
         "diagram": {
             "kind": "table",
             "caption": "Reconstructed truth table",
@@ -2371,7 +2406,8 @@
                     "0"
                 ]
             ]
-        }
+        },
+        "revision": 2
     },
     {"id":"sys-0180",
         "question": "This control unit register is used for storage of effective addresses of operands, and program counter - for making and storage of instruction addresses",
@@ -2384,18 +2420,16 @@
         "correct": 0,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "The Memory Address Register (MAR) holds the effective address of the memory location being accessed, enabling the processor to specify which memory cell to read from or write to."
+        "explanation": "The MAR holds the memory address for an access."
     },
     {"id":"sys-0181",
-        "question": "The Complement of the sum (OR) of two Boolean variables (or expressions) is equal to the product(AND) of the complement of each Boolean variable (or expression)",
-        "options": [
-            "De Morgan's Second law: (P + Q)' = (P)' · (Q)'",
-            "De Morgan's First law: (P · Q)' = (P)' + (Q)'"
-        ],
+        "question": "Which identity gives the complement of `(P + Q)`?",
+        "options": ["(P + Q)' = P' · Q'","(P · Q)' = P' + Q'"],
         "correct": 0,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "De Morgan's Second Law states that the complement of OR equals AND of complements: (P + Q)' = P' · Q', allowing simplification of Boolean expressions."
+        "explanation": "The complement of OR equals the AND of the complements.",
+        "revision": 2
     },
     {"id":"sys-0182",
         "question": "Convert 11010010 to Hexadecimal",
@@ -2408,21 +2442,19 @@
         "correct": 2,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "Binary 11010010 is converted by grouping into 4-bit chunks: 1101 = D (13) and 0010 = 2, resulting in hexadecimal D2."
+        "explanation": "1101 0010 maps to D2."
     },
     {"id":"sys-0183",
-        "question": "The complement of the product (AND) of two Boolean variables (or expressions) is equal to the sum(OR) of the complement of each Boolean variable (or expression).",
-        "options": [
-            "De Morgan's Second law:  (P + Q)' = (P)' · (Q)'",
-            "De Morgan's First law:  (P · Q)' = (P)' + (Q)'"
-        ],
+        "question": "Which identity gives the complement of `(P · Q)`?",
+        "options": ["(P + Q)' = P' · Q'","(P · Q)' = P' + Q'"],
         "correct": 1,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "De Morgan's First Law states that the complement of AND equals OR of complements: (P · Q)' = P' + Q', enabling logical expression transformation and simplification."
+        "explanation": "The complement of AND equals the OR of the complements.",
+        "revision": 2
     },
     {"id":"sys-0184",
-        "question": "Addressability Principle states that:",
+        "question": "What does addressability mean in a computer memory?",
         "options": [
             "Instructions are represented in computer in a numerical form, and may be processed like usual numbers. Instructions, representing computer program, are stored together with data in the same memory.",
             "All information, both data and instructions, appear as digital sequences in which only two numbers are used 0 and 1.",
@@ -2432,7 +2464,8 @@
         "correct": 3,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "The Addressability Principle defines that memory is organized into numbered cells (addresses), and any memory location can be accessed by its unique address."
+        "explanation": "Addressability means memory locations can be identified by addresses.",
+        "revision": 2
     },
     {"id":"sys-0185",
         "question": "What type of magnetic disk modulation is shown in the diagram?",
@@ -2444,7 +2477,7 @@
         "correct": 0,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "Modified Frequency Modulation (MFM) improves upon basic FM by omitting unnecessary clock transitions: it places a transition in the middle of each 1 bit and at the start of a 0 bit only when the previous bit is also 0 (rather than adding a clock transition at every bit-cell boundary as FM does). Fewer transitions per bit allow higher data density on magnetic disks.",
+        "explanation": "The waveform places transitions at data-one midpoints and at boundaries between consecutive zeros, the MFM rule.",
         "diagram": {
             "kind": "svg",
             "caption": "Reconstructed diagram",
@@ -2463,7 +2496,7 @@
         "correct": 3,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "A Magnetic Disk consists of a non-magnetic substrate (glass/ceramic) coated with a thin layer of magnetizable material that stores data magnetically."
+        "explanation": "A magnetic disk uses a magnetizable coating on a nonmagnetic substrate."
     },
     {"id":"sys-0187",
         "question": "Base, Emitter and Collector are the pins of:",
@@ -2474,7 +2507,7 @@
         "correct": 1,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "The NPN transistor has three terminals: Base (control input), Emitter (current source), and Collector (current sink), used for signal amplification and switching."
+        "explanation": "A bipolar transistor has base, emitter and collector terminals."
     },
     {"id":"sys-0188",
         "question": "What is shown in the diagram?",
@@ -2487,7 +2520,7 @@
         "correct": 2,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "The Arithmetic and Logic Unit (ALU) is the core component that performs all arithmetic operations (add, subtract, multiply) and logical operations (AND, OR, NOT).",
+        "explanation": "Two operands, an operation control, result and status outputs identify an ALU.",
         "diagram": {
             "kind": "svg",
             "caption": "Reconstructed diagram",
@@ -2505,7 +2538,7 @@
         "correct": 1,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "A Dynamic Memory Cell uses a capacitor to store charge representing data, requiring periodic refresh cycles to maintain data integrity.",
+        "explanation": "An access transistor and storage capacitor form a conventional DRAM cell.",
         "diagram": {
             "kind": "svg",
             "caption": "Reconstructed diagram",
@@ -2514,7 +2547,7 @@
         }
     },
     {"id":"sys-0190",
-        "question": "Principle of Binary Encoding states that:",
+        "question": "What does binary encoding mean?",
         "options": [
             "All information, both data and instructions, appear as digital sequences in which only two numbers are used 0 and 1.",
             "The program consisting of commands is stored in memory and is performed by the processor consecutively.",
@@ -2524,7 +2557,8 @@
         "correct": 0,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "The Binary Encoding Principle states that all information in computers is represented using only two values (0 and 1), forming the foundation of digital computing."
+        "explanation": "Binary encoding represents information using sequences of 0 and 1.",
+        "revision": 2
     },
     {"id":"sys-0191",
         "question": "Convert 10101100 to decimal",
@@ -2537,10 +2571,10 @@
         "correct": 1,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "Binary 10101100 = 128+32+8+4 = 172 in decimal. Calculation: 1×128 + 0×64 + 1×32 + 0×16 + 1×8 + 1×4 + 0×2 + 0×1 = 172."
+        "explanation": "10101100 = 128 + 32 + 8 + 4 = 172."
     },
     {"id":"sys-0192",
-        "question": "Convert -0.1101 into two's complement form",
+        "question": "Using one sign bit and four fractional bits, convert −0.1101 to two's complement.",
         "options": [
             "1.0011",
             "0.0011",
@@ -2552,7 +2586,8 @@
         "correct": 0,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "For -0.1101 in fixed-point two's complement (1 sign bit, 4 fractional bits), start from +0.1101 (+13/16), invert all bits to get 1.0010, and add 1 LSB (0.0001) to obtain 1.0011 (-1 + 1/8 + 1/16 = -13/16)."
+        "explanation": "With one sign bit and four fractional bits, invert 0.1101 and add one least-significant unit to obtain 1.0011.",
+        "revision": 2
     },
     {"id":"sys-0193",
         "question": "A flip-flop which is similar to SR flip-flop but with  the inputs are complements of each other is:",
@@ -2564,7 +2599,7 @@
         "correct": 0,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "The D Flip-Flop (Data Flip-Flop) captures and holds the input data on its D input, transferring it to the output on the clock pulse, used for data storage."
+        "explanation": "A D flip-flop stores one data bit, equivalent to complementary set/reset inputs in the basic model."
     },
     {"id":"sys-0194",
         "question": "What element of a control unit is highlighted in the diagram?",
@@ -2577,7 +2612,7 @@
         "correct": 1,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "The Instruction Register (IR) holds the current instruction being executed, allowing the control unit to decode and execute the instruction.",
+        "explanation": "The highlighted block separates opcode and address fields from the fetched instruction, identifying the instruction register.",
         "diagram": {
             "kind": "svg",
             "caption": "Reconstructed diagram",
@@ -2596,10 +2631,10 @@
         "correct": 3,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "Flash is a form of electrically erasable programmable read-only memory (EEPROM)."
+        "explanation": "Flash is a form of electrically erasable programmable read-only memory."
     },
     {"id":"sys-0196",
-        "question": "Principle of Memory Homogeneity states that",
+        "question": "What does memory homogeneity mean in the simplified stored-program model?",
         "options": [
             "All information, both data and instructions, appear as digital sequences in which only two numbers are used 0 and 1.",
             "Information words are located in numerated memory cells, and are identified by cells' numbers – addresses.",
@@ -2609,7 +2644,8 @@
         "correct": 3,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "The Memory Homogeneity Principle states that instructions and data are indistinguishable in memory and can be processed the same way, enabling self-modifying code."
+        "explanation": "Memory homogeneity in the stated stored-program model means instructions and data share memory.",
+        "revision": 2
     },
     {"id":"sys-0197",
         "question": "This is a digital logic gate that is a basic one-input, one-output gate",
@@ -2622,7 +2658,7 @@
         "correct": 3,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "The NOT Gate (inverter) is the only basic logic gate with a single input and single output, inverting the logic level of its input."
+        "explanation": "NOT is the standard one-input inversion gate."
     },
     {"id":"sys-0198",
         "question": "Hamming code is:",
@@ -2634,7 +2670,7 @@
         "correct": 1,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "Hamming code adds parity bits to detect and correct single-bit errors in data transmission and storage, improving data reliability."
+        "explanation": "Hamming codes add parity bits to support error detection and correction."
     },
     {"id":"sys-0199",
         "question": "The timing diagram shown below is for:",
@@ -2647,7 +2683,7 @@
         "correct": 3,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "The AND Gate timing diagram shows output HIGH only when both inputs are HIGH simultaneously, implementing logical multiplication.",
+        "explanation": "The output is high only during intervals when A and B are both high, so it is AND.",
         "diagram": {
             "kind": "svg",
             "caption": "Reconstructed diagram",
@@ -2666,7 +2702,7 @@
         "correct": 1,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "Both NAND and NOR are functionally complete (universal) gates because any Boolean function (AND, OR, NOT) can be implemented using only NAND gates or only NOR gates. Multi-gate sets such as {AND, NOT}, {OR, NOT}, and {NOT, AND, OR} are also functionally complete, whereas {AND, OR}, {XOR, XNOR}, and {OR, XOR} are not."
+        "explanation": "NAND and NOR are each functionally complete on their own."
     },
     {"id":"sys-0201",
         "question": "What is the function of the highlighted part of the Control Unit?",
@@ -2679,7 +2715,7 @@
         "correct": 3,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "The decoder transforms operation codes (opcodes) from instructions into control signals that direct the microprogram execution in a control unit.",
+        "explanation": "The highlighted opcode mapping block decodes the opcode to select the microprogram entry.",
         "diagram": {
             "kind": "svg",
             "caption": "Reconstructed diagram",
@@ -2699,7 +2735,7 @@
         "correct": 3,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "A Digital Comparator compares two N-bit numbers and produces outputs indicating their relationship (equal, less than, greater than).",
+        "explanation": "The greater, equal and less outputs identify a digital magnitude comparator.",
         "diagram": {
             "kind": "svg",
             "caption": "Reconstructed diagram",
@@ -2716,7 +2752,7 @@
         "correct": 1,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "The Von Neumann architecture uses a single memory system for both instructions and data, simplifying hardware but creating a potential bottleneck."
+        "explanation": "The von Neumann model stores instructions and data in the same memory."
     },
     {"id":"sys-0204",
         "question": "Convert decimal 197 to hexadecimal",
@@ -2729,7 +2765,7 @@
         "correct": 3,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "Decimal 197 ÷ 16 = 12 remainder 5. 12 = C in hex, 5 = 5 in hex, so 197 decimal = C5 hexadecimal."
+        "explanation": "197 = 12×16 + 5, which is C5."
     },
     {"id":"sys-0205",
         "question": "What type of transistor circuitry is shown in the diagram?",
@@ -2740,7 +2776,7 @@
         "correct": 1,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "Transistor-Transistor Logic (TTL) uses bipolar junction transistors for logic implementation, widely used before CMOS became dominant.",
+        "explanation": "The multi-emitter input and bipolar totem-pole output identify TTL circuitry.",
         "diagram": {
             "kind": "svg",
             "caption": "Reconstructed diagram",
@@ -2757,7 +2793,7 @@
         "correct": 0,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "Harvard architecture uses separate memory and buses for instructions and data, eliminating the Von Neumann bottleneck and enabling parallel access."
+        "explanation": "A classical Harvard design separates instruction and data stores and paths."
     },
     {"id":"sys-0207",
         "question": "Which input combination is prohibited for an active-high NOR SR latch?",
@@ -2770,7 +2806,7 @@
         "correct": 0,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "For an active-high NOR SR latch, asserting both S and R is prohibited."
+        "explanation": "Both active-high NOR latch inputs asserted is the prohibited combination."
     },
     {"id":"sys-0208",
         "question": "Convert decimal 168 to binary",
@@ -2783,10 +2819,10 @@
         "correct": 0,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "Decimal 168 = 128+32+8 = 2^7 + 2^5 + 2^3 = 10101000 in binary."
+        "explanation": "168 = 128 + 32 + 8, giving 10101000."
     },
     {"id":"sys-0209",
-        "question": "Principle of Programmed Control states that:",
+        "question": "What does the principle of programmed control mean?",
         "options": [
             "All information, both data and instructions, appear as digital sequences in which only two numbers are used 0 and 1",
             "Instructions are represented in computer in a numerical form, and may be processed like usual numbers. Instructions, representing computer program, are stored together with data in the same memory",
@@ -2796,10 +2832,11 @@
         "correct": 3,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "The Programmed Control Principle states that programs (sequences of commands) are stored in memory and executed sequentially, forming the foundation of stored-program computer architecture."
+        "explanation": "Programmed control executes stored instructions according to the program flow, including branches.",
+        "revision": 2
     },
     {"id":"sys-0210",
-        "question": "What cache level is considered to be a shared type of a cache memory?",
+        "question": "Which cache level is commonly shared among cores in a typical multicore processor?",
         "options": [
             "L2",
             "L3",
@@ -2808,7 +2845,8 @@
         "correct": 1,
         "category": "Practice Exam Questions",
         "type": "single",
-        "explanation": "The L3 cache is shared among multiple CPU cores, providing a larger but slower cache layer between the main memory and smaller per-core L2 caches."
+        "explanation": "In a common multilevel design L3 is shared among cores; actual sharing varies.",
+        "revision": 2
     }
 ];
 

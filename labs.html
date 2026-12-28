@@ -945,6 +945,7 @@ b.reset();       // strong_count: 1 -&gt; 0 (~Texture + free)</pre>
           <details class="tutorial-deep">
             <summary>Read Mini-Tutorial &amp; Exam Trap</summary>
             <div class="tutorial-deep-body">
+              <p>In C++, <code>struct</code> and <code>class</code> both define class types and support the same members, constructors, inheritance and virtual functions. Their defaults differ. Members and base classes are public by default for <code>struct</code> and private by default for <code>class</code>. Explicit access specifiers override these defaults.</p>
               <pre>struct Base { virtual ~Base() = default; virtual void run() const; };
 struct Derived : Base {
   int* buf = new int[256];

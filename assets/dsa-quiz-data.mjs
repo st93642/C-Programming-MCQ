@@ -59,19 +59,16 @@ export const DSA_QUIZ_BANK = [
     code: 'int bsearch(const vector<int>& a, int lo, int hi, int target) {\n  if (lo > hi) return -1;\n  int mid = lo + (hi - lo) / 2;\n  if (a[mid] == target) return mid;\n  return a[mid] < target ? bsearch(a, mid + 1, hi, target)\n                         : bsearch(a, lo, mid - 1, target);\n}',
     options: ['O(1) even without tail-call optimization', 'O(log n) stack frames', 'O(n) stack frames', 'O(n log n) stack frames'],
     correct: 1,
-    explanation: 'Each recursive call halves the search interval, creating up to floor(log2 n) + 1 active stack frames unless the compiler applies tail-call optimization (iterative binary search guarantees O(1) space).'
+    explanation: "Each step halves the interval. Without tail-call optimization the search uses O(log n) stack frames, including a possible final empty-range call.",
+
   },
   {
     id: 'cmp-5',
+    revision: 2,
     topic: 'complexity',
     difficulty: 'Core',
-    question: 'Why does iterating over a 2D C++ matrix in row-major order outperform column-major order for the same O(N^2) instruction count?',
-    options: [
-      'Row-major order reduces asymptotic Big-O to O(N log N)',
-      'Contiguous row elements share CPU L1/L2 cache lines (spatial locality), slashing DRAM stalls',
-      'C++ automatically parallelizes row-major loops across cores',
-      'Column-major loops allocate temporary heap arrays'
-    ],
+    question: "Why does row-major traversal of a built-in C++ 2D array often outperform column-major traversal?",
+    options: ["It reduces the asymptotic number of elements visited","Contiguous row elements usually make better use of cache lines","C++ automatically parallelizes row traversal","Column traversal allocates a temporary array"],
     correct: 1,
     explanation: 'A built-in 2D array stores each row contiguously. Row traversal usually uses cache lines more efficiently than column traversal. Cache-line size and the actual speedup depend on the platform and matrix dimensions.'
   },
@@ -92,7 +89,8 @@ export const DSA_QUIZ_BANK = [
     code: 'for (int i = 1; i <= n; ++i) {\n  for (int j = i; j <= n; j += i) {\n    divisors[j]++;\n  }\n}',
     options: ['O(n)', 'O(n log n)', 'O(n sqrt(n))', 'O(n^2)'],
     correct: 1,
-    explanation: 'The inner loop executes n/1 + n/2 + n/3 + ... + n/n = n * H_n times. Because the harmonic series H_n = Theta(log n), the total runtime is Theta(n log n).'
+    explanation: "The inner loop executes sum(i=1..n) floor(n/i) times. This is Theta(n log n), since the harmonic sum grows as log n.",
+
   },
   {
     id: 'cmp-8',
@@ -181,15 +179,11 @@ export const DSA_QUIZ_BANK = [
   },
   {
     id: 'lin-7',
+    revision: 2,
     topic: 'linear',
     difficulty: 'Intermediate',
-    question: 'Why does std::unordered_map automatically trigger a rehash when load_factor() exceeds max_load_factor() (default 1.0)?',
-    options: [
-      'To keep average bucket chain length O(1) so lookups stay constant time on average',
-      'To sort keys in ascending lexicographical order',
-      'Because C++ forbids more than one element per bucket',
-      'To free unused stack frames'
-    ],
+    question: "Why can inserting into std::unordered_map cause a rehash?",
+    options: ["To keep the load factor within its configured bound","To sort keys lexicographically","To enforce one element per bucket","To free stack frames"],
     correct: 0,
     explanation: 'The load factor is the number of elements divided by the number of buckets. Rehashing helps keep it bounded, supporting constant average lookup under suitable hashing. The growth factor and collision strategy are implementation details.'
   },
@@ -615,7 +609,8 @@ export const DSA_QUIZ_BANK = [
     question: 'What is the LPS (longest proper prefix that is also a suffix) array for the pattern "ABABACA"?',
     options: ['[0, 0, 1, 2, 3, 0, 1]', '[0, 1, 2, 3, 4, 0, 1]', '[0, 0, 0, 1, 2, 0, 1]', '[0, 0, 1, 1, 2, 0, 0]'],
     correct: 0,
-    explanation: 'Prefixes: A(0), AB(0), ABA(1: "A"), ABAB(2: "AB"), ABABA(3: "ABA"), ABABAC(0), ABABACA(1: "A") -> [0, 0, 1, 2, 3, 0, 1].'
+    explanation: "The LPS values for A, AB, ABA, ABAB, ABABA, ABABAC and ABABACA are [0, 0, 1, 2, 3, 0, 1].",
+
   },
   {
     id: 'str-3',
@@ -750,7 +745,8 @@ export const DSA_QUIZ_BANK = [
     code: 'for (int m = 0; m < (1 << n); ++m)\n  for (int s = m; s > 0; s = (s - 1) & m)\n    process(m, s);',
     options: ['O(2^n)', 'O(3^n)', 'O(4^n)', 'O(n * 2^n)'],
     correct: 1,
-    explanation: 'Each of the n bits independently chooses one of 3 states: absent from m, in m but not s, or in both m and s. Summing C(n, k) * 2^k over k = 0..n equals (1 + 2)^n = 3^n.'
+    explanation: "Summing 2^popcount(m) − 1 over all masks gives 3^n − 2^n nonempty submasks, or Theta(3^n) iterations.",
+
   },
   {
     id: 'bit-5',
@@ -792,7 +788,8 @@ export const DSA_QUIZ_BANK = [
       'It discards the largest 20 elements'
     ],
     correct: 0,
-    explanation: '2^40 (~10^12) is completely intractable, whereas splitting into two halves of size 20 takes ~10^6 entries per half and resolves in milliseconds via sort + std::binary_search.'
+    explanation: "Enumerate roughly 2^20 sums per half, sort one list and search for each complementary sum.",
+
   },
   {
     id: 'bit-8',
@@ -897,9 +894,10 @@ export const DSA_QUIZ_BANK = [
   },
   {
     id: 'dsu-8',
+    revision: 2,
     topic: 'dsu_range',
     difficulty: 'Advanced',
-    question: 'In a DSU with rollback (used for offline dynamic connectivity), why must you disable path compression and keep union by size/rank?',
+    question: "Why is path compression commonly omitted in a rollback DSU using union by size?",
     options: [
       'Path compression mutates many parent pointers per find(), making undo stacks complex and losing worst-case O(log n) single-op bounds; union by size alone keeps height O(log n) with O(1) rollback per union',
       'Union by size is slower than path compression',
@@ -907,15 +905,17 @@ export const DSA_QUIZ_BANK = [
       'Rollback DSU requires a linked list'
     ],
     correct: 0,
-    explanation: 'Without path compression, union by size guarantees tree height <= log2(n) and modifies only two array entries per union, allowing exact O(1) undo on a stack.'
+    explanation: "Union by size keeps height logarithmic and changes only a constant number of entries per union; avoiding compression simplifies rollback.",
+
   },
 
   // ---- 10. Shortest Paths II & Network Flow (8) ----
   {
     id: 'flw-1',
+    revision: 2,
     topic: 'flow_paths',
     difficulty: 'Core',
-    question: 'Why does Bellman-Ford perform exactly (V - 1) full edge-relaxation passes for a graph with V vertices?',
+    question: "Why do V−1 full relaxation passes suffice in the standard Bellman-Ford algorithm when no reachable negative cycle exists?",
     code: 'for (int pass = 1; pass <= V - 1; ++pass)\n  for (auto [u, v, w] : edges)\n    if (dist[u] < INF && dist[u] + w < dist[v]) dist[v] = dist[u] + w;',
     options: [
       'Because every graph has at most V - 1 edges',
@@ -924,7 +924,8 @@ export const DSA_QUIZ_BANK = [
       'Because Dijkstra requires V - 1 heaps'
     ],
     correct: 1,
-    explanation: 'Without negative cycles, a shortest path never repeats a vertex, so it has at most V - 1 edges. By induction, after V - 1 passes every reachable shortest distance has converged.'
+    explanation: "Without reachable negative cycles, a shortest simple path has at most V−1 edges, so V−1 passes suffice.",
+
   },
   {
     id: 'flw-2',
@@ -956,9 +957,10 @@ export const DSA_QUIZ_BANK = [
   },
   {
     id: 'flw-4',
+    revision: 2,
     topic: 'flow_paths',
     difficulty: 'Core',
-    question: 'In Floyd-Warshall, why MUST the intermediate pivot index `k` be the outermost loop (`for k -> for i -> for j`)?',
+    question: "In the standard in-place Floyd-Warshall recurrence, why is k the outermost loop?",
     code: 'for (int k = 0; k < n; ++k)\n  for (int i = 0; i < n; ++i)\n    for (int j = 0; j < n; ++j)\n      d[i][j] = std::min(d[i][j], d[i][k] + d[k][j]);',
     options: [
       'Only for CPU cache alignment',
@@ -967,7 +969,8 @@ export const DSA_QUIZ_BANK = [
       'To prevent integer overflow on negative edges'
     ],
     correct: 1,
-    explanation: 'Each iteration of the outer k loop expands the allowed intermediate vertex set from {0..k-1} to {0..k}. Putting k innermost misses paths that need multiple pivots in sequence.'
+    explanation: "The outer pivot loop completes each allowed-intermediate-vertices layer before the next.",
+
   },
   {
     id: 'flw-5',

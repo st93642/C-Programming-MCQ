@@ -1,6 +1,6 @@
 {
   "compiler": "g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r1) 16.2.0",
-  "questionFingerprint": "b2f308bec2562a246a7f8ad131bdd955b0ad4afdfac3384d4eff2a601c9a81a7",
+  "questionFingerprint": "003a47f839277655cff5649eb26bfc7ae849b7d987312d8d199626440055a1b2",
   "tutorial": [
     {
       "id": "ch-complexity",
@@ -378,8 +378,7 @@
     },
     {
       "number": 315,
-      "status": "expected-invalid-program",
-      "diagnostics": "<stdin>: In function 'int main()':\n<stdin>:5:13: error: 'i' was not declared in this scope\n<stdin>: At global scope:\n<stdin>:13:1: error: 'cout' does not name a type\n",
+      "status": "conceptual-or-not-extractable",
       "id": "cpp-0315"
     },
     {
@@ -642,11 +641,6 @@
       "number": 470,
       "status": "syntax-pass",
       "id": "cpp-0470"
-    },
-    {
-      "number": 543,
-      "status": "conceptual-or-not-extractable",
-      "id": "cpp-0543"
     },
     {
       "number": 578,
@@ -1277,5 +1271,5 @@
       "expectedInvalid": false
     }
   ],
-  "bankSha256": "3087b05c2dde1a126b696caa2a801fec8da3982af94bf144fb1572654ad45945"
+  "bankSha256": "b6843fcf5dae5d906bf895307e28f4352b1f19a1ddcaef475bf28a495e6f2913"
 }

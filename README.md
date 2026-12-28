@@ -83,7 +83,7 @@ python scripts/browser-smoke.py
 
 Set `CHROMIUM_EXECUTABLE` to use an existing compatible Chromium executable. The smoke test checks mobile-width rendering, quiz persistence, answer feedback, navigation, submission, reset, unavailable storage, exam filtering and self-test, SOC search, lab initialization, and the local-file warning. There is no CI service; run `npm test` and `node scripts/validate.mjs` locally before committing.
 
-Run `npm run test:acceptance` for the full validation, Node and Chromium regression checks. The [Step 10 acceptance guide](docs/step10-acceptance.md) describes coverage, limitations and the optional JSON report.
+Run `npm run test:acceptance` for the full validation, Node and Chromium regression checks. The [acceptance guide](docs/step10-acceptance.md) describes coverage, limitations and the optional JSON report. See the [roadmap](roadmap.md) for open findings and planned improvements.
 ## License
 
 Released into the public domain under the Unlicense. See [LICENSE](LICENSE).

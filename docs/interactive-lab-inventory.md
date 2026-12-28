@@ -68,4 +68,4 @@ Run `npm run test:optimizer-browser` with Playwright for Python and Chromium. A 
 
 ## Follow-up
 
-Collect learner feedback on grid editing, policy comparison, allocator traces and optimization passes before expanding the prototypes. The next roadmap priority is measuring page performance and reducing coupling.
+Collect learner feedback on grid editing, policy comparison, allocator traces and optimization passes before expanding the prototypes. The [roadmap](../roadmap.md) lists the remaining lab fixes and proposed guided tracks.

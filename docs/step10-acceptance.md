@@ -1,6 +1,6 @@
-# Step 10 acceptance
+# Project acceptance checks
 
-The [roadmap](../roadmap.md) tracks performance and coupling work. This check covers the supported entry points and the regression suites used to accept the changes.
+The acceptance suite covers the supported entry points and regression tests. The [roadmap](../roadmap.md) tracks open findings, including cases the suite does not yet cover.
 
 ## Run the checks
 

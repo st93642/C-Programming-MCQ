@@ -36,7 +36,6 @@ The scenario assumes synchronized UTC timestamps and reliable session identifier
 
 The guidance draws on [NIST SP 800-61 Rev. 3, April 2025](https://csrc.nist.gov/pubs/sp/800/61/r3/final) and [ASD ACSC and partners’ event logging guidance, August 2024](https://www.cyber.gov.au/publication/best-practices-for-event-logging-and-threat-detection). The exercise uses no vendor-specific event schema. Run `node --test scripts/soc-investigation.test.mjs` to check the timeline and decision logic.
 
-## Follow-up sequence
+## Follow-up
 
-1. Review each new module for source accuracy, accessibility, mobile layout and navigation before expanding the next topic.
-2. Begin roadmap step 9 by inventorying existing labs and selecting a prototype with a distinct learning objective.
+Use the [roadmap](../roadmap.md) to prioritize source checks, accessibility and guided practice. Keep questions that depend on the original course diagrams separate from the supplemental lessons above.

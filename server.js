@@ -209,15 +209,36 @@ export function createApp() {
   return app;
 }
 
-const isDirectRun =
-  process.argv[1] &&
-  import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
+export function resolveBindHost(env = process.env) {
+  return env.HOST || '0.0.0.0';
+}
 
-if (isDirectRun) {
-  const port = Number(process.env.PORT) || 3000;
-  const host = process.env.HOST || '127.0.0.1';
+export function resolveBindPort(env = process.env) {
+  const parsed = Number(env.PORT);
+  return Number.isInteger(parsed) && parsed > 0 && parsed <= 65535 ? parsed : 3000;
+}
+
+function isDirectEntry(argv1) {
+  if (!argv1) return false;
+  const resolved = path.resolve(argv1);
+  if (import.meta.url === pathToFileURL(resolved).href) return true;
+  try {
+    return import.meta.url === pathToFileURL(fs.realpathSync(resolved)).href;
+  } catch {
+    return false;
+  }
+}
+
+if (isDirectEntry(process.argv[1])) {
+  const port = resolveBindPort(process.env);
+  const host = resolveBindHost(process.env);
   const app = createApp();
-  app.listen(port, host, () => {
+  const server = app.listen(port, host, () => {
     console.log(`Static study compendium listening on http://${host}:${port}`);
   });
+  for (const signal of ['SIGTERM', 'SIGINT']) {
+    process.on(signal, () => {
+      server.close(() => process.exit(0));
+    });
+  }
 }

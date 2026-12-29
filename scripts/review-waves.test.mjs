@@ -250,3 +250,124 @@ test('study-hub reads unfinished v1 and v2 quiz sessions for Home resume action 
   });
   assert.equal(evalReadUnfinished({ 'css-session-v1': doneSession }, 'css'), null);
 });
+
+test('theme.js exposes window.mcqMotion override and keeps prefers-reduced-motion matchMedia live', () => {
+  const themeSrc = readText('assets/theme.js');
+
+  function bootTheme({ systemReduced = false, storedMotion = null } = {}) {
+    const store = new Map();
+    if (storedMotion !== null) store.set('mcq-motion', storedMotion);
+    let osReduced = systemReduced;
+    const osListeners = [];
+    const attrs = new Map();
+    const classes = new Set();
+
+    const rawMatchMedia = (query) => {
+      if (query === '(prefers-reduced-motion: reduce)') {
+        return {
+          media: query,
+          get matches() { return osReduced; },
+          addEventListener(type, fn) { if (type === 'change') osListeners.push(fn); },
+          removeEventListener() {},
+        };
+      }
+      return {
+        media: query,
+        matches: query === '(pointer: coarse)',
+        addEventListener() {},
+        removeEventListener() {},
+      };
+    };
+
+    const doc = {
+      readyState: 'complete',
+      documentElement: {
+        classList: {
+          add(c) { classes.add(c); },
+          remove(c) { classes.delete(c); },
+        },
+        setAttribute(k, v) { attrs.set(k, v); },
+        style: { setProperty() {} },
+      },
+      querySelector() { return null; },
+      querySelectorAll() { return []; },
+      addEventListener() {},
+      dispatchEvent() {},
+      getElementById() { return null; },
+    };
+
+    const win = {
+      location: { search: '', hash: '' },
+      localStorage: {
+        getItem(k) { return store.has(k) ? store.get(k) : null; },
+        setItem(k, v) { store.set(k, String(v)); },
+      },
+      matchMedia: rawMatchMedia,
+      addEventListener() {},
+      requestAnimationFrame() {},
+      setTimeout,
+      document: doc,
+      URLSearchParams,
+      CustomEvent: class CustomEvent {
+        constructor(type, init) { this.type = type; this.detail = init?.detail; }
+      },
+    };
+    win.window = win;
+
+    vm.runInNewContext(themeSrc, win);
+    return {
+      win,
+      store,
+      attrs,
+      setOsReduced(next) {
+        osReduced = next;
+        for (const fn of osListeners) fn({ matches: next });
+      },
+    };
+  }
+
+  // 1. When OS reports reduced motion, default 'system' honors it, and 1 cycle switches to 'full'
+  const env1 = bootTheme({ systemReduced: true });
+  const mql1 = env1.win.matchMedia('(prefers-reduced-motion: reduce)');
+  const events1 = [];
+  mql1.addEventListener('change', (ev) => events1.push(ev.matches));
+
+  assert.equal(env1.win.mcqMotion.get(), 'system');
+  assert.equal(env1.win.mcqMotion.isReduced(), true);
+  assert.equal(mql1.matches, true);
+  assert.equal(env1.attrs.get('data-motion'), 'system');
+  assert.equal(env1.attrs.get('data-reduced-motion'), 'true');
+
+  // Cycling once immediately overrides OS reduced motion to 'full'
+  env1.win.mcqMotion.cycle();
+  assert.equal(env1.win.mcqMotion.get(), 'full');
+  assert.equal(env1.win.mcqMotion.isReduced(), false);
+  assert.equal(mql1.matches, false);
+  assert.equal(env1.store.get('mcq-motion'), 'full');
+  assert.equal(env1.attrs.get('data-motion'), 'full');
+  assert.equal(env1.attrs.get('data-reduced-motion'), 'false');
+  assert.deepEqual(events1, [false]);
+
+  // 2. When OS reports no-preference, manual 'reduce' enables reduced motion and non-motion queries pass through
+  const env2 = bootTheme({ systemReduced: false });
+  const mql2 = env2.win.matchMedia('(prefers-reduced-motion: reduce)');
+  const events2 = [];
+  mql2.addEventListener('change', (ev) => events2.push(ev.matches));
+
+  assert.equal(env2.win.mcqMotion.isReduced(), false);
+  assert.equal(mql2.matches, false);
+  assert.equal(env2.win.matchMedia('(pointer: coarse)').matches, true);
+
+  env2.win.mcqMotion.cycle();
+  assert.equal(env2.win.mcqMotion.get(), 'reduce');
+  assert.equal(env2.win.mcqMotion.isReduced(), true);
+  assert.equal(mql2.matches, true);
+  assert.deepEqual(events2, [true]);
+
+  // OS changes notify listeners while in 'system' mode
+  env2.win.mcqMotion.set('system');
+  assert.equal(mql2.matches, false);
+  env2.setOsReduced(true);
+  assert.equal(mql2.matches, true);
+});
+

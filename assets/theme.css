@@ -1928,37 +1928,68 @@ html.dark .card-featured {
   background: var(--surface);
 }
 
-/* Respect prefers-reduced-motion: disable decorative transitions and animations */
+/* Respect prefers-reduced-motion unless learner explicitly enables full motion in-app,
+   and also honor manual Reduced mode from the sidebar Motion switch. */
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html:not([data-motion="full"]) {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
+  html:not([data-motion="full"]) *,
+  html:not([data-motion="full"]) *::before,
+  html:not([data-motion="full"]) *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 
-  .card-link:hover {
+  html:not([data-motion="full"]) .card-link:hover {
     transform: none;
   }
 
-  .site-sidebar,
-  .site-sidebar * {
+  html:not([data-motion="full"]) .site-sidebar,
+  html:not([data-motion="full"]) .site-sidebar * {
     transition: none !important;
   }
 
-  .wire-active {
+  html:not([data-motion="full"]) .wire-active {
     filter: none;
   }
 
-  .progress-fill.is-animated {
+  html:not([data-motion="full"]) .progress-fill.is-animated {
     background-image: none;
     animation: none;
   }
+}
+
+html[data-motion="reduce"] {
+  scroll-behavior: auto;
+}
+
+html[data-motion="reduce"] *,
+html[data-motion="reduce"] *::before,
+html[data-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+html[data-motion="reduce"] .card-link:hover {
+  transform: none;
+}
+
+html[data-motion="reduce"] .site-sidebar,
+html[data-motion="reduce"] .site-sidebar * {
+  transition: none !important;
+}
+
+html[data-motion="reduce"] .wire-active {
+  filter: none;
+}
+
+html[data-motion="reduce"] .progress-fill.is-animated {
+  background-image: none;
+  animation: none;
 }
 
 /* ==========================================================================
@@ -2111,6 +2142,88 @@ a[target="_blank"]::after {
   .search-trigger-kbd {
     display: none;
   }
+}
+
+/* Sidebar Motion Switch & Inline Reduced-Motion Notice */
+.motion-toggle-btn {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: var(--tap-min);
+  margin-top: auto;
+  padding: 0.75rem;
+  border-radius: 0.7rem;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.97rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.motion-toggle-btn svg {
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.motion-toggle-btn:hover {
+  background-color: var(--surface-subtle);
+}
+
+.motion-toggle-btn[data-reduced="true"] {
+  background-color: var(--note-bg);
+  color: var(--note-text);
+}
+
+.motion-toggle-btn[data-reduced="true"]:hover {
+  border-color: var(--note-border);
+}
+
+.motion-toggle-btn[data-motion-state="full"] {
+  background-color: var(--accent-bg);
+  color: var(--accent-text);
+}
+
+.motion-toggle-btn[data-motion-state="full"]:hover {
+  border-color: var(--accent-border);
+}
+
+.motion-toggle-btn[data-reduced="true"] svg,
+.motion-toggle-btn[data-motion-state="full"] svg {
+  color: inherit;
+}
+
+.motion-notice-inline,
+.lab-lesson-summary.motion-notice-inline {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  max-width: 100%;
+  padding: 0.75rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--note-border);
+  background-color: var(--note-bg);
+  color: var(--note-text);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+[data-motion-notice].motion-notice-inline {
+  margin: 0;
+}
+
+.motion-enable-btn {
+  min-height: var(--tap-min);
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
 }
 
 .quick-search-dialog {

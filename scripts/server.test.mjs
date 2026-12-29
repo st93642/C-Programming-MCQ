@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import zlib from 'node:zlib';
-import { createApp, encodingQuality, isAllowedPath } from '../server.js';
+import { createApp, encodingQuality, isAllowedPath, resolveBindHost, resolveBindPort } from '../server.js';
 
 function request(server, reqPath, method = 'GET', extraHeaders = {}) {
   return new Promise((resolve, reject) => {
@@ -152,4 +152,12 @@ test('encoding negotiation respects explicit qualities, wildcards, HEAD and rang
   } finally {
     await new Promise(resolve => server.close(resolve));
   }
+});
+
+test('server bind config defaults to 0.0.0.0:3000 for containers and respects HOST/PORT overrides', () => {
+  assert.equal(resolveBindHost({}), '0.0.0.0');
+  assert.equal(resolveBindHost({ HOST: '127.0.0.1' }), '127.0.0.1');
+  assert.equal(resolveBindPort({}), 3000);
+  assert.equal(resolveBindPort({ PORT: '8080' }), 8080);
+  assert.equal(resolveBindPort({ PORT: 'invalid' }), 3000);
 });

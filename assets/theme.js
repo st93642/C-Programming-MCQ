@@ -20,10 +20,18 @@
 
   var STORAGE_KEY = 'mcq-theme';
   var VALID = ['system', 'light', 'dark'];
-  var mql =
+  var MOTION_STORAGE_KEY = 'mcq-motion';
+  var MOTION_VALID = ['system', 'full', 'reduce'];
+  var rawMatchMedia =
     typeof window.matchMedia === 'function'
-      ? window.matchMedia('(prefers-color-scheme: dark)')
+      ? window.matchMedia.bind(window)
       : null;
+  var mql = rawMatchMedia ? rawMatchMedia('(prefers-color-scheme: dark)') : null;
+  var systemMotionMql = rawMatchMedia
+    ? rawMatchMedia('(prefers-reduced-motion: reduce)')
+    : null;
+  var REDUCED_MOTION_QUERY_RE = /^\s*\(\s*prefers-reduced-motion\s*:\s*(reduce|no-preference)\s*\)\s*$/i;
+  var motionProxyEntries = [];
 
   var ICONS = {
     system:
@@ -47,6 +55,20 @@
     dark:
       '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
       '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>' +
+      '</svg>'
+  };
+
+  var MOTION_ICONS = {
+    on:
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<circle cx="12" cy="12" r="9"></circle>' +
+      '<polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"></polygon>' +
+      '</svg>',
+    reduce:
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<circle cx="12" cy="12" r="9"></circle>' +
+      '<line x1="10" y1="8.5" x2="10" y2="15.5"></line>' +
+      '<line x1="14" y1="8.5" x2="14" y2="15.5"></line>' +
       '</svg>'
   };
 
@@ -81,6 +103,251 @@
     if (mode === 'dark') return true;
     if (mode === 'light') return false;
     return Boolean(mql && mql.matches);
+  }
+
+  function readMotionPref() {
+    try {
+      var raw = window.localStorage.getItem(MOTION_STORAGE_KEY);
+      if (MOTION_VALID.indexOf(raw) !== -1) {
+        return raw;
+      }
+    } catch (e) {}
+    return 'system';
+  }
+
+  function writeMotionPref(mode) {
+    try {
+      window.localStorage.setItem(MOTION_STORAGE_KEY, mode);
+    } catch (e) {}
+  }
+
+  function isSystemReduced() {
+    return Boolean(systemMotionMql && systemMotionMql.matches);
+  }
+
+  function isMotionReduced(mode) {
+    var resolved = MOTION_VALID.indexOf(mode) !== -1 ? mode : readMotionPref();
+    if (resolved === 'full') return false;
+    if (resolved === 'reduce') return true;
+    return isSystemReduced();
+  }
+
+  function nextMotionMode(mode) {
+    var resolved = MOTION_VALID.indexOf(mode) !== -1 ? mode : 'system';
+    if (isSystemReduced()) {
+      if (resolved === 'system') return 'full';
+      if (resolved === 'full') return 'reduce';
+      return 'system';
+    }
+    if (resolved === 'system') return 'reduce';
+    if (resolved === 'reduce') return 'full';
+    return 'system';
+  }
+
+  function describeMotionToggle(mode) {
+    var reduced = isMotionReduced(mode);
+    var systemReduced = isSystemReduced();
+    if (mode === 'full') {
+      return {
+        shortLabel: 'Motion: On',
+        icon: MOTION_ICONS.on,
+        title: 'Motion: On (automatic playback enabled)',
+        ariaLabel: 'Motion: On (playback enabled). Click to switch to Reduced.'
+      };
+    }
+    if (mode === 'reduce') {
+      return {
+        shortLabel: 'Motion: Off',
+        icon: MOTION_ICONS.reduce,
+        title: 'Motion: Reduced (automatic playback off)',
+        ariaLabel: 'Motion: Reduced (playback off). Click to switch to Auto.'
+      };
+    }
+    if (systemReduced) {
+      return {
+        shortLabel: 'Motion: Off',
+        icon: MOTION_ICONS.reduce,
+        title: 'Motion: Reduced by browser or OS (click to enable playback)',
+        ariaLabel: 'Motion: Reduced by browser or OS. Click to enable automatic playback.'
+      };
+    }
+    return {
+      shortLabel: 'Motion: Auto',
+      icon: MOTION_ICONS.on,
+      title: 'Motion: Auto (follows system, playback on)',
+      ariaLabel: 'Motion: Auto (playback on). Click to reduce motion.'
+    };
+  }
+
+  function updateMotionToggles(mode) {
+    var buttons = document.querySelectorAll('[data-motion-toggle]');
+    var reduced = isMotionReduced(mode);
+    var info = describeMotionToggle(mode);
+    for (var i = 0; i < buttons.length; i++) {
+      var btn = buttons[i];
+      btn.innerHTML =
+        info.icon +
+        '<span class="motion-toggle-label">' + info.shortLabel + '</span>';
+      btn.setAttribute('aria-label', info.ariaLabel);
+      btn.setAttribute('title', info.title);
+      btn.setAttribute('data-motion-state', mode);
+      btn.setAttribute('data-reduced', reduced ? 'true' : 'false');
+    }
+  }
+
+  function clearMotionNotices() {
+    if (!document || typeof document.querySelectorAll !== 'function') return;
+    var nodes = document.querySelectorAll('[data-motion-notice]');
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i].parentNode) nodes[i].parentNode.removeChild(nodes[i]);
+    }
+  }
+
+  function notifyMotionSubscribers(mode, reduced) {
+    for (var i = 0; i < motionProxyEntries.length; i++) {
+      var entry = motionProxyEntries[i];
+      var matches = entry.wantReduce ? reduced : !reduced;
+      var ev = {
+        type: 'change',
+        matches: matches,
+        media: entry.media,
+        target: entry.mql,
+        currentTarget: entry.mql
+      };
+      if (typeof entry.mql.onchange === 'function') {
+        try { entry.mql.onchange(ev); } catch (e) {}
+      }
+      var list = entry.listeners.slice();
+      for (var j = 0; j < list.length; j++) {
+        try { list[j].call(entry.mql, ev); } catch (e) {}
+      }
+    }
+    if (typeof document !== 'undefined' && typeof document.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
+      document.dispatchEvent(new CustomEvent('mcq:motion-change', {
+        detail: { mode: mode, reduced: reduced, systemReduced: isSystemReduced() }
+      }));
+    }
+  }
+
+  var lastResolvedReduced = isMotionReduced(readMotionPref());
+
+  function applyMotion(mode, forceNotify) {
+    var resolved = MOTION_VALID.indexOf(mode) !== -1 ? mode : 'system';
+    var reduced = isMotionReduced(resolved);
+    var root = document.documentElement;
+    if (root) {
+      root.setAttribute('data-motion', resolved);
+      root.setAttribute('data-reduced-motion', reduced ? 'true' : 'false');
+    }
+    updateMotionToggles(resolved);
+    if (!reduced) {
+      clearMotionNotices();
+    }
+    var changed = reduced !== lastResolvedReduced;
+    lastResolvedReduced = reduced;
+    if (changed || forceNotify) {
+      notifyMotionSubscribers(resolved, reduced);
+    }
+  }
+
+  function setMotion(mode) {
+    var resolved = MOTION_VALID.indexOf(mode) !== -1 ? mode : 'system';
+    writeMotionPref(resolved);
+    applyMotion(resolved, true);
+  }
+
+  function cycleMotion() {
+    setMotion(nextMotionMode(readMotionPref()));
+  }
+
+  function createMotionProxyMql(query, wantReduce) {
+    var listeners = [];
+    var proxy = {
+      media: query,
+      onchange: null,
+      addEventListener: function (type, fn) {
+        if (type !== 'change' || typeof fn !== 'function') return;
+        if (listeners.indexOf(fn) === -1) listeners.push(fn);
+      },
+      removeEventListener: function (type, fn) {
+        if (type !== 'change') return;
+        var idx = listeners.indexOf(fn);
+        if (idx !== -1) listeners.splice(idx, 1);
+      },
+      addListener: function (fn) {
+        if (typeof fn !== 'function') return;
+        if (listeners.indexOf(fn) === -1) listeners.push(fn);
+      },
+      removeListener: function (fn) {
+        var idx = listeners.indexOf(fn);
+        if (idx !== -1) listeners.splice(idx, 1);
+      },
+      dispatchEvent: function () {
+        return true;
+      }
+    };
+    Object.defineProperty(proxy, 'matches', {
+      enumerable: true,
+      get: function () {
+        var reduced = isMotionReduced(readMotionPref());
+        return wantReduce ? reduced : !reduced;
+      }
+    });
+    motionProxyEntries.push({
+      media: query,
+      wantReduce: wantReduce,
+      mql: proxy,
+      listeners: listeners
+    });
+    return proxy;
+  }
+
+  if (rawMatchMedia) {
+    window.matchMedia = function (query) {
+      var match = typeof query === 'string' ? query.match(REDUCED_MOTION_QUERY_RE) : null;
+      if (match) {
+        return createMotionProxyMql(query, match[1].toLowerCase() === 'reduce');
+      }
+      return rawMatchMedia(query);
+    };
+  }
+
+  function populateMotionNotice(noticeEl, triggerButton) {
+    if (!noticeEl) return;
+    var mode = readMotionPref();
+    var msg = mode === 'reduce'
+      ? 'Automatic playback is off while reduced motion is enabled in the Motion switch. Use step controls or '
+      : 'Automatic playback is off while reduced motion is enabled by your browser or OS. Use step controls or ';
+    noticeEl.textContent = '';
+    if (noticeEl.classList) {
+      noticeEl.classList.add('motion-notice-inline');
+    }
+    var copy = document.createElement('span');
+    copy.textContent = msg;
+    var enableBtn = document.createElement('button');
+    enableBtn.type = 'button';
+    enableBtn.className = 'btn btn-secondary motion-enable-btn';
+    enableBtn.setAttribute('data-motion-enable', '');
+    enableBtn.textContent = 'Enable playback';
+    enableBtn.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (triggerButton && triggerButton.isConnected && !triggerButton.disabled && typeof triggerButton.focus === 'function') {
+        try { triggerButton.focus({ preventScroll: true }); } catch (e) {}
+      }
+      setMotion('full');
+      if (triggerButton && triggerButton.isConnected && !triggerButton.disabled &&
+          !/^pause/i.test((triggerButton.textContent || '').trim())) {
+        window.setTimeout(function () {
+          if (triggerButton.isConnected && !triggerButton.disabled &&
+              !/^pause/i.test((triggerButton.textContent || '').trim())) {
+            triggerButton.click();
+          }
+        }, 0);
+      }
+    });
+    noticeEl.appendChild(copy);
+    noticeEl.appendChild(enableBtn);
   }
 
   function updateToggles(mode) {
@@ -118,8 +385,9 @@
     setTheme(nextMode(readPref()));
   }
 
-  // Apply before paint
+  // Apply theme and motion preference before first paint
   applyTheme(readPref());
+  applyMotion(readMotionPref(), false);
 
   // Follow OS theme changes when in "system" mode
   if (mql) {
@@ -132,6 +400,23 @@
       mql.addEventListener('change', onSystemChange);
     } else if (typeof mql.addListener === 'function') {
       mql.addListener(onSystemChange);
+    }
+  }
+
+  // Follow OS reduced-motion changes when in "system" mode
+  if (systemMotionMql) {
+    var onSystemMotionChange = function () {
+      var mode = readMotionPref();
+      if (mode === 'system') {
+        applyMotion('system', false);
+      } else {
+        updateMotionToggles(mode);
+      }
+    };
+    if (typeof systemMotionMql.addEventListener === 'function') {
+      systemMotionMql.addEventListener('change', onSystemMotionChange);
+    } else if (typeof systemMotionMql.addListener === 'function') {
+      systemMotionMql.addListener(onSystemMotionChange);
     }
   }
 
@@ -154,8 +439,7 @@
   }
 
   function prefersReducedMotion() {
-    return typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return isMotionReduced(readMotionPref());
   }
 
   function pickFocusTarget(target, opts) {
@@ -236,9 +520,23 @@
     }, 0);
   }
 
+  function initMotionToggle() {
+    var nav = document.getElementById('site-nav-menu');
+    if (!nav || nav.querySelector('[data-motion-toggle]')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'motion-toggle-btn';
+    btn.className = 'motion-toggle-btn';
+    btn.setAttribute('data-motion-toggle', '');
+    nav.appendChild(btn);
+    updateMotionToggles(readMotionPref());
+  }
+
   // Sync toggle buttons and dynamic header height once DOM is parsed
   function initButtons() {
     updateToggles(readPref());
+    initMotionToggle();
+    updateMotionToggles(readMotionPref());
     syncHeaderHeight();
     var header = document.querySelector('.site-header');
     if (header && typeof ResizeObserver === 'function') {
@@ -276,6 +574,8 @@
     if (!target || typeof target.closest !== 'function') return;
     if (target.closest('[data-theme-toggle]')) {
       cycleTheme();
+    } else if (target.closest('[data-motion-toggle]')) {
+      cycleMotion();
     }
   });
 
@@ -287,6 +587,17 @@
     apply: function () {
       applyTheme(readPref());
     }
+  };
+  window.mcqMotion = {
+    get: readMotionPref,
+    set: setMotion,
+    cycle: cycleMotion,
+    isReduced: function () {
+      return isMotionReduced(readMotionPref());
+    },
+    isSystemReduced: isSystemReduced,
+    populateNotice: populateMotionNotice,
+    clearNotices: clearMotionNotices
   };
   window.mcqGetHeaderHeight = syncHeaderHeight;
   window.mcqFocusDestination = focusDestination;

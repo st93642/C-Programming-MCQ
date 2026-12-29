@@ -47,7 +47,7 @@ bun run start
 
 Node.js 20 or newer is required for the npm scripts.
 
-The server defaults to `http://127.0.0.1:3000`. Set `HOST` or `PORT` to configure the bind address or port. `server.js` serves the site and the installed Three.js files. `bun.lock` records the Bun dependency lockfile.
+The server defaults to `0.0.0.0:3000` (reachable at `http://localhost:3000` locally and on container hosts such as Cloud Run). Set `HOST=127.0.0.1` or `PORT` to configure the bind address or port. `server.js` serves the site and the installed Three.js files. `bun.lock` records the Bun dependency lockfile.
 
 ## Keyboard, Theme and Progress Features
 

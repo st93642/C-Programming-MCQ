@@ -1387,12 +1387,12 @@ function initDsaStudio() {
 
     function getCurves(dark) {
       return [
-        { key: 'o1', label: 'O(1)', color: dark ? '#34d399' : '#059669' },
-        { key: 'ologn', label: 'O(log n)', color: dark ? '#22d3ee' : '#0891b2' },
-        { key: 'on', label: 'O(n)', color: dark ? '#60a5fa' : '#2563eb' },
-        { key: 'onlogn', label: 'O(n log n)', color: dark ? '#a78bfa' : '#7c3aed' },
-        { key: 'on2', label: 'O(n^2)', color: dark ? '#fbbf24' : '#d97706' },
-        { key: 'o2n', label: 'O(2^n)', color: dark ? '#f87171' : '#dc2626' }
+        { key: 'o1', label: 'O(1)', color: dark ? '#5eead4' : '#087661' },
+        { key: 'ologn', label: 'O(log n)', color: dark ? '#67d4e8' : '#0e7490' },
+        { key: 'on', label: 'O(n)', color: dark ? '#b4a7ff' : '#5a43d9' },
+        { key: 'onlogn', label: 'O(n log n)', color: dark ? '#f09ac8' : '#c23a84' },
+        { key: 'on2', label: 'O(n^2)', color: dark ? '#f6ad55' : '#98570c' },
+        { key: 'o2n', label: 'O(2^n)', color: dark ? '#fc8181' : '#c53030' }
       ];
     }
 
@@ -1408,8 +1408,8 @@ function initDsaStudio() {
       const maxY = 500;
       const dark = L.isDark();
       const curves = getCurves(dark);
-      const gridColor = dark ? '#334155' : '#cbd5e1';
-      const txtColor = dark ? '#cbd5e1' : '#334155';
+      const gridColor = dark ? '#343854' : '#e4e6f0';
+      const txtColor = dark ? '#b1b8cf' : '#59627a';
 
       const xOf = (n) => padL + ((n - 1) / 63) * plotW;
       const yOf = (ops) => padT + plotH - (Math.min(maxY, ops) / maxY) * plotH;
@@ -1419,8 +1419,8 @@ function initDsaStudio() {
       for (let g = 0; g <= 4; g++) {
         const yv = Math.round((maxY / 4) * g);
         const y = yOf(yv);
-        svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${gridColor}" stroke-dasharray="3 4" opacity="0.6" />`;
-        svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="18" fill="${txtColor}" font-family="monospace">${yv}</text>`;
+        svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${gridColor}" stroke-dasharray="3 4" />`;
+        svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="18" fill="${txtColor}" font-family="'JetBrains Mono', ui-monospace, monospace">${yv}</text>`;
       }
       // Axes
       svg += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="${gridColor}" stroke-width="1.5" />`;
@@ -1441,12 +1441,12 @@ function initDsaStudio() {
       const curX = xOf(currentN);
       const metrics = evaluateComplexityCurves(currentN);
       svg += `<line x1="${curX.toFixed(1)}" y1="${padT}" x2="${curX.toFixed(1)}" y2="${H - padB}" stroke="${txtColor}" stroke-width="1.2" stroke-dasharray="4 3" />`;
-      svg += `<text x="${curX.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="18" font-weight="700" fill="${txtColor}" font-family="monospace">n=${currentN}</text>`;
+      svg += `<text x="${curX.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="18" font-weight="700" fill="${txtColor}" font-family="'JetBrains Mono', ui-monospace, monospace">n=${currentN}</text>`;
 
       for (const c of curves) {
         const val = metrics[c.key];
         const cy = yOf(val);
-        svg += `<circle cx="${curX.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5" fill="${c.color}" stroke="${dark ? '#0f172a' : '#ffffff'}" stroke-width="1.5" />`;
+        svg += `<circle cx="${curX.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.5" fill="${c.color}" stroke="${dark ? '#10111e' : '#f8f9fd'}" stroke-width="1.5" />`;
       }
 
       svgEl.innerHTML = svg;

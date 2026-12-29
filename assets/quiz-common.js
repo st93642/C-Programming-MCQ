@@ -610,7 +610,7 @@
     var toggles = document.querySelectorAll('[data-sidebar-toggle]');
     if (!sidebar) return { open: function () {}, close: function () {}, isOpen: function () { return false; } };
 
-    var mql = typeof global.matchMedia === 'function' ? global.matchMedia('(max-width: 960px)') : null;
+    var mql = typeof global.matchMedia === 'function' ? global.matchMedia('(max-width: 1199px)') : null;
     var isOpen = false;
     var lastTrigger = null;
 

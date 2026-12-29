@@ -3,6 +3,8 @@
    ========================================================================== */
 import * as THREE from 'three';
 import {
+  sceneColors,
+  createLabelMaterial,
   createStudioViewport,
   createCompositeSlab,
   createContactShadowDisc,
@@ -14,10 +16,10 @@ import {
 import { SCHEDULER_SCENARIOS, runSchedulerSimulation } from './sim-logic.mjs';
 
 const SCHED_COLORS = {
-  active: { body: 0x1d4ed8, accent: 0x60a5fa, labelBg: '#172554', labelAccent: '#60a5fa', tone: 'active' },
-  ok: { body: 0x047857, accent: 0x34d399, labelBg: '#064e3b', labelAccent: '#34d399', tone: 'ok' },
-  purple: { body: 0x6d28d9, accent: 0xc084fc, labelBg: '#3b0764', labelAccent: '#c084fc', tone: 'purple' },
-  warn: { body: 0xb45309, accent: 0xfbbf24, labelBg: '#451a03', labelAccent: '#fbbf24', tone: 'warn' }
+  active: { body: sceneColors.primary, accent: sceneColors.primaryLight, labelBg: sceneColors.primaryDeep, labelAccent: sceneColors.primaryLight, tone: 'active' },
+  ok: { body: sceneColors.tealDeep, accent: sceneColors.tealLight, labelBg: sceneColors.tealDeep, labelAccent: sceneColors.tealLight, tone: 'ok' },
+  purple: { body: sceneColors.pink, accent: sceneColors.pinkLight, labelBg: sceneColors.pinkDeep, labelAccent: sceneColors.pinkLight, tone: 'purple' },
+  warn: { body: sceneColors.amberDeep, accent: sceneColors.amberLight, labelBg: sceneColors.amberDeep, labelAccent: sceneColors.amberLight, tone: 'warn' }
 };
 
 export function initSched3dLab(panel, helpers) {
@@ -114,7 +116,7 @@ export function initSched3dLab(panel, helpers) {
       const g = new THREE.Group();
       const base = new THREE.Mesh(
         new THREE.BoxGeometry(width, 0.24, 2.4),
-        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.72, metalness: 0.2 })
+        new THREE.MeshStandardMaterial({ color: sceneColors.neutralDeep, roughness: 0.72, metalness: 0.2 })
       );
       base.position.y = 0.12;
       base.castShadow = true;
@@ -133,15 +135,13 @@ export function initSched3dLab(panel, helpers) {
         height: 120,
         titleSize: 33,
         subSize: 22,
-        bg: '#0f172a',
-        fg: '#f8fafc',
-        subFg: '#cbd5e1',
+        bg: sceneColors.neutralDeep,
         accent: accentCss,
         anisotropy: viewport.maxAnisotropy
       });
       const sign = new THREE.Mesh(
         new THREE.PlaneGeometry(width - 0.15, 0.6),
-        new THREE.MeshStandardMaterial({ map: tex, color: 0xffffff, roughness: 0.35 })
+        createLabelMaterial(tex)
       );
       sign.rotation.x = -Math.PI * 0.22;
       sign.position.set(0, 0.42, 1.48);
@@ -155,9 +155,9 @@ export function initSched3dLab(panel, helpers) {
       staticStage.add(g);
     };
 
-    buildPlinth(-4.1, 2.9, 'READY QUEUE', 'Waiting PCBs', 0x3b82f6, '#3b82f6');
-    buildPlinth(0.0, 3.2, 'CPU CORE 0', 'Running Process', 0x10b981, '#10b981');
-    buildPlinth(4.1, 2.9, 'COMPLETED', 'Terminated Jobs', 0x8b5cf6, '#8b5cf6');
+    buildPlinth(-4.1, 2.9, 'READY QUEUE', 'Waiting PCBs', sceneColors.primary, sceneColors.primary);
+    buildPlinth(0.0, 3.2, 'CPU CORE 0', 'Running Process', sceneColors.teal, sceneColors.teal);
+    buildPlinth(4.1, 2.9, 'COMPLETED', 'Terminated Jobs', sceneColors.pink, sceneColors.pink);
 
     viewport.onUpdate((dt, elapsed) => {
       let animating = false;
@@ -255,7 +255,7 @@ export function initSched3dLab(panel, helpers) {
       // Dispatch / Preempt / Finish flow arc
       if (tick.preempted) {
         const arc = createCurvedTube(new THREE.Vector3(-0.6, 1.35, 0), new THREE.Vector3(-3.6, 1.25, 0), {
-          color: 0xfbbf24,
+          color: sceneColors.amberLight,
           arcHeight: 1.45,
           radius: 0.06,
           emissiveIntensity: 0.5
@@ -263,13 +263,13 @@ export function initSched3dLab(panel, helpers) {
         dynamicGroup.add(arc);
         const bead = new THREE.Mesh(
           new THREE.SphereGeometry(0.14, 14, 14),
-          new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xfbbf24, emissiveIntensity: 0.75 })
+          new THREE.MeshStandardMaterial({ color: sceneColors.amberLight, emissive: sceneColors.amberLight, emissiveIntensity: 0.75 })
         );
         dynamicGroup.add(bead);
         pulseBeads.push({ mesh: bead, curve: arc.userData.curve, phase: 0 });
       } else if (tick.finished) {
         const arc = createCurvedTube(new THREE.Vector3(0.8, 1.35, 0), new THREE.Vector3(3.6, 1.15, 0), {
-          color: 0x34d399,
+          color: sceneColors.tealLight,
           arcHeight: 1.35,
           radius: 0.06,
           emissiveIntensity: 0.5
@@ -277,13 +277,13 @@ export function initSched3dLab(panel, helpers) {
         dynamicGroup.add(arc);
         const bead = new THREE.Mesh(
           new THREE.SphereGeometry(0.14, 14, 14),
-          new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x34d399, emissiveIntensity: 0.75 })
+          new THREE.MeshStandardMaterial({ color: sceneColors.tealLight, emissive: sceneColors.tealLight, emissiveIntensity: 0.75 })
         );
         dynamicGroup.add(bead);
         pulseBeads.push({ mesh: bead, curve: arc.userData.curve, phase: 0 });
       } else {
         const arc = createCurvedTube(new THREE.Vector3(-3.2, 1.0, 0), new THREE.Vector3(-1.1, 1.2, 0), {
-          color: 0x60a5fa,
+          color: sceneColors.primaryLight,
           arcHeight: 1.0,
           radius: 0.055,
           emissiveIntensity: 0.45
@@ -291,7 +291,7 @@ export function initSched3dLab(panel, helpers) {
         dynamicGroup.add(arc);
         const bead = new THREE.Mesh(
           new THREE.SphereGeometry(0.13, 14, 14),
-          new THREE.MeshStandardMaterial({ color: 0x60a5fa, emissive: 0x60a5fa, emissiveIntensity: 0.7 })
+          new THREE.MeshStandardMaterial({ color: sceneColors.primaryLight, emissive: sceneColors.primaryLight, emissiveIntensity: 0.7 })
         );
         dynamicGroup.add(bead);
         pulseBeads.push({ mesh: bead, curve: arc.userData.curve, phase: 0.2 });
@@ -306,13 +306,13 @@ export function initSched3dLab(panel, helpers) {
         width: 2.35,
         height: 0.62,
         depth: 1.65,
-        bodyColor: 0x047857,
-        accentColor: 0x34d399,
+        bodyColor: sceneColors.tealDeep,
+        accentColor: sceneColors.tealLight,
         glow: false,
         title: `${pid} Done (t=${st ? st.finish : ''})`,
         subtitle: st ? `Wait: ${st.waiting} | Turn: ${st.turnaround}` : 'Terminated',
-        labelBg: '#064e3b',
-        labelAccent: '#34d399',
+        labelBg: sceneColors.tealDeep,
+        labelAccent: sceneColors.tealLight,
         anisotropy: viewport.maxAnisotropy,
         inspect: {
           zone: 'COMPLETED',

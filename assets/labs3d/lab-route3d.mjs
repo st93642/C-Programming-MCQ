@@ -3,6 +3,8 @@
    ========================================================================== */
 import * as THREE from 'three';
 import {
+  sceneColors,
+  createLabelMaterial,
   createStudioViewport,
   createCompositeSlab,
   createContactShadowDisc,
@@ -19,12 +21,12 @@ import {
 } from './expansion-logic.mjs';
 
 const ROUTE_PALETTE = {
-  active: { body: 0x1d4ed8, accent: 0x60a5fa, labelBg: '#172554', labelAccent: '#60a5fa', tone: 'active' },
-  ok: { body: 0x047857, accent: 0x34d399, labelBg: '#064e3b', labelAccent: '#34d399', tone: 'ok' },
-  purple: { body: 0x6d28d9, accent: 0xc084fc, labelBg: '#3b0764', labelAccent: '#c084fc', tone: 'purple' },
-  warn: { body: 0xb45309, accent: 0xfbbf24, labelBg: '#451a03', labelAccent: '#fbbf24', tone: 'warn' },
-  danger: { body: 0x991b1b, accent: 0xf87171, labelBg: '#450a0a', labelAccent: '#f87171', tone: 'danger' },
-  muted: { body: 0x334155, accent: 0x94a3b8, labelBg: '#0f172a', labelAccent: '#64748b', tone: 'default' }
+  active: { body: sceneColors.primary, accent: sceneColors.primaryLight, labelBg: sceneColors.primaryDeep, labelAccent: sceneColors.primaryLight, tone: 'active' },
+  ok: { body: sceneColors.tealDeep, accent: sceneColors.tealLight, labelBg: sceneColors.tealDeep, labelAccent: sceneColors.tealLight, tone: 'ok' },
+  purple: { body: sceneColors.pink, accent: sceneColors.pinkLight, labelBg: sceneColors.pinkDeep, labelAccent: sceneColors.pinkLight, tone: 'purple' },
+  warn: { body: sceneColors.amberDeep, accent: sceneColors.amberLight, labelBg: sceneColors.amberDeep, labelAccent: sceneColors.amberLight, tone: 'warn' },
+  danger: { body: sceneColors.redDeep, accent: sceneColors.redLight, labelBg: sceneColors.redDeep, labelAccent: sceneColors.redLight, tone: 'danger' },
+  muted: { body: sceneColors.neutral, accent: sceneColors.neutralLight, labelBg: sceneColors.neutralDeep, labelAccent: sceneColors.neutralMid, tone: 'default' }
 };
 
 export function initRoute3dLab(panel, helpers) {
@@ -124,7 +126,7 @@ export function initRoute3dLab(panel, helpers) {
 
     const floorDeck = new THREE.Mesh(
       new THREE.BoxGeometry(13.4, 0.16, 4.2),
-      new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.78, metalness: 0.18 })
+      new THREE.MeshStandardMaterial({ color: sceneColors.neutralDeep, roughness: 0.78, metalness: 0.18 })
     );
     floorDeck.position.set(0, 0.08, -0.1);
     floorDeck.receiveShadow = true;
@@ -141,15 +143,13 @@ export function initRoute3dLab(panel, helpers) {
         height: 96,
         titleSize: 28,
         subSize: 20,
-        bg: '#0f172a',
-        fg: '#e2e8f0',
-        subFg: '#94a3b8',
-        accent: '#3b82f6',
+        bg: sceneColors.neutralDeep,
+        accent: sceneColors.primary,
         anisotropy: viewport.maxAnisotropy
       });
       const sign = new THREE.Mesh(
         new THREE.PlaneGeometry(2.1, 0.52),
-        new THREE.MeshStandardMaterial({ map: tex, color: 0xffffff, roughness: 0.35 })
+        createLabelMaterial(tex)
       );
       sign.rotation.x = -Math.PI * 0.24;
       sign.position.set(pos.x, 0.35, pos.z + 1.32);

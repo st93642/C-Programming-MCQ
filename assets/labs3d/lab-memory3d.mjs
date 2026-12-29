@@ -3,6 +3,8 @@
    ========================================================================== */
 import * as THREE from 'three';
 import {
+  sceneColors,
+  createLabelMaterial,
   createStudioViewport,
   createCompositeSlab,
   createContactShadowDisc,
@@ -16,14 +18,14 @@ import {
 import { MEMORY_SCENARIOS, summarizeMemoryStep } from './sim-logic.mjs';
 
 const COLORS = {
-  active: { body: 0x1d4ed8, accent: 0x60a5fa, labelBg: '#172554', labelAccent: '#60a5fa' },
-  waiting: { body: 0x334155, accent: 0x94a3b8, labelBg: '#0f172a', labelAccent: '#64748b' },
-  returning: { body: 0x0f766e, accent: 0x2dd4bf, labelBg: '#134e4a', labelAccent: '#2dd4bf' },
-  ok: { body: 0x047857, accent: 0x34d399, labelBg: '#064e3b', labelAccent: '#34d399' },
-  danger: { body: 0x991b1b, accent: 0xf87171, labelBg: '#450a0a', labelAccent: '#f87171' },
-  allocated: { body: 0x5b21b6, accent: 0xa78bfa, labelBg: '#2e1065', labelAccent: '#a78bfa' },
-  freed: { body: 0x7f1d1d, accent: 0xfb7185, labelBg: '#450a0a', labelAccent: '#f87171' },
-  coalesced: { body: 0x065f46, accent: 0x34d399, labelBg: '#022c22', labelAccent: '#34d399' }
+  active: { body: sceneColors.primary, accent: sceneColors.primaryLight, labelBg: sceneColors.primaryDeep, labelAccent: sceneColors.primaryLight },
+  waiting: { body: sceneColors.neutral, accent: sceneColors.neutralLight, labelBg: sceneColors.neutralDeep, labelAccent: sceneColors.neutralMid },
+  returning: { body: sceneColors.cyanDeep, accent: sceneColors.cyanLight, labelBg: sceneColors.cyanDeep, labelAccent: sceneColors.cyanLight },
+  ok: { body: sceneColors.tealDeep, accent: sceneColors.tealLight, labelBg: sceneColors.tealDeep, labelAccent: sceneColors.tealLight },
+  danger: { body: sceneColors.redDeep, accent: sceneColors.redLight, labelBg: sceneColors.redDeep, labelAccent: sceneColors.redLight },
+  allocated: { body: sceneColors.pinkDeep, accent: sceneColors.pinkLight, labelBg: sceneColors.pinkDeep, labelAccent: sceneColors.pinkLight },
+  freed: { body: sceneColors.redDeep, accent: sceneColors.redLight, labelBg: sceneColors.redDeep, labelAccent: sceneColors.redLight },
+  coalesced: { body: sceneColors.tealDeep, accent: sceneColors.tealLight, labelBg: sceneColors.tealDeep, labelAccent: sceneColors.tealLight }
 };
 
 export function initMemory3dLab(panel, helpers) {
@@ -123,7 +125,7 @@ export function initMemory3dLab(panel, helpers) {
       const g = new THREE.Group();
       const base = new THREE.Mesh(
         new THREE.BoxGeometry(3.8, 0.24, 2.7),
-        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.72, metalness: 0.2 })
+        new THREE.MeshStandardMaterial({ color: sceneColors.neutralDeep, roughness: 0.72, metalness: 0.2 })
       );
       base.position.y = 0.12;
       base.castShadow = true;
@@ -142,15 +144,13 @@ export function initMemory3dLab(panel, helpers) {
         height: 120,
         titleSize: 36,
         subSize: 22,
-        bg: '#0f172a',
-        fg: '#f8fafc',
-        subFg: '#cbd5e1',
+        bg: sceneColors.neutralDeep,
         accent: accentCss,
         anisotropy: viewport.maxAnisotropy
       });
       const sign = new THREE.Mesh(
         new THREE.PlaneGeometry(3.3, 0.65),
-        new THREE.MeshStandardMaterial({ map: tex, color: 0xffffff, roughness: 0.35 })
+        createLabelMaterial(tex)
       );
       sign.rotation.x = -Math.PI * 0.22;
       sign.position.set(0, 0.42, 1.62);
@@ -164,8 +164,8 @@ export function initMemory3dLab(panel, helpers) {
       staticStage.add(g);
     };
 
-    buildPlinth(-2.55, 'CALL STACK (LIFO)', 'High -> Low Hex (RSP)', 0x3b82f6, '#3b82f6');
-    buildPlinth(2.55, 'DYNAMIC HEAP', 'malloc / new / free', 0x8b5cf6, '#8b5cf6');
+    buildPlinth(-2.55, 'CALL STACK (LIFO)', 'High -> Low Hex (RSP)', sceneColors.primary, sceneColors.primary);
+    buildPlinth(2.55, 'DYNAMIC HEAP', 'malloc / new / free', sceneColors.pink, sceneColors.pink);
 
     viewport.onUpdate((dt, elapsed) => {
       let animating = false;
@@ -305,7 +305,7 @@ export function initMemory3dLab(panel, helpers) {
       const p1 = anchorMap.get(b.from);
       const p2 = anchorMap.get(b.to);
       if (!p1 || !p2) continue;
-      const beamColor = b.kind === 'danger' ? 0xef4444 : b.kind === 'ok' ? 0x10b981 : 0x3b82f6;
+      const beamColor = b.kind === 'danger' ? sceneColors.red : b.kind === 'ok' ? sceneColors.teal : sceneColors.primary;
       const tube = createCurvedTube(p1, p2, {
         color: beamColor,
         arcHeight: 1.0 + i * 0.35,
@@ -317,7 +317,7 @@ export function initMemory3dLab(panel, helpers) {
       const bead = new THREE.Mesh(
         new THREE.SphereGeometry(0.13, 14, 14),
         new THREE.MeshStandardMaterial({
-          color: 0xffffff,
+          color: sceneColors.white,
           emissive: new THREE.Color(beamColor),
           emissiveIntensity: 0.85,
           roughness: 0.2

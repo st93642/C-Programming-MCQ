@@ -44,6 +44,90 @@ export function isDarkTheme() {
   return document.documentElement.classList.contains('dark');
 }
 
+export const sceneColors = Object.freeze({
+  primary: 0x5a43d9,
+  primaryDeep: 0x4838ab,
+  primaryLight: 0x998ae7,
+  teal: 0x087661,
+  tealDeep: 0x0c5d55,
+  tealLight: 0x66aa9d,
+  amber: 0x98570c,
+  amberDeep: 0x744617,
+  amberLight: 0xbf9768,
+  red: 0xc53030,
+  redDeep: 0x952a31,
+  redLight: 0xdb7f7f,
+  blue: 0x2874e6,
+  blueDeep: 0x245bb4,
+  blueLight: 0x7aa9f0,
+  pink: 0xc23a84,
+  pinkDeep: 0x92326e,
+  pinkLight: 0xd985b3,
+  orange: 0xc25e0a,
+  orangeDeep: 0x924c16,
+  orangeLight: 0xd99b67,
+  cyan: 0x0e7490,
+  cyanDeep: 0x115b77,
+  cyanLight: 0x6aa9ba,
+  neutralDeep: 0x4a5070,
+  neutral: 0x59627a,
+  neutralMid: 0x7b819c,
+  neutralLight: 0x9aa0b8,
+  white: 0xffffff
+});
+
+const darkSceneColors = {
+  primary: 0xb4a7ff,
+  primaryDeep: 0x766eaa,
+  primaryLight: 0xcbc1ff,
+  teal: 0x5eead4,
+  tealDeep: 0x40988f,
+  tealLight: 0x8ef0e1,
+  amber: 0xf6ad55,
+  amberDeep: 0x9f7240,
+  amberLight: 0xf9c688,
+  red: 0xfc8181,
+  redDeep: 0xa2565b,
+  redLight: 0xfda7a7,
+  blue: 0x8fb8f5,
+  blueDeep: 0x5f79a3,
+  blueLight: 0xb1cdf8,
+  pink: 0xf09ac8,
+  pinkDeep: 0x9b6687,
+  pinkLight: 0xf5b8d9,
+  orange: 0xfba36a,
+  orangeDeep: 0xa26c4d,
+  orangeLight: 0xfcbf97,
+  cyan: 0x67d4e8,
+  cyanDeep: 0x468a9b,
+  cyanLight: 0x95e1ef,
+  neutralDeep: 0x343854,
+  neutral: 0x4a5070,
+  neutralMid: 0x6b7194,
+  neutralLight: 0xb1b8cf,
+  white: 0xffffff
+};
+
+const sceneRole = new Map();
+const toDark = new Map();
+for (const key of Object.keys(sceneColors)) {
+  sceneRole.set(sceneColors[key], key.replace(/(Deep|Light|Mid)$/, ''));
+  toDark.set(sceneColors[key], darkSceneColors[key]);
+}
+
+const labelTheme = {
+  light: {
+    surface: '#ffffff', ink: '#181c35', muted: '#59627a',
+    accent: { primary: '#5a43d9', teal: '#087661', amber: '#98570c', red: '#c53030', blue: '#2874e6', pink: '#c23a84', orange: '#c25e0a', cyan: '#0e7490', neutral: '#59627a' },
+    soft: { primary: '#efecff', teal: '#e8f0ee', amber: '#f6efe3', red: '#f9e8e8', blue: '#e5eefc', pink: '#f8e7f0', orange: '#f8ece2', cyan: '#e2eef2' }
+  },
+  dark: {
+    surface: '#191c30', ink: '#e6ecf2', muted: '#b1b8cf',
+    accent: { primary: '#b4a7ff', teal: '#5eead4', amber: '#f6ad55', red: '#fc8181', blue: '#8fb8f5', pink: '#f09ac8', orange: '#fba36a', cyan: '#67d4e8', neutral: '#b1b8cf' },
+    soft: { primary: '#312d53', teal: '#233947', amber: '#383035', red: '#392a3b', blue: '#2c3550', pink: '#3b3048', orange: '#3d3239', cyan: '#25394d' }
+  }
+};
+
 /* Optional procedural Web Audio click/step cues (zero external files) */
 let audioCtx = null;
 let soundEnabled = false;
@@ -79,6 +163,32 @@ export function playTone(freq = 440, duration = 0.06, type = 'sine', gainVal = 0
 }
 
 /* Procedural CanvasTexture helpers (2x supersampled SRGBColorSpace + high anisotropy) */
+const LABEL_TITLE_FONT = '"Plus Jakarta Sans", system-ui, sans-serif';
+const LABEL_SUB_FONT = '"JetBrains Mono", ui-monospace, monospace';
+const labelTextures = new Set();
+const labelListeners = new Set();
+let labelFontsReady = !document.fonts;
+if (document.fonts) {
+  Promise.all([
+    document.fonts.load('600 32px "Plus Jakarta Sans"'),
+    document.fonts.load('500 32px "JetBrains Mono"')
+  ]).catch(() => {}).then(() => {
+    labelFontsReady = true;
+    redrawLabels();
+    for (const fn of labelListeners) fn();
+  });
+}
+
+function redrawLabels() {
+  for (const tex of labelTextures) tex.userData.draw();
+}
+
+function fitFont(ctx, weight, px, family, text, maxW) {
+  ctx.font = `${weight} ${px}px ${family}`;
+  const width = ctx.measureText(text).width;
+  if (width > maxW) ctx.font = `${weight} ${Math.floor(px * maxW / width)}px ${family}`;
+}
+
 export function createLabelTexture(title, subtitle, opts = {}) {
   const baseW = opts.width || 512;
   const baseH = opts.height || 160;
@@ -89,39 +199,13 @@ export function createLabelTexture(title, subtitle, opts = {}) {
   canvas.width = w;
   canvas.height = h;
   const ctx = canvas.getContext('2d');
-
-  const bg = opts.bg || '#070d1a';
-  const fg = opts.fg || '#ffffff';
-  const subFg = opts.subFg || '#e2e8f0';
-  const accent = opts.accent || '#3b82f6';
-
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, w, h);
-
-  // Clean precision frame + crisp top accent bar
-  const bw = Math.max(4, Math.round(4 * scale));
-  ctx.strokeStyle = accent;
-  ctx.lineWidth = bw;
-  ctx.strokeRect(bw / 2, bw / 2, w - bw, h - bw);
-
-  ctx.fillStyle = accent;
-  ctx.fillRect(bw, bw, w - bw * 2, Math.round(10 * scale));
-
+  const accentRole = sceneRole.get(opts.accent) || 'primary';
+  const tintRole = sceneRole.get(opts.bg);
+  const titleText = String(title).slice(0, 30);
+  const subText = subtitle ? String(subtitle).slice(0, 38) : '';
   const titlePx = Math.round((opts.titleSize || 44) * scale);
   const subPx = Math.round((opts.subSize || 30) * scale);
-  const padX = Math.round(24 * scale);
-
-  ctx.fillStyle = fg;
-  ctx.font = `700 ${titlePx}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(String(title).slice(0, 30), w / 2, subtitle ? h * 0.40 : h * 0.54, w - padX);
-
-  if (subtitle) {
-    ctx.fillStyle = subFg;
-    ctx.font = `700 ${subPx}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
-    ctx.fillText(String(subtitle).slice(0, 38), w / 2, h * 0.74, w - padX);
-  }
+  const maxW = w - Math.round((opts.round ? 56 : 32) * scale);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -129,46 +213,41 @@ export function createLabelTexture(title, subtitle, opts = {}) {
   tex.magFilter = THREE.LinearFilter;
   tex.generateMipmaps = true;
   tex.anisotropy = Math.max(opts.anisotropy || 8, 8);
-  tex.needsUpdate = true;
+
+  tex.userData.draw = () => {
+    const theme = isDarkTheme() ? labelTheme.dark : labelTheme.light;
+    const bw = Math.max(4, Math.round(5 * scale));
+    const radius = opts.round ? Math.min(w, h) / 2 : Math.round(Math.min(baseW, baseH) * 0.14 * scale);
+    ctx.clearRect(0, 0, w, h);
+    ctx.beginPath();
+    ctx.roundRect(bw / 2, bw / 2, w - bw, h - bw, radius);
+    ctx.fillStyle = theme.soft[tintRole] || theme.surface;
+    ctx.fill();
+    ctx.strokeStyle = theme.accent[accentRole] || theme.accent.primary;
+    ctx.lineWidth = bw;
+    ctx.stroke();
+    if (labelFontsReady) {
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = theme.ink;
+      fitFont(ctx, 600, titlePx, LABEL_TITLE_FONT, titleText, maxW);
+      ctx.fillText(titleText, w / 2, subText ? h * 0.38 : h * 0.52);
+      if (subText) {
+        ctx.fillStyle = theme.muted;
+        fitFont(ctx, 500, subPx, LABEL_SUB_FONT, subText, maxW);
+        ctx.fillText(subText, w / 2, h * 0.7);
+      }
+    }
+    tex.needsUpdate = true;
+  };
+  tex.userData.draw();
+  labelTextures.add(tex);
+  tex.addEventListener('dispose', () => labelTextures.delete(tex));
   return tex;
 }
 
-export function createGridFloorTexture(dark) {
-  const size = 512;
-  const canvas = document.createElement('canvas');
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext('2d');
-
-  ctx.fillStyle = dark ? '#0b1220' : '#dde6f2';
-  ctx.fillRect(0, 0, size, size);
-
-  ctx.strokeStyle = dark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(51, 65, 85, 0.18)';
-  ctx.lineWidth = 2;
-  const step = 64;
-  for (let i = 0; i <= size; i += step) {
-    ctx.beginPath();
-    ctx.moveTo(i, 0);
-    ctx.lineTo(i, size);
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(0, i);
-    ctx.lineTo(size, i);
-    ctx.stroke();
-  }
-
-  ctx.strokeStyle = dark ? 'rgba(96, 165, 250, 0.24)' : 'rgba(29, 78, 216, 0.28)';
-  ctx.lineWidth = 3;
-  ctx.strokeRect(1, 1, size - 2, size - 2);
-
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(8, 8);
-  tex.needsUpdate = true;
-  return tex;
+export function createLabelMaterial(tex) {
+  return new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, alphaTest: 0.5 });
 }
 
 let sharedShadowTex = null;
@@ -180,9 +259,9 @@ export function getContactShadowTexture() {
   canvas.height = size;
   const ctx = canvas.getContext('2d');
   const grad = ctx.createRadialGradient(size / 2, size / 2, 4, size / 2, size / 2, size / 2);
-  grad.addColorStop(0, 'rgba(2, 6, 23, 0.58)');
-  grad.addColorStop(0.55, 'rgba(2, 6, 23, 0.22)');
-  grad.addColorStop(1, 'rgba(2, 6, 23, 0.0)');
+  grad.addColorStop(0, 'rgba(16, 17, 30, 0.58)');
+  grad.addColorStop(0.55, 'rgba(16, 17, 30, 0.22)');
+  grad.addColorStop(1, 'rgba(16, 17, 30, 0.0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
   const tex = new THREE.CanvasTexture(canvas);
@@ -195,7 +274,7 @@ export function createContactShadowDisc(radius = 1.1) {
   const mat = new THREE.MeshBasicMaterial({
     map: getContactShadowTexture(),
     transparent: true,
-    opacity: 0.55,
+    opacity: 0.3,
     depthWrite: false
   });
   const mesh = new THREE.Mesh(new THREE.CircleGeometry(radius, 24), mat);
@@ -213,7 +292,7 @@ export function createCompositeSlab(opts) {
 
   // 1. Machined metallic base collar (roughness 0.28, metalness 0.75)
   const collarMat = new THREE.MeshStandardMaterial({
-    color: opts.collarColor || 0x334155,
+    color: opts.collarColor || sceneColors.neutral,
     roughness: 0.28,
     metalness: 0.75
   });
@@ -225,7 +304,7 @@ export function createCompositeSlab(opts) {
 
   // 2. Primary matte ceramic/anodized chassis (roughness 0.68 -> delta >= 0.40 vs collar)
   const bodyMat = new THREE.MeshStandardMaterial({
-    color: opts.bodyColor || 0x1e3a8a,
+    color: opts.bodyColor || sceneColors.primaryDeep,
     roughness: 0.68,
     metalness: 0.14,
     emissive: new THREE.Color(opts.emissive || 0x000000),
@@ -239,10 +318,10 @@ export function createCompositeSlab(opts) {
 
   // 3. Top cap bevel trim (satin anodized accent - avoids specular glare washout)
   const trimMat = new THREE.MeshStandardMaterial({
-    color: opts.accentColor || 0x60a5fa,
+    color: opts.accentColor || sceneColors.primaryLight,
     roughness: 0.44,
     metalness: 0.32,
-    emissive: new THREE.Color(opts.accentColor || 0x60a5fa),
+    emissive: new THREE.Color(opts.accentColor || sceneColors.primaryLight),
     emissiveIntensity: opts.glow ? 0.22 : 0.04
   });
   const cap = new THREE.Mesh(new THREE.BoxGeometry(w - 0.1, 0.08, d - 0.1), trimMat);
@@ -274,15 +353,14 @@ export function createCompositeSlab(opts) {
       height: compact ? 220 : 176,
       titleSize: compact ? 96 : 45,
       subSize: compact ? 46 : 31,
-      bg: opts.labelBg || '#070d1a',
-      fg: opts.labelFg || '#ffffff',
-      subFg: opts.labelSubFg || '#e2e8f0',
-      accent: opts.labelAccent || '#3b82f6',
+      bg: opts.labelBg,
+      accent: opts.labelAccent || opts.accentColor || sceneColors.primary,
       anisotropy: opts.anisotropy || 8
     });
     const plateMat = new THREE.MeshBasicMaterial({
       map: tex,
       toneMapped: false,
+      alphaTest: 0.5,
       polygonOffset: true,
       polygonOffsetFactor: -1,
       polygonOffsetUnits: -1
@@ -304,7 +382,7 @@ export function createNodeBeacon(opts) {
   const group = new THREE.Group();
 
   const baseMat = new THREE.MeshStandardMaterial({
-    color: 0x334155,
+    color: sceneColors.neutral,
     roughness: 0.26,
     metalness: 0.8
   });
@@ -314,10 +392,10 @@ export function createNodeBeacon(opts) {
   group.add(base);
 
   const ringMat = new THREE.MeshStandardMaterial({
-    color: opts.accentColor || 0x38bdf8,
+    color: opts.accentColor || sceneColors.primaryLight,
     roughness: 0.2,
     metalness: 0.7,
-    emissive: new THREE.Color(opts.accentColor || 0x38bdf8),
+    emissive: new THREE.Color(opts.accentColor || sceneColors.primaryLight),
     emissiveIntensity: opts.active ? 0.55 : 0.14
   });
   const ring = new THREE.Mesh(new THREE.TorusGeometry(r * 0.92, 0.055, 12, 28), ringMat);
@@ -326,7 +404,7 @@ export function createNodeBeacon(opts) {
   group.add(ring);
 
   const coreMat = new THREE.MeshStandardMaterial({
-    color: opts.bodyColor || 0x1d4ed8,
+    color: opts.bodyColor || sceneColors.primary,
     roughness: 0.62,
     metalness: 0.15
   });
@@ -340,23 +418,28 @@ export function createNodeBeacon(opts) {
     height: 256,
     titleSize: 88,
     subSize: 38,
-    bg: opts.labelBg || '#070d1a',
-    fg: '#ffffff',
-    subFg: '#e2e8f0',
-    accent: opts.labelAccent || '#38bdf8',
+    bg: opts.labelBg,
+    accent: opts.labelAccent || opts.accentColor || sceneColors.primary,
+    round: true,
     anisotropy: opts.anisotropy || 8
   });
-  const capMat = new THREE.MeshBasicMaterial({
-    map: tex,
-    toneMapped: false
-  });
+  const capMat = createLabelMaterial(tex);
   const cap = new THREE.Mesh(new THREE.CircleGeometry(r * 0.78, 24), capMat);
   cap.rotation.x = -Math.PI / 2;
   cap.position.y = 0.535;
   group.add(cap);
 
   // Front face badge so it reads crisply from side orbit angles too
-  const frontBadge = new THREE.Mesh(new THREE.PlaneGeometry(r * 1.15, r * 0.72), capMat);
+  const frontTex = createLabelTexture(String(opts.label), opts.sub || '', {
+    width: 256,
+    height: 160,
+    titleSize: 64,
+    subSize: 34,
+    bg: opts.labelBg,
+    accent: opts.labelAccent || opts.accentColor || sceneColors.primary,
+    anisotropy: opts.anisotropy || 8
+  });
+  const frontBadge = new THREE.Mesh(new THREE.PlaneGeometry(r * 1.15, r * 0.72), createLabelMaterial(frontTex));
   frontBadge.position.set(0, 0.34, r * 0.835);
   group.add(frontBadge);
 
@@ -374,10 +457,10 @@ export function createCurvedTube(p1, p2, opts = {}) {
   const curve = new THREE.QuadraticBezierCurve3(p1.clone(), mid, p2.clone());
   const geo = new THREE.TubeGeometry(curve, 24, opts.radius || 0.055, 10, false);
   const mat = new THREE.MeshStandardMaterial({
-    color: opts.color || 0x3b82f6,
+    color: opts.color || sceneColors.primary,
     roughness: 0.25,
     metalness: 0.55,
-    emissive: new THREE.Color(opts.color || 0x3b82f6),
+    emissive: new THREE.Color(opts.color || sceneColors.primary),
     emissiveIntensity: opts.emissiveIntensity ?? 0.35
   });
   const mesh = new THREE.Mesh(geo, mat);
@@ -510,7 +593,7 @@ export function createStudioViewport(mountEl, opts = {}) {
   canvas.addEventListener('keydown', onCanvasKeydown);
 
   // Warm / Cool 3-Point Studio Lighting
-  const hemi = new THREE.HemisphereLight(0xdbeafe, 0x334155, 0.95);
+  const hemi = new THREE.HemisphereLight(0xefecff, 0x4a5070, 0.95);
   scene.add(hemi);
 
   const keyLight = new THREE.DirectionalLight(0xfff4e0, 1.55);
@@ -528,39 +611,59 @@ export function createStudioViewport(mountEl, opts = {}) {
   keyLight.shadow.normalBias = 0.02;
   scene.add(keyLight);
 
-  const rimLight = new THREE.DirectionalLight(0x93c5fd, 0.72);
+  const rimLight = new THREE.DirectionalLight(0xb4a7ff, 0.72);
   rimLight.position.set(-7, 6, -8);
   scene.add(rimLight);
 
-  // Grounded Studio Workbench Stage
-  const floorGeo = new THREE.PlaneGeometry(46, 46);
-  const floorMat = new THREE.MeshStandardMaterial({
-    color: 0xffffff,
-    roughness: 0.85,
-    metalness: 0.04
-  });
-  const floor = new THREE.Mesh(floorGeo, floorMat);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(46, 46), new THREE.ShadowMaterial({ opacity: 0.12 }));
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = 0;
   floor.receiveShadow = true;
   scene.add(floor);
+  let grid = null;
+
+  const baseColors = new WeakMap();
+  let themedDark = false;
+  function syncMaterial(mat, dark) {
+    let base = baseColors.get(mat);
+    if (!base) {
+      base = { color: mat.color?.getHex(), emissive: mat.emissive?.getHex(), dark: false };
+      baseColors.set(mat, base);
+    }
+    if (base.dark === dark) return;
+    base.dark = dark;
+    if (toDark.has(base.color)) mat.color.setHex(dark ? toDark.get(base.color) : base.color);
+    if (toDark.has(base.emissive)) mat.emissive.setHex(dark ? toDark.get(base.emissive) : base.emissive);
+  }
+  function syncSceneColors() {
+    scene.traverse((obj) => {
+      if (!obj.material || obj === grid || obj === floor) return;
+      if (Array.isArray(obj.material)) obj.material.forEach((m) => syncMaterial(m, themedDark));
+      else syncMaterial(obj.material, themedDark);
+    });
+  }
 
   function applyTheme() {
     const dark = isDarkTheme();
-    const bgHex = dark ? 0x070d1a : 0xdde6f2;
+    const bgHex = dark ? 0x10111e : 0xf8f9fd;
     scene.background = new THREE.Color(bgHex);
     scene.fog = new THREE.FogExp2(bgHex, dark ? 0.022 : 0.019);
     scene.environmentIntensity = dark ? 0.45 : 0.72;
     renderer.toneMappingExposure = dark ? 0.96 : 0.94;
     hemi.intensity = dark ? 0.74 : 0.72;
     keyLight.intensity = dark ? 1.2 : 1.18;
-    hemi.color.setHex(dark ? 0xc7d2fe : 0xe2e8f0);
-    hemi.groundColor.setHex(dark ? 0x1e293b : 0x64748b);
-    if (floorMat.map) floorMat.map.dispose();
-    const tex = createGridFloorTexture(dark);
-    tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-    floorMat.map = tex;
-    floorMat.needsUpdate = true;
+    hemi.color.setHex(dark ? 0xd9d2ff : 0xefecff);
+    hemi.groundColor.setHex(dark ? 0x252941 : 0x6b7194);
+    floor.material.opacity = dark ? 0.3 : 0.12;
+    if (grid) {
+      scene.remove(grid);
+      grid.dispose();
+    }
+    grid = new THREE.GridHelper(48, 32, dark ? 0x3c4266 : 0xcfd4e4, dark ? 0x252941 : 0xe4e6f0);
+    grid.position.y = 0.005;
+    scene.add(grid);
+    themedDark = dark;
+    redrawLabels();
     requestRender();
   }
 
@@ -690,6 +793,7 @@ export function createStudioViewport(mountEl, opts = {}) {
     } finally {
       inStepFrame = false;
     }
+    syncSceneColors();
     renderer.render(scene, camera);
     updateProjectedLabels();
     return stillAnimating && !still;
@@ -942,6 +1046,7 @@ export function createStudioViewport(mountEl, opts = {}) {
   });
 
   document.addEventListener('mcq:labs-theme', applyTheme);
+  labelListeners.add(requestRender);
   applyTheme();
 
   return {
@@ -1007,6 +1112,8 @@ export function createStudioViewport(mountEl, opts = {}) {
       if (resizeObserver) resizeObserver.disconnect();
       window.removeEventListener('resize', resize);
       document.removeEventListener('mcq:labs-theme', applyTheme);
+      labelListeners.delete(requestRender);
+      grid.dispose();
       reducedMotion.removeEventListener('change', onMotionChange);
       document.removeEventListener('visibilitychange', onVisibilityChange);
       contextMessage?.remove();

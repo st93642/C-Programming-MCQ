@@ -3,6 +3,7 @@
    ========================================================================== */
 import * as THREE from 'three';
 import {
+  sceneColors,
   createStudioViewport,
   createNodeBeacon,
   createContactShadowDisc,
@@ -154,12 +155,12 @@ const GRAPH_LESSONS = {
 };
 
 const COMP_PALETTE = {
-  A: 0x2563eb,
-  B: 0x059669,
-  C: 0x7c3aed,
-  D: 0xd97706,
-  E: 0x0891b2,
-  F: 0xdb2777
+  A: sceneColors.primary,
+  B: sceneColors.teal,
+  C: sceneColors.pink,
+  D: sceneColors.amber,
+  E: sceneColors.cyan,
+  F: sceneColors.blue
 };
 
 export function initGraph3dLab(panel, helpers) {
@@ -264,7 +265,7 @@ export function initGraph3dLab(panel, helpers) {
     const bead = new THREE.Mesh(
       new THREE.SphereGeometry(0.11, 12, 12),
       new THREE.MeshStandardMaterial({
-        color: 0xffffff,
+        color: sceneColors.white,
         emissive: new THREE.Color(color),
         emissiveIntensity: 0.9,
         roughness: 0.2
@@ -303,7 +304,7 @@ export function initGraph3dLab(panel, helpers) {
           posById[e.from].clone().add(new THREE.Vector3(0, 0.25, 0)),
           posById[e.to].clone().add(new THREE.Vector3(0, 0.25, 0)),
           {
-            color: isRemoved ? 0x10b981 : 0x64748b,
+            color: isRemoved ? sceneColors.teal : sceneColors.neutralMid,
             arcHeight: 0.34,
             radius: isRemoved ? 0.065 : 0.04,
             emissiveIntensity: isRemoved ? 0.5 : 0.12
@@ -311,7 +312,7 @@ export function initGraph3dLab(panel, helpers) {
         );
         dynamicGroup.add(tube);
         if (!isRemoved || e.from === st.active) {
-          addPulse(tube.userData.curve, isRemoved ? 0x34d399 : 0x60a5fa, i * 0.17);
+          addPulse(tube.userData.curve, isRemoved ? sceneColors.tealLight : sceneColors.primaryLight, i * 0.17);
         }
       }
 
@@ -320,8 +321,8 @@ export function initGraph3dLab(panel, helpers) {
         const isEmitted = emittedSet.has(n.id);
         const isReady = queueSet.has(n.id);
         const deg = st.indeg[n.id];
-        const bodyColor = isActive ? 0xd97706 : isEmitted ? 0x047857 : isReady ? 0x2563eb : 0x334155;
-        const accentColor = isActive ? 0xfbbf24 : isEmitted ? 0x34d399 : isReady ? 0x60a5fa : 0x94a3b8;
+        const bodyColor = isActive ? sceneColors.amber : isEmitted ? sceneColors.tealDeep : isReady ? sceneColors.primary : sceneColors.neutral;
+        const accentColor = isActive ? sceneColors.amberLight : isEmitted ? sceneColors.tealLight : isReady ? sceneColors.primaryLight : sceneColors.neutralLight;
         const beacon = createNodeBeacon({
           radius: 0.48,
           label: n.id,
@@ -368,7 +369,7 @@ export function initGraph3dLab(panel, helpers) {
 
       for (let i = 0; i < DSA_UNDIRECTED_GRAPH.edges.length; i++) {
         const e = DSA_UNDIRECTED_GRAPH.edges[i];
-        let color = 0x475569;
+        let color = sceneColors.neutralMid;
         let radius = 0.038;
         let emissive = 0.08;
         let pulseColor = null;
@@ -377,40 +378,40 @@ export function initGraph3dLab(panel, helpers) {
           const isPath = pathEdgeSet.has(e.id);
           const isTree = treeSet.has(e.id);
           if (isPath) {
-            color = 0x10b981;
+            color = sceneColors.teal;
             radius = 0.08;
             emissive = 0.65;
-            pulseColor = 0x34d399;
+            pulseColor = sceneColors.tealLight;
           } else if (isTree) {
-            color = 0x3b82f6;
+            color = sceneColors.primary;
             radius = 0.058;
             emissive = 0.4;
           }
         } else if (mode === 'dfs') {
           if (backSet.has(e.id)) {
-            color = 0xef4444;
+            color = sceneColors.red;
             radius = 0.072;
             emissive = 0.6;
-            pulseColor = 0xf87171;
+            pulseColor = sceneColors.redLight;
           } else if (treeSet.has(e.id)) {
-            color = 0x10b981;
+            color = sceneColors.teal;
             radius = 0.062;
             emissive = 0.45;
           }
         } else if (mode === 'mst') {
           const isCand = st.candidate && st.candidate.id === e.id;
           if (isCand && st.decision === 'reject') {
-            color = 0xef4444;
+            color = sceneColors.red;
             radius = 0.08;
             emissive = 0.7;
-            pulseColor = 0xf87171;
+            pulseColor = sceneColors.redLight;
           } else if (accSet.has(e.id)) {
-            color = 0x10b981;
+            color = sceneColors.teal;
             radius = isCand ? 0.085 : 0.068;
             emissive = isCand ? 0.7 : 0.45;
-            if (isCand) pulseColor = 0x34d399;
+            if (isCand) pulseColor = sceneColors.tealLight;
           } else if (rejSet.has(e.id)) {
-            color = 0x7f1d1d;
+            color = sceneColors.redDeep;
             radius = 0.03;
             emissive = 0.1;
           }
@@ -436,8 +437,8 @@ export function initGraph3dLab(panel, helpers) {
       }
 
       for (const n of DSA_UNDIRECTED_GRAPH.nodes) {
-        let bodyColor = 0x334155;
-        let accentColor = 0x94a3b8;
+        let bodyColor = sceneColors.neutral;
+        let accentColor = sceneColors.neutralLight;
         let sub = '';
         let pinSub = '';
         let tone = 'default';
@@ -450,8 +451,8 @@ export function initGraph3dLab(panel, helpers) {
           const isCur = st.active === n.id;
           const inQ = st.queue.includes(n.id);
           const vis = st.visited.includes(n.id);
-          bodyColor = inPath ? 0x047857 : isCur ? 0xd97706 : inQ ? 0x2563eb : vis ? 0x1e40af : 0x334155;
-          accentColor = inPath ? 0x34d399 : isCur ? 0xfbbf24 : inQ ? 0x60a5fa : vis ? 0x93c5fd : 0x94a3b8;
+          bodyColor = inPath ? sceneColors.tealDeep : isCur ? sceneColors.amber : inQ ? sceneColors.primary : vis ? sceneColors.primaryDeep : sceneColors.neutral;
+          accentColor = inPath ? sceneColors.tealLight : isCur ? sceneColors.amberLight : inQ ? sceneColors.primaryLight : vis ? sceneColors.primaryLight : sceneColors.neutralLight;
           tone = inPath ? 'ok' : isCur ? 'warn' : inQ ? 'active' : 'default';
           active = isCur || inPath;
           sub = `lvl=${dVal}`;
@@ -460,8 +461,8 @@ export function initGraph3dLab(panel, helpers) {
         } else if (mode === 'dfs') {
           const col = st.color[n.id];
           const isCur = st.active === n.id;
-          bodyColor = isCur ? 0xd97706 : col === 'visiting' ? 0x7c3aed : col === 'done' ? 0x047857 : 0x334155;
-          accentColor = isCur ? 0xfbbf24 : col === 'visiting' ? 0xc084fc : col === 'done' ? 0x34d399 : 0x94a3b8;
+          bodyColor = isCur ? sceneColors.amber : col === 'visiting' ? sceneColors.pink : col === 'done' ? sceneColors.tealDeep : sceneColors.neutral;
+          accentColor = isCur ? sceneColors.amberLight : col === 'visiting' ? sceneColors.pinkLight : col === 'done' ? sceneColors.tealLight : sceneColors.neutralLight;
           tone = isCur ? 'warn' : col === 'visiting' ? 'purple' : col === 'done' ? 'ok' : 'default';
           active = isCur || col === 'visiting';
           const dT = st.disc[n.id] || '-';
@@ -472,8 +473,8 @@ export function initGraph3dLab(panel, helpers) {
         } else if (mode === 'mst') {
           const root = st.components[n.id];
           const isCandNode = st.candidate && (st.candidate.from === n.id || st.candidate.to === n.id);
-          bodyColor = COMP_PALETTE[root] || 0x334155;
-          accentColor = isCandNode ? (st.decision === 'reject' ? 0xf87171 : 0x34d399) : 0x93c5fd;
+          bodyColor = COMP_PALETTE[root] || sceneColors.neutral;
+          accentColor = isCandNode ? (st.decision === 'reject' ? sceneColors.redLight : sceneColors.tealLight) : sceneColors.primaryLight;
           tone = isCandNode ? (st.decision === 'reject' ? 'danger' : 'ok') : 'active';
           active = Boolean(isCandNode);
           sub = `set:${root}`;

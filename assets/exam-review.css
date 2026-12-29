@@ -40,21 +40,21 @@
     .exam-topic-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
+      gap: 0.5rem;
     }
 
     .topic-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 2.35rem;
-      padding: 0.35rem 0.75rem;
+      min-height: var(--tap-min);
+      padding: 0.75rem;
       border-radius: var(--radius-control);
       border: 1px solid var(--border-input);
       background-color: var(--surface);
       color: var(--text-muted);
       font-family: var(--font-sans);
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
       transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
@@ -89,35 +89,35 @@
       justify-content: space-between;
       align-items: baseline;
       flex-wrap: wrap;
-      gap: 0.4rem 0.75rem;
+      gap: 0.5rem 0.75rem;
       padding-bottom: 0.75rem;
       margin-bottom: 0.9rem;
       border-bottom: 1px solid var(--border);
     }
 
     .question-number {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-size: 0.95rem;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--accent-text);
       margin: 0;
     }
 
     .question-topic {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
       font-weight: 600;
       color: var(--text-muted);
     }
 
     .question-text {
-      font-size: 0.98rem;
+      font-size: 1.0625rem;
       line-height: 1.6;
       padding: 0.85rem 1rem;
       margin-bottom: 0.95rem;
       border-radius: var(--radius-control);
       border: 1px solid var(--border);
-      background-color: var(--surface-subtle);
+      background-color: var(--surface-soft);
       color: var(--text);
       white-space: pre-wrap;
       overflow-x: auto;
@@ -128,12 +128,12 @@
       display: flex;
       flex-wrap: wrap;
       align-items: flex-start;
-      gap: 0.45rem 0.65rem;
-      padding: 0.7rem 0.95rem;
+      gap: 0.5rem 0.8rem;
+      padding: 0.75rem 1rem;
       margin: 0.5rem 0;
-      border-radius: var(--radius-control);
+      border-radius: 0.85rem;
       background-color: var(--surface);
-      border: 1px solid var(--border-input);
+      border: 1px solid var(--border);
       color: var(--text);
       min-width: 0;
       overflow-wrap: break-word;
@@ -155,13 +155,13 @@
       flex: 1 1 14rem;
       min-width: 0;
       margin: 0;
-      padding: 0.65rem 0.8rem;
+      padding: 0.75rem 1rem;
       font-size: 0.85rem;
     }
 
     .answer-option.is-correct {
       background-color: var(--success-bg);
-      border-color: var(--success-border);
+      border-color: var(--success-text);
       font-weight: 500;
     }
 
@@ -189,7 +189,7 @@
     }
 
     .explanation {
-      background-color: var(--surface-subtle);
+      background-color: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: var(--radius-control);
       padding: 0.95rem 1.1rem;

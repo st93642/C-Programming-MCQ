@@ -3,6 +3,8 @@
    ========================================================================== */
 import * as THREE from 'three';
 import {
+  sceneColors,
+  createLabelMaterial,
   createStudioViewport,
   createCompositeSlab,
   createContactShadowDisc,
@@ -14,12 +16,12 @@ import {
 import { NETWORK_SCENARIOS, summarizeNetworkStep } from './sim-logic.mjs';
 
 const NET_COLORS = {
-  active: { body: 0x1d4ed8, accent: 0x60a5fa, labelBg: '#172554', labelAccent: '#60a5fa', tone: 'active' },
-  ok: { body: 0x047857, accent: 0x34d399, labelBg: '#064e3b', labelAccent: '#34d399', tone: 'ok' },
-  purple: { body: 0x6d28d9, accent: 0xc084fc, labelBg: '#3b0764', labelAccent: '#c084fc', tone: 'purple' },
-  warn: { body: 0xb45309, accent: 0xfbbf24, labelBg: '#451a03', labelAccent: '#fbbf24', tone: 'warn' },
-  danger: { body: 0x991b1b, accent: 0xf87171, labelBg: '#450a0a', labelAccent: '#f87171', tone: 'danger' },
-  muted: { body: 0x334155, accent: 0x94a3b8, labelBg: '#0f172a', labelAccent: '#64748b', tone: 'default' }
+  active: { body: sceneColors.primary, accent: sceneColors.primaryLight, labelBg: sceneColors.primaryDeep, labelAccent: sceneColors.primaryLight, tone: 'active' },
+  ok: { body: sceneColors.tealDeep, accent: sceneColors.tealLight, labelBg: sceneColors.tealDeep, labelAccent: sceneColors.tealLight, tone: 'ok' },
+  purple: { body: sceneColors.pink, accent: sceneColors.pinkLight, labelBg: sceneColors.pinkDeep, labelAccent: sceneColors.pinkLight, tone: 'purple' },
+  warn: { body: sceneColors.amberDeep, accent: sceneColors.amberLight, labelBg: sceneColors.amberDeep, labelAccent: sceneColors.amberLight, tone: 'warn' },
+  danger: { body: sceneColors.redDeep, accent: sceneColors.redLight, labelBg: sceneColors.redDeep, labelAccent: sceneColors.redLight, tone: 'danger' },
+  muted: { body: sceneColors.neutral, accent: sceneColors.neutralLight, labelBg: sceneColors.neutralDeep, labelAccent: sceneColors.neutralMid, tone: 'default' }
 };
 
 export function initNet3dLab(panel, helpers) {
@@ -116,7 +118,7 @@ export function initNet3dLab(panel, helpers) {
       const g = new THREE.Group();
       const base = new THREE.Mesh(
         new THREE.BoxGeometry(width, 0.24, 2.4),
-        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.72, metalness: 0.2 })
+        new THREE.MeshStandardMaterial({ color: sceneColors.neutralDeep, roughness: 0.72, metalness: 0.2 })
       );
       base.position.y = 0.12;
       base.castShadow = true;
@@ -135,15 +137,13 @@ export function initNet3dLab(panel, helpers) {
         height: 120,
         titleSize: 33,
         subSize: 22,
-        bg: '#0f172a',
-        fg: '#f8fafc',
-        subFg: '#cbd5e1',
+        bg: sceneColors.neutralDeep,
         accent: accentCss,
         anisotropy: viewport.maxAnisotropy
       });
       const sign = new THREE.Mesh(
         new THREE.PlaneGeometry(width - 0.15, 0.6),
-        new THREE.MeshStandardMaterial({ map: tex, color: 0xffffff, roughness: 0.35 })
+        createLabelMaterial(tex)
       );
       sign.rotation.x = -Math.PI * 0.22;
       sign.position.set(0, 0.42, 1.48);
@@ -157,9 +157,9 @@ export function initNet3dLab(panel, helpers) {
       staticStage.add(g);
     };
 
-    buildPlinth(-4.3, 2.7, 'CLIENT HOST', '10.0.1.5:51420', 0x3b82f6, '#3b82f6');
-    buildPlinth(0.0, 3.4, 'IN-FLIGHT PACKET', 'L2 -> L7 Protocol Stack', 0x8b5cf6, '#8b5cf6');
-    buildPlinth(4.3, 2.7, 'SERVER HOST', '93.184.216.34:443', 0x10b981, '#10b981');
+    buildPlinth(-4.3, 2.7, 'CLIENT HOST', '10.0.1.5:51420', sceneColors.primary, sceneColors.primary);
+    buildPlinth(0.0, 3.4, 'IN-FLIGHT PACKET', 'L2 -> L7 Protocol Stack', sceneColors.pink, sceneColors.pink);
+    buildPlinth(4.3, 2.7, 'SERVER HOST', '93.184.216.34:443', sceneColors.teal, sceneColors.teal);
 
     viewport.onUpdate((dt, elapsed) => {
       let animating = false;
@@ -201,13 +201,13 @@ export function initNet3dLab(panel, helpers) {
       width: 2.3,
       height: 1.0,
       depth: 1.75,
-      bodyColor: step.clientState.includes('ESTAB') ? 0x047857 : 0x1d4ed8,
-      accentColor: step.clientState.includes('ESTAB') ? 0x34d399 : 0x60a5fa,
+      bodyColor: step.clientState.includes('ESTAB') ? sceneColors.tealDeep : sceneColors.primary,
+      accentColor: step.clientState.includes('ESTAB') ? sceneColors.tealLight : sceneColors.primaryLight,
       glow: true,
       title: 'Client Socket',
       subtitle: `State: ${step.clientState}`,
-      labelBg: '#172554',
-      labelAccent: '#60a5fa',
+      labelBg: sceneColors.primaryDeep,
+      labelAccent: sceneColors.primaryLight,
       anisotropy: viewport.maxAnisotropy,
       inspect: {
         zone: 'CLIENT ENDPOINT',
@@ -233,13 +233,13 @@ export function initNet3dLab(panel, helpers) {
       width: 2.3,
       height: 1.0,
       depth: 1.75,
-      bodyColor: step.serverState.includes('ESTAB') || step.serverState === 'DELIVERED' ? 0x047857 : 0x6d28d9,
-      accentColor: step.serverState.includes('ESTAB') || step.serverState === 'DELIVERED' ? 0x34d399 : 0xc084fc,
+      bodyColor: step.serverState.includes('ESTAB') || step.serverState === 'DELIVERED' ? sceneColors.tealDeep : sceneColors.pink,
+      accentColor: step.serverState.includes('ESTAB') || step.serverState === 'DELIVERED' ? sceneColors.tealLight : sceneColors.pinkLight,
       glow: true,
       title: 'Server Socket',
       subtitle: `State: ${step.serverState}`,
-      labelBg: '#134e4a',
-      labelAccent: '#34d399',
+      labelBg: sceneColors.cyanDeep,
+      labelAccent: sceneColors.tealLight,
       anisotropy: viewport.maxAnisotropy,
       inspect: {
         zone: 'SERVER ENDPOINT',

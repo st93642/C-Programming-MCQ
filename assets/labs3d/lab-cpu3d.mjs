@@ -3,6 +3,7 @@
    ========================================================================== */
 import * as THREE from 'three';
 import {
+  sceneColors,
   createStudioViewport,
   createCompositeSlab,
   createContactShadowDisc,
@@ -177,7 +178,7 @@ export function initCpu3dLab(panel, helpers) {
     // Sculpted Motherboard / Silicon Interposer Substrate (grounded y=0)
     const pcb = new THREE.Mesh(
       new THREE.BoxGeometry(11.6, 0.24, 6.2),
-      new THREE.MeshStandardMaterial({ color: 0x0f291e, roughness: 0.65, metalness: 0.22 })
+      new THREE.MeshStandardMaterial({ color: sceneColors.neutralDeep, roughness: 0.65, metalness: 0.22 })
     );
     pcb.position.y = 0.12;
     pcb.receiveShadow = true;
@@ -185,7 +186,7 @@ export function initCpu3dLab(panel, helpers) {
     dieGroup.add(pcb);
 
     // Metallic bevel frame around silicon board
-    const frameMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.24, metalness: 0.85 });
+    const frameMat = new THREE.MeshStandardMaterial({ color: sceneColors.neutralMid, roughness: 0.24, metalness: 0.85 });
     const railF = new THREE.Mesh(new THREE.BoxGeometry(11.8, 0.09, 0.16), frameMat);
     railF.position.set(0, 0.26, 3.06);
     dieGroup.add(railF);
@@ -214,12 +215,12 @@ export function initCpu3dLab(panel, helpers) {
         width: 1.75,
         height: 0.68,
         depth: 1.85,
-        bodyColor: 0x1e293b,
-        accentColor: 0x3b82f6,
+        bodyColor: sceneColors.neutralDeep,
+        accentColor: sceneColors.primary,
         title: m.title,
         subtitle: m.sub,
-        labelBg: '#0f172a',
-        labelAccent: '#3b82f6',
+        labelBg: sceneColors.neutralDeep,
+        labelAccent: sceneColors.primary,
         anisotropy: viewport.maxAnisotropy,
         inspect: {
           title: m.title,
@@ -234,9 +235,9 @@ export function initCpu3dLab(panel, helpers) {
 
     // 3 Cache Hierarchy Banks across rear deck (z = -1.65)
     const cacheMeta = [
-      { id: 'L1', x: -3.2, w: 2.3, body: 0x065f46, accent: 0x34d399, title: 'L1 Cache (32KB)', sub: '4 cycles', desc: 'Fastest on-core SRAM cache (4 cycles). Holds contiguous 64-byte cache lines.' },
-      { id: 'L2', x: 0.0, w: 2.8, body: 0x1e40af, accent: 0x60a5fa, title: 'L2 Cache (256KB)', sub: '14 cycles', desc: 'Unified per-core mid-level cache (~14 cycles) backing L1 misses.' },
-      { id: 'DRAM', x: 3.4, w: 3.1, body: 0x7c2d12, accent: 0xfb923c, title: 'Main DRAM (GBs)', sub: '100+ cycles', desc: 'Off-chip dynamic RAM (~100-200 cycles). High latency penalty when spatial locality fails.' }
+      { id: 'L1', x: -3.2, w: 2.3, body: sceneColors.tealDeep, accent: sceneColors.tealLight, title: 'L1 Cache (32KB)', sub: '4 cycles', desc: 'Fastest on-core SRAM cache (4 cycles). Holds contiguous 64-byte cache lines.' },
+      { id: 'L2', x: 0.0, w: 2.8, body: sceneColors.primaryDeep, accent: sceneColors.primaryLight, title: 'L2 Cache (256KB)', sub: '14 cycles', desc: 'Unified per-core mid-level cache (~14 cycles) backing L1 misses.' },
+      { id: 'DRAM', x: 3.4, w: 3.1, body: sceneColors.orangeDeep, accent: sceneColors.orangeLight, title: 'Main DRAM (GBs)', sub: '100+ cycles', desc: 'Off-chip dynamic RAM (~100-200 cycles). High latency penalty when spatial locality fails.' }
     ];
     for (let i = 0; i < cacheMeta.length; i++) {
       const c = cacheMeta[i];
@@ -248,7 +249,7 @@ export function initCpu3dLab(panel, helpers) {
         accentColor: c.accent,
         title: c.title,
         subtitle: c.sub,
-        labelBg: '#0f172a',
+        labelBg: sceneColors.neutralDeep,
         labelAccent: '#' + c.accent.toString(16).padStart(6, '0'),
         anisotropy: viewport.maxAnisotropy,
         inspect: {
@@ -266,7 +267,7 @@ export function initCpu3dLab(panel, helpers) {
     bypassTube = createCurvedTube(
       new THREE.Vector3(stageSlots.MEM.x, 1.05, 1.15),
       new THREE.Vector3(stageSlots.EX.x, 1.05, 1.15),
-      { color: 0xf59e0b, arcHeight: 1.55, radius: 0.065, emissiveIntensity: 0.55 }
+      { color: sceneColors.amber, arcHeight: 1.55, radius: 0.065, emissiveIntensity: 0.55 }
     );
     bypassTube.visible = false;
     dieGroup.add(bypassTube);
@@ -355,7 +356,7 @@ export function initCpu3dLab(panel, helpers) {
       }
 
       // Create 3D request beam from MEM stage straight to active cache bank (L1, L2, or DRAM)
-      const beamColor = access.tier === 'L1' ? 0x10b981 : access.tier === 'L2' ? 0x3b82f6 : 0xf97316;
+      const beamColor = access.tier === 'L1' ? sceneColors.teal : access.tier === 'L2' ? sceneColors.primary : sceneColors.orange;
       const start = new THREE.Vector3(stageSlots.MEM.x, 1.0, 1.15);
       const end = new THREE.Vector3(targetCache.x, 1.05, -1.65);
       const tube = createCurvedTube(start, end, { color: beamColor, arcHeight: 1.35, radius: 0.075 });
@@ -363,7 +364,7 @@ export function initCpu3dLab(panel, helpers) {
 
       const bead = new THREE.Mesh(
         new THREE.SphereGeometry(0.16, 14, 14),
-        new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: new THREE.Color(beamColor), emissiveIntensity: 0.9 })
+        new THREE.MeshStandardMaterial({ color: sceneColors.white, emissive: new THREE.Color(beamColor), emissiveIntensity: 0.9 })
       );
       dynamicGroup.add(bead);
       pulseBeads.push({ mesh: bead, curve: tube.userData.curve, phase: 0 });
@@ -374,11 +375,11 @@ export function initCpu3dLab(panel, helpers) {
         height: 0.48,
         depth: 1.15,
         bodyColor: beamColor,
-        accentColor: 0xffffff,
+        accentColor: sceneColors.white,
         glow: true,
         title: access.coord,
         subtitle: `${access.tier} (${access.latency} cyc)`,
-        labelBg: '#0f172a',
+        labelBg: sceneColors.neutralDeep,
         labelAccent: '#' + beamColor.toString(16).padStart(6, '0'),
         anisotropy: viewport.maxAnisotropy
       });
@@ -411,7 +412,7 @@ export function initCpu3dLab(panel, helpers) {
     if (cyc.bypassActive) {
       const bead = new THREE.Mesh(
         new THREE.SphereGeometry(0.14, 14, 14),
-        new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: new THREE.Color(0xf59e0b), emissiveIntensity: 0.95 })
+        new THREE.MeshStandardMaterial({ color: sceneColors.white, emissive: new THREE.Color(sceneColors.amber), emissiveIntensity: 0.95 })
       );
       dynamicGroup.add(bead);
       pulseBeads.push({ mesh: bead, curve: bypassTube.userData.curve, phase: 0 });
@@ -424,18 +425,18 @@ export function initCpu3dLab(panel, helpers) {
       if (!instr) continue;
 
       slot.mesh.userData.trimMat.emissiveIntensity = 0.7;
-      const colorNum = parseInt(instr.color.replace('#', ''), 16);
+      const colorNum = sceneColors[instr.color];
       const packet = createCompositeSlab({
         width: 1.52,
         height: 0.56,
         depth: 1.35,
         bodyColor: colorNum,
-        accentColor: 0xe2e8f0,
+        accentColor: sceneColors.neutralLight,
         glow: true,
         title: `${instr.id}: ${instr.text.split(' ')[0]}`,
         subtitle: instr.text.slice(0, 18),
-        labelBg: '#0f172a',
-        labelAccent: instr.color,
+        labelBg: sceneColors.neutralDeep,
+        labelAccent: colorNum,
         anisotropy: viewport.maxAnisotropy
       });
       packet.position.set(slot.x, 1.02, slot.z);
@@ -448,13 +449,13 @@ export function initCpu3dLab(panel, helpers) {
         width: 1.5,
         height: 0.62,
         depth: 1.3,
-        bodyColor: 0x991b1b,
-        accentColor: 0xf87171,
+        bodyColor: sceneColors.redDeep,
+        accentColor: sceneColors.redLight,
         glow: true,
         title: scenarioId === 'control-hazard' ? 'FLUSH!' : 'STALL',
         subtitle: 'NOP Bubble',
-        labelBg: '#450a0a',
-        labelAccent: '#f87171',
+        labelBg: sceneColors.redDeep,
+        labelAccent: sceneColors.redLight,
         anisotropy: viewport.maxAnisotropy
       });
       stallSlab.position.set(stageSlots.EX.x, 1.06, stageSlots.EX.z);

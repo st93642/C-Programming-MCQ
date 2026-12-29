@@ -368,7 +368,7 @@
     parts.push('<defs>');
     parts.push(
       '<pattern id="ptr-grid" width="24" height="24" patternUnits="userSpaceOnUse">' +
-      '<path d="M 24 0 L 0 0 0 24" fill="none" stroke="' + pal.canvasGrid + '" stroke-width="0.75" opacity="0.6"></path>' +
+      '<path d="M 24 0 L 0 0 0 24" fill="none" stroke="' + pal.canvasGrid + '" stroke-width="0.75" opacity="0.35"></path>' +
       '</pattern>'
     );
     var markerMap = {
@@ -390,10 +390,10 @@
 
     // Region headers
     parts.push(
-      '<text x="' + (stackX + cellW / 2) + '" y="30" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="' + pal.stackText + '">STACK (auto lifetime)</text>'
+      '<text x="' + (stackX + cellW / 2) + '" y="30" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="' + pal.stackText + '">STACK (auto lifetime)</text>'
     );
     parts.push(
-      '<text x="' + (heapX + cellW / 2) + '" y="30" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="' + pal.heapText + '">HEAP (malloc / free)</text>'
+      '<text x="' + (heapX + cellW / 2) + '" y="30" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700" fill="' + pal.heapText + '">HEAP (malloc / free)</text>'
     );
     parts.push(
       '<line x1="330" y1="20" x2="330" y2="' + (svgH - 18) + '" stroke="' + pal.cardBorder + '" stroke-dasharray="5,5" stroke-width="1.2"></line>'
@@ -402,7 +402,7 @@
     if (heapCells.length === 0) {
       parts.push(
         '<rect x="' + heapX + '" y="' + topY + '" width="' + cellW + '" height="62" rx="8" fill="none" stroke="' + pal.cardBorder + '" stroke-dasharray="6,4" stroke-width="1.5"></rect>' +
-        '<text x="' + (heapX + cellW / 2) + '" y="' + (topY + 35) + '" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="' + pal.muted + '">No heap allocations</text>'
+        '<text x="' + (heapX + cellW / 2) + '" y="' + (topY + 35) + '" text-anchor="middle" font-family="Source Sans 3, system-ui, sans-serif" font-size="12" fill="' + pal.muted + '">No heap allocations</text>'
       );
     }
 
@@ -441,9 +441,9 @@
       parts.push(
         '<g class="signal-transition">' +
         '<rect x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" rx="8" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"' + dash + '></rect>' +
-        '<text x="' + (p.x + 12) + '" y="' + (p.y + 20) + '" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="' + (cell.read ? pal.badgeOnInk : pal.muted) + '">' + L.esc(cell.addr) + '  ' + L.esc(cell.type) + '</text>' +
-        '<text x="' + (p.x + p.w - 12) + '" y="' + (p.y + 20) + '" text-anchor="end" font-family="ui-monospace, monospace" font-size="11" fill="' + (cell.read ? pal.badgeOnInk : pal.muted) + '">' + L.esc(cell.frame) + '</text>' +
-        '<text x="' + (p.x + 12) + '" y="' + (p.y + 45) + '" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="' + valInk + '">' + L.esc(cell.name) + ' = ' + L.esc(cell.value) + '</text>' +
+        '<text x="' + (p.x + 12) + '" y="' + (p.y + 20) + '" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="' + (cell.read ? pal.badgeOnInk : pal.muted) + '">' + L.esc(cell.addr) + '  ' + L.esc(cell.type) + '</text>' +
+        '<text x="' + (p.x + p.w - 12) + '" y="' + (p.y + 20) + '" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="' + (cell.read ? pal.badgeOnInk : pal.muted) + '">' + L.esc(cell.frame) + '</text>' +
+        '<text x="' + (p.x + 12) + '" y="' + (p.y + 45) + '" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700" fill="' + valInk + '">' + L.esc(cell.name) + ' = ' + L.esc(cell.value) + '</text>' +
         '</g>'
       );
     }
@@ -503,7 +503,7 @@
         var by = Math.max(46, Math.min(svgH - 18, ly));
         parts.push(
           '<rect x="' + (bx - bw / 2) + '" y="' + (by - 10) + '" width="' + bw + '" height="20" rx="5" fill="' + pal.cardBg + '" stroke="' + color + '" stroke-width="1.3"></rect>' +
-          '<text x="' + bx + '" y="' + (by + 4) + '" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="' + (arr.kind === 'ub' ? pal.freedText : color) + '">' + L.esc(arr.label) + '</text>'
+          '<text x="' + bx + '" y="' + (by + 4) + '" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="' + (arr.kind === 'ub' ? pal.freedText : color) + '">' + L.esc(arr.label) + '</text>'
         );
       }
     }

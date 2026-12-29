@@ -37,9 +37,22 @@
     return countTruthy(Object.prototype.hasOwnProperty.call(state, 'userAnswers') ? state.userAnswers : state.answers);
   }
 
-  function initHomeProgress() {
+  function renderSiteProgress(done, total) {
+    var box = document.getElementById('site-progress');
+    if (!box) return;
+    var pct = total ? Math.round(done / total * 100) : 0;
+    if (done > 0 && pct === 0) pct = 1;
+    var bar = box.querySelector('[data-site-progress-bar]');
+    box.querySelector('[data-site-progress-pct]').textContent = pct + '%';
+    bar.setAttribute('aria-valuenow', String(pct));
+    bar.firstElementChild.style.width = pct + '%';
+    box.querySelector('[data-site-progress-caption]').textContent =
+      done.toLocaleString('en-US') + ' of ' + total.toLocaleString('en-US') + ' items done';
+  }
+
+  function initHomeProgress(ev) {
     var root = document.getElementById('home-progress-strip');
-    if (!root) return;
+    if (!window.labCatalog) return;
 
     var cppState = safeParse('mcq-cpp-quiz-state-v1');
     var cppDone = countQuizAnswers(cppState);
@@ -52,6 +65,13 @@
 
     var labState = safeParse('mcq-labs-mastery-v1');
     var labDone = window.labCatalog.countLabs(labState || {});
+
+    var labTotal = Object.keys(window.labCatalog.labs).length;
+    renderSiteProgress(
+      Math.min(cppDone, 1095) + Math.min(sysDone, 210) + Math.min(dsaDone, 80) + labDone,
+      1095 + 210 + 80 + labTotal
+    );
+    if (!root || ev === true) return;
 
     var metrics = [
       { label: 'DSA Quiz', value: dsaDone + ' / 80', href: 'dsa.html#quizzes' },
@@ -72,6 +92,14 @@
 
   window.addEventListener('storage', initHomeProgress);
   window.addEventListener('study-progress-changed', initHomeProgress);
+  var pending = 0;
+  function schedule() {
+    window.clearTimeout(pending);
+    pending = window.setTimeout(function () { initHomeProgress(true); }, 300);
+  }
+  document.addEventListener('click', schedule);
+  document.addEventListener('change', schedule);
+  window.addEventListener('pageshow', schedule);
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initHomeProgress);
   } else {

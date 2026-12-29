@@ -4,6 +4,7 @@
    ========================================================================== */
 import * as THREE from 'three';
 import {
+  sceneColors,
   createStudioViewport,
   createNodeBeacon,
   createCompositeSlab,
@@ -218,7 +219,7 @@ export function initDs3dLab(panel, helpers) {
         const tube = createCurvedTube(
           new THREE.Vector3(e.x1, e.y1 + 0.25, 0),
           new THREE.Vector3(e.x2, e.y2 + 0.25, 0),
-          { color: activeEdge ? 0x10b981 : 0x64748b, arcHeight: 0.15, radius: 0.045, emissiveIntensity: activeEdge ? 0.6 : 0.1 }
+          { color: activeEdge ? sceneColors.teal : sceneColors.neutralMid, arcHeight: 0.15, radius: 0.045, emissiveIntensity: activeEdge ? 0.6 : 0.1 }
         );
         dynamicGroup.add(tube);
       }
@@ -228,9 +229,9 @@ export function initDs3dLab(panel, helpers) {
           radius: 0.46,
           label: n.val,
           sub: `bf:${n.bf >= 0 ? '+' : ''}${n.bf}`,
-          bodyColor: hit ? 0x047857 : 0x1d4ed8,
-          accentColor: hit ? 0x34d399 : 0x60a5fa,
-          labelAccent: hit ? '#34d399' : '#60a5fa',
+          bodyColor: hit ? sceneColors.tealDeep : sceneColors.primary,
+          accentColor: hit ? sceneColors.tealLight : sceneColors.primaryLight,
+          labelAccent: hit ? sceneColors.tealLight : sceneColors.primaryLight,
           active: hit,
           anisotropy: viewport.maxAnisotropy,
           inspect: { text: `AVL Node ${n.val}: height = ${n.h}, balance factor = ${n.bf}` }
@@ -269,7 +270,7 @@ export function initDs3dLab(panel, helpers) {
         const tube = createCurvedTube(
           positions[p].clone().add(new THREE.Vector3(0, 0.2, 0)),
           positions[i].clone().add(new THREE.Vector3(0, 0.2, 0)),
-          { color: 0x8b5cf6, arcHeight: 0.12, radius: 0.045, emissiveIntensity: 0.25 }
+          { color: sceneColors.pink, arcHeight: 0.12, radius: 0.045, emissiveIntensity: 0.25 }
         );
         dynamicGroup.add(tube);
       }
@@ -279,9 +280,9 @@ export function initDs3dLab(panel, helpers) {
           radius: 0.45,
           label: heapArr[i],
           sub: `idx[${i}]`,
-          bodyColor: isRoot ? 0x047857 : 0x5b21b6,
-          accentColor: isRoot ? 0x34d399 : 0xa78bfa,
-          labelAccent: isRoot ? '#34d399' : '#a78bfa',
+          bodyColor: isRoot ? sceneColors.tealDeep : sceneColors.pinkDeep,
+          accentColor: isRoot ? sceneColors.tealLight : sceneColors.pinkLight,
+          labelAccent: isRoot ? sceneColors.tealLight : sceneColors.pinkLight,
           active: isRoot,
           anisotropy: viewport.maxAnisotropy,
           inspect: { text: `Heap[${i}] = ${heapArr[i]} (left: ${2 * i + 1}, right: ${2 * i + 2})` }
@@ -316,7 +317,7 @@ export function initDs3dLab(panel, helpers) {
           posById[e.from].clone().add(new THREE.Vector3(0, 0.25, 0)),
           posById[e.to].clone().add(new THREE.Vector3(0, 0.25, 0)),
           {
-            color: isPath ? 0x10b981 : 0x64748b,
+            color: isPath ? sceneColors.teal : sceneColors.neutralMid,
             arcHeight: 0.28,
             radius: isPath ? 0.075 : 0.04,
             emissiveIntensity: isPath ? 0.65 : 0.1
@@ -337,8 +338,8 @@ export function initDs3dLab(panel, helpers) {
         const isPathNode = st.path.includes(n.id);
         const isVis = visitedSet.has(n.id);
         const dVal = st.dist[n.id] === Infinity ? 'inf' : String(st.dist[n.id]);
-        const bodyColor = isPathNode ? 0x047857 : isActive ? 0xd97706 : isVis ? 0x1d4ed8 : 0x334155;
-        const accentColor = isPathNode ? 0x34d399 : isActive ? 0xfbbf24 : isVis ? 0x60a5fa : 0x94a3b8;
+        const bodyColor = isPathNode ? sceneColors.tealDeep : isActive ? sceneColors.amber : isVis ? sceneColors.primary : sceneColors.neutral;
+        const accentColor = isPathNode ? sceneColors.tealLight : isActive ? sceneColors.amberLight : isVis ? sceneColors.primaryLight : sceneColors.neutralLight;
         const beacon = createNodeBeacon({
           radius: 0.48,
           label: n.id,
@@ -381,8 +382,8 @@ export function initDs3dLab(panel, helpers) {
         const isPivot = i === st.pivot;
         const isCmp = cmpSet.has(i);
         const isSorted = sortedSet.has(i);
-        const bodyColor = isPivot ? 0xd97706 : isCmp ? 0x2563eb : isSorted ? 0x047857 : 0x334155;
-        const accentColor = isPivot ? 0xfbbf24 : isCmp ? 0x60a5fa : isSorted ? 0x34d399 : 0x94a3b8;
+        const bodyColor = isPivot ? sceneColors.amber : isCmp ? sceneColors.primary : isSorted ? sceneColors.tealDeep : sceneColors.neutral;
+        const accentColor = isPivot ? sceneColors.amberLight : isCmp ? sceneColors.primaryLight : isSorted ? sceneColors.tealLight : sceneColors.neutralLight;
 
         const bar = createCompositeSlab({
           width: 0.72,
@@ -393,7 +394,7 @@ export function initDs3dLab(panel, helpers) {
           glow: isPivot || isCmp,
           title: String(val),
           subtitle: `[${i}]`,
-          labelBg: '#0f172a',
+          labelBg: sceneColors.neutralDeep,
           labelAccent: '#' + accentColor.toString(16).padStart(6, '0'),
           anisotropy: viewport.maxAnisotropy,
           inspect: { text: `Array[${i}] = ${val}` }

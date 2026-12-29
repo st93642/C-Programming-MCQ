@@ -3,6 +3,8 @@
    ========================================================================== */
 import * as THREE from 'three';
 import {
+  sceneColors,
+  createLabelMaterial,
   createStudioViewport,
   createCompositeSlab,
   createContactShadowDisc,
@@ -14,10 +16,10 @@ import {
 import { COMPILER_SCENARIOS, summarizeCompilerStep } from './sim-logic.mjs';
 
 const COMP_COLORS = {
-  active: { body: 0x1d4ed8, accent: 0x60a5fa, labelBg: '#172554', labelAccent: '#60a5fa', tone: 'active' },
-  ok: { body: 0x047857, accent: 0x34d399, labelBg: '#064e3b', labelAccent: '#34d399', tone: 'ok' },
-  danger: { body: 0x991b1b, accent: 0xf87171, labelBg: '#450a0a', labelAccent: '#f87171', tone: 'danger' },
-  muted: { body: 0x334155, accent: 0x94a3b8, labelBg: '#0f172a', labelAccent: '#64748b', tone: 'default' }
+  active: { body: sceneColors.primary, accent: sceneColors.primaryLight, labelBg: sceneColors.primaryDeep, labelAccent: sceneColors.primaryLight, tone: 'active' },
+  ok: { body: sceneColors.tealDeep, accent: sceneColors.tealLight, labelBg: sceneColors.tealDeep, labelAccent: sceneColors.tealLight, tone: 'ok' },
+  danger: { body: sceneColors.redDeep, accent: sceneColors.redLight, labelBg: sceneColors.redDeep, labelAccent: sceneColors.redLight, tone: 'danger' },
+  muted: { body: sceneColors.neutral, accent: sceneColors.neutralLight, labelBg: sceneColors.neutralDeep, labelAccent: sceneColors.neutralMid, tone: 'default' }
 };
 
 const STAGE_X = [-4.8, -1.6, 1.6, 4.8];
@@ -113,17 +115,17 @@ export function initComp3dLab(panel, helpers) {
     viewport.scene.add(dynamicGroup);
 
     const plinthDefs = [
-      { x: STAGE_X[0], title: '1. SOURCE / TU', sub: '.cpp & Headers', hex: 0x3b82f6, css: '#3b82f6' },
-      { x: STAGE_X[1], title: '2. FRONTEND / LIB', sub: 'Preprocess & IR', hex: 0x06b6d4, css: '#06b6d4' },
-      { x: STAGE_X[2], title: '3. OBJECT / SYMS', sub: '.o & Relocations', hex: 0x8b5cf6, css: '#8b5cf6' },
-      { x: STAGE_X[3], title: '4. LINKER / ELF', sub: 'Final Binary', hex: 0x10b981, css: '#10b981' }
+      { x: STAGE_X[0], title: '1. SOURCE / TU', sub: '.cpp & Headers', hex: sceneColors.primary, css: sceneColors.primary },
+      { x: STAGE_X[1], title: '2. FRONTEND / LIB', sub: 'Preprocess & IR', hex: sceneColors.cyan, css: sceneColors.cyan },
+      { x: STAGE_X[2], title: '3. OBJECT / SYMS', sub: '.o & Relocations', hex: sceneColors.pink, css: sceneColors.pink },
+      { x: STAGE_X[3], title: '4. LINKER / ELF', sub: 'Final Binary', hex: sceneColors.teal, css: sceneColors.teal }
     ];
 
     for (const def of plinthDefs) {
       const g = new THREE.Group();
       const base = new THREE.Mesh(
         new THREE.BoxGeometry(2.45, 0.24, 2.3),
-        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.72, metalness: 0.2 })
+        new THREE.MeshStandardMaterial({ color: sceneColors.neutralDeep, roughness: 0.72, metalness: 0.2 })
       );
       base.position.y = 0.12;
       base.castShadow = true;
@@ -142,15 +144,13 @@ export function initComp3dLab(panel, helpers) {
         height: 120,
         titleSize: 32,
         subSize: 22,
-        bg: '#0f172a',
-        fg: '#f8fafc',
-        subFg: '#cbd5e1',
+        bg: sceneColors.neutralDeep,
         accent: def.css,
         anisotropy: viewport.maxAnisotropy
       });
       const sign = new THREE.Mesh(
         new THREE.PlaneGeometry(2.3, 0.58),
-        new THREE.MeshStandardMaterial({ map: tex, color: 0xffffff, roughness: 0.35 })
+        createLabelMaterial(tex)
       );
       sign.rotation.x = -Math.PI * 0.22;
       sign.position.set(0, 0.42, 1.42);
@@ -246,7 +246,7 @@ export function initComp3dLab(panel, helpers) {
       const p1 = anchors.get(lk.from);
       const p2 = anchors.get(lk.to);
       if (!p1 || !p2) continue;
-      const color = lk.kind === 'danger' ? 0xf87171 : lk.kind === 'ok' ? 0x34d399 : 0x60a5fa;
+      const color = lk.kind === 'danger' ? sceneColors.redLight : lk.kind === 'ok' ? sceneColors.tealLight : sceneColors.primaryLight;
       const tube = createCurvedTube(p1, p2, {
         color,
         arcHeight: 1.15 + i * 0.25,

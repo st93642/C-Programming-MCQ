@@ -33,6 +33,7 @@ const ALL_SITE_PAGES = [
 ];
 
 const EXPECTED_NAV_HREFS = [
+  'index.html',
   'cpp-questions.html',
   'computer-systems-structure-quiz.html',
   'exam_answers_all_questions.html',
@@ -61,7 +62,7 @@ export function buildExpectedCsp(parsed) {
   const scriptSrc = importMapHashes.length
     ? `'self' ${importMapHashes.join(' ')}`
     : "'self'";
-  return `default-src 'none'; script-src ${scriptSrc}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'`;
+  return `default-src 'none'; script-src ${scriptSrc}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'`;
 }
 
 const EXPECTED_LAB_IDS = ['pointers', 'bits', 'gates', 'trace'];

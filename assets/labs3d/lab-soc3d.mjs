@@ -3,6 +3,7 @@
    ========================================================================== */
 import * as THREE from 'three';
 import {
+  sceneColors,
   createStudioViewport,
   createCompositeSlab,
   createContactShadowDisc,
@@ -13,11 +14,11 @@ import {
 import { SOC_NODES, SOC_SCENARIOS } from './sim-logic.mjs';
 
 const NODE_STYLE = {
-  external: { body: 0x7f1d1d, accent: 0xf87171, h: 1.15, w: 1.85, d: 1.35 },
-  firewall: { body: 0x92400e, accent: 0xfbbf24, h: 1.55, w: 1.45, d: 2.15 },
-  server: { body: 0x1e3a8a, accent: 0x60a5fa, h: 1.85, w: 1.55, d: 1.45 },
-  workstation: { body: 0x334155, accent: 0x38bdf8, h: 0.95, w: 1.75, d: 1.35 },
-  siem: { body: 0x065f46, accent: 0x34d399, h: 1.5, w: 2.0, d: 1.6 }
+  external: { body: sceneColors.redDeep, accent: sceneColors.redLight, h: 1.15, w: 1.85, d: 1.35 },
+  firewall: { body: sceneColors.amberDeep, accent: sceneColors.amberLight, h: 1.55, w: 1.45, d: 2.15 },
+  server: { body: sceneColors.primaryDeep, accent: sceneColors.primaryLight, h: 1.85, w: 1.55, d: 1.45 },
+  workstation: { body: sceneColors.neutral, accent: sceneColors.cyanLight, h: 0.95, w: 1.75, d: 1.35 },
+  siem: { body: sceneColors.tealDeep, accent: sceneColors.tealLight, h: 1.5, w: 2.0, d: 1.6 }
 };
 
 export function initSoc3dLab(panel, helpers) {
@@ -123,7 +124,7 @@ export function initSoc3dLab(panel, helpers) {
         glow: n.kind === 'siem' || n.kind === 'firewall',
         title: n.label,
         subtitle: n.ip,
-        labelBg: '#0f172a',
+        labelBg: sceneColors.neutralDeep,
         labelAccent: '#' + st.accent.toString(16).padStart(6, '0'),
         anisotropy: viewport.maxAnisotropy,
         inspect: {
@@ -156,7 +157,7 @@ export function initSoc3dLab(panel, helpers) {
     ];
     for (const [a, b] of links) {
       const conduit = createCurvedTube(nodePos[a], nodePos[b], {
-        color: 0x334155,
+        color: sceneColors.neutral,
         arcHeight: 0.32,
         radius: 0.032,
         emissiveIntensity: 0.08
@@ -167,8 +168,8 @@ export function initSoc3dLab(panel, helpers) {
     // Translucent perimeter defense shield around Firewall (visible when defenseEnabled)
     const shieldGeo = new THREE.CylinderGeometry(1.55, 1.55, 2.2, 24, 1, true);
     const shieldMat = new THREE.MeshStandardMaterial({
-      color: 0x10b981,
-      emissive: new THREE.Color(0x10b981),
+      color: sceneColors.teal,
+      emissive: new THREE.Color(sceneColors.teal),
       emissiveIntensity: 0.45,
       transparent: true,
       opacity: 0.24,
@@ -240,7 +241,7 @@ export function initSoc3dLab(panel, helpers) {
     if (shieldMesh) shieldMesh.visible = defenseEnabled;
 
     const hopLimit = defenseEnabled ? Math.min(1, sc.path.length - 1) : sc.path.length - 1;
-    const attackColor = defenseEnabled ? 0xf59e0b : 0xef4444;
+    const attackColor = defenseEnabled ? sceneColors.amber : sceneColors.red;
 
     // Attack path highlighted conduits + moving packet capsules
     for (let i = 0; i < hopLimit; i++) {
@@ -259,7 +260,7 @@ export function initSoc3dLab(panel, helpers) {
         const cap = new THREE.Mesh(
           new THREE.SphereGeometry(0.15, 14, 14),
           new THREE.MeshStandardMaterial({
-            color: 0xffffff,
+            color: sceneColors.white,
             emissive: new THREE.Color(attackColor),
             emissiveIntensity: 0.9
           })
@@ -269,12 +270,12 @@ export function initSoc3dLab(panel, helpers) {
       }
     }
 
-    // Telemetry conduit to SIEM Collector (emerald stream)
+    // Telemetry conduit to SIEM Collector (teal stream)
     const tp1 = nodePos[sc.telemetryPath[0]];
     const tp2 = nodePos[sc.telemetryPath[1]];
     if (tp1 && tp2) {
       const tTube = createCurvedTube(tp1, tp2, {
-        color: 0x10b981,
+        color: sceneColors.teal,
         arcHeight: 0.95,
         radius: 0.05,
         emissiveIntensity: 0.45
@@ -283,7 +284,7 @@ export function initSoc3dLab(panel, helpers) {
 
       const tOrb = new THREE.Mesh(
         new THREE.SphereGeometry(0.12, 12, 12),
-        new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: new THREE.Color(0x10b981), emissiveIntensity: 0.9 })
+        new THREE.MeshStandardMaterial({ color: sceneColors.white, emissive: new THREE.Color(sceneColors.teal), emissiveIntensity: 0.9 })
       );
       dynamicGroup.add(tOrb);
       packetActors.push({ mesh: tOrb, curve: tTube.userData.curve, t: 0.25, speed: 0.35 });

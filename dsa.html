@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-0NpJibtJni/vs9bJacK4pk7ARr1j/VocnRgknH7kXyc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-0NpJibtJni/vs9bJacK4pk7ARr1j/VocnRgknH7kXyc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Data Structures &amp; Algorithms (DSA)</title>
   <meta name="description" content="Complete offline Data Structures and Algorithms (DSA) section featuring a 12-chapter C++17/20 tutorial, eight interactive algorithm animations, five hands-on DSA labs, and an 80-question C++ DSA quiz studio.">
@@ -26,17 +26,36 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
+  <aside class="site-sidebar no-print" id="site-sidebar" aria-label="Site navigation">
+    <div class="site-sidebar-head">
+      <a class="brand" href="index.html"><svg class="brand-mark" width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M2 28 20 18 38 28 20 38Z" fill="#5842E5"/><path d="M2 20 20 10 38 20 20 30Z" fill="#9381FF" stroke="var(--surface)" stroke-width="1.6" stroke-linejoin="round"/><path d="M2 12 20 2 38 12 20 22Z" fill="#654DF8" stroke="var(--surface)" stroke-width="1.6" stroke-linejoin="round"/><path d="M22.5 9.6A3.4 3.4 0 1 0 22.5 14.4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span class="brand-text"><span class="brand-main">C &amp; <span class="brand-accent">C++</span></span> <span class="brand-sub">Study Compendium</span></span></a>
+      <button type="button" class="icon-btn site-nav-close" id="site-nav-close" aria-label="Close navigation"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <nav class="site-nav" id="site-nav-menu" aria-label="Primary">
+        <a href="index.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Home</span></a>
+        <p class="site-nav-label">Study modules</p>
+        <a href="cpp-questions.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/><line x1="14" y1="4" x2="10" y2="20"/></svg><span>C/C++ Quiz</span></a>
+        <a href="computer-systems-structure-quiz.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg><span>Computer Systems</span></a>
+        <a href="exam_answers_all_questions.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 13l2 2 4-4"/></svg><span>Exam Review</span></a>
+        <a href="soc_analyst_guide.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg><span>SOC Guide</span></a>
+        <a href="dsa.html" aria-current="page"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5V12M5 16.5V12h14v4.5"/></svg><span>DSA</span></a>
+        <a href="labs.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7.5 15h9"/></svg><span>Interactive Labs</span></a>
+    </nav>
+    <div class="site-progress" id="site-progress">
+      <div class="site-progress-head">
+        <span>Study progress</span>
+        <span class="site-progress-pct" data-site-progress-pct>0%</span>
+      </div>
+      <div class="site-progress-track" role="progressbar" aria-label="Study progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-site-progress-bar><span class="site-progress-fill"></span></div>
+      <p class="site-progress-caption" data-site-progress-caption>No saved progress yet</p>
+    </div>
+  </aside>
+  <div class="site-nav-backdrop no-print" id="site-nav-backdrop" hidden></div>
+
   <header class="site-header no-print">
     <div class="site-header-inner">
-      <a class="brand" href="index.html">C &amp; C++ Study Compendium</a>
-      <nav class="site-nav" aria-label="Primary">
-        <a href="cpp-questions.html">C/C++ Quiz</a>
-        <a href="computer-systems-structure-quiz.html">Computer Systems</a>
-        <a href="exam_answers_all_questions.html">Exam Review</a>
-        <a href="soc_analyst_guide.html">SOC Guide</a>
-        <a href="dsa.html" aria-current="page">DSA</a>
-        <a href="labs.html">Interactive Labs</a>
-      </nav>
+      <button type="button" class="icon-btn site-nav-toggle" id="site-nav-toggle" aria-controls="site-sidebar" aria-expanded="false" aria-label="Open navigation"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <span class="site-section-name">DSA</span>
       <div class="header-actions">
         <button type="button" class="icon-btn" data-theme-toggle aria-label="Theme: System (switch to Light)" title="Theme: System">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -229,5 +248,8 @@
   <script type="module" src="assets/dsa-studio.mjs"></script>
   <script src="assets/quick-search-index.js" defer></script>
   <script src="assets/quick-search.js" defer></script>
+  <script src="assets/site-nav.js" defer></script>
+  <script src="assets/lab-catalog.js" defer></script>
+  <script src="assets/home-progress.js" defer></script>
 </body>
 </html>

@@ -3,6 +3,8 @@
    ========================================================================== */
 import * as THREE from 'three';
 import {
+  sceneColors,
+  createLabelMaterial,
   createStudioViewport,
   createCompositeSlab,
   createContactShadowDisc,
@@ -14,14 +16,14 @@ import {
 import { OOP_SCENARIOS, summarizeOopStep } from './sim-logic.mjs';
 
 const OOP_COLORS = {
-  active: { body: 0x1d4ed8, accent: 0x60a5fa, labelBg: '#172554', labelAccent: '#60a5fa', tone: 'active' },
-  vptr: { body: 0x6d28d9, accent: 0xc084fc, labelBg: '#3b0764', labelAccent: '#c084fc', tone: 'purple' },
-  base: { body: 0x0f766e, accent: 0x2dd4bf, labelBg: '#134e4a', labelAccent: '#2dd4bf', tone: 'ok' },
-  derived: { body: 0x1e40af, accent: 0x93c5fd, labelBg: '#172554', labelAccent: '#60a5fa', tone: 'active' },
-  vtable: { body: 0x4338ca, accent: 0x818cf8, labelBg: '#1e1b4b', labelAccent: '#818cf8', tone: 'purple' },
-  ok: { body: 0x047857, accent: 0x34d399, labelBg: '#064e3b', labelAccent: '#34d399', tone: 'ok' },
-  danger: { body: 0x991b1b, accent: 0xf87171, labelBg: '#450a0a', labelAccent: '#f87171', tone: 'danger' },
-  muted: { body: 0x334155, accent: 0x94a3b8, labelBg: '#0f172a', labelAccent: '#64748b', tone: 'default' }
+  active: { body: sceneColors.primary, accent: sceneColors.primaryLight, labelBg: sceneColors.primaryDeep, labelAccent: sceneColors.primaryLight, tone: 'active' },
+  vptr: { body: sceneColors.pink, accent: sceneColors.pinkLight, labelBg: sceneColors.pinkDeep, labelAccent: sceneColors.pinkLight, tone: 'purple' },
+  base: { body: sceneColors.cyanDeep, accent: sceneColors.cyanLight, labelBg: sceneColors.cyanDeep, labelAccent: sceneColors.cyanLight, tone: 'ok' },
+  derived: { body: sceneColors.primaryDeep, accent: sceneColors.primaryLight, labelBg: sceneColors.primaryDeep, labelAccent: sceneColors.primaryLight, tone: 'active' },
+  vtable: { body: sceneColors.blue, accent: sceneColors.blueLight, labelBg: sceneColors.blueDeep, labelAccent: sceneColors.blueLight, tone: 'purple' },
+  ok: { body: sceneColors.tealDeep, accent: sceneColors.tealLight, labelBg: sceneColors.tealDeep, labelAccent: sceneColors.tealLight, tone: 'ok' },
+  danger: { body: sceneColors.redDeep, accent: sceneColors.redLight, labelBg: sceneColors.redDeep, labelAccent: sceneColors.redLight, tone: 'danger' },
+  muted: { body: sceneColors.neutral, accent: sceneColors.neutralLight, labelBg: sceneColors.neutralDeep, labelAccent: sceneColors.neutralMid, tone: 'default' }
 };
 
 export function initOop3dLab(panel, helpers) {
@@ -120,7 +122,7 @@ export function initOop3dLab(panel, helpers) {
       const g = new THREE.Group();
       const base = new THREE.Mesh(
         new THREE.BoxGeometry(width, 0.24, 2.4),
-        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.72, metalness: 0.2 })
+        new THREE.MeshStandardMaterial({ color: sceneColors.neutralDeep, roughness: 0.72, metalness: 0.2 })
       );
       base.position.y = 0.12;
       base.castShadow = true;
@@ -139,15 +141,13 @@ export function initOop3dLab(panel, helpers) {
         height: 120,
         titleSize: 34,
         subSize: 22,
-        bg: '#0f172a',
-        fg: '#f8fafc',
-        subFg: '#cbd5e1',
+        bg: sceneColors.neutralDeep,
         accent: accentCss,
         anisotropy: viewport.maxAnisotropy
       });
       const sign = new THREE.Mesh(
         new THREE.PlaneGeometry(width - 0.15, 0.62),
-        new THREE.MeshStandardMaterial({ map: tex, color: 0xffffff, roughness: 0.35 })
+        createLabelMaterial(tex)
       );
       sign.rotation.x = -Math.PI * 0.22;
       sign.position.set(0, 0.42, 1.48);
@@ -161,9 +161,9 @@ export function initOop3dLab(panel, helpers) {
       staticStage.add(g);
     };
 
-    buildPlinth(-4.1, 2.8, 'CALLER / STACK', 'Base* / Ref Handle', 0x3b82f6, '#3b82f6');
-    buildPlinth(0.0, 3.4, 'OBJECT MEMORY', 'vptr + Base + Derived', 0x10b981, '#10b981');
-    buildPlinth(4.1, 2.9, '.RODATA VTABLE', 'Static Function Table', 0x8b5cf6, '#8b5cf6');
+    buildPlinth(-4.1, 2.8, 'CALLER / STACK', 'Base* / Ref Handle', sceneColors.primary, sceneColors.primary);
+    buildPlinth(0.0, 3.4, 'OBJECT MEMORY', 'vptr + Base + Derived', sceneColors.teal, sceneColors.teal);
+    buildPlinth(4.1, 2.9, '.RODATA VTABLE', 'Static Function Table', sceneColors.pink, sceneColors.pink);
 
     viewport.onUpdate((dt, elapsed) => {
       let animating = false;
@@ -347,7 +347,7 @@ export function initOop3dLab(panel, helpers) {
       if (Math.abs(p1.x) < 0.2) p1.x = p2.x > 0 ? 1.48 : -1.48;
       if (Math.abs(p2.x) < 0.2) p2.x = p1.x < 0 ? -1.48 : 1.48;
 
-      const color = b.kind === 'danger' ? 0xef4444 : b.kind === 'ok' ? 0x10b981 : 0x3b82f6;
+      const color = b.kind === 'danger' ? sceneColors.red : b.kind === 'ok' ? sceneColors.teal : sceneColors.primary;
       const tube = createCurvedTube(p1, p2, {
         color,
         arcHeight: 0.95 + i * 0.32,
@@ -360,7 +360,7 @@ export function initOop3dLab(panel, helpers) {
       const bead = new THREE.Mesh(
         new THREE.SphereGeometry(0.12, 14, 14),
         new THREE.MeshStandardMaterial({
-          color: 0xffffff,
+          color: sceneColors.white,
           emissive: new THREE.Color(color),
           emissiveIntensity: 0.85,
           roughness: 0.2

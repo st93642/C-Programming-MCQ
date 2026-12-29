@@ -5,6 +5,8 @@
    ========================================================================== */
 import * as THREE from 'three';
 import {
+  sceneColors,
+  createLabelMaterial,
   createStudioViewport,
   createCompositeSlab,
   createNodeBeacon,
@@ -274,7 +276,7 @@ export function initPat3dLab(panel, helpers) {
         const tube = createCurvedTube(
           new THREE.Vector3(p.x, p.y + 0.2, 0),
           new THREE.Vector3(c.x, c.y + 0.2, 0),
-          { color: active ? 0x10b981 : 0x64748b, arcHeight: 0.1, radius: active ? 0.055 : 0.036, emissiveIntensity: active ? 0.6 : 0.1 }
+          { color: active ? sceneColors.teal : sceneColors.neutralMid, arcHeight: 0.1, radius: active ? 0.055 : 0.036, emissiveIntensity: active ? 0.6 : 0.1 }
         );
         dynamicGroup.add(tube);
       }
@@ -282,8 +284,8 @@ export function initPat3dLab(panel, helpers) {
       for (const n of nodes) {
         const active = hlSet.has(n.id);
         const isRoot = n.id === '*';
-        const bodyColor = active ? 0x047857 : n.isEnd ? 0x7c3aed : isRoot ? 0x334155 : 0x1d4ed8;
-        const accentColor = active ? 0x34d399 : n.isEnd ? 0xc084fc : 0x60a5fa;
+        const bodyColor = active ? sceneColors.tealDeep : n.isEnd ? sceneColors.pink : isRoot ? sceneColors.neutral : sceneColors.primary;
+        const accentColor = active ? sceneColors.tealLight : n.isEnd ? sceneColors.pinkLight : sceneColors.primaryLight;
         const beacon = createNodeBeacon({
           radius: 0.36,
           label: isRoot ? 'ROOT' : n.ch.toUpperCase(),
@@ -328,7 +330,7 @@ export function initPat3dLab(panel, helpers) {
             new THREE.Vector3(node.x, node.y + 0.2, 0),
             new THREE.Vector3(ch.x, ch.y + 0.2, 0),
             {
-              color: isUpd ? 0xf59e0b : isVis ? 0x10b981 : 0x64748b,
+              color: isUpd ? sceneColors.amber : isVis ? sceneColors.teal : sceneColors.neutralMid,
               arcHeight: 0.1,
               radius: isUpd || isVis ? 0.05 : 0.034,
               emissiveIntensity: isUpd || isVis ? 0.55 : 0.1
@@ -344,8 +346,8 @@ export function initPat3dLab(panel, helpers) {
         const isContrib = contribSet.has(i);
         const isUpd = updSet.has(i);
         const isVis = visitedSet.has(i);
-        const bodyColor = isUpd ? 0xd97706 : isContrib ? 0x047857 : isVis ? 0x1d4ed8 : 0x334155;
-        const accentColor = isUpd ? 0xfbbf24 : isContrib ? 0x34d399 : isVis ? 0x60a5fa : 0x94a3b8;
+        const bodyColor = isUpd ? sceneColors.amber : isContrib ? sceneColors.tealDeep : isVis ? sceneColors.primary : sceneColors.neutral;
+        const accentColor = isUpd ? sceneColors.amberLight : isContrib ? sceneColors.tealLight : isVis ? sceneColors.primaryLight : sceneColors.neutralLight;
 
         const beacon = createNodeBeacon({
           radius: node.l === node.r ? 0.36 : 0.42,
@@ -378,15 +380,13 @@ export function initPat3dLab(panel, helpers) {
             height: 128,
             titleSize: 54,
             subSize: 34,
-            bg: isUpd ? '#78350f' : isContrib ? '#064e3b' : '#0f172a',
-            fg: '#ffffff',
-            subFg: '#cbd5e1',
-            accent: isUpd ? '#fbbf24' : isContrib ? '#34d399' : '#60a5fa',
+            bg: isUpd ? sceneColors.amberDeep : isContrib ? sceneColors.tealDeep : sceneColors.neutralDeep,
+            accent: isUpd ? sceneColors.amberLight : isContrib ? sceneColors.tealLight : sceneColors.primaryLight,
             anisotropy: viewport.maxAnisotropy
           });
           const plaque = new THREE.Mesh(
             new THREE.PlaneGeometry(0.95, 0.56),
-            new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })
+            createLabelMaterial(tex)
           );
           plaque.rotation.x = -Math.PI / 2;
           plaque.position.set(node.x, 0.03, 0.82);
@@ -406,15 +406,15 @@ export function initPat3dLab(panel, helpers) {
         const isR = i === st.right;
         const h = 0.65 + arr[i] * 0.36;
         const bodyColor = st.action === 'done' && inBest
-          ? 0x047857
+          ? sceneColors.tealDeep
           : inWin
-            ? (st.action === 'valid' ? 0x059669 : 0x2563eb)
-            : 0x334155;
+            ? (st.action === 'valid' ? sceneColors.teal : sceneColors.primary)
+            : sceneColors.neutral;
         const accentColor = st.action === 'done' && inBest
-          ? 0x34d399
+          ? sceneColors.tealLight
           : isL || isR
-            ? 0xfbbf24
-            : inWin ? 0x60a5fa : 0x64748b;
+            ? sceneColors.amberLight
+            : inWin ? sceneColors.primaryLight : sceneColors.neutralMid;
 
         const slab = createCompositeSlab({
           width: 0.84,
@@ -425,7 +425,7 @@ export function initPat3dLab(panel, helpers) {
           glow: inWin || isL || isR,
           title: String(arr[i]),
           subtitle: `[${i}]`,
-          labelBg: '#070d1a',
+          labelBg: sceneColors.neutralDeep,
           labelAccent: '#' + accentColor.toString(16).padStart(6, '0'),
           anisotropy: viewport.maxAnisotropy,
           inspect: { text: `nums[${i}] = ${arr[i]} (${inWin ? 'inside active window' : 'outside window'})` }
@@ -466,8 +466,8 @@ export function initPat3dLab(panel, helpers) {
         const isHi = i === st.hi;
         const h = 0.52 + (arr[i] / 75) * 2.4;
 
-        const bodyColor = isFound ? 0x047857 : isMid ? 0xd97706 : activeRange ? 0x1d4ed8 : 0x1e293b;
-        const accentColor = isFound ? 0x34d399 : isMid ? 0xfbbf24 : activeRange ? 0x60a5fa : 0x475569;
+        const bodyColor = isFound ? sceneColors.tealDeep : isMid ? sceneColors.amber : activeRange ? sceneColors.primary : sceneColors.neutralDeep;
+        const accentColor = isFound ? sceneColors.tealLight : isMid ? sceneColors.amberLight : activeRange ? sceneColors.primaryLight : sceneColors.neutralMid;
 
         const slab = createCompositeSlab({
           width: 0.68,
@@ -478,7 +478,7 @@ export function initPat3dLab(panel, helpers) {
           glow: isFound || isMid,
           title: String(arr[i]),
           subtitle: `[${i}]`,
-          labelBg: '#070d1a',
+          labelBg: sceneColors.neutralDeep,
           labelAccent: '#' + accentColor.toString(16).padStart(6, '0'),
           anisotropy: viewport.maxAnisotropy,
           inspect: { text: `arr[${i}] = ${arr[i]} (${isFound ? 'MATCH!' : activeRange ? 'inside active [lo..hi]' : 'eliminated half'})` }
@@ -568,7 +568,7 @@ export function initPat3dLab(panel, helpers) {
       box.querySelector('#pat3d-seg-q1').addEventListener('click', () => {
         segUpdated = [];
         segHighlight = querySegmentTree(segState, 1, 5);
-        segNote = `Range Sum [1..5] = ${segHighlight.sum} (combined ${segHighlight.contributing.length} green interval nodes in O(log n)).`;
+        segNote = `Range Sum [1..5] = ${segHighlight.sum} (combined ${segHighlight.contributing.length} teal interval nodes in O(log n)).`;
         playTone(560, 0.05, 'sine', 0.03);
         renderUI();
       });
@@ -576,7 +576,7 @@ export function initPat3dLab(panel, helpers) {
       box.querySelector('#pat3d-seg-q2').addEventListener('click', () => {
         segUpdated = [];
         segHighlight = querySegmentTree(segState, 2, 7);
-        segNote = `Range Sum [2..7] = ${segHighlight.sum} (combined ${segHighlight.contributing.length} green interval nodes in O(log n)).`;
+        segNote = `Range Sum [2..7] = ${segHighlight.sum} (combined ${segHighlight.contributing.length} teal interval nodes in O(log n)).`;
         playTone(580, 0.05, 'sine', 0.03);
         renderUI();
       });

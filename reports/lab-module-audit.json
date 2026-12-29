@@ -6,7 +6,7 @@
     "targetOS": "win32"
   },
   "fingerprints": {
-    "cpp-questions.html": "a72ca8da7471406c68134dd468a7b428580ddb71086124074e57127187586aa7",
+    "cpp-questions.html": "4dc5add1f5af90ab6d4cfc4dc7a844cae5542d553e59f7791d3c234c5bd21af7",
     "docs/lab-example-cases.json": "5f85ecc96929c94df200ddd7ee736981c20fb0076d5ae58bdbd40a86d967230f",
     "scripts/lab-module-audit.mjs": "2ea36caffadcf25ad8d66b29f692c04914d77e05c0627b687682f6b79e994169",
     "scripts/lab-example-inventory.mjs": "b1aa4d60b8a97261b433af83b454108c78fe8b05e69cfb0211e735a5b959f91d",
@@ -21,10 +21,10 @@
     "reports/cpp-concurrency-audit.json": "0e84472b6e0335d5973f023879181a274dd9fcf81cbbf23efc5752104f7b3000",
     "reports/cpp-versions-audit.json": "19b53d6f70d01cbdf9a47d9298d1dd637ce0446ac236cd683167739a93e8aa5e",
     "assets/labs3d/expansion-logic.mjs": "ef72c1d949ff0d72d90ee375943cb496f4657afe9e01ac5c618486072d0a5681",
-    "assets/labs3d/lab-advdsa3d.mjs": "6306aea1526cc7acf34ea861c8a7f1bbc40efece423ce54631ffee38d8666f22",
-    "assets/labs3d/lab-dp3d.mjs": "74a24de2b52ce2d3654f22c9d2d1c5eba5d31926d234594e9a9625c6bfe1ece9",
-    "assets/labs3d/lab-graph3d.mjs": "6ce064d57a7cbb1dd24e79baffa5276121ff2c1de636c064005fc6c84e4315d7",
-    "assets/labs3d/lab-pat3d.mjs": "493c22c7cfcc765ba23b63853ef3706eaf51333edb939e21dad6c2ec8fc4ea58",
+    "assets/labs3d/lab-advdsa3d.mjs": "49957b33d721e0f6f69a3f66671d393e69e898a1e026075fb01af029f41639c4",
+    "assets/labs3d/lab-dp3d.mjs": "67adc6bdec18eb5011a60b0f90cf3db6a2be7c364b5f19db6e93176d73c223f9",
+    "assets/labs3d/lab-graph3d.mjs": "5406b48c39bcd6744bdd4260f975ea839ce650440ffb4fa4749bc50c7317237a",
+    "assets/labs3d/lab-pat3d.mjs": "9d996623d51e3c50eee4ce03e3b875dde39a60308a5c413b8a107c5990041ff4",
     "assets/labs3d/sim-compiler.mjs": "6299db8a577f8b002ffb8db393ea2c4a023e8487761e3b39b5c5b26b0ff6bbf7",
     "assets/labs3d/sim-concurrency.mjs": "eb490cc7038d0211eae925afcd96373abeb07255e32b129eef7959d991526b6a",
     "assets/labs3d/sim-memory.mjs": "2015faabacfe0485871be65e3ceb269da80765be228b50004f6f70b718733f34",

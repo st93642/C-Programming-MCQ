@@ -64,18 +64,18 @@
       body =
         '<polygon points="-20,-16 14,0 -20,16" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"></polygon>' +
         '<circle cx="19" cy="0" r="5" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"></circle>' +
-        '<text x="-7" y="4" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="' + textInk + '">' + L.esc(label || 'NOT') + '</text>';
+        '<text x="-7" y="4" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="' + textInk + '">' + L.esc(label || 'NOT') + '</text>';
     } else if (type === 'AND' || type === 'NAND') {
       body =
         '<path d="M -28 -22 L 2 -22 A 22 22 0 0 1 2 22 L -28 22 Z" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"></path>' +
         (type === 'NAND' ? '<circle cx="29" cy="0" r="5" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"></circle>' : '') +
-        '<text x="-4" y="4" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="' + textInk + '">' + L.esc(label || type) + '</text>';
+        '<text x="-4" y="4" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="' + textInk + '">' + L.esc(label || type) + '</text>';
     } else {
       body =
         ((type === 'XOR' || type === 'XNOR') ? '<path d="M -33 -22 Q -22 0 -33 22" fill="none" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linecap="round"></path>' : '') +
         '<path d="M -26 -22 Q -14 0 -26 22 L -4 22 Q 17 22 29 0 Q 17 -22 -4 -22 Z" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"></path>' +
         ((type === 'NOR' || type === 'XNOR') ? '<circle cx="34" cy="0" r="5" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"></circle>' : '') +
-        '<text x="-2" y="4" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="' + textInk + '">' + L.esc(label || type) + '</text>';
+        '<text x="-2" y="4" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="' + textInk + '">' + L.esc(label || type) + '</text>';
     }
     return '<g transform="translate(' + x + ',' + y + ')">' + body + '</g>';
   }
@@ -85,7 +85,7 @@
       '<g class="svg-pin-btn" transform="translate(' + x + ',' + y + ')" ' +
       'data-gate-pin="' + L.esc(name) + '">' +
         '<rect x="-32" y="-17" width="64" height="34" rx="8" fill="' + (val ? pal.pinOnBg : pal.pinOffBg) + '" stroke="' + (val ? pal.pinOnStroke : pal.pinOffStroke) + '" stroke-width="2"></rect>' +
-        '<text x="0" y="5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="' + (val ? '#ffffff' : pal.ink) + '">' + L.esc(name) + ' = ' + val + '</text>' +
+        '<text x="0" y="5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="700" fill="' + (val ? pal.badgeOnInk : pal.ink) + '">' + L.esc(name) + ' = ' + val + '</text>' +
       '</g>'
     );
   }
@@ -96,7 +96,7 @@
     return (
       '<g transform="translate(' + x + ',' + y + ')"' + (val ? ' class="wire-active"' : '') + '>' +
         '<rect x="' + (-w / 2) + '" y="-18" width="' + w + '" height="36" rx="9" fill="' + (val ? pal.badgeOnBg : pal.badgeOffBg) + '" stroke="' + (val ? pal.badgeOnStroke : pal.badgeOffStroke) + '" stroke-width="2.4"></rect>' +
-        '<text x="0" y="5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="' + (val ? pal.badgeOnInk : pal.badgeOffInk) + '">' + L.esc(txt) + '</text>' +
+        '<text x="0" y="5" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="700" fill="' + (val ? pal.badgeOnInk : pal.badgeOffInk) + '">' + L.esc(txt) + '</text>' +
       '</g>'
     );
   }
@@ -106,7 +106,7 @@
     return (
       '<g transform="translate(' + x + ',' + y + ')">' +
         '<rect x="' + (-w / 2) + '" y="-10" width="' + w + '" height="20" rx="5" fill="' + (val ? pal.badgeOnBg : pal.badgeOffBg) + '" stroke="' + (val ? pal.badgeOnStroke : pal.badgeOffStroke) + '" stroke-width="1.3"></rect>' +
-        '<text x="0" y="4" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="' + (val ? pal.badgeOnInk : pal.badgeOffInk) + '">' + L.esc(text) + '</text>' +
+        '<text x="0" y="4" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="' + (val ? pal.badgeOnInk : pal.badgeOffInk) + '">' + L.esc(text) + '</text>' +
       '</g>'
     );
   }

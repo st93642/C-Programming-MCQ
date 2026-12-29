@@ -3,6 +3,8 @@
    ========================================================================== */
 import * as THREE from 'three';
 import {
+  sceneColors,
+  createLabelMaterial,
   createStudioViewport,
   createCompositeSlab,
   createContactShadowDisc,
@@ -14,11 +16,11 @@ import {
 import { TEMPLATE_SCENARIOS, summarizeTemplateStep } from './sim-logic.mjs';
 
 const TEMPL_COLORS = {
-  active: { body: 0x1d4ed8, accent: 0x60a5fa, labelBg: '#172554', labelAccent: '#60a5fa', tone: 'active' },
-  ok: { body: 0x047857, accent: 0x34d399, labelBg: '#064e3b', labelAccent: '#34d399', tone: 'ok' },
-  warn: { body: 0xb45309, accent: 0xfbbf24, labelBg: '#451a03', labelAccent: '#fbbf24', tone: 'warn' },
-  danger: { body: 0x991b1b, accent: 0xf87171, labelBg: '#450a0a', labelAccent: '#f87171', tone: 'danger' },
-  muted: { body: 0x334155, accent: 0x94a3b8, labelBg: '#0f172a', labelAccent: '#64748b', tone: 'default' }
+  active: { body: sceneColors.primary, accent: sceneColors.primaryLight, labelBg: sceneColors.primaryDeep, labelAccent: sceneColors.primaryLight, tone: 'active' },
+  ok: { body: sceneColors.tealDeep, accent: sceneColors.tealLight, labelBg: sceneColors.tealDeep, labelAccent: sceneColors.tealLight, tone: 'ok' },
+  warn: { body: sceneColors.amberDeep, accent: sceneColors.amberLight, labelBg: sceneColors.amberDeep, labelAccent: sceneColors.amberLight, tone: 'warn' },
+  danger: { body: sceneColors.redDeep, accent: sceneColors.redLight, labelBg: sceneColors.redDeep, labelAccent: sceneColors.redLight, tone: 'danger' },
+  muted: { body: sceneColors.neutral, accent: sceneColors.neutralLight, labelBg: sceneColors.neutralDeep, labelAccent: sceneColors.neutralMid, tone: 'default' }
 };
 
 export function initTempl3dLab(panel, helpers) {
@@ -115,7 +117,7 @@ export function initTempl3dLab(panel, helpers) {
       const g = new THREE.Group();
       const base = new THREE.Mesh(
         new THREE.BoxGeometry(width, 0.24, 2.4),
-        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.72, metalness: 0.2 })
+        new THREE.MeshStandardMaterial({ color: sceneColors.neutralDeep, roughness: 0.72, metalness: 0.2 })
       );
       base.position.y = 0.12;
       base.castShadow = true;
@@ -134,15 +136,13 @@ export function initTempl3dLab(panel, helpers) {
         height: 120,
         titleSize: 33,
         subSize: 22,
-        bg: '#0f172a',
-        fg: '#f8fafc',
-        subFg: '#cbd5e1',
+        bg: sceneColors.neutralDeep,
         accent: accentCss,
         anisotropy: viewport.maxAnisotropy
       });
       const sign = new THREE.Mesh(
         new THREE.PlaneGeometry(width - 0.15, 0.6),
-        new THREE.MeshStandardMaterial({ map: tex, color: 0xffffff, roughness: 0.35 })
+        createLabelMaterial(tex)
       );
       sign.rotation.x = -Math.PI * 0.22;
       sign.position.set(0, 0.42, 1.48);
@@ -156,9 +156,9 @@ export function initTempl3dLab(panel, helpers) {
       staticStage.add(g);
     };
 
-    buildPlinth(-4.1, 2.9, 'SOURCE / CALLER', 'Lvalue / Template Input', 0x3b82f6, '#3b82f6');
-    buildPlinth(0.0, 3.2, 'HEAP / COMPILER', 'Buffer / Instantiation', 0x8b5cf6, '#8b5cf6');
-    buildPlinth(4.1, 2.9, 'TARGET / OUTPUT', 'Owner / Binary Result', 0x10b981, '#10b981');
+    buildPlinth(-4.1, 2.9, 'SOURCE / CALLER', 'Lvalue / Template Input', sceneColors.primary, sceneColors.primary);
+    buildPlinth(0.0, 3.2, 'HEAP / COMPILER', 'Buffer / Instantiation', sceneColors.pink, sceneColors.pink);
+    buildPlinth(4.1, 2.9, 'TARGET / OUTPUT', 'Owner / Binary Result', sceneColors.teal, sceneColors.teal);
 
     viewport.onUpdate((dt, elapsed) => {
       let animating = false;
@@ -249,7 +249,7 @@ export function initTempl3dLab(panel, helpers) {
       const p1 = anchors.get(lk.from);
       const p2 = anchors.get(lk.to);
       if (!p1 || !p2) continue;
-      const color = lk.kind === 'danger' ? 0xf87171 : lk.kind === 'warn' ? 0xfbbf24 : lk.kind === 'ok' ? 0x34d399 : 0x60a5fa;
+      const color = lk.kind === 'danger' ? sceneColors.redLight : lk.kind === 'warn' ? sceneColors.amberLight : lk.kind === 'ok' ? sceneColors.tealLight : sceneColors.primaryLight;
       const tube = createCurvedTube(p1, p2, {
         color,
         arcHeight: 1.15 + i * 0.25,

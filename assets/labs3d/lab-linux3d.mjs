@@ -5,6 +5,8 @@
    ========================================================================== */
 import * as THREE from 'three';
 import {
+  sceneColors,
+  createLabelMaterial,
   createStudioViewport,
   createCompositeSlab,
   createContactShadowDisc,
@@ -16,12 +18,12 @@ import {
 import { LINUX_SCENARIOS, summarizeLinuxStep } from './expansion-logic.mjs';
 
 const LINUX_PALETTE = {
-  active: { body: 0x1d4ed8, accent: 0x60a5fa, labelBg: '#172554', labelAccent: '#60a5fa', tone: 'active' },
-  ok: { body: 0x047857, accent: 0x34d399, labelBg: '#064e3b', labelAccent: '#34d399', tone: 'ok' },
-  purple: { body: 0x6d28d9, accent: 0xc084fc, labelBg: '#3b0764', labelAccent: '#c084fc', tone: 'purple' },
-  warn: { body: 0xb45309, accent: 0xfbbf24, labelBg: '#451a03', labelAccent: '#fbbf24', tone: 'warn' },
-  danger: { body: 0x991b1b, accent: 0xf87171, labelBg: '#450a0a', labelAccent: '#f87171', tone: 'danger' },
-  muted: { body: 0x334155, accent: 0x94a3b8, labelBg: '#0f172a', labelAccent: '#64748b', tone: 'default' }
+  active: { body: sceneColors.primary, accent: sceneColors.primaryLight, labelBg: sceneColors.primaryDeep, labelAccent: sceneColors.primaryLight, tone: 'active' },
+  ok: { body: sceneColors.tealDeep, accent: sceneColors.tealLight, labelBg: sceneColors.tealDeep, labelAccent: sceneColors.tealLight, tone: 'ok' },
+  purple: { body: sceneColors.pink, accent: sceneColors.pinkLight, labelBg: sceneColors.pinkDeep, labelAccent: sceneColors.pinkLight, tone: 'purple' },
+  warn: { body: sceneColors.amberDeep, accent: sceneColors.amberLight, labelBg: sceneColors.amberDeep, labelAccent: sceneColors.amberLight, tone: 'warn' },
+  danger: { body: sceneColors.redDeep, accent: sceneColors.redLight, labelBg: sceneColors.redDeep, labelAccent: sceneColors.redLight, tone: 'danger' },
+  muted: { body: sceneColors.neutral, accent: sceneColors.neutralLight, labelBg: sceneColors.neutralDeep, labelAccent: sceneColors.neutralMid, tone: 'default' }
 };
 
 export function initLinux3dLab(panel, helpers) {
@@ -115,16 +117,16 @@ export function initLinux3dLab(panel, helpers) {
     viewport.scene.add(dynamicGroup);
 
     const bases = [
-      { x: -4.2, title: 'USER SPACE A', sub: 'Process / FDs / Sockets', accent: 0x3b82f6, css: '#3b82f6' },
-      { x: 0.0, title: 'KERNEL SPACE', sub: 'RAM / Pipe / rdllist / NS', accent: 0x8b5cf6, css: '#8b5cf6' },
-      { x: 4.2, title: 'USER SPACE B', sub: 'Child / Reader / Quota', accent: 0x10b981, css: '#10b981' }
+      { x: -4.2, title: 'USER SPACE A', sub: 'Process / FDs / Sockets', accent: sceneColors.primary, css: sceneColors.primary },
+      { x: 0.0, title: 'KERNEL SPACE', sub: 'RAM / Pipe / rdllist / NS', accent: sceneColors.pink, css: sceneColors.pink },
+      { x: 4.2, title: 'USER SPACE B', sub: 'Child / Reader / Quota', accent: sceneColors.teal, css: sceneColors.teal }
     ];
 
     bases.forEach((b) => {
       const g = new THREE.Group();
       const pad = new THREE.Mesh(
         new THREE.BoxGeometry(3.1, 0.24, 2.45),
-        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.72, metalness: 0.2 })
+        new THREE.MeshStandardMaterial({ color: sceneColors.neutralDeep, roughness: 0.72, metalness: 0.2 })
       );
       pad.position.y = 0.12;
       pad.castShadow = true;
@@ -143,15 +145,13 @@ export function initLinux3dLab(panel, helpers) {
         height: 120,
         titleSize: 31,
         subSize: 21,
-        bg: '#0f172a',
-        fg: '#f8fafc',
-        subFg: '#cbd5e1',
+        bg: sceneColors.neutralDeep,
         accent: b.css,
         anisotropy: viewport.maxAnisotropy
       });
       const sign = new THREE.Mesh(
         new THREE.PlaneGeometry(2.9, 0.58),
-        new THREE.MeshStandardMaterial({ map: tex, color: 0xffffff, roughness: 0.35 })
+        createLabelMaterial(tex)
       );
       sign.rotation.x = -Math.PI * 0.22;
       sign.position.set(0, 0.42, 1.48);

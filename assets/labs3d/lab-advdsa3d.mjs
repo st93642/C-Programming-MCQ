@@ -6,6 +6,7 @@
    ========================================================================== */
 import * as THREE from 'three';
 import {
+  sceneColors,
   createStudioViewport,
   createCompositeSlab,
   createContactShadowDisc,
@@ -327,8 +328,8 @@ export function initAdvDsa3dLab(panel, helpers) {
       const isRoot = step.parent[i] === i;
       const isComp = step.compressed.includes(i);
       const isAct = step.activeNodes.includes(i);
-      const bodyColor = isComp ? 0x047857 : isAct ? 0x1d4ed8 : isRoot ? 0x6d28d9 : 0x334155;
-      const accentColor = isComp ? 0x34d399 : isAct ? 0x60a5fa : isRoot ? 0xc084fc : 0x94a3b8;
+      const bodyColor = isComp ? sceneColors.tealDeep : isAct ? sceneColors.primary : isRoot ? sceneColors.pink : sceneColors.neutral;
+      const accentColor = isComp ? sceneColors.tealLight : isAct ? sceneColors.primaryLight : isRoot ? sceneColors.pinkLight : sceneColors.neutralLight;
       const slab = createCompositeSlab({
         width: 1.5,
         height: 0.85,
@@ -338,8 +339,8 @@ export function initAdvDsa3dLab(panel, helpers) {
         glow: isRoot || isAct || isComp,
         title: `Node ${i}`,
         subtitle: isRoot ? `ROOT r=${step.rank[i]}` : `p=${step.parent[i]}`,
-        labelBg: '#0f172a',
-        labelAccent: isComp ? '#34d399' : '#60a5fa',
+        labelBg: sceneColors.neutralDeep,
+        labelAccent: isComp ? sceneColors.tealLight : sceneColors.primaryLight,
         anisotropy: viewport.maxAnisotropy,
         inspect: {
           zone: 'DSU FOREST',
@@ -370,7 +371,7 @@ export function initAdvDsa3dLab(panel, helpers) {
       if (p === i) return;
       const isComp = step.compressed.includes(i);
       const tube = createCurvedTube(nodeVecs[i], nodeVecs[p], {
-        color: isComp ? 0x34d399 : 0x60a5fa,
+        color: isComp ? sceneColors.tealLight : sceneColors.primaryLight,
         arcHeight: Math.max(nodeVecs[i].y, nodeVecs[p].y) + 0.85,
         radius: isComp ? 0.065 : 0.045,
         emissiveIntensity: isComp ? 0.65 : 0.35
@@ -379,7 +380,7 @@ export function initAdvDsa3dLab(panel, helpers) {
       if (isComp) {
         const bead = new THREE.Mesh(
           new THREE.SphereGeometry(0.12, 14, 14),
-          new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x34d399, emissiveIntensity: 0.85 })
+          new THREE.MeshStandardMaterial({ color: sceneColors.tealLight, emissive: sceneColors.tealLight, emissiveIntensity: 0.85 })
         );
         dynamicGroup.add(bead);
         pulseBeads.push({ mesh: bead, curve: tube.userData.curve, phase: i * 0.2 });
@@ -404,22 +405,22 @@ export function initAdvDsa3dLab(panel, helpers) {
       const pos = coords[i];
       let sub = '';
       let tone = 'active';
-      let bodyColor = 0x1d4ed8;
-      let accentColor = 0x60a5fa;
+      let bodyColor = sceneColors.primary;
+      let accentColor = sceneColors.primaryLight;
 
       if (isFlow) {
         const onPath = step.path.includes(i);
         sub = i === 0 ? 'Source' : i === nodes.length - 1 ? `Flow=${step.maxFlow}` : onPath ? 'Augmenting' : 'Relay';
         tone = onPath ? 'ok' : i === 0 || i === nodes.length - 1 ? 'purple' : 'default';
-        bodyColor = onPath ? 0x047857 : i === 0 || i === nodes.length - 1 ? 0x6d28d9 : 0x334155;
-        accentColor = onPath ? 0x34d399 : i === 0 || i === nodes.length - 1 ? 0xc084fc : 0x94a3b8;
+        bodyColor = onPath ? sceneColors.tealDeep : i === 0 || i === nodes.length - 1 ? sceneColors.pink : sceneColors.neutral;
+        accentColor = onPath ? sceneColors.tealLight : i === 0 || i === nodes.length - 1 ? sceneColors.pinkLight : sceneColors.neutralLight;
       } else {
         const d = step.dist[i];
         sub = d >= 1e8 ? 'd=INF' : `d=${d}`;
         const isNeg = step.negativeCycle;
         tone = isNeg ? 'danger' : d < 1e8 ? 'ok' : 'default';
-        bodyColor = isNeg ? 0x991b1b : d < 1e8 ? 0x047857 : 0x334155;
-        accentColor = isNeg ? 0xf87171 : d < 1e8 ? 0x34d399 : 0x94a3b8;
+        bodyColor = isNeg ? sceneColors.redDeep : d < 1e8 ? sceneColors.tealDeep : sceneColors.neutral;
+        accentColor = isNeg ? sceneColors.redLight : d < 1e8 ? sceneColors.tealLight : sceneColors.neutralLight;
       }
 
       const slab = createCompositeSlab({
@@ -431,8 +432,8 @@ export function initAdvDsa3dLab(panel, helpers) {
         glow: tone !== 'default',
         title: `Vertex ${name}`,
         subtitle: sub,
-        labelBg: '#0f172a',
-        labelAccent: '#60a5fa',
+        labelBg: sceneColors.neutralDeep,
+        labelAccent: sceneColors.primaryLight,
         anisotropy: viewport.maxAnisotropy,
         inspect: {
           zone: isFlow ? 'FLOW NETWORK' : 'BELLMAN-FORD',
@@ -467,15 +468,15 @@ export function initAdvDsa3dLab(panel, helpers) {
       b.y += 0.35;
 
       let active = false;
-      let color = 0x64748b;
+      let color = sceneColors.neutralMid;
       if (isFlow) {
         for (let k = 0; k < step.path.length - 1; k++) {
           if (step.path[k] === e.u && step.path[k + 1] === e.v) active = true;
         }
-        color = active ? 0x34d399 : e.flow > 0 ? 0x60a5fa : 0x64748b;
+        color = active ? sceneColors.tealLight : e.flow > 0 ? sceneColors.primaryLight : sceneColors.neutralMid;
       } else {
         active = step.activeEdge === idx;
-        color = active ? (step.negativeCycle ? 0xf87171 : 0xfbbf24) : e.w < 0 ? 0xc084fc : 0x64748b;
+        color = active ? (step.negativeCycle ? sceneColors.redLight : sceneColors.amberLight) : e.w < 0 ? sceneColors.pinkLight : sceneColors.neutralMid;
       }
 
       const tube = createCurvedTube(a, b, {
@@ -521,8 +522,8 @@ export function initAdvDsa3dLab(panel, helpers) {
         const isInf = val >= 1e8;
         const wasUpdated = step.updated.some(([a, b]) => a === i && b === j);
         const h = isInf ? 0.35 : Math.max(0.45, Math.min(2.7, 0.45 + val * 0.22));
-        const bodyColor = wasUpdated ? 0x047857 : i === j ? 0x6d28d9 : isInf ? 0x334155 : 0x1d4ed8;
-        const accentColor = wasUpdated ? 0x34d399 : i === j ? 0xc084fc : isInf ? 0x64748b : 0x60a5fa;
+        const bodyColor = wasUpdated ? sceneColors.tealDeep : i === j ? sceneColors.pink : isInf ? sceneColors.neutral : sceneColors.primary;
+        const accentColor = wasUpdated ? sceneColors.tealLight : i === j ? sceneColors.pinkLight : isInf ? sceneColors.neutralMid : sceneColors.primaryLight;
 
         const slab = createCompositeSlab({
           width: 1.55,
@@ -533,8 +534,8 @@ export function initAdvDsa3dLab(panel, helpers) {
           glow: wasUpdated,
           title: `${FW_LABELS[i]}->${FW_LABELS[j]}`,
           subtitle: isInf ? 'INF' : `${val}`,
-          labelBg: '#0f172a',
-          labelAccent: wasUpdated ? '#34d399' : '#60a5fa',
+          labelBg: sceneColors.neutralDeep,
+          labelAccent: wasUpdated ? sceneColors.tealLight : sceneColors.primaryLight,
           anisotropy: viewport.maxAnisotropy,
           inspect: {
             zone: 'FLOYD-WARSHALL MATRIX',

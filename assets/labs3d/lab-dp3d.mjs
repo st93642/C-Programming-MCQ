@@ -5,6 +5,8 @@
    ========================================================================== */
 import * as THREE from 'three';
 import {
+  sceneColors,
+  createLabelMaterial,
   createStudioViewport,
   createCompositeSlab,
   createNodeBeacon,
@@ -254,7 +256,7 @@ export function initDp3dLab(panel, helpers) {
     const bead = new THREE.Mesh(
       new THREE.SphereGeometry(0.1, 12, 12),
       new THREE.MeshStandardMaterial({
-        color: 0xffffff,
+        color: sceneColors.white,
         emissive: new THREE.Color(color),
         emissiveIntensity: 0.9,
         roughness: 0.2
@@ -290,23 +292,23 @@ export function initDp3dLab(panel, helpers) {
         const isHl = hlSet.has(key);
         const h = 0.36 + (val / Math.max(maxVal, 1)) * 2.15;
 
-        let bodyColor = 0x1e293b;
-        let accentColor = 0x64748b;
+        let bodyColor = sceneColors.neutralDeep;
+        let accentColor = sceneColors.neutralMid;
         if (isActive) {
-          bodyColor = 0xd97706;
-          accentColor = 0xfbbf24;
+          bodyColor = sceneColors.amber;
+          accentColor = sceneColors.amberLight;
         } else if (isHl) {
-          bodyColor = 0x047857;
-          accentColor = 0x34d399;
+          bodyColor = sceneColors.tealDeep;
+          accentColor = sceneColors.tealLight;
         } else if (depKind === 'take' || depKind === 'match') {
-          bodyColor = 0x059669;
-          accentColor = 0x34d399;
+          bodyColor = sceneColors.teal;
+          accentColor = sceneColors.tealLight;
         } else if (depKind === 'skip') {
-          bodyColor = 0x2563eb;
-          accentColor = 0x60a5fa;
+          bodyColor = sceneColors.primary;
+          accentColor = sceneColors.primaryLight;
         } else if (val > 0) {
-          bodyColor = 0x1e3a8a;
-          accentColor = 0x60a5fa;
+          bodyColor = sceneColors.primaryDeep;
+          accentColor = sceneColors.primaryLight;
         }
 
         const x = startX + c * stepX;
@@ -320,7 +322,7 @@ export function initDp3dLab(panel, helpers) {
           glow: isActive || isHl || Boolean(depKind),
           title: String(val),
           subtitle: `${r},${c}`,
-          labelBg: '#070d1a',
+          labelBg: sceneColors.neutralDeep,
           labelAccent: '#' + accentColor.toString(16).padStart(6, '0'),
           anisotropy: viewport.maxAnisotropy,
           inspect: { text: `dp[${r}][${c}] (${rowLabels[r]}, ${colLabels[c]}) = ${val}` }
@@ -350,14 +352,13 @@ export function initDp3dLab(panel, helpers) {
         width: 256,
         height: 112,
         titleSize: 56,
-        bg: '#0f172a',
-        fg: '#f8fafc',
-        accent: '#60a5fa',
+        bg: sceneColors.neutralDeep,
+        accent: sceneColors.primaryLight,
         anisotropy: viewport.maxAnisotropy
       });
       const plate = new THREE.Mesh(
         new THREE.PlaneGeometry(0.92, 0.44),
-        new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })
+        createLabelMaterial(tex)
       );
       plate.rotation.x = -Math.PI / 2 + 0.12;
       plate.position.set(startX + c * stepX, 0.03, startZ + (rows - 1) * stepZ + 0.86);
@@ -368,14 +369,13 @@ export function initDp3dLab(panel, helpers) {
         width: 384,
         height: 112,
         titleSize: 44,
-        bg: '#0f172a',
-        fg: '#f8fafc',
-        accent: '#38bdf8',
+        bg: sceneColors.neutralDeep,
+        accent: sceneColors.cyanLight,
         anisotropy: viewport.maxAnisotropy
       });
       const plate = new THREE.Mesh(
         new THREE.PlaneGeometry(1.52, 0.46),
-        new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })
+        createLabelMaterial(tex)
       );
       plate.rotation.x = -Math.PI / 2 + 0.12;
       plate.position.set(startX - 1.38, 0.03, startZ + r * stepZ);
@@ -389,7 +389,7 @@ export function initDp3dLab(panel, helpers) {
         const d = deps[i];
         const srcPos = posMap[`${d.r},${d.c}`];
         if (!srcPos) continue;
-        const beamCol = (d.kind === 'take' || d.kind === 'match') ? 0x10b981 : 0x3b82f6;
+        const beamCol = (d.kind === 'take' || d.kind === 'match') ? sceneColors.teal : sceneColors.primary;
         const tube = createCurvedTube(srcPos, targetPos, {
           color: beamCol,
           arcHeight: 0.7,
@@ -459,8 +459,8 @@ export function initDp3dLab(panel, helpers) {
         const isFrom = a === st.fromAmount;
         const isFinal = stepIdx === coinData.steps.length - 1 && a === coinData.amount;
         const h = isInf ? 0.42 : 0.48 + Math.min(val, 6) * 0.44;
-        const bodyColor = isFinal ? 0x047857 : isCur ? 0xd97706 : isFrom ? 0x059669 : isInf ? 0x334155 : 0x1d4ed8;
-        const accentColor = isFinal ? 0x34d399 : isCur ? 0xfbbf24 : isFrom ? 0x34d399 : isInf ? 0x64748b : 0x60a5fa;
+        const bodyColor = isFinal ? sceneColors.tealDeep : isCur ? sceneColors.amber : isFrom ? sceneColors.teal : isInf ? sceneColors.neutral : sceneColors.primary;
+        const accentColor = isFinal ? sceneColors.tealLight : isCur ? sceneColors.amberLight : isFrom ? sceneColors.tealLight : isInf ? sceneColors.neutralMid : sceneColors.primaryLight;
 
         const slab = createCompositeSlab({
           width: 0.72,
@@ -471,7 +471,7 @@ export function initDp3dLab(panel, helpers) {
           glow: isCur || isFrom || isFinal,
           title: isInf ? 'INF' : String(val),
           subtitle: `$${a}`,
-          labelBg: '#070d1a',
+          labelBg: sceneColors.neutralDeep,
           labelAccent: '#' + accentColor.toString(16).padStart(6, '0'),
           anisotropy: viewport.maxAnisotropy,
           inspect: { text: `dp[${a}] = ${isInf ? 'INF' : `${val} coin(s)`}${st.choice[a] > 0 ? ` (last coin added: ${st.choice[a]})` : ''}` }
@@ -499,13 +499,13 @@ export function initDp3dLab(panel, helpers) {
 
       if (st.fromAmount >= 0 && posByA[st.fromAmount] && posByA[st.amount]) {
         const tube = createCurvedTube(posByA[st.fromAmount], posByA[st.amount], {
-          color: 0x10b981,
+          color: sceneColors.teal,
           arcHeight: 1.0,
           radius: 0.06,
           emissiveIntensity: 0.7
         });
         dynamicGroup.add(tube);
-        addPulse(tube.userData.curve, 0x34d399, 0);
+        addPulse(tube.userData.curve, sceneColors.tealLight, 0);
       }
     } else if (mode === 'fib') {
       const byId = {};
@@ -519,7 +519,7 @@ export function initDp3dLab(panel, helpers) {
           new THREE.Vector3(p.x, p.y + 0.22, 0),
           new THREE.Vector3(c.x, c.y + 0.22, 0),
           {
-            color: isPruned ? 0x10b981 : c.isCached ? 0xef4444 : 0x3b82f6,
+            color: isPruned ? sceneColors.teal : c.isCached ? sceneColors.red : sceneColors.primary,
             arcHeight: 0.1,
             radius: 0.038,
             emissiveIntensity: isPruned ? 0.45 : 0.25
@@ -530,8 +530,8 @@ export function initDp3dLab(panel, helpers) {
 
       for (const nd of fibData.nodes) {
         const cached = nd.isCached;
-        const bodyColor = cached ? (fibMemoOn ? 0x047857 : 0xb91c1c) : 0x1d4ed8;
-        const accentColor = cached ? (fibMemoOn ? 0x34d399 : 0xf87171) : 0x60a5fa;
+        const bodyColor = cached ? (fibMemoOn ? sceneColors.tealDeep : sceneColors.red) : sceneColors.primary;
+        const accentColor = cached ? (fibMemoOn ? sceneColors.tealLight : sceneColors.redLight) : sceneColors.primaryLight;
         const beacon = createNodeBeacon({
           radius: 0.36,
           label: `f(${nd.k})`,

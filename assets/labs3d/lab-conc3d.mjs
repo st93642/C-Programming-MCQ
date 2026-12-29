@@ -3,6 +3,7 @@
    ========================================================================== */
 import * as THREE from 'three';
 import {
+  sceneColors,
   createStudioViewport,
   createCompositeSlab,
   createContactShadowDisc,
@@ -102,14 +103,14 @@ export function initConc3dLab(panel, helpers) {
     // Architectural multi-core platform
     const base = new THREE.Mesh(
       new THREE.BoxGeometry(11.0, 0.24, 5.8),
-      new THREE.MeshStandardMaterial({ color: 0x131d2f, roughness: 0.68, metalness: 0.24 })
+      new THREE.MeshStandardMaterial({ color: sceneColors.neutralDeep, roughness: 0.68, metalness: 0.24 })
     );
     base.position.y = 0.12;
     base.receiveShadow = true;
     base.castShadow = true;
     staticGroup.add(base);
 
-    const railMat = new THREE.MeshStandardMaterial({ color: 0x6366f1, roughness: 0.24, metalness: 0.78 });
+    const railMat = new THREE.MeshStandardMaterial({ color: sceneColors.primary, roughness: 0.24, metalness: 0.78 });
     const railF = new THREE.Mesh(new THREE.BoxGeometry(11.15, 0.08, 0.14), railMat);
     railF.position.set(0, 0.26, 2.86);
     staticGroup.add(railF);
@@ -160,13 +161,13 @@ export function initConc3dLab(panel, helpers) {
       width: 2.15,
       height: 1.05,
       depth: 1.85,
-      bodyColor: t1Danger ? 0x991b1b : t1Ok ? 0x047857 : 0x1d4ed8,
-      accentColor: t1Danger ? 0xf87171 : t1Ok ? 0x34d399 : 0x60a5fa,
+      bodyColor: t1Danger ? sceneColors.redDeep : t1Ok ? sceneColors.tealDeep : sceneColors.primary,
+      accentColor: t1Danger ? sceneColors.redLight : t1Ok ? sceneColors.tealLight : sceneColors.primaryLight,
       glow: true,
       title: t1Title,
       subtitle: st.t1,
-      labelBg: t1Danger ? '#450a0a' : '#0f172a',
-      labelAccent: t1Danger ? '#f87171' : t1Ok ? '#34d399' : '#60a5fa',
+      labelBg: t1Danger ? sceneColors.redDeep : sceneColors.neutralDeep,
+      labelAccent: t1Danger ? sceneColors.redLight : t1Ok ? sceneColors.tealLight : sceneColors.primaryLight,
       anisotropy: viewport.maxAnisotropy,
       inspect: {
         title: t1Title,
@@ -192,13 +193,13 @@ export function initConc3dLab(panel, helpers) {
       width: 2.15,
       height: 1.05,
       depth: 1.85,
-      bodyColor: t2Danger ? 0x991b1b : t2Warn ? 0x92400e : t2Ok ? 0x047857 : 0x1d4ed8,
-      accentColor: t2Danger ? 0xf87171 : t2Warn ? 0xfbbf24 : t2Ok ? 0x34d399 : 0x60a5fa,
+      bodyColor: t2Danger ? sceneColors.redDeep : t2Warn ? sceneColors.amberDeep : t2Ok ? sceneColors.tealDeep : sceneColors.primary,
+      accentColor: t2Danger ? sceneColors.redLight : t2Warn ? sceneColors.amberLight : t2Ok ? sceneColors.tealLight : sceneColors.primaryLight,
       glow: true,
       title: t2Title,
       subtitle: st.t2,
-      labelBg: t2Danger ? '#450a0a' : '#0f172a',
-      labelAccent: t2Danger ? '#f87171' : t2Warn ? '#fbbf24' : t2Ok ? '#34d399' : '#60a5fa',
+      labelBg: t2Danger ? sceneColors.redDeep : sceneColors.neutralDeep,
+      labelAccent: t2Danger ? sceneColors.redLight : t2Warn ? sceneColors.amberLight : t2Ok ? sceneColors.tealLight : sceneColors.primaryLight,
       anisotropy: viewport.maxAnisotropy,
       inspect: {
         title: t2Title,
@@ -223,13 +224,13 @@ export function initConc3dLab(panel, helpers) {
         width: 1.75,
         height: 0.9,
         depth: 1.35,
-        bodyColor: st.deadlocked ? 0x991b1b : 0x5b21b6,
-        accentColor: st.deadlocked ? 0xf87171 : 0xa78bfa,
+        bodyColor: st.deadlocked ? sceneColors.redDeep : sceneColors.pinkDeep,
+        accentColor: st.deadlocked ? sceneColors.redLight : sceneColors.pinkLight,
         glow: true,
         title: 'Mutex A (mtxA)',
         subtitle: st.deadlocked ? 'DEADLOCK' : st.lock,
-        labelBg: st.deadlocked ? '#450a0a' : '#2e1065',
-        labelAccent: st.deadlocked ? '#f87171' : '#a78bfa',
+        labelBg: st.deadlocked ? sceneColors.redDeep : sceneColors.pinkDeep,
+        labelAccent: st.deadlocked ? sceneColors.redLight : sceneColors.pinkLight,
         anisotropy: viewport.maxAnisotropy,
         inspect: {
           title: 'std::mutex mtxA',
@@ -254,13 +255,13 @@ export function initConc3dLab(panel, helpers) {
         width: 1.75,
         height: 0.9,
         depth: 1.35,
-        bodyColor: st.deadlocked ? 0x991b1b : 0x5b21b6,
-        accentColor: st.deadlocked ? 0xf87171 : 0xa78bfa,
+        bodyColor: st.deadlocked ? sceneColors.redDeep : sceneColors.pinkDeep,
+        accentColor: st.deadlocked ? sceneColors.redLight : sceneColors.pinkLight,
         glow: true,
         title: 'Mutex B (mtxB)',
         subtitle: st.deadlocked ? 'DEADLOCK' : st.lock,
-        labelBg: st.deadlocked ? '#450a0a' : '#2e1065',
-        labelAccent: st.deadlocked ? '#f87171' : '#a78bfa',
+        labelBg: st.deadlocked ? sceneColors.redDeep : sceneColors.pinkDeep,
+        labelAccent: st.deadlocked ? sceneColors.redLight : sceneColors.pinkLight,
         anisotropy: viewport.maxAnisotropy,
         inspect: {
           title: 'std::mutex mtxB',
@@ -286,13 +287,13 @@ export function initConc3dLab(panel, helpers) {
         width: 2.35,
         height: 0.85,
         depth: 1.4,
-        bodyColor: noLock ? 0x7f1d1d : trace.mode === 'atomic' ? 0x0f766e : 0x5b21b6,
-        accentColor: noLock ? 0xf87171 : trace.mode === 'atomic' ? 0x2dd4bf : 0xa78bfa,
+        bodyColor: noLock ? sceneColors.redDeep : trace.mode === 'atomic' ? sceneColors.cyanDeep : sceneColors.pinkDeep,
+        accentColor: noLock ? sceneColors.redLight : trace.mode === 'atomic' ? sceneColors.cyanLight : sceneColors.pinkLight,
         glow: !noLock || st.hazard,
         title: scenarioId === 'ringbuf' ? 'Mutex + CondVar' : (trace.mode === 'atomic' ? 'Hardware Atomic' : 'std::mutex mtx'),
         subtitle: st.lock,
-        labelBg: noLock ? '#450a0a' : '#0f172a',
-        labelAccent: noLock ? '#f87171' : '#a78bfa',
+        labelBg: noLock ? sceneColors.redDeep : sceneColors.neutralDeep,
+        labelAccent: noLock ? sceneColors.redLight : sceneColors.pinkLight,
         anisotropy: viewport.maxAnisotropy,
         inspect: {
           title: scenarioId === 'ringbuf' ? 'std::mutex + std::condition_variable' : 'Synchronization Gate',
@@ -322,13 +323,13 @@ export function initConc3dLab(panel, helpers) {
           width: 1.22,
           height: full ? 0.92 : 0.48,
           depth: 1.25,
-          bodyColor: full ? 0x047857 : 0x1e293b,
-          accentColor: full ? 0x34d399 : 0x64748b,
+          bodyColor: full ? sceneColors.tealDeep : sceneColors.neutralDeep,
+          accentColor: full ? sceneColors.tealLight : sceneColors.neutralMid,
           glow: full,
           title: `Slot ${q}`,
           subtitle: full ? 'JOB' : 'Empty',
-          labelBg: '#0f172a',
-          labelAccent: full ? '#34d399' : '#64748b',
+          labelBg: sceneColors.neutralDeep,
+          labelAccent: full ? sceneColors.tealLight : sceneColors.neutralMid,
           anisotropy: viewport.maxAnisotropy,
           inspect: {
             title: `Bounded Queue Slot [${q}]`,
@@ -353,13 +354,13 @@ export function initConc3dLab(panel, helpers) {
         width: 2.85,
         height: 0.95,
         depth: 1.65,
-        bodyColor: st.hazard ? 0x991b1b : st.counter >= 2 ? 0x047857 : 0x1e3a8a,
-        accentColor: st.hazard ? 0xf87171 : st.counter >= 2 ? 0x34d399 : 0x60a5fa,
+        bodyColor: st.hazard ? sceneColors.redDeep : st.counter >= 2 ? sceneColors.tealDeep : sceneColors.primaryDeep,
+        accentColor: st.hazard ? sceneColors.redLight : st.counter >= 2 ? sceneColors.tealLight : sceneColors.primaryLight,
         glow: st.hazard || st.counter > 0,
         title: scenarioId === 'deadlock' ? `Commits: ${st.counter}` : `shared_count = ${st.counter}`,
         subtitle: st.hazard ? 'RACE / CORRUPT!' : 'Shared Heap/Global',
-        labelBg: st.hazard ? '#450a0a' : '#0f172a',
-        labelAccent: st.hazard ? '#f87171' : st.counter >= 2 ? '#34d399' : '#60a5fa',
+        labelBg: st.hazard ? sceneColors.redDeep : sceneColors.neutralDeep,
+        labelAccent: st.hazard ? sceneColors.redLight : st.counter >= 2 ? sceneColors.tealLight : sceneColors.primaryLight,
         anisotropy: viewport.maxAnisotropy,
         inspect: {
           title: scenarioId === 'deadlock' ? 'Shared Ledger State' : `Shared Variable (shared_count = ${st.counter})`,
@@ -387,7 +388,7 @@ export function initConc3dLab(panel, helpers) {
       const p1 = anchors[b.from];
       const p2 = anchors[b.to];
       if (!p1 || !p2) continue;
-      const color = b.kind === 'danger' ? 0xef4444 : b.kind === 'warn' ? 0xf59e0b : 0x10b981;
+      const color = b.kind === 'danger' ? sceneColors.red : b.kind === 'warn' ? sceneColors.amber : sceneColors.teal;
       const tube = createCurvedTube(
         p1.clone().add(new THREE.Vector3(0, 0.92, 0)),
         p2.clone().add(new THREE.Vector3(0, 0.92, 0)),
@@ -402,7 +403,7 @@ export function initConc3dLab(panel, helpers) {
 
       const bead = new THREE.Mesh(
         new THREE.SphereGeometry(0.14, 14, 14),
-        new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: new THREE.Color(color), emissiveIntensity: 0.95 })
+        new THREE.MeshStandardMaterial({ color: sceneColors.white, emissive: new THREE.Color(color), emissiveIntensity: 0.95 })
       );
       dynamicGroup.add(bead);
       pulseBeads.push({ mesh: bead, curve: tube.userData.curve, phase: i * 0.27 });

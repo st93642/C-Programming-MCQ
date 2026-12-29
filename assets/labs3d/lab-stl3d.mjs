@@ -3,6 +3,7 @@
    ========================================================================== */
 import * as THREE from 'three';
 import {
+  sceneColors,
   createStudioViewport,
   createCompositeSlab,
   createNodeBeacon,
@@ -140,7 +141,7 @@ export function initStl3dLab(panel, helpers) {
     const bead = new THREE.Mesh(
       new THREE.SphereGeometry(0.11, 12, 12),
       new THREE.MeshStandardMaterial({
-        color: 0xffffff,
+        color: sceneColors.white,
         emissive: new THREE.Color(color),
         emissiveIntensity: 0.85,
         roughness: 0.2
@@ -160,13 +161,13 @@ export function initStl3dLab(panel, helpers) {
     // Grounded contiguous heap tray
     const tray = new THREE.Mesh(
       new THREE.BoxGeometry(totalW + 0.8, 0.22, 2.3),
-      new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.72, metalness: 0.2 })
+      new THREE.MeshStandardMaterial({ color: sceneColors.neutralDeep, roughness: 0.72, metalness: 0.2 })
     );
     tray.position.set(0, 0.11, 0);
     tray.receiveShadow = true;
     dynamicGroup.add(tray);
 
-    const railColor = vecState.iteratorsInvalidated ? 0xef4444 : 0x3b82f6;
+    const railColor = vecState.iteratorsInvalidated ? sceneColors.red : sceneColors.primary;
     const rail = new THREE.Mesh(
       new THREE.BoxGeometry(totalW + 0.9, 0.06, 2.4),
       new THREE.MeshStandardMaterial({ color: railColor, roughness: 0.25, metalness: 0.75 })
@@ -179,13 +180,13 @@ export function initStl3dLab(panel, helpers) {
       width: 3.1,
       height: 0.66,
       depth: 1.25,
-      bodyColor: vecState.iteratorsInvalidated ? 0x991b1b : 0x1e3a8a,
-      accentColor: vecState.iteratorsInvalidated ? 0xf87171 : 0x60a5fa,
+      bodyColor: vecState.iteratorsInvalidated ? sceneColors.redDeep : sceneColors.primaryDeep,
+      accentColor: vecState.iteratorsInvalidated ? sceneColors.redLight : sceneColors.primaryLight,
       glow: true,
       title: 'vector<int> Stack Header',
       subtitle: `data=0x${vecState.dataAddr.toString(16)} | sz=${vecState.items.length} cap=${vecState.capacity}`,
-      labelBg: vecState.iteratorsInvalidated ? '#450a0a' : '#172554',
-      labelAccent: vecState.iteratorsInvalidated ? '#f87171' : '#60a5fa',
+      labelBg: vecState.iteratorsInvalidated ? sceneColors.redDeep : sceneColors.primaryDeep,
+      labelAccent: vecState.iteratorsInvalidated ? sceneColors.redLight : sceneColors.primaryLight,
       anisotropy: viewport.maxAnisotropy,
       inspect: {
         title: 'std::vector<int> Control Header (24 B on Stack)',
@@ -224,13 +225,13 @@ export function initStl3dLab(panel, helpers) {
           width: slotW,
           height: 0.92,
           depth: 1.45,
-          bodyColor: isNewest ? 0x047857 : 0x1d4ed8,
-          accentColor: isNewest ? 0x34d399 : 0x60a5fa,
+          bodyColor: isNewest ? sceneColors.tealDeep : sceneColors.primary,
+          accentColor: isNewest ? sceneColors.tealLight : sceneColors.primaryLight,
           glow: isNewest,
           title: String(vecState.items[i]),
           subtitle: `[${i}]`,
-          labelBg: isNewest ? '#064e3b' : '#172554',
-          labelAccent: isNewest ? '#34d399' : '#60a5fa',
+          labelBg: isNewest ? sceneColors.tealDeep : sceneColors.primaryDeep,
+          labelAccent: isNewest ? sceneColors.tealLight : sceneColors.primaryLight,
           anisotropy: viewport.maxAnisotropy,
           inspect: {
             title: `vec[${i}] = ${vecState.items[i]}`,
@@ -256,7 +257,7 @@ export function initStl3dLab(panel, helpers) {
         // Reserved empty capacity bay (translucent ghost slot)
         const emptyGeo = new THREE.BoxGeometry(slotW * 0.92, 0.72, 1.32);
         const emptyMat = new THREE.MeshStandardMaterial({
-          color: 0x475569,
+          color: sceneColors.neutralMid,
           roughness: 0.5,
           metalness: 0.2,
           transparent: true,
@@ -286,13 +287,13 @@ export function initStl3dLab(panel, helpers) {
       width: Math.max(3.2, chunks.length * 1.45),
       height: 0.62,
       depth: 1.15,
-      bodyColor: 0x4338ca,
-      accentColor: 0x818cf8,
+      bodyColor: sceneColors.pink,
+      accentColor: sceneColors.pinkLight,
       glow: true,
       title: `Deque Map Array (${chunks.length} ptr${chunks.length === 1 ? '' : 's'})`,
       subtitle: 'map[chunk_idx] -> 4-slot heap block',
-      labelBg: '#1e1b4b',
-      labelAccent: '#818cf8',
+      labelBg: sceneColors.pinkDeep,
+      labelAccent: sceneColors.pinkLight,
       anisotropy: viewport.maxAnisotropy,
       inspect: {
         title: 'Central Pointer Map Array',
@@ -316,7 +317,7 @@ export function initStl3dLab(panel, helpers) {
       const cx = startX + ci * (chunkW + gap);
       const base = new THREE.Mesh(
         new THREE.BoxGeometry(chunkW, 0.2, 1.85),
-        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.72, metalness: 0.2 })
+        new THREE.MeshStandardMaterial({ color: sceneColors.neutralDeep, roughness: 0.72, metalness: 0.2 })
       );
       base.position.set(cx, 0.1, 0);
       dynamicGroup.add(base);
@@ -329,10 +330,10 @@ export function initStl3dLab(panel, helpers) {
       const tube = createCurvedTube(
         new THREE.Vector3(mapAnchorX, 2.75, -0.1),
         new THREE.Vector3(cx, 1.0, 0),
-        { color: 0x8b5cf6, arcHeight: 0.35, radius: 0.048 }
+        { color: sceneColors.pink, arcHeight: 0.35, radius: 0.048 }
       );
       dynamicGroup.add(tube);
-      addPulse(tube.userData.curve, 0xa78bfa, ci * 0.27);
+      addPulse(tube.userData.curve, sceneColors.pinkLight, ci * 0.27);
 
       const vals = ch.slots.map((v) => (v === null ? '_' : String(v))).join(' | ');
       labels.push({
@@ -357,11 +358,11 @@ export function initStl3dLab(panel, helpers) {
             width: miniW,
             height: 0.76,
             depth: 1.2,
-            bodyColor: 0x0f766e,
-            accentColor: 0x2dd4bf,
+            bodyColor: sceneColors.cyanDeep,
+            accentColor: sceneColors.cyanLight,
             title: String(val),
-            labelBg: '#134e4a',
-            labelAccent: '#2dd4bf',
+            labelBg: sceneColors.cyanDeep,
+            labelAccent: sceneColors.cyanLight,
             anisotropy: viewport.maxAnisotropy,
             inspect: {
               title: `Chunk #${ci} Slot ${si} = ${val}`,
@@ -374,7 +375,7 @@ export function initStl3dLab(panel, helpers) {
         } else {
           const empty = new THREE.Mesh(
             new THREE.BoxGeometry(miniW * 0.88, 0.45, 1.05),
-            new THREE.MeshStandardMaterial({ color: 0x475569, transparent: true, opacity: 0.32 })
+            new THREE.MeshStandardMaterial({ color: sceneColors.neutralMid, transparent: true, opacity: 0.32 })
           );
           empty.position.set(sx, 0.45, 0);
           dynamicGroup.add(empty);
@@ -391,7 +392,7 @@ export function initStl3dLab(panel, helpers) {
     // Spine rail
     const spine = new THREE.Mesh(
       new THREE.BoxGeometry(bCount * bStep + 0.6, 0.2, 1.5),
-      new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.75, metalness: 0.2 })
+      new THREE.MeshStandardMaterial({ color: sceneColors.neutralDeep, roughness: 0.75, metalness: 0.2 })
     );
     spine.position.set(0, 0.1, -2.0);
     dynamicGroup.add(spine);
@@ -404,13 +405,13 @@ export function initStl3dLab(panel, helpers) {
         width: Math.min(1.25, bStep - 0.16),
         height: 0.68,
         depth: 1.1,
-        bodyColor: isHitBucket ? 0x047857 : chain.length > 1 ? 0xb45309 : 0x334155,
-        accentColor: isHitBucket ? 0x34d399 : chain.length > 1 ? 0xfbbf24 : 0x94a3b8,
+        bodyColor: isHitBucket ? sceneColors.tealDeep : chain.length > 1 ? sceneColors.amberDeep : sceneColors.neutral,
+        accentColor: isHitBucket ? sceneColors.tealLight : chain.length > 1 ? sceneColors.amberLight : sceneColors.neutralLight,
         glow: isHitBucket || chain.length > 1,
         title: `B${bi}`,
         subtitle: `${chain.length} node${chain.length === 1 ? '' : 's'}`,
-        labelBg: isHitBucket ? '#064e3b' : '#0f172a',
-        labelAccent: isHitBucket ? '#34d399' : '#64748b',
+        labelBg: isHitBucket ? sceneColors.tealDeep : sceneColors.neutralDeep,
+        labelAccent: isHitBucket ? sceneColors.tealLight : sceneColors.neutralMid,
         anisotropy: viewport.maxAnisotropy,
         inspect: {
           title: `Hash Bucket #${bi}`,
@@ -444,8 +445,8 @@ export function initStl3dLab(panel, helpers) {
           radius: 0.46,
           label: entry.key,
           sub: `=${entry.val}`,
-          bodyColor: isLookupKey ? 0x047857 : ci > 0 ? 0xb45309 : 0x1d4ed8,
-          accentColor: isLookupKey ? 0x34d399 : ci > 0 ? 0xfbbf24 : 0x60a5fa,
+          bodyColor: isLookupKey ? sceneColors.tealDeep : ci > 0 ? sceneColors.amberDeep : sceneColors.primary,
+          accentColor: isLookupKey ? sceneColors.tealLight : ci > 0 ? sceneColors.amberLight : sceneColors.primaryLight,
           active: isLookupKey || ci > 0,
           anisotropy: viewport.maxAnisotropy,
           inspect: {
@@ -458,10 +459,10 @@ export function initStl3dLab(panel, helpers) {
         pickables.push(node);
 
         const curPos = new THREE.Vector3(bx, 0.42, nz - 0.45);
-        const linkColor = isLookupKey ? 0x10b981 : ci > 0 ? 0xf59e0b : 0x3b82f6;
+        const linkColor = isLookupKey ? sceneColors.teal : ci > 0 ? sceneColors.amber : sceneColors.primary;
         const tube = createCurvedTube(prevPos, curPos, { color: linkColor, arcHeight: 0.42, radius: 0.045 });
         dynamicGroup.add(tube);
-        if (isLookupKey) addPulse(tube.userData.curve, 0x34d399, ci * 0.25);
+        if (isLookupKey) addPulse(tube.userData.curve, sceneColors.tealLight, ci * 0.25);
         prevPos = new THREE.Vector3(bx, 0.42, nz + 0.45);
 
         labels.push({
@@ -495,13 +496,13 @@ export function initStl3dLab(panel, helpers) {
         width: 1.45,
         height: 0.78,
         depth: 1.25,
-        bodyColor: isHi ? 0x047857 : 0x5b21b6,
-        accentColor: isHi ? 0x34d399 : 0xa78bfa,
+        bodyColor: isHi ? sceneColors.tealDeep : sceneColors.pinkDeep,
+        accentColor: isHi ? sceneColors.tealLight : sceneColors.pinkLight,
         glow: isHi,
         title: String(n.val),
         subtitle: n.addr,
-        labelBg: isHi ? '#064e3b' : '#2e1065',
-        labelAccent: isHi ? '#34d399' : '#a78bfa',
+        labelBg: isHi ? sceneColors.tealDeep : sceneColors.pinkDeep,
+        labelAccent: isHi ? sceneColors.tealLight : sceneColors.pinkLight,
         anisotropy: viewport.maxAnisotropy,
         inspect: {
           title: `std::list Node ${n.val} @ ${n.addr}`,
@@ -527,22 +528,22 @@ export function initStl3dLab(panel, helpers) {
       });
     });
 
-    // Bidirectional next (blue upper arc) and prev (purple lower arc) links
+    // Bidirectional next (violet upper arc) and prev (pink lower arc) links
     for (let i = 0; i < coords.length - 1; i++) {
       const pA = coords[i];
       const pB = coords[i + 1];
       const nextTube = createCurvedTube(
         new THREE.Vector3(pA.x + 0.62, 0.62, pA.z),
         new THREE.Vector3(pB.x - 0.62, 0.62, pB.z),
-        { color: 0x3b82f6, arcHeight: 0.72, radius: 0.045 }
+        { color: sceneColors.primary, arcHeight: 0.72, radius: 0.045 }
       );
       dynamicGroup.add(nextTube);
-      addPulse(nextTube.userData.curve, 0x60a5fa, i * 0.22);
+      addPulse(nextTube.userData.curve, sceneColors.primaryLight, i * 0.22);
 
       const prevTube = createCurvedTube(
         new THREE.Vector3(pB.x - 0.62, 0.3, pB.z),
         new THREE.Vector3(pA.x + 0.62, 0.3, pA.z),
-        { color: 0xa855f7, arcHeight: 0.15, arcZ: 0.35, radius: 0.038 }
+        { color: sceneColors.pink, arcHeight: 0.15, arcZ: 0.35, radius: 0.038 }
       );
       dynamicGroup.add(prevTube);
     }

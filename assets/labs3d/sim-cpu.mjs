@@ -9,10 +9,10 @@ export function computePipelineSchedule(scenarioId, options = {}) {
 
   if (scenarioId === 'data-hazard') {
     const instructions = [
-      { id: 'I1', text: 'ADD R1, R2, R3', color: '#3b82f6' },
-      { id: 'I2', text: 'SUB R4, R1, R5', color: '#10b981' },
-      { id: 'I3', text: 'AND R6, R1, R7', color: '#8b5cf6' },
-      { id: 'I4', text: 'OR  R8, R4, R9', color: '#f59e0b' }
+      { id: 'I1', text: 'ADD R1, R2, R3', color: 'primary' },
+      { id: 'I2', text: 'SUB R4, R1, R5', color: 'teal' },
+      { id: 'I3', text: 'AND R6, R1, R7', color: 'pink' },
+      { id: 'I4', text: 'OR  R8, R4, R9', color: 'amber' }
     ];
     // Without forwarding, I2 must stall 2 cycles waiting for I1 WB; with EX->EX forwarding, 0 stalls!
     const stalls = forwarding ? 0 : 2;
@@ -52,10 +52,10 @@ export function computePipelineSchedule(scenarioId, options = {}) {
 
   if (scenarioId === 'control-hazard') {
     const instructions = [
-      { id: 'I1', text: 'BEQ R1, R2, TARGET', color: '#f59e0b' },
-      { id: 'I2', text: 'ADD R3, R4, R5 (fallthrough)', color: '#ef4444' },
-      { id: 'I3', text: 'TARGET: LW R6, 0(R7)', color: '#10b981' },
-      { id: 'I4', text: 'SUB R8, R6, R9', color: '#3b82f6' }
+      { id: 'I1', text: 'BEQ R1, R2, TARGET', color: 'amber' },
+      { id: 'I2', text: 'ADD R3, R4, R5 (fallthrough)', color: 'red' },
+      { id: 'I3', text: 'TARGET: LW R6, 0(R7)', color: 'teal' },
+      { id: 'I4', text: 'SUB R8, R6, R9', color: 'primary' }
     ];
     // Assume branch IS actually taken.
     // If predictTaken: I3 fetches immediately (0 flushes). If not taken: I2 enters IF/ID then flushes (+2 penalty cycles).

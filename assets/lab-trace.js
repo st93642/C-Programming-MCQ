@@ -229,7 +229,7 @@
       var boxW = 68;
       var startX = 28;
       var y = 84;
-      inner += '<text x="28" y="42" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="' + pal.ink + '">Contiguous block (addr = base + i * 4)</text>';
+      inner += '<text x="28" y="42" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="700" fill="' + pal.ink + '">Contiguous block (addr = base + i * 4)</text>';
       for (var i = 0; i < arr.length; i++) {
         var bx = startX + i * (boxW + 6);
         var active = hl.indices && hl.indices.indexOf(i) !== -1;
@@ -239,11 +239,11 @@
         var ink = hit ? pal.badgeOnInk : pal.ink;
         inner +=
           '<rect x="' + bx + '" y="' + y + '" width="' + boxW + '" height="54" rx="6" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + (active || hit ? 2.5 : 1.6) + '"></rect>' +
-          '<text x="' + (bx + boxW / 2) + '" y="' + (y + 33) + '" text-anchor="middle" font-family="ui-monospace, monospace" font-size="15" font-weight="700" fill="' + ink + '">' + arr[i] + '</text>' +
-          '<text x="' + (bx + boxW / 2) + '" y="' + (y + 72) + '" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="' + pal.muted + '">[' + i + '] 0x' + (0x1000 + i * 4).toString(16) + '</text>';
+          '<text x="' + (bx + boxW / 2) + '" y="' + (y + 33) + '" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="700" fill="' + ink + '">' + arr[i] + '</text>' +
+          '<text x="' + (bx + boxW / 2) + '" y="' + (y + 72) + '" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="' + pal.muted + '">[' + i + '] 0x' + (0x1000 + i * 4).toString(16) + '</text>';
       }
       if (hl.shifted) {
-        inner += '<text x="28" y="185" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="' + pal.arrowMain + '">All existing elements shifted right by 1 slot: O(n)</text>';
+        inner += '<text x="28" y="185" font-family="Source Sans 3, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="' + pal.arrowMain + '">All existing elements shifted right by 1 slot: O(n)</text>';
       }
     } else if (cid === 'list') {
       var list = data.list;
@@ -251,7 +251,7 @@
       var gap = 24;
       var lx = 24;
       var ly = 86;
-      inner += '<text x="24" y="42" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="' + pal.ink + '">Doubly-linked heap nodes (scattered addresses)</text>';
+      inner += '<text x="24" y="42" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="700" fill="' + pal.ink + '">Doubly-linked heap nodes (scattered addresses)</text>';
       inner += '<defs><marker id="lst-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="' + pal.arrowAlt + '"></path></marker></defs>';
       for (var li = 0; li < list.length; li++) {
         var nx = lx + li * (nw + gap);
@@ -263,16 +263,16 @@
         var addr = (0x4100 + ((li * 53) % 240)).toString(16);
         inner +=
           '<rect x="' + nx + '" y="' + ly + '" width="' + nw + '" height="52" rx="8" fill="' + nfill + '" stroke="' + nstroke + '" stroke-width="' + (act || lhit ? 2.5 : 1.6) + '"></rect>' +
-          '<text x="' + (nx + nw / 2) + '" y="' + (ly + 32) + '" text-anchor="middle" font-family="ui-monospace, monospace" font-size="15" font-weight="700" fill="' + nink + '">' + list[li] + '</text>' +
-          '<text x="' + (nx + nw / 2) + '" y="' + (ly + 70) + '" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="' + pal.muted + '">0x' + addr + '</text>';
+          '<text x="' + (nx + nw / 2) + '" y="' + (ly + 32) + '" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="700" fill="' + nink + '">' + list[li] + '</text>' +
+          '<text x="' + (nx + nw / 2) + '" y="' + (ly + 70) + '" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" fill="' + pal.muted + '">0x' + addr + '</text>';
         if (li < list.length - 1) {
           inner += '<line x1="' + (nx + nw + 2) + '" y1="' + (ly + 26) + '" x2="' + (nx + nw + gap - 2) + '" y2="' + (ly + 26) + '" stroke="' + pal.arrowAlt + '" stroke-width="2" marker-end="url(#lst-arr)" marker-start="url(#lst-arr)"></line>';
         }
       }
-      inner += '<text x="24" y="185" font-family="system-ui, sans-serif" font-size="12" fill="' + pal.muted + '">head -&gt; node 0. Insert front relinks head in O(1); index/value access walks nodes in O(n).</text>';
+      inner += '<text x="24" y="185" font-family="Source Sans 3, system-ui, sans-serif" font-size="12" fill="' + pal.muted + '">head -&gt; node 0. Insert front relinks head in O(1); index/value access walks nodes in O(n).</text>';
     } else if (cid === 'deque') {
       H = 240;
-      inner += '<text x="24" y="34" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="' + pal.ink + '">Block map (top) -> fixed-size chunks (bottom, 3 slots each)</text>';
+      inner += '<text x="24" y="34" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="700" fill="' + pal.ink + '">Block map (top) -> fixed-size chunks (bottom, 3 slots each)</text>';
       inner += '<defs><marker id="dq-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="' + pal.arrowMain + '"></path></marker></defs>';
       var blocks = data.deque;
       for (var bi = 0; bi < blocks.length; bi++) {
@@ -280,7 +280,7 @@
         var chunkX = 34 + bi * 192;
         inner +=
           '<rect x="' + mapX + '" y="52" width="66" height="32" rx="6" fill="' + pal.stackBg + '" stroke="' + pal.stackBorder + '" stroke-width="1.6"></rect>' +
-          '<text x="' + (mapX + 33) + '" y="73" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="' + pal.stackText + '">map[' + bi + ']</text>' +
+          '<text x="' + (mapX + 33) + '" y="73" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="' + pal.stackText + '">map[' + bi + ']</text>' +
           '<line x1="' + (mapX + 33) + '" y1="84" x2="' + (chunkX + 84) + '" y2="124" stroke="' + pal.arrowMain + '" stroke-width="1.8" marker-end="url(#dq-arr)"></line>';
         for (var si = 0; si < 3; si++) {
           var v = blocks[bi][si];
@@ -293,14 +293,14 @@
           var sink = isHit ? pal.badgeOnInk : (v === null ? pal.muted : pal.ink);
           inner +=
             '<rect x="' + sx + '" y="128" width="52" height="50" rx="5" fill="' + sfill + '" stroke="' + sstroke + '" stroke-width="' + (isHl || isHit ? 2.4 : 1.5) + '"' + (v === null ? ' stroke-dasharray="4,3"' : '') + '></rect>' +
-            '<text x="' + (sx + 26) + '" y="159" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="' + sink + '">' + (v === null ? 'free' : v) + '</text>';
+            '<text x="' + (sx + 26) + '" y="159" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13.5" font-weight="700" fill="' + sink + '">' + (v === null ? 'free' : v) + '</text>';
         }
       }
-      inner += '<text x="24" y="210" font-family="system-ui, sans-serif" font-size="12" fill="' + pal.muted + '">Front spare slots allow O(1) push_front without shifting; map math gives O(1) d[i].</text>';
+      inner += '<text x="24" y="210" font-family="Source Sans 3, system-ui, sans-serif" font-size="12" fill="' + pal.muted + '">Front spare slots allow O(1) push_front without shifting; map math gives O(1) d[i].</text>';
     } else if (cid === 'map') {
       H = 294;
       var nodes = data.mapNodes;
-      inner += '<text x="24" y="30" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="' + pal.ink + '">Red-black tree (ordered by key, O(log n) insert &amp; lookup)</text>';
+      inner += '<text x="24" y="30" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="700" fill="' + pal.ink + '">Red-black tree (ordered by key, O(log n) insert &amp; lookup)</text>';
       for (var ei = 0; ei < nodes.length; ei++) {
         var nd = nodes[ei];
         if (nd.parent !== null) {
@@ -314,24 +314,24 @@
         var isH = hl.hitKey === n.key;
         var fillN = isH ? pal.badgeOnBg : (n.color === 'R' ? pal.nodeRedBg : pal.nodeBlackBg);
         var strokeN = isH ? pal.badgeOnStroke : (isV ? pal.changedBorder : (n.color === 'R' ? pal.nodeRedStroke : pal.nodeBlackStroke));
-        var txtN = isH ? pal.badgeOnInk : (n.color === 'R' ? (L.isDark() ? '#fee2e2' : '#7f1d1d') : '#f8fafc');
+        var txtN = isH ? pal.badgeOnInk : (n.color === 'R' ? pal.badgeOnInk : '#e6ecf2');
         inner +=
           '<g>' +
             '<circle cx="' + n.x + '" cy="' + n.y + '" r="21" fill="' + fillN + '" stroke="' + strokeN + '" stroke-width="' + (isV || isH ? 3.2 : 2) + '"></circle>' +
-            '<text x="' + n.x + '" y="' + (n.y + 5) + '" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="' + txtN + '">' + n.key + '</text>' +
+            '<text x="' + n.x + '" y="' + (n.y + 5) + '" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="700" fill="' + txtN + '">' + n.key + '</text>' +
           '</g>';
       }
-      inner += '<text x="24" y="278" font-family="system-ui, sans-serif" font-size="12" fill="' + pal.muted + '">No insert-front and no positional index operator[]. Keys stay sorted (in-order traversal).</text>';
+      inner += '<text x="24" y="278" font-family="Source Sans 3, system-ui, sans-serif" font-size="12" fill="' + pal.muted + '">No insert-front and no positional index operator[]. Keys stay sorted (in-order traversal).</text>';
     } else if (cid === 'unordered_map') {
       H = 250;
       var buckets = data.buckets;
-      inner += '<text x="24" y="30" font-family="ui-monospace, monospace" font-size="12.5" font-weight="700" fill="' + pal.ink + '">Hash table: bucket = key % 5 (avg O(1), worst O(n) on collisions)</text>';
+      inner += '<text x="24" y="30" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12.5" font-weight="700" fill="' + pal.ink + '">Hash table: bucket = key % 5 (avg O(1), worst O(n) on collisions)</text>';
       for (var bk = 0; bk < buckets.length; bk++) {
         var by = 52 + bk * 36;
         var bh = hl.bucket === bk;
         inner +=
           '<rect x="34" y="' + by + '" width="88" height="28" rx="5" fill="' + (bh ? pal.changedBg : pal.stackBg) + '" stroke="' + (bh ? pal.changedBorder : pal.stackBorder) + '" stroke-width="' + (bh ? 2.4 : 1.5) + '"></rect>' +
-          '<text x="78" y="' + (by + 19) + '" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="' + pal.stackText + '">bucket ' + bk + '</text>';
+          '<text x="78" y="' + (by + 19) + '" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="' + pal.stackText + '">bucket ' + bk + '</text>';
         var chain = buckets[bk];
         for (var ci = 0; ci < chain.length; ci++) {
           var cx = 152 + ci * 104;
@@ -339,13 +339,13 @@
           inner +=
             '<line x1="' + (ci === 0 ? 122 : cx - 30) + '" y1="' + (by + 14) + '" x2="' + cx + '" y2="' + (by + 14) + '" stroke="' + pal.arrowAlt + '" stroke-width="1.8"></line>' +
             '<rect x="' + cx + '" y="' + by + '" width="74" height="28" rx="5" fill="' + (chHit ? pal.badgeOnBg : pal.heapBg) + '" stroke="' + (chHit ? pal.badgeOnStroke : pal.heapBorder) + '" stroke-width="' + (chHit ? 2.4 : 1.5) + '"></rect>' +
-            '<text x="' + (cx + 37) + '" y="' + (by + 19) + '" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="' + (chHit ? pal.badgeOnInk : pal.ink) + '">k=' + chain[ci] + '</text>';
+            '<text x="' + (cx + 37) + '" y="' + (by + 19) + '" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="' + (chHit ? pal.badgeOnInk : pal.ink) + '">k=' + chain[ci] + '</text>';
         }
         if (chain.length === 0) {
-          inner += '<text x="148" y="' + (by + 19) + '" font-family="ui-monospace, monospace" font-size="11" fill="' + pal.muted + '">(empty)</text>';
+          inner += '<text x="148" y="' + (by + 19) + '" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="' + pal.muted + '">(empty)</text>';
         }
       }
-      inner += '<text x="24" y="238" font-family="system-ui, sans-serif" font-size="12" fill="' + pal.muted + '">No insert-front and no positional index operator[]. Notice keys 12 and 22 collide in bucket 2.</text>';
+      inner += '<text x="24" y="238" font-family="Source Sans 3, system-ui, sans-serif" font-size="12" fill="' + pal.muted + '">No insert-front and no positional index operator[]. Notice keys 12 and 22 collide in bucket 2.</text>';
     }
 
     return (

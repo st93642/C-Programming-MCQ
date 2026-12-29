@@ -3,6 +3,7 @@
    ========================================================================== */
 import * as THREE from 'three';
 import {
+  sceneColors,
   createStudioViewport,
   createCompositeSlab,
   createContactShadowDisc,
@@ -114,14 +115,14 @@ export function initOs3dLab(panel, helpers) {
     // Grounded architectural system board
     const board = new THREE.Mesh(
       new THREE.BoxGeometry(12.4, 0.24, 6.8),
-      new THREE.MeshStandardMaterial({ color: 0x111c2d, roughness: 0.68, metalness: 0.24 })
+      new THREE.MeshStandardMaterial({ color: sceneColors.neutralDeep, roughness: 0.68, metalness: 0.24 })
     );
     board.position.y = 0.12;
     board.receiveShadow = true;
     board.castShadow = true;
     staticGroup.add(board);
 
-    const railMat = new THREE.MeshStandardMaterial({ color: 0x3b82f6, roughness: 0.26, metalness: 0.78 });
+    const railMat = new THREE.MeshStandardMaterial({ color: sceneColors.primary, roughness: 0.26, metalness: 0.78 });
     const frontRail = new THREE.Mesh(new THREE.BoxGeometry(12.55, 0.08, 0.14), railMat);
     frontRail.position.set(0, 0.26, 3.36);
     staticGroup.add(frontRail);
@@ -162,13 +163,13 @@ export function initOs3dLab(panel, helpers) {
       width: 1.95,
       height: 1.05,
       depth: 2.1,
-      bodyColor: 0x1e3a8a,
-      accentColor: 0x60a5fa,
+      bodyColor: sceneColors.primaryDeep,
+      accentColor: sceneColors.primaryLight,
       glow: true,
       title: `CPU: ${st.virtualAddr}`,
       subtitle: `VPN ${st.vpn} | ${st.offset}`,
-      labelBg: '#0f172a',
-      labelAccent: '#60a5fa',
+      labelBg: sceneColors.neutralDeep,
+      labelAccent: sceneColors.primaryLight,
       anisotropy: viewport.maxAnisotropy,
       inspect: {
         title: `CPU / MMU Request (${st.virtualAddr})`,
@@ -199,13 +200,13 @@ export function initOs3dLab(panel, helpers) {
         width: 1.85,
         height: 0.78,
         depth: 1.55,
-        bodyColor: isHitSlot ? (isTlbHit ? 0x047857 : 0x1d4ed8) : 0x1e293b,
-        accentColor: isHitSlot ? (isTlbHit ? 0x34d399 : 0x60a5fa) : 0x64748b,
+        bodyColor: isHitSlot ? (isTlbHit ? sceneColors.tealDeep : sceneColors.primary) : sceneColors.neutralDeep,
+        accentColor: isHitSlot ? (isTlbHit ? sceneColors.tealLight : sceneColors.primaryLight) : sceneColors.neutralMid,
         glow: Boolean(isHitSlot),
         title: entry ? `TLB[${i}]: VPN ${entry.vpn}` : `TLB[${i}]: Empty`,
         subtitle: entry ? `-> Frame ${entry.frameIdx}` : '1 cycle lookup',
-        labelBg: '#0f172a',
-        labelAccent: isHitSlot ? '#34d399' : '#64748b',
+        labelBg: sceneColors.neutralDeep,
+        labelAccent: isHitSlot ? sceneColors.tealLight : sceneColors.neutralMid,
         anisotropy: viewport.maxAnisotropy,
         inspect: {
           title: `L1 TLB Slot ${i}`,
@@ -234,13 +235,13 @@ export function initOs3dLab(panel, helpers) {
       width: 2.0,
       height: 0.92,
       depth: 1.7,
-      bodyColor: isPtHit ? 0x1d4ed8 : isFault ? 0x92400e : 0x334155,
-      accentColor: isPtHit ? 0x60a5fa : isFault ? 0xfbbf24 : 0x94a3b8,
+      bodyColor: isPtHit ? sceneColors.primary : isFault ? sceneColors.amberDeep : sceneColors.neutral,
+      accentColor: isPtHit ? sceneColors.primaryLight : isFault ? sceneColors.amberLight : sceneColors.neutralLight,
       glow: isPtHit || isFault,
       title: 'Page Table (PTE)',
       subtitle: `${residentCount}/3 Valid in RAM`,
-      labelBg: '#0f172a',
-      labelAccent: isPtHit ? '#60a5fa' : isFault ? '#fbbf24' : '#94a3b8',
+      labelBg: sceneColors.neutralDeep,
+      labelAccent: isPtHit ? sceneColors.primaryLight : isFault ? sceneColors.amberLight : sceneColors.neutralLight,
       anisotropy: viewport.maxAnisotropy,
       inspect: {
         title: 'OS Page Table (PTE Directory)',
@@ -265,13 +266,13 @@ export function initOs3dLab(panel, helpers) {
       width: 2.0,
       height: 0.85,
       depth: 1.7,
-      bodyColor: isFault ? 0x991b1b : 0x1e293b,
-      accentColor: isFault ? 0xf87171 : 0x94a3b8,
+      bodyColor: isFault ? sceneColors.redDeep : sceneColors.neutralDeep,
+      accentColor: isFault ? sceneColors.redLight : sceneColors.neutralLight,
       glow: isFault,
       title: 'NVMe Swap Disk',
       subtitle: isFault ? `Load VPN ${st.vpn}` : 'Backing Store',
-      labelBg: isFault ? '#450a0a' : '#0f172a',
-      labelAccent: isFault ? '#f87171' : '#94a3b8',
+      labelBg: isFault ? sceneColors.redDeep : sceneColors.neutralDeep,
+      labelAccent: isFault ? sceneColors.redLight : sceneColors.neutralLight,
       anisotropy: viewport.maxAnisotropy,
       inspect: {
         title: 'NVMe Swap / Backing Store',
@@ -301,11 +302,11 @@ export function initOs3dLab(panel, helpers) {
       const frame = st.frames[f];
       const isTarget = f === st.frameIdx;
       const bodyColor = isTarget
-        ? (isTlbHit ? 0x047857 : isPtHit ? 0x1d4ed8 : 0xb45309)
-        : frame ? 0x312e81 : 0x1e293b;
+        ? (isTlbHit ? sceneColors.tealDeep : isPtHit ? sceneColors.primary : sceneColors.amberDeep)
+        : frame ? sceneColors.pinkDeep : sceneColors.neutralDeep;
       const accentColor = isTarget
-        ? (isTlbHit ? 0x34d399 : isPtHit ? 0x60a5fa : 0xfbbf24)
-        : frame ? 0x818cf8 : 0x475569;
+        ? (isTlbHit ? sceneColors.tealLight : isPtHit ? sceneColors.primaryLight : sceneColors.amberLight)
+        : frame ? sceneColors.pinkLight : sceneColors.neutralMid;
       const slab = createCompositeSlab({
         width: 2.1,
         height: 0.82,
@@ -315,7 +316,7 @@ export function initOs3dLab(panel, helpers) {
         glow: isTarget,
         title: `RAM Frame ${f}`,
         subtitle: frame ? `VPN ${frame.vpn} (use@${frame.lastUsed + 1})` : 'Free Frame',
-        labelBg: '#0f172a',
+        labelBg: sceneColors.neutralDeep,
         labelAccent: '#' + accentColor.toString(16).padStart(6, '0'),
         anisotropy: viewport.maxAnisotropy,
         inspect: {
@@ -354,7 +355,7 @@ export function initOs3dLab(panel, helpers) {
       dynamicGroup.add(tube);
       const bead = new THREE.Mesh(
         new THREE.SphereGeometry(0.14, 14, 14),
-        new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: new THREE.Color(color), emissiveIntensity: 0.95 })
+        new THREE.MeshStandardMaterial({ color: sceneColors.white, emissive: new THREE.Color(color), emissiveIntensity: 0.95 })
       );
       dynamicGroup.add(bead);
       pulseBeads.push({ mesh: bead, curve: tube.userData.curve, phase });
@@ -362,15 +363,15 @@ export function initOs3dLab(panel, helpers) {
 
     const targetRam = ramAnchors[st.frameIdx];
     if (isTlbHit) {
-      addArc(POS.cpu, matchedTlbAnchor, 0x10b981, 0.9, 0);
-      addArc(matchedTlbAnchor, targetRam, 0x10b981, 1.35, 0.45);
+      addArc(POS.cpu, matchedTlbAnchor, sceneColors.teal, 0.9, 0);
+      addArc(matchedTlbAnchor, targetRam, sceneColors.teal, 1.35, 0.45);
     } else if (isPtHit) {
-      addArc(POS.cpu, POS.pt, 0x3b82f6, 1.15, 0);
-      addArc(POS.pt, targetRam, 0x3b82f6, 0.95, 0.45);
+      addArc(POS.cpu, POS.pt, sceneColors.primary, 1.15, 0);
+      addArc(POS.pt, targetRam, sceneColors.primary, 0.95, 0.45);
     } else {
-      addArc(POS.cpu, POS.pt, 0xf59e0b, 1.15, 0);
-      addArc(POS.pt, POS.swap, 0xef4444, 0.85, 0.25);
-      addArc(POS.swap, targetRam, 0xf59e0b, 1.1, 0.55);
+      addArc(POS.cpu, POS.pt, sceneColors.amber, 1.15, 0);
+      addArc(POS.pt, POS.swap, sceneColors.red, 0.85, 0.25);
+      addArc(POS.swap, targetRam, sceneColors.amber, 1.1, 0.55);
     }
 
     viewport.setContinuous(true);

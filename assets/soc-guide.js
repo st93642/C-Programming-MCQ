@@ -1,7 +1,7 @@
     // Constants
     const DEFAULT_SCROLL_OFFSET = 120; // Fallback offset below sticky header
     const BOTTOM_THRESHOLD = 10; // Pixels from bottom to consider "at bottom"
-    const MOBILE_BREAKPOINT = 960; // Matches assets/theme.css drawer breakpoint
+    const MOBILE_BREAKPOINT = 1199; // Matches assets/theme.css drawer breakpoint
 
     function getScrollOffset() {
       if (typeof window.mcqGetHeaderHeight === 'function') {

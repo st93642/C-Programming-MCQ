@@ -50,6 +50,11 @@ try:
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.goto(base + "/labs.html", wait_until="networkidle")
+            plain_level = page.locator("#labs-plain-level")
+            plain_text = page.locator("#labs-plain-text")
+            expect(plain_text).to_be_visible()
+            expect(plain_level).to_have_text("Start Here")
+            expect(plain_text).to_contain_text("local variables")
             picker_toggle = page.locator("#labs-picker-toggle")
             catalog_body = page.locator("#labs-catalog-body")
             if width <= 960:
@@ -62,6 +67,7 @@ try:
             selected_lab(page, "memory3d")
             page.evaluate("location.hash = 'panel-astar'")
             selected_lab(page, "astar")
+            expect(plain_text).to_contain_text("Edit walls on a grid")
             expect(page.locator('[data-lab-filter="all"]')).to_have_attribute("aria-pressed", "true")
             page.locator("#tab-astar").focus()
             page.keyboard.press("ArrowRight")

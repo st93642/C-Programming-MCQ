@@ -331,21 +331,24 @@
     var activeCategory = 'all';
     var lastTrigger = null;
 
+    CATEGORIES.forEach(function (cat) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'glossary-cat-btn';
+      btn.textContent = cat.label;
+      btn.setAttribute('data-glossary-cat', cat.id);
+      btn.addEventListener('click', function () {
+        activeCategory = cat.id;
+        renderCategories();
+        renderList();
+        body.scrollTop = 0;
+      });
+      catsRow.appendChild(btn);
+    });
+
     function renderCategories() {
-      catsRow.replaceChildren();
-      CATEGORIES.forEach(function (cat) {
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'glossary-cat-btn';
-        btn.textContent = cat.label;
-        btn.setAttribute('data-glossary-cat', cat.id);
-        btn.setAttribute('aria-pressed', cat.id === activeCategory ? 'true' : 'false');
-        btn.addEventListener('click', function () {
-          activeCategory = cat.id;
-          renderCategories();
-          renderList();
-        });
-        catsRow.appendChild(btn);
+      Array.prototype.forEach.call(catsRow.children, function (btn) {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-glossary-cat') === activeCategory ? 'true' : 'false');
       });
     }
 

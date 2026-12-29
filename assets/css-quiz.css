@@ -68,7 +68,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-control);
       background-color: var(--surface-soft);
-      padding: 0.75rem 0.25rem;
+      padding: 0.75rem 0.5rem;
     }
 
     .stat-value {
@@ -98,7 +98,7 @@
       justify-content: center;
       min-height: var(--tap-min);
       min-width: var(--tap-min);
-      padding: 0.2rem;
+      padding: 0.5rem 0.25rem;
       border-radius: var(--radius-control);
       border: 1px solid var(--border-input);
       background-color: var(--surface);
@@ -229,7 +229,7 @@
       background-color: var(--teal-bg);
       border: 1px solid var(--teal-border);
       border-radius: var(--radius-pill);
-      padding: 0.18rem 0.65rem;
+      padding: 0.3rem 0.75rem;
     }
 
     .truth-table {

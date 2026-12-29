@@ -29,7 +29,7 @@
 .pipeline-table-wrap table { border-collapse: collapse; width: max-content; min-width: 100%; }
 .pipeline-table-wrap caption { text-align: left; padding: 0.75rem; font-weight: 600; }
 .pipeline-table-wrap th, .pipeline-table-wrap td {
-  padding: 0.45rem;
+  padding: 0.5rem 0.6rem;
   text-align: center;
   border: 1px solid var(--border);
   font-variant-numeric: tabular-nums;
@@ -46,8 +46,9 @@
   to { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pipeline-table-wrap .is-current { animation: none; }
+  html:not([data-motion="full"]) .pipeline-table-wrap .is-current { animation: none; }
 }
+html[data-motion="reduce"] .pipeline-table-wrap .is-current { animation: none; }
 .pipeline-table-wrap .is-held { text-decoration: underline dotted; }
 .pipeline-lab input[type="range"] { display: block; width: 100%; }
 .pipeline-exercise {
@@ -98,5 +99,6 @@
 .vm-stages .is-done { border-color: var(--fig-teal); background: var(--fig-teal-soft); }
 .vm-bits { font-family: var(--font-mono); overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) {
-  .vm-stages li { transition: none; }
+  html:not([data-motion="full"]) .vm-stages li { transition: none; }
 }
+html[data-motion="reduce"] .vm-stages li { transition: none; }

@@ -16,7 +16,7 @@ if (manifest.status !== 0) {
 
 const verbose = process.argv.includes('--verbose');
 const suites = Object.keys(TEST_SUITES);
-const run = spawnSync(process.execPath, ['--test', ...suites], {
+const run = spawnSync(process.execPath, ['--test', ...(verbose ? [] : ['--test-reporter=tap']), ...suites], {
   cwd: ROOT,
   encoding: 'utf8',
   stdio: verbose ? 'inherit' : 'pipe',

@@ -761,7 +761,8 @@
           if (activeBtn && !activeBtn.hidden) {
             var gridWrap = activeBtn.closest('.question-grid-wrap');
             if (gridWrap) {
-              var btnTop = activeBtn.offsetTop;
+              var btnTop = activeBtn.getBoundingClientRect().top - gridWrap.getBoundingClientRect().top -
+                gridWrap.clientTop + gridWrap.scrollTop;
               var btnBottom = btnTop + activeBtn.offsetHeight;
               var viewTop = gridWrap.scrollTop;
               var viewBottom = viewTop + gridWrap.clientHeight;

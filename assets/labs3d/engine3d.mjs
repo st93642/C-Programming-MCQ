@@ -117,7 +117,7 @@ for (const key of Object.keys(sceneColors)) {
 
 const labelTheme = {
   light: {
-    surface: '#ffffff', ink: '#181c35', muted: '#59627a',
+    surface: '#ffffff', ink: '#0d0f22', muted: '#1c2038',
     accent: { primary: '#5a43d9', teal: '#087661', amber: '#98570c', red: '#c53030', blue: '#2874e6', pink: '#c23a84', orange: '#c25e0a', cyan: '#0e7490', neutral: '#59627a' },
     soft: { primary: '#efecff', teal: '#e8f0ee', amber: '#f6efe3', red: '#f9e8e8', blue: '#e5eefc', pink: '#f8e7f0', orange: '#f8ece2', cyan: '#e2eef2' }
   },
@@ -170,8 +170,8 @@ const labelListeners = new Set();
 let labelFontsReady = !document.fonts;
 if (document.fonts) {
   Promise.all([
-    document.fonts.load('600 32px "Plus Jakarta Sans"'),
-    document.fonts.load('500 32px "JetBrains Mono"')
+    document.fonts.load('800 32px "Plus Jakarta Sans"'),
+    document.fonts.load('700 32px "JetBrains Mono"')
   ]).catch(() => {}).then(() => {
     labelFontsReady = true;
     redrawLabels();
@@ -203,25 +203,25 @@ export function createLabelTexture(title, subtitle, opts = {}) {
   const tintRole = sceneRole.get(opts.bg);
   const titleText = String(title).slice(0, 30);
   const subText = subtitle ? String(subtitle).slice(0, 38) : '';
-  const titlePx = Math.round((opts.titleSize || 44) * scale);
-  const subPx = Math.round((opts.subSize || 30) * scale);
+  const titlePx = Math.round(Math.max(opts.titleSize || 44, baseH * (subText ? 0.34 : 0.5)) * scale);
+  const subPx = Math.round(Math.max(opts.subSize || 30, baseH * 0.25) * scale);
   const maxW = w - Math.round((opts.round ? 56 : 32) * scale);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.minFilter = THREE.LinearMipmapNearestFilter;
   tex.magFilter = THREE.LinearFilter;
   tex.generateMipmaps = true;
   tex.anisotropy = Math.max(opts.anisotropy || 8, 8);
 
   tex.userData.draw = () => {
     const theme = isDarkTheme() ? labelTheme.dark : labelTheme.light;
-    const bw = Math.max(4, Math.round(5 * scale));
+    const bw = Math.max(4, Math.round(7 * scale));
     const radius = opts.round ? Math.min(w, h) / 2 : Math.round(Math.min(baseW, baseH) * 0.14 * scale);
     ctx.clearRect(0, 0, w, h);
     ctx.beginPath();
     ctx.roundRect(bw / 2, bw / 2, w - bw, h - bw, radius);
-    ctx.fillStyle = theme.soft[tintRole] || theme.surface;
+    ctx.fillStyle = isDarkTheme() ? theme.soft[tintRole] || theme.surface : theme.surface;
     ctx.fill();
     ctx.strokeStyle = theme.accent[accentRole] || theme.accent.primary;
     ctx.lineWidth = bw;
@@ -230,12 +230,17 @@ export function createLabelTexture(title, subtitle, opts = {}) {
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = theme.ink;
-      fitFont(ctx, 600, titlePx, LABEL_TITLE_FONT, titleText, maxW);
-      ctx.fillText(titleText, w / 2, subText ? h * 0.38 : h * 0.52);
+      fitFont(ctx, 800, titlePx, LABEL_TITLE_FONT, titleText, maxW);
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = Math.max(1, titlePx * 0.03);
+      ctx.strokeStyle = theme.ink;
+      const ty = subText ? h * 0.35 : h * 0.52;
+      ctx.strokeText(titleText, w / 2, ty);
+      ctx.fillText(titleText, w / 2, ty);
       if (subText) {
         ctx.fillStyle = theme.muted;
-        fitFont(ctx, 500, subPx, LABEL_SUB_FONT, subText, maxW);
-        ctx.fillText(subText, w / 2, h * 0.7);
+        fitFont(ctx, 700, subPx, LABEL_SUB_FONT, subText, maxW);
+        ctx.fillText(subText, w / 2, h * 0.71);
       }
     }
     tex.needsUpdate = true;
@@ -247,7 +252,7 @@ export function createLabelTexture(title, subtitle, opts = {}) {
 }
 
 export function createLabelMaterial(tex) {
-  return new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, alphaTest: 0.5 });
+  return new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, alphaTest: 0.5, fog: false });
 }
 
 let sharedShadowTex = null;
@@ -361,6 +366,7 @@ export function createCompositeSlab(opts) {
       map: tex,
       toneMapped: false,
       alphaTest: 0.5,
+      fog: false,
       polygonOffset: true,
       polygonOffsetFactor: -1,
       polygonOffsetUnits: -1
@@ -489,6 +495,21 @@ export function clearGroup(group) {
 /* ==========================================================================
    Main Reusable 3D Studio Viewport Controller
    ========================================================================== */
+const MAX_LIVE_CONTEXTS = 4;
+const liveContexts = [];
+
+function claimContext(ctx) {
+  const at = liveContexts.indexOf(ctx);
+  if (at !== -1) liveContexts.splice(at, 1);
+  liveContexts.push(ctx);
+  while (liveContexts.length > MAX_LIVE_CONTEXTS) {
+    const idle = liveContexts.find((c) => c !== ctx && !c.isActive());
+    if (!idle) break;
+    liveContexts.splice(liveContexts.indexOf(idle), 1);
+    idle.release();
+  }
+}
+
 export function createStudioViewport(mountEl, opts = {}) {
   const isSoftwareGl = detectSoftwareGl();
 
@@ -528,10 +549,14 @@ export function createStudioViewport(mountEl, opts = {}) {
   mountEl.appendChild(labelsLayer);
 
   const scene = new THREE.Scene();
-  const pmremGenerator = new THREE.PMREMGenerator(renderer);
-  const envRT = pmremGenerator.fromScene(new RoomEnvironment(), 0.04);
-  scene.environment = envRT.texture;
-  pmremGenerator.dispose();
+  let envRT = null;
+  function buildEnvironment() {
+    const pmremGenerator = new THREE.PMREMGenerator(renderer);
+    envRT = pmremGenerator.fromScene(new RoomEnvironment(), 0.04);
+    scene.environment = envRT.texture;
+    pmremGenerator.dispose();
+  }
+  buildEnvironment();
 
   const initW = Math.max(mountEl.clientWidth || 720, 320);
   const initH = Math.max(mountEl.clientHeight || 440, 320);
@@ -958,6 +983,25 @@ export function createStudioViewport(mountEl, opts = {}) {
     }
 
     placed.sort((a, b) => (b.ew * b.eh) - (a.ew * a.eh));
+    const faces = [];
+    scene.traverseVisible((obj) => {
+      const map = obj.material && obj.material.map;
+      if (!map || !labelTextures.has(map)) return;
+      const pos = obj.geometry.attributes.position;
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (let i = 0; i < pos.count; i++) {
+        _v3b.fromBufferAttribute(pos, i).applyMatrix4(obj.matrixWorld).project(camera);
+        if (_v3b.z > 1) return;
+        const sx = (_v3b.x * 0.5 + 0.5) * w;
+        const sy = (-_v3b.y * 0.5 + 0.5) * h;
+        x0 = Math.min(x0, sx); x1 = Math.max(x1, sx);
+        y0 = Math.min(y0, sy); y1 = Math.max(y1, sy);
+      }
+      if (x1 - x0 < 24 || y1 - y0 < 10) return;
+      faces.push({ x: (x0 + x1) / 2, y: (y0 + y1) / 2, ew: x1 - x0, eh: y1 - y0 });
+    });
+    const clear = (c, p, o, gap) => Math.abs(c.x - o.x) >= (p.ew + o.ew) / 2 + gap ||
+      Math.abs(c.y - o.y) >= (p.eh + o.eh) / 2 + gap;
     const assigned = [];
     for (const p of placed) {
       const candidates = [];
@@ -971,10 +1015,9 @@ export function createStudioViewport(mountEl, opts = {}) {
       }
       candidates.push({ x: p.x, y: p.y, distance: 0 });
       candidates.sort((a, b) => a.distance - b.distance);
-      const free = candidates.find((candidate) => assigned.every((other) =>
-        Math.abs(candidate.x - other.x) >= (p.ew + other.ew) / 2 + 8 ||
-        Math.abs(candidate.y - other.y) >= (p.eh + other.eh) / 2 + 8
-      ));
+      const free = candidates.find((c) => assigned.every((o) => clear(c, p, o, 8)) &&
+        faces.every((o) => clear(c, p, o, 4))) ||
+        candidates.find((c) => assigned.every((o) => clear(c, p, o, 8)));
       if (free) {
         p.x = free.x;
         p.y = free.y;
@@ -1020,9 +1063,27 @@ export function createStudioViewport(mountEl, opts = {}) {
 
   // WebGL context loss safety
   let contextMessage = null;
+  const contextSlot = {
+    released: false,
+    lost: false,
+    isActive: () => active,
+    release() {
+      contextSlot.released = true;
+      contextLost = true;
+      renderer.forceContextLoss();
+    },
+    restore() {
+      if (contextSlot.released && contextSlot.lost) renderer.forceContextRestore();
+    }
+  };
   canvas.addEventListener('webglcontextlost', (ev) => {
     ev.preventDefault();
     contextLost = true;
+    contextSlot.lost = true;
+    if (contextSlot.released) {
+      if (active) window.setTimeout(contextSlot.restore, 0);
+      return;
+    }
     const restoreFocus = document.activeElement === canvas || labelsLayer.contains(document.activeElement);
     canvas.hidden = true;
     labelsLayer.hidden = true;
@@ -1036,6 +1097,9 @@ export function createStudioViewport(mountEl, opts = {}) {
   });
   canvas.addEventListener('webglcontextrestored', () => {
     contextLost = false;
+    contextSlot.released = false;
+    contextSlot.lost = false;
+    buildEnvironment();
     const restoreFocus = document.activeElement === contextMessage;
     contextMessage?.remove();
     contextMessage = null;
@@ -1047,6 +1111,7 @@ export function createStudioViewport(mountEl, opts = {}) {
 
   document.addEventListener('mcq:labs-theme', applyTheme);
   labelListeners.add(requestRender);
+  claimContext(contextSlot);
   applyTheme();
 
   return {
@@ -1059,6 +1124,8 @@ export function createStudioViewport(mountEl, opts = {}) {
     setActive(flag) {
       active = Boolean(flag);
       if (active) {
+        claimContext(contextSlot);
+        contextSlot.restore();
         lastTime = performance.now();
         resize();
         requestRender();
@@ -1113,6 +1180,8 @@ export function createStudioViewport(mountEl, opts = {}) {
       window.removeEventListener('resize', resize);
       document.removeEventListener('mcq:labs-theme', applyTheme);
       labelListeners.delete(requestRender);
+      const slot = liveContexts.indexOf(contextSlot);
+      if (slot !== -1) liveContexts.splice(slot, 1);
       grid.dispose();
       reducedMotion.removeEventListener('change', onMotionChange);
       document.removeEventListener('visibilitychange', onVisibilityChange);

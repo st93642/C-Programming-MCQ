@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -144,6 +145,15 @@ function versionEngineImport(source) {
   return source.replace(/(['"])(\.\/engine3d\.mjs)(['"])/g, `$1$2?v=${v}$3`);
 }
 
+function notModified(req, res, etag) {
+  res.setHeader('ETag', etag);
+  const header = String(req.headers['if-none-match'] || '');
+  const tags = header.split(',').map((t) => t.trim().replace(/^W\//, ''));
+  if (header.trim() !== '*' && !tags.includes(etag.replace(/^W\//, ''))) return false;
+  res.status(304).end();
+  return true;
+}
+
 export function createApp() {
   const app = express();
   app.disable('x-powered-by');
@@ -215,6 +225,8 @@ export function createApp() {
           }
           const rewritten = shouldVersionHtml ? versionAssetUrls(raw) : versionEngineImport(raw);
           const payload = Buffer.from(rewritten, 'utf8');
+          const hash = crypto.createHash('sha1').update(payload).digest('base64url');
+          if (notModified(req, res, `W/"${hash}${useGzip ? '-gz' : ''}"`)) return;
           res.setHeader('Content-Type', contentType);
           if (useGzip) {
             res.setHeader('Content-Encoding', 'gzip');
@@ -243,6 +255,8 @@ export function createApp() {
         next();
         return;
       }
+      const etag = `W/"${stat.size.toString(16)}-${stat.mtimeMs.toString(16)}-gz"`;
+      if (notModified(req, res, etag)) return;
       res.setHeader('Content-Type', contentType);
       res.setHeader('Content-Encoding', 'gzip');
       if (req.method === 'HEAD') { res.end(); return; }

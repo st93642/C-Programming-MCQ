@@ -423,6 +423,9 @@ test('all guided study path steps and all 26 labs include plain-English beginner
   for (const labId of labIds) {
     assert.ok(labsSrc.includes(`${labId}: { level:`), `Missing LAB_PLAIN_SUMMARIES entry for ${labId}`);
   }
+  const labsHtml = readText('labs.html');
+  assert.match(labsHtml, /id="labs-plain-level"/);
+  assert.match(labsHtml, /id="labs-plain-text"/);
 });
 
 

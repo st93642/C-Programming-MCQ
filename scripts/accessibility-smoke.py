@@ -1,5 +1,6 @@
 """Focused Chromium accessibility regressions. Requires Playwright for Python."""
 import os
+import re
 import socket
 import subprocess
 import time
@@ -115,7 +116,7 @@ try:
         print("PASS lab controls without WebGL")
 
         page = browser.new_page()
-        page.route("**/assets/labs3d/boot3d.mjs", lambda route: route.abort())
+        page.route(re.compile(r"/assets/labs3d/boot3d\.mjs(\?.*)?$"), lambda route: route.abort())
         page.goto(f"{base}/labs.html", wait_until="networkidle")
         assert page.locator("#lab-load-status").is_visible()
         page.close()

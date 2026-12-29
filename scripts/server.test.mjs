@@ -166,3 +166,28 @@ test('server bind config defaults to 0.0.0.0:3000 for containers and respects HO
   assert.equal(resolveBindPort({ PORT: '8080' }), 8080);
   assert.equal(resolveBindPort({ PORT: 'invalid' }), 3000);
 });
+
+test('ETag revalidation works for versioned and gzipped responses', async () => {
+  const server = await new Promise(resolve => {
+    const s = createApp().listen(0, '127.0.0.1', () => resolve(s));
+  });
+  try {
+    for (const path of ['/index.html', '/assets/theme.css', '/assets/labs3d/boot3d.mjs']) {
+      for (const encoding of ['identity', 'gzip']) {
+        const first = await request(server, path, 'GET', { 'Accept-Encoding': encoding });
+        assert.ok(first.headers.etag, path + ' ' + encoding);
+        const again = await request(server, path, 'GET', {
+          'Accept-Encoding': encoding, 'If-None-Match': first.headers.etag
+        });
+        assert.equal(again.status, 304);
+        assert.equal(again.rawLength, 0);
+        const stale = await request(server, path, 'GET', {
+          'Accept-Encoding': encoding, 'If-None-Match': 'W/"stale"'
+        });
+        assert.equal(stale.status, 200);
+      }
+    }
+  } finally {
+    await new Promise(resolve => server.close(resolve));
+  }
+});

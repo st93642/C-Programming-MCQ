@@ -351,8 +351,9 @@
 }
 
 .study-steps-list {
-  list-style: decimal;
-  padding-left: 1.35rem;
+  list-style: none;
+  counter-reset: study-step;
+  padding-left: 0;
   margin: 0.5rem 0 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -370,10 +371,35 @@
 }
 
 .study-steps-list li {
-  padding: 0.75rem 1rem;
+  position: relative;
+  counter-increment: study-step;
+  padding: 0.75rem 1rem 0.75rem 3rem;
   border-radius: var(--radius-control);
   border: 1px solid var(--border);
   background-color: var(--surface-soft);
+}
+
+.study-steps-list li::before {
+  content: counter(study-step);
+  position: absolute;
+  top: 1.4rem;
+  left: 0.85rem;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background-color: var(--accent-bg);
+  color: var(--accent-text);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.study-step-summary {
+  margin: 0.5rem 0 0.65rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 
 .study-hub .study-links,
@@ -382,6 +408,14 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 0.8rem;
+}
+
+.study-hub .study-step {
+  flex-wrap: nowrap;
+}
+
+.study-hub .study-step input {
+  flex-shrink: 0;
 }
 
 .study-hub .study-links {

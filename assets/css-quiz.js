@@ -198,8 +198,11 @@
       function renderDiagramHtml(diagram, label) {
         if (!diagram) return '';
         if (diagram.kind === 'svg') {
+          var svg = diagram.svg.replace('<text x="36" y="42">Word line (Select)</text>',
+            '<text x="140" y="42">Word line (Select)</text>').replace('<text x="196" y="76" text-anchor="middle"',
+            '<text x="204" y="78" text-anchor="start"');
           return '<figure class="diagram-figure">' +
-            diagram.svg +
+            svg +
             '<figcaption class="diagram-caption">' + escapeHtml(diagram.caption || 'Reconstructed diagram') + '</figcaption>' +
             '</figure>';
         }

@@ -66,12 +66,12 @@
 
   <main id="main" class="container">
     <section class="card soc-hero">
-      <span class="kicker">Module 04</span>
+      <span class="kicker">Module 04 &middot; Beginner-Friendly Security Reference</span>
       <h1>SOC Analyst Guide</h1>
-      <p>SIEM Query Cheatsheets, Log Analysis Playbooks, and Alert Triage Drills</p>
+      <p>Learn how Security Operations Centers (SOC) read system logs, search alerts with SIEM tools (Splunk, Elastic, Sentinel), and investigate real-world incidents step by step.</p>
       <div class="soc-search-row no-print">
         <label class="sr-only" for="soc-guide-search">Filter SOC guide sections and SIEM queries</label>
-        <input id="soc-guide-search" class="soc-search-input" type="search" placeholder="Filter sections, SPL/KQL queries, Event IDs, or MITRE IDs (e.g. 4625, Kerberoasting, Sentinel)...">
+        <input id="soc-guide-search" class="soc-search-input" type="search" placeholder="Search topics, log tools, or terms (e.g. Splunk, Linux logs, failed login 4625, Sentinel)...">
         <button id="soc-search-clear" type="button" class="btn btn-ghost" hidden>Clear</button>
         <span id="soc-search-status" class="soc-search-status" aria-live="polite">Showing all guide sections</span>
       </div>
@@ -79,6 +79,7 @@
         <a class="btn btn-primary" href="#triage-drills">Practice 6 Alert Triage Drills &darr;</a>
         <a class="btn btn-secondary" href="#soc-investigation">Start Guided Investigation &darr;</a>
         <a class="btn btn-ghost" href="#splunk">SIEM Cheatsheets &darr;</a>
+        <button type="button" class="btn btn-ghost" data-open-glossary data-glossary-category="security">Plain-English Glossary</button>
       </div>
     </section>
 

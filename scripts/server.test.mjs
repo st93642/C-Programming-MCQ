@@ -85,9 +85,11 @@ test('Express server serves study pages, security headers, gzip, and blocks inte
     assert.equal(dsa.status, 200);
     assert.match(dsa.body, /Data Structures &amp; Algorithms/);
 
+    assert.match(home.body, /href="assets\/theme\.css\?v=[a-z0-9]+"/);
+
     const css = await request(server, '/assets/theme.css');
     assert.equal(css.status, 200);
-    assert.equal(css.headers['cache-control'], 'public, max-age=3600');
+    assert.equal(css.headers['cache-control'], 'no-cache');
 
     const threeMod = await request(server, '/vendor/three/build/three.module.js');
     assert.equal(threeMod.status, 200);
@@ -99,6 +101,9 @@ test('Express server serves study pages, security headers, gzip, and blocks inte
     const license = await request(server, '/LICENSE');
     assert.equal(license.status, 200);
     assert.match(license.headers['content-type'] || '', /text\/plain/);
+
+    const favicon = await request(server, '/favicon.ico');
+    assert.equal(favicon.status, 200);
 
     const blockedServer = await request(server, '/server.js');
     assert.equal(blockedServer.status, 404);

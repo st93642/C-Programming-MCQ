@@ -1294,7 +1294,7 @@ function main() {
   if (cssQuestions) console.log(`Question bank computer-systems-structure-quiz.html: ${cssQuestions.length} items`);
 
   if (errors.length === 0) {
-    console.log('PASS: 0 errors.');
+    console.log('PASS: all checks passed.');
     process.exit(0);
   }
 

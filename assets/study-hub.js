@@ -257,17 +257,14 @@
       check.checked = state.completed[p][i];
       label.append(check, node('span', step.title));
       item.appendChild(label);
+      if (step.summary) {
+        item.appendChild(node('p', step.summary, 'study-step-summary'));
+      }
       check.addEventListener('change', function () {
         state.completed[p][i] = check.checked;
         state.last[p] = i;
         if (savePath()) pathStatus.textContent = 'Session progress saved.';
         renderPath();
-  window.addEventListener('storage', function () {
-    renderResumeBar();
-  });
-  window.addEventListener('study-progress-changed', function () {
-    renderResumeBar();
-  });
         content.querySelectorAll('input')[i].focus();
       });
       var links = node('div', null, 'study-links');
@@ -286,6 +283,12 @@
     state.selected = select.value;
     if (savePath()) pathStatus.textContent = 'Study path selected.';
     renderPath();
+  });
+  window.addEventListener('storage', function () {
+    renderResumeBar();
+  });
+  window.addEventListener('study-progress-changed', function () {
+    renderResumeBar();
   });
   renderPath();
 

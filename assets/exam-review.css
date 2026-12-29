@@ -43,6 +43,25 @@
       gap: 0.5rem;
     }
 
+    @media (max-width: 640px) {
+      .exam-topic-row {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 0.15rem;
+      }
+
+      .exam-topic-row::-webkit-scrollbar {
+        display: none;
+      }
+
+      .exam-topic-row .topic-btn {
+        flex: 0 0 auto;
+        white-space: nowrap;
+      }
+    }
+
     .topic-btn {
       display: inline-flex;
       align-items: center;

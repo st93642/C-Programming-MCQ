@@ -18,6 +18,7 @@ const PUBLIC_FILES = new Set([
   '/dsa.html',
   '/labs.html',
   '/LICENSE',
+  '/favicon.ico',
 ]);
 
 const COMPRESSIBLE_TYPES = new Map([
@@ -29,6 +30,18 @@ const COMPRESSIBLE_TYPES = new Map([
   ['.svg', 'image/svg+xml'],
 ]);
 
+const THREE_BUILD_DIR = path.resolve(ROOT_DIR, 'node_modules/three/build');
+const THREE_JSM_DIR = path.resolve(ROOT_DIR, 'node_modules/three/examples/jsm');
+
+function confinePath(baseDir, relPath) {
+  const resolvedBase = path.resolve(baseDir);
+  const resolvedTarget = path.resolve(resolvedBase, relPath);
+  if (resolvedTarget !== resolvedBase && !resolvedTarget.startsWith(resolvedBase + path.sep)) {
+    return null;
+  }
+  return resolvedTarget;
+}
+
 function resolveAllowedDiskPath(reqPath) {
   let decoded;
   try {
@@ -37,14 +50,14 @@ function resolveAllowedDiskPath(reqPath) {
     return null;
   }
   const normalized = path.posix.normalize(decoded);
-  if (normalized === '/') return path.join(ROOT_DIR, 'index.html');
+  if (normalized === '/') return confinePath(ROOT_DIR, 'index.html');
   if (normalized.startsWith('/vendor/three/build/')) {
-    return path.join(ROOT_DIR, 'node_modules/three/build', normalized.slice('/vendor/three/build/'.length));
+    return confinePath(THREE_BUILD_DIR, normalized.slice('/vendor/three/build/'.length));
   }
   if (normalized.startsWith('/vendor/three/examples/jsm/')) {
-    return path.join(ROOT_DIR, 'node_modules/three/examples/jsm', normalized.slice('/vendor/three/examples/jsm/'.length));
+    return confinePath(THREE_JSM_DIR, normalized.slice('/vendor/three/examples/jsm/'.length));
   }
-  return path.join(ROOT_DIR, normalized.slice(1));
+  return confinePath(ROOT_DIR, normalized.slice(1));
 }
 
 export function isAllowedPath(reqPath) {
@@ -106,6 +119,31 @@ export function encodingQuality(header) {
   };
 }
 
+function assetVersion(relPath) {
+  try {
+    const stat = fs.statSync(path.join(ROOT_DIR, relPath));
+    return Math.floor(stat.mtimeMs).toString(36);
+  } catch {
+    return '';
+  }
+}
+
+function versionAssetUrls(html) {
+  return html.replace(
+    /(\b(?:href|src)=["'])(assets\/[^"'?#]+\.(?:css|js|mjs))(["'])/g,
+    (match, prefix, relPath, suffix) => {
+      const v = assetVersion(relPath);
+      return v ? `${prefix}${relPath}?v=${v}${suffix}` : match;
+    },
+  );
+}
+
+function versionEngineImport(source) {
+  const v = assetVersion('assets/labs3d/engine3d.mjs');
+  if (!v) return source;
+  return source.replace(/(['"])(\.\/engine3d\.mjs)(['"])/g, `$1$2?v=${v}$3`);
+}
+
 export function createApp() {
   const app = express();
   app.disable('x-powered-by');
@@ -125,7 +163,7 @@ export function createApp() {
       return;
     }
 
-    if (req.path.startsWith('/assets/') || req.path.startsWith('/vendor/')) {
+    if (req.path.startsWith('/vendor/')) {
       res.setHeader('Cache-Control', 'public, max-age=3600');
     } else {
       res.setHeader('Cache-Control', 'no-cache');
@@ -146,6 +184,13 @@ export function createApp() {
     }
     const ext = path.extname(filePath).toLowerCase();
     const contentType = COMPRESSIBLE_TYPES.get(ext);
+    const shouldVersionHtml = ext === '.html' && !req.headers.range;
+    const shouldVersionEngineImport =
+      ext === '.mjs' &&
+      req.path.startsWith('/assets/labs3d/') &&
+      req.path !== '/assets/labs3d/engine3d.mjs' &&
+      !req.headers.range;
+
     fs.stat(filePath, (statErr, stat) => {
       if (statErr || !stat.isFile()) {
         next();
@@ -157,6 +202,39 @@ export function createApp() {
       const useGzip = canGzip && quality.gzip > 0 &&
         (!quality.identityExplicit || quality.gzip >= quality.identity) &&
         (!req.headers.range || quality.identity === 0);
+
+      if (shouldVersionHtml || shouldVersionEngineImport) {
+        if (!useGzip && quality.identity === 0) {
+          res.status(406).type('text/plain').send('No acceptable encoding');
+          return;
+        }
+        fs.readFile(filePath, 'utf8', (readErr, raw) => {
+          if (readErr) {
+            next(readErr);
+            return;
+          }
+          const rewritten = shouldVersionHtml ? versionAssetUrls(raw) : versionEngineImport(raw);
+          const payload = Buffer.from(rewritten, 'utf8');
+          res.setHeader('Content-Type', contentType);
+          if (useGzip) {
+            res.setHeader('Content-Encoding', 'gzip');
+            if (req.method === 'HEAD') { res.end(); return; }
+            zlib.gzip(payload, { level: 6 }, (gzErr, compressed) => {
+              if (gzErr) {
+                res.destroy();
+                return;
+              }
+              res.end(compressed);
+            });
+            return;
+          }
+          res.setHeader('Content-Length', payload.length);
+          if (req.method === 'HEAD') { res.end(); return; }
+          res.end(payload);
+        });
+        return;
+      }
+
       if (!useGzip) {
         if (quality.identity === 0) {
           res.status(406).type('text/plain').send('No acceptable encoding');

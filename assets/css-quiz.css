@@ -341,22 +341,21 @@
 
     .result-item {
       border: 1px solid var(--border);
-      border-left-width: 4px;
       border-radius: var(--radius-card);
       background-color: var(--surface);
-      padding: 1rem 1.1rem;
+      padding: 1rem 1.15rem;
     }
 
     .result-item.is-correct {
-      border-left-color: var(--success-solid);
+      border-color: var(--success-border);
     }
 
     .result-item.is-incorrect {
-      border-left-color: var(--error-solid);
+      border-color: var(--error-border);
     }
 
     .result-item.is-unanswered {
-      border-left-color: var(--note-text);
+      border-color: var(--note-border);
     }
 
     .result-meta {

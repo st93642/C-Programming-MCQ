@@ -66,10 +66,23 @@
         '<ul class="quick-search-results" id="quick-search-results" role="listbox" aria-label="Search results"></ul>' +
         '<div class="quick-search-foot">' +
           '<span id="quick-search-count" role="status" aria-live="polite"></span>' +
-          '<span><kbd>Up</kbd>/<kbd>Down</kbd> select &middot; <kbd>Enter</kbd> open &middot; <kbd>Esc</kbd> close</span>' +
+          '<span class="quick-search-foot-right">' +
+            '<button type="button" class="quick-search-glossary-btn" id="quick-search-glossary-btn">Plain-English Glossary</button>' +
+            '<span><kbd>Up</kbd>/<kbd>Down</kbd> select &middot; <kbd>Enter</kbd> open &middot; <kbd>Esc</kbd> close</span>' +
+          '</span>' +
         '</div>' +
       '</div>';
     document.body.appendChild(dialog);
+    var glossaryBtn = document.getElementById('quick-search-glossary-btn');
+    if (glossaryBtn) {
+      glossaryBtn.addEventListener('click', function () {
+        var currentQuery = input ? input.value.trim() : '';
+        if (dialog.open) dialog.close();
+        if (window.compendiumGlossary && typeof window.compendiumGlossary.open === 'function') {
+          window.compendiumGlossary.open({ query: currentQuery });
+        }
+      });
+    }
 
     var input = document.getElementById('quick-search-input');
     var closeBtn = document.getElementById('quick-search-close');

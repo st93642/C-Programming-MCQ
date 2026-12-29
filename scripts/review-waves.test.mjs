@@ -371,3 +371,58 @@ test('theme.js exposes window.mcqMotion override and keeps prefers-reduced-motio
   assert.equal(mql2.matches, true);
 });
 
+test('plain-English glossary filters accurately and links only to real destinations', () => {
+  const glossarySrc = readText('assets/glossary.js');
+  const ctx = { window: {} };
+  ctx.globalThis = ctx.window;
+  vm.runInNewContext(glossarySrc, ctx);
+  const api = ctx.window.compendiumGlossary;
+  assert.ok(api && Array.isArray(api.TERMS) && api.TERMS.length >= 20);
+
+  const validCats = new Set(api.CATEGORIES.map((c) => c.id));
+  const labsHtml = readText('labs.html');
+  const dsaStudio = readText('assets/dsa-studio.mjs');
+
+  for (const item of api.TERMS) {
+    assert.ok(item.id && item.term && item.short && item.plain && item.analogy, `Missing fields on ${item.id}`);
+    assert.ok(validCats.has(item.category), `Unknown category ${item.category} on ${item.id}`);
+    const url = new URL(item.href, 'http://localhost/');
+    const targetPath = path.join(ROOT, url.pathname.replace(/^\//, ''));
+    assert.ok(fs.existsSync(targetPath), `Missing glossary link target: ${item.href}`);
+    if (url.pathname === '/labs.html' && url.hash) {
+      const labId = url.hash.slice(1).replace(/^panel-/, '');
+      assert.ok(labsHtml.includes(`data-lab="${labId}"`), `Unknown lab in glossary href: ${item.href}`);
+    }
+    if (url.pathname === '/dsa.html' && url.hash.startsWith('#ch-')) {
+      assert.ok(dsaStudio.includes(`id: '${url.hash.slice(1)}'`), `Unknown DSA chapter in glossary href: ${item.href}`);
+    }
+  }
+
+  const ptrMatches = api.filterTerms('pointer', 'all');
+  assert.ok(ptrMatches.some((t) => t.id === 'pointer'));
+  const secMatches = api.filterTerms('', 'security');
+  assert.ok(secMatches.length >= 2 && secMatches.every((t) => t.category === 'security'));
+  assert.equal(api.filterTerms('xyznonexistentterm123', 'all').length, 0);
+});
+
+test('all guided study path steps and all 26 labs include plain-English beginner summaries', () => {
+  const pathsSrc = readText('assets/study-paths.js');
+  const ctx = { window: {} };
+  vm.runInNewContext(pathsSrc, ctx);
+  for (const [id, pathObj] of Object.entries(ctx.window.studyPaths)) {
+    for (const step of pathObj.steps) {
+      assert.ok(typeof step.summary === 'string' && step.summary.trim().length > 20, `${id}: "${step.title}" missing summary`);
+    }
+  }
+
+  const labsSrc = readText('assets/labs.js');
+  const idListMatch = labsSrc.match(/var\s+LAB_IDS\s*=\s*(\[[^\]]+\])/);
+  assert.ok(idListMatch, 'LAB_IDS array must exist in assets/labs.js');
+  const labIds = vm.runInNewContext(idListMatch[1]);
+  assert.equal(labIds.length, 26);
+  for (const labId of labIds) {
+    assert.ok(labsSrc.includes(`${labId}: { level:`), `Missing LAB_PLAIN_SUMMARIES entry for ${labId}`);
+  }
+});
+
+

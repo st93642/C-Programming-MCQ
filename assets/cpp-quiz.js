@@ -758,8 +758,19 @@
           roving.sync(navButtons[state.currentQuestion]);
 
           var activeBtn = navButtons[state.currentQuestion];
-          if (activeBtn && !activeBtn.hidden && typeof activeBtn.scrollIntoView === 'function') {
-            activeBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          if (activeBtn && !activeBtn.hidden) {
+            var gridWrap = activeBtn.closest('.question-grid-wrap');
+            if (gridWrap) {
+              var btnTop = activeBtn.offsetTop;
+              var btnBottom = btnTop + activeBtn.offsetHeight;
+              var viewTop = gridWrap.scrollTop;
+              var viewBottom = viewTop + gridWrap.clientHeight;
+              if (btnTop < viewTop) {
+                gridWrap.scrollTop = Math.max(0, btnTop - 4);
+              } else if (btnBottom > viewBottom) {
+                gridWrap.scrollTop = btnBottom - gridWrap.clientHeight + 4;
+              }
+            }
           }
 
           var isFiltered = state.categoryFilter !== 'all' || state.statusFilter !== 'all' || searchQuery !== '';

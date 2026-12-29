@@ -532,11 +532,22 @@
     updateMotionToggles(readMotionPref());
   }
 
+  function ensureGlossaryLoaded() {
+    if (window.compendiumGlossary) return;
+    if (typeof document.createElement !== 'function' || !document.body) return;
+    if (typeof document.querySelector === 'function' && document.querySelector('script[src$="assets/glossary.js"]')) return;
+    var s = document.createElement('script');
+    s.src = 'assets/glossary.js';
+    s.defer = true;
+    document.body.appendChild(s);
+  }
+
   // Sync toggle buttons and dynamic header height once DOM is parsed
   function initButtons() {
     updateToggles(readPref());
     initMotionToggle();
     updateMotionToggles(readMotionPref());
+    ensureGlossaryLoaded();
     syncHeaderHeight();
     var header = document.querySelector('.site-header');
     if (header && typeof ResizeObserver === 'function') {

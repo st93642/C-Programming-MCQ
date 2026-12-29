@@ -14,9 +14,23 @@ if (manifest.status !== 0) {
   process.exit(manifest.status ?? 1);
 }
 
+const verbose = process.argv.includes('--verbose');
 const suites = Object.keys(TEST_SUITES);
 const run = spawnSync(process.execPath, ['--test', ...suites], {
   cwd: ROOT,
-  stdio: 'inherit',
+  encoding: 'utf8',
+  stdio: verbose ? 'inherit' : 'pipe',
 });
+if (!verbose) {
+  if (run.status === 0) {
+    const out = String(run.stdout || '');
+    const passMatch = out.match(/^# pass (\d+)/m);
+    const totalMatch = out.match(/^# tests (\d+)/m);
+    const passed = passMatch ? Number(passMatch[1]) : (totalMatch ? Number(totalMatch[1]) : suites.length);
+    console.log(`PASS: ${passed} tests passed across ${suites.length} suites.`);
+  } else {
+    if (run.stdout) process.stdout.write(run.stdout);
+    if (run.stderr) process.stderr.write(run.stderr);
+  }
+}
 process.exit(run.status ?? 1);

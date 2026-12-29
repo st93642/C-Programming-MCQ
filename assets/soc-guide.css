@@ -43,6 +43,7 @@
         width: 100%;
         justify-content: center;
         text-align: center;
+        white-space: normal;
         padding-left: 0.75rem;
         padding-right: 0.75rem;
         font-size: 0.84rem;
@@ -50,6 +51,12 @@
 
       .soc-hero-actions .btn-secondary {
         grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .soc-hero-actions {
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 

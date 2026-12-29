@@ -239,6 +239,14 @@ export function initCpu3dLab(panel, helpers) {
       { id: 'L2', x: 0.0, w: 2.8, body: sceneColors.primaryDeep, accent: sceneColors.primaryLight, title: 'L2 Cache (256KB)', sub: '14 cycles', desc: 'Unified per-core mid-level cache (~14 cycles) backing L1 misses.' },
       { id: 'DRAM', x: 3.4, w: 3.1, body: sceneColors.orangeDeep, accent: sceneColors.orangeLight, title: 'Main DRAM (GBs)', sub: '100+ cycles', desc: 'Off-chip dynamic RAM (~100-200 cycles). High latency penalty when spatial locality fails.' }
     ];
+    const cacheLift = 0.9;
+    const deck = new THREE.Mesh(
+      new THREE.BoxGeometry(10.2, cacheLift, 2.0),
+      new THREE.MeshStandardMaterial({ color: sceneColors.neutralMid, roughness: 0.6, metalness: 0.2 })
+    );
+    deck.position.set(0.3, 0.24 + cacheLift / 2, -1.65);
+    deck.receiveShadow = true;
+    dieGroup.add(deck);
     for (let i = 0; i < cacheMeta.length; i++) {
       const c = cacheMeta[i];
       const slab = createCompositeSlab({
@@ -257,7 +265,7 @@ export function initCpu3dLab(panel, helpers) {
           detail: c.desc
         }
       });
-      slab.position.set(c.x, 0.24, -1.65);
+      slab.position.set(c.x, 0.24 + cacheLift, -1.65);
       dieGroup.add(slab);
       cacheSlots[c.id] = { x: c.x, z: -1.65, mesh: slab };
       pickables.push(slab);
@@ -293,7 +301,7 @@ export function initCpu3dLab(panel, helpers) {
         s.mesh.position.y = 0.24 + exploded * 0.75;
       });
       Object.values(cacheSlots).forEach((c) => {
-        c.mesh.position.y = 0.24 + exploded * 1.15;
+        c.mesh.position.y = 0.24 + cacheLift + exploded * 1.15;
       });
       dynamicGroup.position.y = exploded * 0.75;
 
@@ -358,7 +366,7 @@ export function initCpu3dLab(panel, helpers) {
       // Create 3D request beam from MEM stage straight to active cache bank (L1, L2, or DRAM)
       const beamColor = access.tier === 'L1' ? sceneColors.teal : access.tier === 'L2' ? sceneColors.primary : sceneColors.orange;
       const start = new THREE.Vector3(stageSlots.MEM.x, 1.0, 1.15);
-      const end = new THREE.Vector3(targetCache.x, 1.05, -1.65);
+      const end = new THREE.Vector3(targetCache.x, 1.95, -1.65);
       const tube = createCurvedTube(start, end, { color: beamColor, arcHeight: 1.35, radius: 0.075 });
       dynamicGroup.add(tube);
 

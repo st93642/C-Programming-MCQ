@@ -171,7 +171,7 @@ export function initNet3dLab(panel, helpers) {
       }
 
       for (let i = 0; i < layerMeshes.length; i++) {
-        const y = 0.38 + i * (0.78 + exploded * 0.58);
+        const y = 0.72 + i * (0.95 + exploded * 0.58);
         layerMeshes[i].position.y = THREE.MathUtils.damp(layerMeshes[i].position.y, y, 9, dt);
         if (Math.abs(layerMeshes[i].position.y - y) > 0.005) animating = true;
       }
@@ -266,8 +266,8 @@ export function initNet3dLab(panel, helpers) {
       const layer = revLayers[i];
       const pal = NET_COLORS[layer.state] || NET_COLORS.active;
       const slab = createCompositeSlab({
-        width: 2.85 - i * 0.14,
-        height: 0.56,
+        width: 3.3 - i * 0.12,
+        height: 0.8,
         depth: 1.85 - i * 0.08,
         bodyColor: pal.body,
         accentColor: pal.accent,
@@ -283,14 +283,14 @@ export function initNet3dLab(panel, helpers) {
           detail: layer.sub
         }
       });
-      const y = 0.38 + i * (0.78 + exploded * 0.58);
+      const y = 0.72 + i * (0.95 + exploded * 0.58);
       slab.position.set(0, y, 0);
       dynamicGroup.add(slab);
       layerMeshes.push(slab);
       pickables.push(slab);
     }
 
-    const topY = 0.38 + (revLayers.length - 1) * (0.78 + exploded * 0.58) + 0.95;
+    const topY = 0.72 + (revLayers.length - 1) * (0.95 + exploded * 0.58) + 1.2;
     labels.push({
       title: step.packetTitle,
       sub: step.packetSub,

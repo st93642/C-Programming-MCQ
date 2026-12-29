@@ -4,8 +4,8 @@
     "Ubuntu clang version 21.1.8 (6ubuntu1)"
   ],
   "fingerprints": {
-    "reports/example-audit.json": "a067c6080691170a8e0804020aa32125b175c106ea3d5a96bbf1a0cd24ba5bec",
-    "reports/example-audit-clang.json": "8d342a047d5b4441f8da4f5956de2902dda2144b010198c49fee9eacedfe6294",
+    "reports/example-audit.json": "af46ee2cc839e70736588c3e6653aa9eda5abd90ed3c359eae468babb504280d",
+    "reports/example-audit-clang.json": "ff569989914cbf8004d599d72b638d53acf61e9990b6d8003023ba406e831f73",
     "reports/lab-module-audit.json": "f350cb7428258c51ca55cf127482bb9730dc12b14a85829b69113e31ab3d41a9",
     "reports/lab-module-audit-clang.json": "34419ff0c86682fa567a96dc35013bf4dd807e87d54e851850b32ed52b19a8ba",
     "scripts/example-toolchain-comparison.mjs": "32e7d3ab0edd25853f5bd21342195e17a15b19ee063d139656b607eda91456c1"

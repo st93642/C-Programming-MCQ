@@ -1128,11 +1128,11 @@ function initDsaStudio() {
             COMPLEXITY_MATRIX.map((r) =>
               '<tr>' +
                 `<td><code>${L.esc(r.ds)}</code></td>` +
-                `<td>${L.esc(r.access)}</td>` +
-                `<td>${L.esc(r.search)}</td>` +
-                `<td>${L.esc(r.insert)}</td>` +
-                `<td>${L.esc(r.erase)}</td>` +
-                `<td>${L.esc(r.space)}</td>` +
+                `<td data-label="Access">${L.esc(r.access)}</td>` +
+                `<td data-label="Search">${L.esc(r.search)}</td>` +
+                `<td data-label="Insert">${L.esc(r.insert)}</td>` +
+                `<td data-label="Delete">${L.esc(r.erase)}</td>` +
+                `<td data-label="Space">${L.esc(r.space)}</td>` +
               '</tr>'
             ).join('') +
           '</tbody>' +
@@ -1752,7 +1752,7 @@ function initDsaStudio() {
           '<div class="dsa-anim-controls">' +
             '<label class="dsa-slider-group" for="anim-hash-key">' +
               '<span>Key:</span>' +
-              '<input type="number" id="anim-hash-key" value="32" min="1" max="999" style="width:4.8rem;min-height:2.1rem;padding:0.2rem 0.45rem;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text)">' +
+              '<input type="number" id="anim-hash-key" value="32" min="1" max="999">' +
             '</label>' +
             '<button type="button" class="btn btn-primary lab3d-btn-sm" id="anim-hash-insert">Insert Key</button>' +
             '<button type="button" class="btn btn-secondary lab3d-btn-sm" id="anim-hash-trigger">Insert 2 More (Trigger Rehash)</button>' +

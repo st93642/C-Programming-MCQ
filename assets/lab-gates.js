@@ -216,7 +216,7 @@
     var outLabel = (circuit.outputs.length > 1 ? 'outputs ' : 'output ') + outParts.join(', ');
 
     return (
-      '<svg class="lab-canvas lab-svg-gate" viewBox="0 0 ' + W + ' ' + H + '" role="img" ' +
+      '<svg class="lab-canvas lab-svg-gate" viewBox="36 0 ' + (W - 80) + ' ' + H + '" role="img" ' +
       'aria-label="Logic circuit diagram for ' + L.esc(circuit.label) + ', ' + L.esc(inLabel) + ', ' + L.esc(outLabel) + '">' +
         L.svgGridDefs('gate-grid-' + circuit.id, pal) +
         '<rect width="' + W + '" height="' + H + '" rx="10" fill="' + pal.canvasBg + '"></rect>' +
@@ -298,6 +298,7 @@
         '<div class="lab-split">' +
           '<div class="lab-subcard">' +
             '<h3 class="lab-subcard-title">Live Schematic</h3>' +
+            '<p class="gate-scroll-hint">Swipe sideways to see the whole circuit.</p>' +
             '<div class="lab-scroll" tabindex="0" role="region" aria-label="Scrollable logic gate schematic">' +
               buildCircuitSvg(circuit, state.a, state.b) +
             '</div>' +

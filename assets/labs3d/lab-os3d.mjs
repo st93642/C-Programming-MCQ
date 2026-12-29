@@ -370,8 +370,9 @@ export function initOs3dLab(panel, helpers) {
       addArc(POS.pt, targetRam, sceneColors.primary, 0.95, 0.45);
     } else {
       addArc(POS.cpu, POS.pt, sceneColors.amber, 1.15, 0);
-      addArc(POS.pt, POS.swap, sceneColors.red, 0.85, 0.25);
-      addArc(POS.swap, targetRam, sceneColors.amber, 1.1, 0.55);
+      const side = new THREE.Vector3(-1.15, 0, 0);
+      addArc(POS.pt.clone().add(side), POS.swap.clone().add(side), sceneColors.red, 0.85, 0.25);
+      addArc(POS.swap.clone().add(new THREE.Vector3(1.1, 0, 0)), targetRam, sceneColors.amber, 1.1, 0.55);
     }
 
     viewport.setContinuous(true);

@@ -1,5 +1,6 @@
     /* Page-specific styles for C/C++ Interview Questions Quiz (DM tokens) */
     .quiz-layout {
+      --sidebar-width: 20.5rem;
       align-items: start;
     }
 

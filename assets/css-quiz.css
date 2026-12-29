@@ -46,6 +46,10 @@
       color: var(--text);
     }
 
+    .layout {
+      --sidebar-width: 20.5rem;
+    }
+
     .sidebar-panel {
       background-color: var(--surface);
       border: 1px solid var(--border);
@@ -460,5 +464,11 @@
       .question-nav-footer,
       .sidebar-backdrop {
         display: none !important;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .stat-box {
+        padding: 0.75rem;
       }
     }

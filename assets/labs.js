@@ -306,12 +306,54 @@
     }
   }
 
+  var LAB_PLAIN_SUMMARIES = {
+    memory3d: { level: 'Start Here', text: 'See where local variables live (the stack) versus dynamic data (the heap), and how C++ cleans them up.' },
+    oop3d: { level: 'Core C++', text: 'See how C++ objects lay out member fields in memory and pick the right virtual function at runtime.' },
+    stl3d: { level: 'Start Here', text: 'Compare how std::vector, std::deque, std::unordered_map, and std::list store data and grow in memory.' },
+    templ3d: { level: 'Core C++', text: 'Watch the difference between copying a whole buffer and moving its pointer in O(1), plus compile-time constexpr.' },
+    cpp203d: { level: 'Modern C++', text: 'Explore C++20/23 tools like Concepts, lazy Ranges pipelines, Coroutines, std::span, and std::expected.' },
+    comp3d: { level: 'Core C++', text: 'Follow source code from preprocessing and compiling to object files (.o), linking, and shared libraries.' },
+    optimizer: { level: 'Core C++', text: 'Watch a compiler simplify constant expressions, reuse repeated work, and remove dead code safely.' },
+    conc3d: { level: 'Core C++', text: 'See how two threads collide on shared variables, why deadlocks freeze programs, and how locks prevent races.' },
+    cpu3d: { level: 'Start Here', text: 'Step through a 5-stage CPU pipeline to see data hazards, forwarding bypasses, and L1/L2/RAM cache speedups.' },
+    sched3d: { level: 'Systems & OS', text: 'Compare how an operating system shares the CPU using FCFS, Shortest Job First, Round-Robin, and Priority.' },
+    os3d: { level: 'Systems & OS', text: 'Trace how virtual memory addresses translate through the TLB and page table into physical RAM frames.' },
+    allocator: { level: 'Systems & OS', text: 'Allocate and free heap blocks, compare placement policies, and see how splitting and merging affect fragmentation.' },
+    linux3d: { level: 'Systems & OS', text: 'Inspect Linux kernel building blocks: fork() Copy-on-Write, pipes, epoll event loops, and container namespaces.' },
+    net3d: { level: 'Net & SOC', text: 'Watch TCP handshakes, packet headers from Ethernet to HTTP, TLS 1.3 key exchange, and congestion recovery.' },
+    route3d: { level: 'Net & SOC', text: 'Follow how routers pick the longest CIDR prefix match, rewrite MAC addresses, resolve DNS, and apply NAT.' },
+    ds3d: { level: 'Start Here', text: 'Interact with self-balancing AVL trees, Min-Heaps, Dijkstra shortest paths, and classic sorting algorithms.' },
+    graph3d: { level: 'DSA', text: 'Step through BFS shortest hops, DFS cycle detection, Kruskal minimum spanning trees, and topological sort.' },
+    astar: { level: 'Start Here', text: 'Edit walls on a grid to compare how A*, Dijkstra, and greedy search balance distance traveled against estimates.' },
+    dp3d: { level: 'DSA', text: 'Build Dynamic Programming tables cell by cell for 0/1 Knapsack, LCS, Coin Change, and memoized recursion.' },
+    pat3d: { level: 'DSA', text: 'Explore Prefix Tries, Segment Trees, Sliding Window pointers, and overflow-safe Binary Search.' },
+    advdsa3d: { level: 'Advanced DSA', text: 'Trace Union-Find path compression, Bellman-Ford negative cycles, Floyd-Warshall, and Edmonds-Karp Max-Flow.' },
+    soc3d: { level: 'Net & SOC', text: 'Watch simulated network attacks hit enterprise hosts, toggle WAF/EDR defenses, and inspect SIEM detection queries.' },
+    pointers: { level: 'Start Here', text: 'Step line by line through memory addresses, pointer arithmetic, array decay, and use-after-free bugs.' },
+    bits: { level: 'Start Here', text: 'Toggle individual bits in 8-bit registers to see binary math, two\'s complement negatives, shifts, and masks.' },
+    gates: { level: 'Start Here', text: 'Flip inputs on all 7 logic gates, a binary Half-Adder, and NAND-only circuits with live truth tables.' },
+    trace: { level: 'Start Here', text: 'Trace C++ operator precedence, short-circuit evaluation, loop complexity, and STL container growth.' }
+  };
+
+  function getPlainSummary(id) {
+    return LAB_PLAIN_SUMMARIES[id] || LAB_PLAIN_SUMMARIES.memory3d;
+  }
+
   function syncPickerSummary(id) {
     var tab = document.getElementById('tab-' + id);
     var titleEl = tab && tab.querySelector('.lab-tab-title');
     var labelEl = document.getElementById('labs-active-label');
     if (labelEl && titleEl) {
       labelEl.textContent = 'Active lab: ' + titleEl.textContent.trim();
+    }
+    var summary = getPlainSummary(id);
+    var levelEl = document.getElementById('labs-plain-level');
+    var textEl = document.getElementById('labs-plain-text');
+    if (levelEl && summary) {
+      levelEl.textContent = summary.level;
+    }
+    if (textEl && summary) {
+      textEl.textContent = summary.text;
     }
     var trackJump = document.getElementById('labs-track-jump');
     if (trackJump) {

@@ -501,6 +501,9 @@ html[data-motion="reduce"] .lab-tab:hover {
 
 .code-txt {
   flex: 1 1 auto;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 /* Narration / aria-live box */
@@ -1869,10 +1872,6 @@ html[data-motion="reduce"] .lab3d-dock-wrap {
   overflow-x: hidden;
 }
 
-.lab-panel .code-txt {
-  min-width: 0;
-}
-
 .lab-meta-inline,
 .lab-tab-tag-3d {
   font-size: max(0.75rem, 12px);
@@ -2101,5 +2100,53 @@ html[data-motion="reduce"] .optimizer-edge.is-active { animation: none; }
 
   #panel-trace .segmented button {
     white-space: normal;
+  }
+}
+@media (max-width: 600px) {
+  .lab-stack-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .lab-stack-table,
+  .lab-stack-table tbody {
+    display: block;
+  }
+
+  .lab-stack-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem 0.75rem;
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .lab-stack-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .lab-stack-table tbody tr:hover {
+    background-color: var(--surface-subtle);
+  }
+
+  .lab-stack-table td {
+    padding: 0;
+    border-bottom: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .lab-stack-table td:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .lab-stack-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
   }
 }

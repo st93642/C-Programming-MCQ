@@ -466,10 +466,8 @@
   }
 }
 
-.dsa-code-block .code-line,
-.dsa-code-block .code-txt {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+.dsa-code-block .code-line {
+  white-space: normal;
   min-width: 0;
 }
 
@@ -648,50 +646,34 @@
   font-size: 0.75rem;
 }
 
-.dsa-kmp-strip {
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  gap: 0.5rem;
-  padding: 0.35rem 0 0.25rem;
-}
-
-.dsa-kmp-text-cell {
-  flex: 0 0 2.02rem;
-  width: 2.02rem;
-  min-height: 2.95rem;
-}
-
+.dsa-kmp-text-cell,
 .dsa-kmp-pat-cell {
-  flex: 0 0 2.6rem;
-  width: 2.6rem;
+  width: 100%;
   min-height: 3.3rem;
+  padding: 0.5rem 0.75rem;
+  white-space: nowrap;
 }
 
-.dsa-kmp-strip .dsa-mem-val {
+.kmp-track .dsa-mem-val {
   font-size: 0.9rem;
 }
 
 .kmp-track {
-  overflow-x: auto;
-  max-width: 100%;
-  padding: 0.5rem 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.25rem, 1fr));
+  gap: 1.25rem 0.5rem;
+  padding: 1rem 0.75rem 0.75rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-control);
 }
-.kmp-track-inner { width: max-content; min-width: 100%; }
-.kmp-track .dsa-kmp-strip {
-  width: max-content;
-  overflow: visible;
-  gap: 0.5rem;
+.kmp-slot {
+  display: grid;
+  grid-template-rows: auto auto;
+  align-content: start;
+  gap: 0.85rem;
 }
-.kmp-track .dsa-kmp-text-cell, .kmp-track .dsa-kmp-pat-cell {
-  flex: 0 0 2.5rem;
-  width: 2.5rem;
-  padding: 0.4rem 0.25rem;
-}
-.kmp-track #anim-kmp-pat {
-  margin-left: calc(var(--kmp-shift, 0) * 3rem);
-  transition: margin-left 180ms ease;
+.kmp-blank {
+  min-height: 3.3rem;
 }
 .dsa-kmp-practice {
   margin-top: 1.5rem;
@@ -714,10 +696,8 @@
 .kmp-worked { margin: 1rem 0; }
 .kmp-worked summary { cursor: pointer; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
-  html:not([data-motion="full"]) .kmp-track #anim-kmp-pat,
   html:not([data-motion="full"]) .kmp-track .dsa-mem-cell { transition: none; }
 }
-html[data-motion="reduce"] .kmp-track #anim-kmp-pat,
 html[data-motion="reduce"] .kmp-track .dsa-mem-cell { transition: none; }
 
 /* Hash Table buckets */

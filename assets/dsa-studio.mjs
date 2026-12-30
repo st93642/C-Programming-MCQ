@@ -1968,16 +1968,11 @@ function initDsaStudio() {
             '<span class="dsa-race-title">KMP Linear Scan &amp; LPS (pi[]) Fallback Table</span>' +
             '<span class="dsa-race-stats" id="anim-kmp-meta"></span>' +
           '</div>' +
-          '<div class="kmp-track" tabindex="0" role="region" aria-label="Text and aligned pattern">' +
-            '<div class="kmp-track-inner">' +
-              '<div class="dsa-mem-row dsa-kmp-strip" id="anim-kmp-text"></div>' +
-              '<div class="dsa-race-head">' +
-                '<span class="dsa-race-title">Pattern · LPS per character</span>' +
-                '<span class="dsa-race-stats" id="anim-kmp-lps-summary"></span>' +
-              '</div>' +
-              '<div class="dsa-mem-row dsa-kmp-strip" id="anim-kmp-pat"></div>' +
-            '</div>' +
+          '<div class="dsa-race-head">' +
+            '<span class="dsa-race-title">Text on top · Pattern and LPS below</span>' +
+            '<span class="dsa-race-stats" id="anim-kmp-lps-summary"></span>' +
           '</div>' +
+          '<div class="kmp-track" id="anim-kmp-text" role="group" aria-label="Text and aligned pattern"></div>' +
           '<p class="dsa-chapter-intro" id="anim-kmp-desc" style="margin:0.55rem 0 0"></p>' +
           '<div class="dsa-anim-controls">' +
             '<button type="button" class="btn btn-primary lab3d-btn-sm" id="anim-kmp-play">Play</button>' +
@@ -2002,7 +1997,6 @@ function initDsaStudio() {
 
     const metaEl = document.getElementById('anim-kmp-meta');
     const textEl = document.getElementById('anim-kmp-text');
-    const patEl = document.getElementById('anim-kmp-pat');
     const lpsSumEl = document.getElementById('anim-kmp-lps-summary');
     const descEl = document.getElementById('anim-kmp-desc');
     const playBtn = document.getElementById('anim-kmp-play');
@@ -2029,12 +2023,11 @@ function initDsaStudio() {
     function draw() {
       const s = sim.steps[idx];
       const lps = computeKmpLps(sim.pattern);
-      patEl.style.setProperty('--kmp-shift', String(s.alignStart));
       metaEl.textContent = `Step ${idx + 1}/${sim.steps.length} | cmp=${s.comparisons} | hits=${s.matches.length}`;
       lpsSumEl.textContent = `lps = [${lps.join(', ')}]`;
       descEl.textContent = s.desc;
 
-      textEl.innerHTML = sim.text.split('').map((ch, ti) => {
+      const textCells = sim.text.split('').map((ch, ti) => {
         let cls = 'dsa-mem-cell';
         const inFound = s.matches.some((m) => ti >= m && ti < m + sim.pattern.length);
         if (s.status === 'found' && ti >= s.alignStart && ti < s.alignStart + sim.pattern.length) {
@@ -2045,9 +2038,9 @@ function initDsaStudio() {
           cls += ' is-inserted';
         }
         return `<div class="${cls} dsa-kmp-text-cell"><span class="dsa-mem-val">${L.esc(ch)}</span><span class="dsa-mem-idx">${ti}</span></div>`;
-      }).join('');
+      });
 
-      patEl.innerHTML = sim.pattern.split('').map((ch, pj) => {
+      const patCells = sim.pattern.split('').map((ch, pj) => {
         let cls = 'dsa-mem-cell';
         if (pj === s.j && s.status !== 'init' && s.status !== 'done') {
           cls += s.status === 'match' || s.status === 'found' ? ' is-inserted' : ' is-active';
@@ -2055,15 +2048,14 @@ function initDsaStudio() {
           cls += ' is-inserted';
         }
         return `<div class="${cls} dsa-kmp-pat-cell"><span class="dsa-mem-val">${L.esc(ch)}</span><span class="dsa-mem-idx">pi=${lps[pj]}</span></div>`;
-      }).join('');
-      const track = patEl.closest('.kmp-track');
-      const activeCell = textEl.children[s.i];
-      if (activeCell) {
-        const bounds = track.getBoundingClientRect();
-        const cell = activeCell.getBoundingClientRect();
-        if (cell.right > bounds.right) track.scrollLeft += cell.right - bounds.right + 8;
-        else if (cell.left < bounds.left) track.scrollLeft -= bounds.left - cell.left + 8;
+      });
+      const slots = Math.max(textCells.length, s.alignStart + patCells.length);
+      let html = '';
+      for (let k = 0; k < slots; k++) {
+        const top = textCells[k] || '<div class="kmp-blank"></div>';
+        html += '<div class="kmp-slot">' + top + (patCells[k - s.alignStart] || '') + '</div>';
       }
+      textEl.innerHTML = html;
     }
 
     document.querySelectorAll('[data-kmp-preset]').forEach((btn) => {

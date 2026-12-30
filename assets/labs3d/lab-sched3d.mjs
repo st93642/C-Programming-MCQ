@@ -85,7 +85,7 @@ export function initSched3dLab(panel, helpers) {
       '<div class="lab-subcard">' +
         '<h3 class="lab-subcard-title">Scheduler Logic &amp; Process Metrics</h3>' +
         '<div id="sched3d-code"></div>' +
-        '<div class="table-wrap" style="margin-top:0.75rem" tabindex="0" role="region" aria-label="Process scheduling metrics table"><table id="sched3d-table"></table></div>' +
+        '<div class="table-wrap" style="margin-top:0.75rem" tabindex="0" role="region" aria-label="Process scheduling metrics table"><table id="sched3d-table" class="lab-stack-table"></table></div>' +
       '</div>' +
       '<div class="lab-subcard">' +
         '<h3 class="lab-subcard-title" id="sched3d-lesson-title">Guided Lesson</h3>' +
@@ -360,7 +360,7 @@ export function initSched3dLab(panel, helpers) {
     panel.querySelector('#sched3d-table').innerHTML =
       '<thead><tr><th>PID</th><th>Task</th><th>Arr</th><th>Burst</th><th>Pri</th><th>Wait</th><th>Turn</th></tr></thead><tbody>' +
       sim.stats.map((s) =>
-        `<tr><td><strong>${L.esc(s.pid)}</strong></td><td>${L.esc(s.name)}</td><td>${s.arrival}</td><td>${s.burst}</td><td>${s.priority}</td><td>${s.waiting}</td><td>${s.turnaround}</td></tr>`
+        `<tr><td><strong>${L.esc(s.pid)}</strong></td><td data-label="Task">${L.esc(s.name)}</td><td data-label="Arr">${s.arrival}</td><td data-label="Burst">${s.burst}</td><td data-label="Pri">${s.priority}</td><td data-label="Wait">${s.waiting}</td><td data-label="Turn">${s.turnaround}</td></tr>`
       ).join('') +
       '</tbody>';
 

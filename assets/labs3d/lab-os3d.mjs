@@ -403,14 +403,14 @@ export function initOs3dLab(panel, helpers) {
     statusEl.innerHTML = `<strong>Access #${st.step} (${L.esc(st.virtualAddr)} -> ${L.esc(st.physicalAddr)}):</strong> ${L.esc(st.desc)}`;
 
     panel.querySelector('#os3d-telemetry').innerHTML =
-      '<table><thead><tr><th>#</th><th>Virtual</th><th>Physical</th><th>Outcome</th><th>Cycles</th></tr></thead><tbody>' +
+      '<table class="lab-stack-table"><thead><tr><th>#</th><th>Virtual</th><th>Physical</th><th>Outcome</th><th>Cycles</th></tr></thead><tbody>' +
       sim.steps.map((row, idx) =>
         `<tr class="${idx === stepIdx ? 'is-active' : ''}">` +
           `<td>${row.step}</td>` +
-          `<td><code>${L.esc(row.virtualAddr)}</code> (VPN ${row.vpn})</td>` +
-          `<td><code>${L.esc(row.physicalAddr)}</code> (F${row.frameIdx})</td>` +
-          `<td>${row.outcome === 'TLB_HIT' ? 'TLB Hit' : row.outcome === 'PT_HIT' ? 'PT Hit' : 'Page Fault'}</td>` +
-          `<td>${row.latency.toLocaleString()}</td>` +
+          `<td data-label="Virtual"><code>${L.esc(row.virtualAddr)}</code> (VPN ${row.vpn})</td>` +
+          `<td data-label="Physical"><code>${L.esc(row.physicalAddr)}</code> (F${row.frameIdx})</td>` +
+          `<td data-label="Outcome">${row.outcome === 'TLB_HIT' ? 'TLB Hit' : row.outcome === 'PT_HIT' ? 'PT Hit' : 'Page Fault'}</td>` +
+          `<td data-label="Cycles">${row.latency.toLocaleString()}</td>` +
         '</tr>'
       ).join('') +
       '</tbody></table>';

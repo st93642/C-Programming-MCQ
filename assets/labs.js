@@ -97,10 +97,11 @@
         cls += ubLine ? ' is-ub' : ' is-active';
       }
       var marker = lineNo === activeLine ? ' aria-current="step"' : '';
+      var indent = lines[i].length - lines[i].trimStart().length;
       html +=
         '<div class="' + cls + '"' + marker + '>' +
         '<span class="code-ln" aria-hidden="true">' + lineNo + '</span>' +
-        '<span class="code-txt">' + highlightCpp(lines[i]) + '</span>' +
+        '<span class="code-txt" style="padding-left:min(' + indent + 'ch, 30%)">' + highlightCpp(lines[i]) + '</span>' +
         '</div>';
     }
     html += '</div>';

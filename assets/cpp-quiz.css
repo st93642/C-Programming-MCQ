@@ -262,7 +262,7 @@
 
     .question-nav {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(3.75rem, 1fr));
       gap: 0.5rem;
     }
 
@@ -281,7 +281,7 @@
       min-height: var(--tap-min);
       min-width: 0;
       width: 100%;
-      white-space: nowrap;
+      white-space: normal;
     }
 
     #question-grid-status {
@@ -307,7 +307,7 @@
       min-height: var(--tap-min);
       min-width: 0;
       width: 100%;
-      padding: 0.5rem 0.25rem;
+      padding: 0.5rem 0.75rem;
       border-radius: var(--radius-control);
       border: 1px solid var(--border);
       background-color: var(--surface);

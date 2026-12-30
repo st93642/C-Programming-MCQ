@@ -2,5 +2,7 @@
   "name": "C & C++ Study Compendium",
   "description": "Offline static study hub with 1,095 C and C++ multiple-choice questions, 210 computer systems structure questions, an annotated C++ exam review, a SOC analyst guide, and interactive offline labs.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

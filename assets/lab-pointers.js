@@ -566,8 +566,8 @@
         traceRows +=
           '<tr class="' + rowCls + '" data-ptr-jump="' + r + '">' +
           '<td><button type="button" class="trace-jump-btn' + (r === state.stepIdx ? ' is-active' : '') + '" data-ptr-jump="' + r + '"' + (r === state.stepIdx ? ' aria-current="step"' : '') + ' aria-label="Jump to step ' + (r + 1) + '">' + (r + 1) + '</button></td>' +
-          '<td><code>' + L.esc(st.label) + '</code></td>' +
-          '<td>' + L.esc(st.desc) + '</td>' +
+          '<td data-label="Action"><code>' + L.esc(st.label) + '</code></td>' +
+          '<td data-label="Explanation">' + L.esc(st.desc) + '</td>' +
           '</tr>';
       }
 
@@ -611,7 +611,7 @@
           '</div>' +
         '</div>' +
         '<div class="table-wrap" tabindex="0" role="region" aria-label="Pointer step trace table">' +
-          '<table class="trace-table">' +
+          '<table class="trace-table lab-stack-table">' +
             '<thead><tr><th>Step</th><th>Action</th><th>Explanation</th></tr></thead>' +
             '<tbody>' + traceRows + '</tbody>' +
           '</table>' +

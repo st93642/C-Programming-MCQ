@@ -2149,4 +2149,33 @@ html[data-motion="reduce"] .optimizer-edge.is-active { animation: none; }
     font-size: 0.75rem;
     font-weight: 700;
   }
+
+  .trace-table.lab-stack-table tbody tr {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .trace-table.lab-stack-table td:first-child {
+    grid-column: auto;
+  }
+
+  .trace-table.lab-stack-table td:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .trace-table.lab-stack-table tbody tr.is-active {
+    background-color: var(--accent-bg);
+  }
+
+  .trace-table.lab-stack-table tbody tr.is-ub-row {
+    background-color: var(--error-bg);
+  }
+
+  .trace-table.lab-stack-table tbody tr:hover td {
+    background-color: transparent;
+  }
+
+  .trace-table.lab-stack-table tbody tr.is-ub-row td[data-label]::before {
+    color: inherit;
+  }
 }

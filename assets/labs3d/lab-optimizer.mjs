@@ -77,14 +77,24 @@ export function initOptimizerLab(panel, { renderConceptCheck }) {
     nodes.push({ id: 'return', label: 'Return ' + ir.result, depth, args: [ir.result] });
     const levels = new Map();
     nodes.forEach(node => { if (!levels.has(node.depth)) levels.set(node.depth, []); levels.get(node.depth).push(node); });
-    const width = Math.max(340, ...[...levels.values()].map(group => (group.length + 1) * 164));
-    const height = (Math.max(...nodes.map(node => node.depth)) + 1) * 78 + 12;
+    const naturalWidth = Math.max(340, ...[...levels.values()].map(group => (group.length + 1) * 164));
+    const available = svg.parentElement.clientWidth;
+    const longest = Math.max(...nodes.map(node => String(node.label).length));
+    const nodeWidth = Math.max(150, Math.ceil(longest * 8 + 26));
+    const required = Math.max(naturalWidth, ...[...levels.values()].map(group => (group.length + 1) * (nodeWidth + 14)));
+    const compact = available > 0 && available < required;
+    const width = compact ? available : naturalWidth;
+    const height = compact ? nodes.length * 58 + 12 : (Math.max(...nodes.map(node => node.depth)) + 1) * 78 + 12;
     svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
     svg.replaceChildren();
     const positions = new Map();
-    for (const [d, group] of levels) group.forEach((node, i) => {
-      positions.set(node.id, { x: width * (i + 1) / (group.length + 1), y: 12 + d * 78 });
-    });
+    if (compact) {
+      nodes.forEach((node, i) => positions.set(node.id, { x: (width + 32) / 2, y: 12 + i * 58 }));
+    } else {
+      for (const [d, group] of levels) group.forEach((node, i) => {
+        positions.set(node.id, { x: width * (i + 1) / (group.length + 1), y: 12 + d * 78 });
+      });
+    }
     const defs = make('defs', {});
     const marker = make('marker', { id: 'optimizer-arrow', markerWidth: 7, markerHeight: 7, refX: 6, refY: 3, orient: 'auto' });
     marker.append(make('path', { d: 'M0 0 L6 3 L0 6 Z', fill: 'currentColor' }));
@@ -99,7 +109,9 @@ export function initOptimizerLab(panel, { renderConceptCheck }) {
         if (!from) continue;
         const active = node.id === selected;
         svg.append(make('path', {
-          d: 'M' + from.x + ' ' + (from.y + 38) + ' C' + from.x + ' ' + (from.y + 58) + ' ' + to.x + ' ' + (to.y - 20) + ' ' + to.x + ' ' + to.y,
+          d: compact
+            ? 'M36 ' + (from.y + 28) + ' C6 ' + (from.y + 28) + ' 6 ' + (to.y + 10) + ' 34 ' + (to.y + 10)
+            : 'M' + from.x + ' ' + (from.y + 38) + ' C' + from.x + ' ' + (from.y + 58) + ' ' + to.x + ' ' + (to.y - 20) + ' ' + to.x + ' ' + to.y,
           class: 'optimizer-edge' + (active ? ' is-active' : ''), 'marker-end': 'url(#optimizer-arrow)'
         }));
       }
@@ -107,8 +119,27 @@ export function initOptimizerLab(panel, { renderConceptCheck }) {
     for (const node of nodes) {
       const p = positions.get(node.id);
       const group = make('g', { class: 'optimizer-node' + (highlighted.has(node.id) ? ' is-active' : '') });
-      group.append(make('rect', { x: p.x - 75, y: p.y, width: 150, height: 38, rx: 7 }),
-        make('text', { x: p.x, y: p.y + 24, 'text-anchor': 'middle' }, node.label));
+      if (compact) {
+        const rectWidth = width - 44;
+        const capacity = Math.max(8, Math.floor((rectWidth - 24) / 8));
+        const lines = [''];
+        String(node.label).split(' ').forEach(word => {
+          const last = lines.length - 1;
+          if (lines[last] && (lines[last] + ' ' + word).length > capacity) lines.push(word);
+          else lines[last] += (lines[last] ? ' ' : '') + word;
+        });
+        group.append(make('rect', { x: 36, y: p.y, width: rectWidth, height: 40, rx: 7 }));
+        if (lines.length === 1) {
+          group.append(make('text', { x: p.x, y: p.y + 25, 'text-anchor': 'middle' }, node.label));
+        } else {
+          const text = make('text', { x: p.x, y: p.y + 16, 'text-anchor': 'middle' });
+          lines.forEach((line, i) => text.append(make('tspan', { x: p.x, dy: i ? 15 : 0 }, line)));
+          group.append(text);
+        }
+      } else {
+        group.append(make('rect', { x: p.x - 75, y: p.y, width: 150, height: 38, rx: 7 }),
+          make('text', { x: p.x, y: p.y + 24, 'text-anchor': 'middle' }, node.label));
+      }
       svg.append(group);
     }
   }
@@ -191,5 +222,15 @@ export function initOptimizerLab(panel, { renderConceptCheck }) {
     explanation: 'The model contains pure operations. A calculation that cannot contribute to the return value can be removed.'
   });
   render();
+  if (typeof ResizeObserver === 'function') {
+    let previousWidth = el('graph').parentElement.clientWidth;
+    new ResizeObserver(() => {
+      const width = el('graph').parentElement.clientWidth;
+      if (width && width !== previousWidth) {
+        previousWidth = width;
+        drawGraph(optimizerStages(example())[stage].ir);
+      }
+    }).observe(el('graph').parentElement);
+  }
   return { setVisible(value) { visible = value; if (!value) stop(); } };
 }

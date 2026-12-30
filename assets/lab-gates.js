@@ -226,6 +226,35 @@
     );
   }
 
+  function buildCircuitCompact(circuit, a, b) {
+    var out = circuit.fn(a, b);
+    var stages = [];
+    stages.push('<div class="gate-compact-inputs"><button type="button" class="lab-chip" data-gate-pin="A" aria-label="Toggle input A, currently ' + a + '">A = ' + a + '</button>' +
+      (circuit.inputsAll.length > 1 ? '<button type="button" class="lab-chip" data-gate-pin="B" aria-label="Toggle input B, currently ' + b + '">B = ' + b + '</button>' : '') + '</div>');
+    function box(text, active) {
+      return '<div class="gate-compact-node' + (active ? ' is-on' : '') + '">' + L.esc(text) + '</div>';
+    }
+    if (circuit.id === 'HALF_ADDER') {
+      stages.push('<div class="gate-compact-pair"><div>' + box('XOR = ' + out.S, out.S) + '<div class="gate-compact-arrow" aria-hidden="true">&#8595;</div>' + box('Sum = ' + out.S, out.S) + '</div><div>' +
+        box('AND = ' + out.C, out.C) + '<div class="gate-compact-arrow" aria-hidden="true">&#8595;</div>' + box('Carry = ' + out.C, out.C) + '</div></div>');
+    } else {
+      if (circuit.id === 'NAND_AND') {
+        stages.push(box('NAND(A, B) = ' + out.t, out.t));
+        stages.push(box('NAND(' + out.t + ', ' + out.t + ')', out.Y));
+      } else if (circuit.id === 'NAND_OR') {
+        stages.push('<div class="gate-compact-pair">' + box('!A = ' + out.na, out.na) + box('!B = ' + out.nb, out.nb) + '</div>');
+        stages.push(box('NAND(!A, !B)', out.Y));
+      } else if (circuit.id === 'NAND_NOT') {
+        stages.push(box('NAND(A, A)', out.Y));
+      } else {
+        stages.push(box(circuit.id, out.Y));
+      }
+      stages.push(box('Y = ' + out.Y, out.Y));
+    }
+    return '<div class="gate-compact" role="group" aria-label="Logic circuit diagram for ' + L.esc(circuit.label) + '">' +
+      stages.join('<div class="gate-compact-arrow" aria-hidden="true">&#8595;</div>') + '</div>';
+  }
+
   function mount(root) {
     var state = {
       circuitId: 'HALF_ADDER',
@@ -298,9 +327,8 @@
         '<div class="lab-split">' +
           '<div class="lab-subcard">' +
             '<h3 class="lab-subcard-title">Live Schematic</h3>' +
-            '<p class="gate-scroll-hint">Swipe sideways to see the whole circuit.</p>' +
-            '<div class="lab-scroll" tabindex="0" role="region" aria-label="Scrollable logic gate schematic">' +
-              buildCircuitSvg(circuit, state.a, state.b) +
+            '<div class="lab-scroll gate-diagram" tabindex="0" role="region" aria-label="Logic gate schematic">' +
+              buildCircuitSvg(circuit, state.a, state.b) + buildCircuitCompact(circuit, state.a, state.b) +
             '</div>' +
             '<div class="lab-legend" style="margin-top:0.65rem">' +
               '<span class="lab-legend-item"><span class="legend-swatch legend-swatch-on"></span>High (1) with glow</span>' +

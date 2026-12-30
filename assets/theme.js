@@ -613,3 +613,269 @@
   window.mcqGetHeaderHeight = syncHeaderHeight;
   window.mcqFocusDestination = focusDestination;
 })();
+
+(function () {
+  'use strict';
+  if (typeof MutationObserver !== 'function' || typeof ResizeObserver !== 'function' || !document.documentElement) return;
+
+  var wrappers = '.table-container, .table-wrap, .pipeline-table-wrap, .allocator-table-wrap, .astar-compare-wrap';
+  var codeSelector = 'pre, .code-block, .query-box, .soc-drill-log';
+  var pending = false;
+  var dirty = new WeakSet();
+  var widths = new WeakMap();
+  var observed = new WeakSet();
+  var allDirty = true;
+
+  function role(el, value) {
+    if (!el.hasAttribute('role')) el.setAttribute('role', value);
+  }
+
+  function labelTable(table) {
+    var headers = table.tHead && table.tHead.rows.length ? table.tHead.rows[0].cells : [];
+    role(table, 'table');
+    for (var bodyIndex = 0; bodyIndex < table.tBodies.length; bodyIndex++) {
+      var body = table.tBodies[bodyIndex];
+      role(body, 'rowgroup');
+      Array.prototype.forEach.call(body.rows, function (row) {
+        role(row, 'row');
+        Array.prototype.forEach.call(row.cells, function (cell, index) {
+          if (cell.hasAttribute('colspan') || cell.hasAttribute('rowspan')) return;
+          role(cell, cell.tagName === 'TH' ? 'rowheader' : 'cell');
+          var label = headers[index] ? headers[index].textContent.trim().replace(/\s+/g, ' ') : '';
+          if (table.id === 'pipeline-table' && index > 0) label = 'Cycle ' + label;
+          if (label && cell.getAttribute('data-fit-label') !== label) cell.setAttribute('data-fit-label', label);
+        });
+      });
+    }
+  }
+
+  function fits(table, wrap) {
+    var cs = getComputedStyle(wrap);
+    var right = wrap.getBoundingClientRect().left + wrap.clientLeft + wrap.clientWidth - (parseFloat(cs.paddingRight) || 0);
+    if (wrap.scrollWidth > wrap.clientWidth + 1) return false;
+    if (table.getBoundingClientRect().right > right + 1) return false;
+    var cells = table.querySelectorAll('th, td');
+    for (var i = 0; i < cells.length; i++) {
+      var cell = cells[i];
+      if (cell.scrollWidth > cell.clientWidth + 1) return false;
+    }
+    return true;
+  }
+
+  function splitCode(target) {
+    var fragment = document.createDocumentFragment();
+    var lines = [];
+    function newLine() {
+      var line = document.createElement('span');
+      line.className = 'code-wrap-line';
+      lines.push(line);
+      fragment.appendChild(line);
+    }
+    newLine();
+
+    function copy(node, parent) {
+      if (node.nodeType === 3) {
+        var parts = node.nodeValue.split('\n');
+        parts.forEach(function (part, index) {
+          if (index > 0) newLine();
+          if (part) parent().appendChild(document.createTextNode(part));
+          if (index < parts.length - 1) parent().appendChild(document.createTextNode('\n'));
+        });
+        return;
+      }
+      if (node.nodeType !== 1) return;
+      var current = null;
+      var owner = -1;
+      var childParent = function () {
+        var base = parent();
+        if (owner !== lines.length) {
+          current = node.cloneNode(false);
+          base.appendChild(current);
+          owner = lines.length;
+        }
+        return current;
+      };
+      Array.prototype.forEach.call(node.childNodes, function (child) { copy(child, childParent); });
+    }
+
+    var before = target.textContent;
+    Array.prototype.forEach.call(target.childNodes, function (child) {
+      copy(child, function () { return lines[lines.length - 1]; });
+    });
+    if (fragment.textContent !== before) return;
+    lines.forEach(function (line) {
+      var lead = line.textContent.match(/^[ \t]*/)[0];
+      var indent = 0;
+      for (var i = 0; i < lead.length; i++) indent += lead.charAt(i) === '\t' ? 4 : 1;
+      line.style.setProperty('--code-indent', String(indent));
+    });
+    target.replaceChildren(fragment);
+  }
+
+  function formatCode(root) {
+    if (root.parentElement && root.parentElement.closest(codeSelector)) return;
+    var target = root;
+    while (target.children.length === 1 && target.firstElementChild.matches('code, pre')) {
+      target = target.firstElementChild;
+    }
+    if (target.firstElementChild && target.firstElementChild.classList.contains('code-wrap-line')) return;
+    if (!target.textContent || !/\n/.test(target.textContent)) return;
+    var unsupported = Array.prototype.some.call(target.querySelectorAll('*'), function (el) {
+      return !el.matches('span, code, strong, em, b, i, mark');
+    });
+    if (!unsupported) splitCode(target);
+  }
+
+  function isDeferred(el) {
+    return typeof el.checkVisibility === 'function' &&
+      el.closest('body') && document.querySelector('.content > .section') !== null &&
+      el.closest('.section') !== null && !el.checkVisibility({ contentVisibilityAuto: true });
+  }
+
+  var visibility = typeof IntersectionObserver === 'function' ? new IntersectionObserver(function (entries) {
+    var changed = false;
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        dirty.add(entry.target);
+        changed = true;
+      }
+    });
+    if (changed) schedule();
+  }) : null;
+
+  var resize = new ResizeObserver(function (entries) {
+    var changed = false;
+    entries.forEach(function (entry) {
+      if (isDeferred(entry.target)) {
+        dirty.add(entry.target);
+        return;
+      }
+      var width = entry.target.clientWidth;
+      if (widths.get(entry.target) !== width) changed = true;
+    });
+    if (changed) schedule();
+  });
+
+  function update() {
+    pending = false;
+    Array.prototype.forEach.call(document.querySelectorAll(codeSelector), formatCode);
+    var list = Array.prototype.slice.call(document.querySelectorAll(wrappers));
+    var checks = [];
+    list.forEach(function (wrap) {
+      if (!observed.has(wrap)) {
+        observed.add(wrap);
+        resize.observe(wrap);
+        if (visibility) visibility.observe(wrap);
+      }
+      if (isDeferred(wrap)) {
+        dirty.add(wrap);
+        return;
+      }
+      var width = wrap.clientWidth;
+      var changed = allDirty || dirty.has(wrap) || widths.get(wrap) !== width;
+      widths.set(wrap, width);
+      if (!width) {
+        dirty.add(wrap);
+        return;
+      }
+      if (!changed) return;
+      Array.prototype.forEach.call(wrap.children, function (table) {
+        if (table.tagName !== 'TABLE') return;
+        if (table.matches('.lab-stack-table, .dsa-table')) return;
+        if (!table.tHead || table.tHead.rows.length !== 1) return;
+        checks.push({ table: table, wrap: wrap });
+      });
+      dirty.delete(wrap);
+    });
+    allDirty = false;
+    checks.forEach(function (item) {
+      labelTable(item.table);
+      item.table.classList.remove('fit-table');
+      item.wrap.scrollLeft = 0;
+    });
+    var stack = checks.map(function (item) { return !fits(item.table, item.wrap); });
+    checks.forEach(function (item, index) {
+      item.table.classList.toggle('fit-table', stack[index]);
+      if (!observedTables.has(item.table)) {
+        observedTables.add(item.table);
+        tableResize.observe(item.table);
+      }
+    });
+  }
+
+  var observedTables = new WeakSet();
+  var tableResize = new ResizeObserver(function (entries) {
+    entries.forEach(function (entry) {
+      var table = entry.target;
+      var wrap = table.parentElement;
+      if (!wrap || isDeferred(wrap) || !wrap.clientWidth || table.classList.contains('fit-table')) return;
+      if (!fits(table, wrap)) table.classList.add('fit-table');
+    });
+  });
+
+
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    window.requestAnimationFrame(update);
+  }
+
+  function mark(node) {
+    if (!node) return;
+    var el = node.nodeType === 1 ? node : node.parentElement;
+    if (!el || !el.closest) return;
+    var wrap = el.closest(wrappers);
+    if (wrap) dirty.add(wrap);
+  }
+
+  function init() {
+    var observer = new MutationObserver(function (records) {
+      var relevant = false;
+      records.forEach(function (record) {
+        var target = record.target.nodeType === 1 ? record.target : record.target.parentElement;
+        if (target && target.closest && target.closest('.code-wrap-line')) return;
+        if (record.type === 'childList' && record.addedNodes.length &&
+            Array.prototype.every.call(record.addedNodes, function (n) {
+              return n.nodeType === 1 && n.classList.contains('code-wrap-line');
+            })) return;
+        if (record.type === 'attributes') {
+          var hidden = record.target;
+          Array.prototype.forEach.call(hidden.querySelectorAll ? hidden.querySelectorAll(wrappers) : [], function (w) {
+            dirty.add(w);
+            relevant = true;
+          });
+          return;
+        }
+        mark(record.target);
+        if (target && target.closest && target.closest(wrappers)) relevant = true;
+        if (target && target.closest && target.closest(codeSelector)) relevant = true;
+        Array.prototype.forEach.call(record.addedNodes, function (n) {
+          if (n.nodeType !== 1) return;
+          if (n.matches(wrappers + ',' + codeSelector) || n.querySelector(wrappers + ',' + codeSelector)) relevant = true;
+          Array.prototype.forEach.call(n.querySelectorAll(wrappers), function (w) { dirty.add(w); });
+          if (n.matches(wrappers)) dirty.add(n);
+        });
+      });
+      if (relevant) schedule();
+    });
+    update();
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'open'] });
+    window.addEventListener('resize', function () {
+      allDirty = true;
+      schedule();
+    }, { passive: true });
+    document.addEventListener('contentvisibilityautostatechange', function (event) {
+      var section = event.target;
+      if (!section || !section.querySelectorAll) return;
+      Array.prototype.forEach.call(section.querySelectorAll(wrappers), function (wrap) { dirty.add(wrap); });
+      schedule();
+    }, true);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
+      allDirty = true;
+      schedule();
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else if (document.body) init();
+})();

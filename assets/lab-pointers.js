@@ -441,8 +441,8 @@
       parts.push(
         '<g class="signal-transition">' +
         '<rect x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" rx="8" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"' + dash + '></rect>' +
-        '<text x="' + (p.x + 12) + '" y="' + (p.y + 20) + '" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="' + (cell.read ? pal.badgeOnInk : pal.muted) + '">' + L.esc(cell.addr) + '  ' + L.esc(cell.type) + '</text>' +
-        '<text x="' + (p.x + p.w - 12) + '" y="' + (p.y + 20) + '" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="' + (cell.read ? pal.badgeOnInk : pal.muted) + '">' + L.esc(cell.frame) + '</text>' +
+        '<text x="' + (p.x + 12) + '" y="' + (p.y + 20) + '" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" fill="' + (cell.read ? pal.badgeOnInk : pal.muted) + '">' + L.esc(cell.addr) + '  ' + L.esc(cell.type) + '</text>' +
+        '<text x="' + (p.x + p.w - 12) + '" y="' + (p.y + 20) + '" text-anchor="end" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" fill="' + (cell.read ? pal.badgeOnInk : pal.muted) + '">' + L.esc(cell.frame) + '</text>' +
         '<text x="' + (p.x + 12) + '" y="' + (p.y + 45) + '" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700" fill="' + valInk + '">' + L.esc(cell.name) + ' = ' + L.esc(cell.value) + '</text>' +
         '</g>'
       );
@@ -503,13 +503,51 @@
         var by = Math.max(46, Math.min(svgH - 18, ly));
         parts.push(
           '<rect x="' + (bx - bw / 2) + '" y="' + (by - 10) + '" width="' + bw + '" height="20" rx="5" fill="' + pal.cardBg + '" stroke="' + color + '" stroke-width="1.3"></rect>' +
-          '<text x="' + bx + '" y="' + (by + 4) + '" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="' + (arr.kind === 'ub' ? pal.freedText : color) + '">' + L.esc(arr.label) + '</text>'
+          '<text x="' + bx + '" y="' + (by + 4) + '" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" fill="' + (arr.kind === 'ub' ? pal.freedText : color) + '">' + L.esc(arr.label) + '</text>'
         );
       }
     }
 
     parts.push('</svg>');
     return parts.join('');
+  }
+
+  function buildMemoryCompact(step) {
+    var pal = L.svgPalette();
+    var byId = {};
+    step.cells.forEach(function (cell) { byId[cell.id] = cell; });
+    var html = '<div class="ptr-compact" role="group" aria-label="Stack and heap memory diagram for step: ' + L.esc(step.label) + '">';
+    ['stack', 'heap'].forEach(function (region) {
+      var cells = step.cells.filter(function (cell) { return (cell.region === 'heap') === (region === 'heap'); });
+      html += '<div class="ptr-compact-title" style="color:' + (region === 'heap' ? pal.heapText : pal.stackText) + '">' +
+        (region === 'heap' ? 'HEAP (malloc / free)' : 'STACK (auto lifetime)') + '</div>';
+      if (!cells.length) html += '<div class="ptr-compact-cell">No heap allocations</div>';
+      cells.forEach(function (cell) {
+        var fill = region === 'heap' ? pal.heapBg : pal.stackBg;
+        var stroke = region === 'heap' ? pal.heapBorder : pal.stackBorder;
+        var ink = pal.ink;
+        var meta = pal.muted;
+        if (cell.freed || cell.dangling) {
+          fill = pal.freedBg; stroke = pal.freedBorder; ink = pal.freedText;
+        } else if (cell.changed) {
+          fill = pal.changedBg; stroke = pal.changedBorder;
+        } else if (cell.read) {
+          fill = pal.badgeOnBg; stroke = pal.badgeOnStroke; ink = pal.badgeOnInk; meta = pal.badgeOnInk;
+        }
+        html += '<div class="ptr-compact-cell' + (cell.freed || cell.dangling ? ' is-dashed' : '') +
+          '" style="background:' + fill + ';border-color:' + stroke + ';color:' + ink + '">' +
+          '<div class="ptr-compact-meta" style="color:' + meta + '"><span>' + L.esc(cell.addr) + ' ' + L.esc(cell.type) + '</span><span>' + L.esc(cell.frame) + '</span></div>' +
+          '<div class="ptr-compact-value">' + L.esc(cell.name) + ' = ' + L.esc(cell.value) + '</div>';
+        step.arrows.forEach(function (arr) {
+          var to = byId[arr.to];
+          if (arr.from !== cell.id || !to) return;
+          html += '<div class="ptr-compact-link">&#8594; ' + L.esc(to.name) + ' (' + L.esc(to.addr) + ')' +
+            (arr.label ? ': ' + L.esc(arr.label) : '') + '</div>';
+        });
+        html += '</div>';
+      });
+    });
+    return html + '</div>';
   }
 
   function mount(root) {
@@ -600,8 +638,8 @@
           '</div>' +
           '<div class="lab-subcard">' +
             '<h3 class="lab-subcard-title">Memory Map (Stack &amp; Heap)</h3>' +
-            '<div class="lab-scroll" tabindex="0" role="region" aria-label="Scrollable stack and heap memory diagram">' +
-              buildMemorySvg(step) +
+            '<div class="lab-scroll ptr-diagram" tabindex="0" role="region" aria-label="Stack and heap memory diagram">' +
+              buildMemorySvg(step) + buildMemoryCompact(step) +
             '</div>' +
             '<div class="lab-legend" style="margin-top:0.65rem">' +
               '<span class="lab-legend-item"><span class="legend-swatch legend-swatch-stack"></span>Stack frame</span>' +

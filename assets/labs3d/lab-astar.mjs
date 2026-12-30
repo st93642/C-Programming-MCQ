@@ -44,7 +44,7 @@ export function initAstarLab(panel, { renderConceptCheck }) {
       '</div>' +
       '<p class="astar-assumptions" id="astar-assumptions"></p>' +
       '<div class="astar-metrics" id="astar-metrics" aria-label="Search metrics"></div>' +
-      '<div class="astar-scroll" role="region" aria-label="Scrollable pathfinding grid" tabindex="0"><div id="astar-grid" role="grid" aria-label="Pathfinding cells"></div></div>' +
+      '<div class="astar-scroll" role="region" aria-label="Pathfinding grid" tabindex="0"><div id="astar-grid" role="grid" aria-label="Pathfinding cells"></div></div>' +
       '<div class="astar-controls astar-step-bar">' +
         '<button type="button" class="btn btn-secondary" id="astar-prev">Previous</button>' +
         '<button type="button" class="btn btn-secondary" id="astar-next">Next</button>' +
@@ -135,6 +135,14 @@ export function initAstarLab(panel, { renderConceptCheck }) {
   function buildGrid() {
     el('grid').textContent = '';
     cells.length = 0;
+    for (let half = 0; half < 2; half++) {
+      const label = document.createElement('div');
+      label.className = 'astar-half-label';
+      label.setAttribute('aria-hidden', 'true');
+      label.textContent = 'Columns ' + (half * 5) + ' to ' + (half * 5 + 4);
+      label.style.gridRow = String(1 + half * (map.height + 1));
+      el('grid').appendChild(label);
+    }
     for (let y = 0; y < map.height; y++) {
       const row = document.createElement('div');
       row.className = 'astar-row';
@@ -143,6 +151,8 @@ export function initAstarLab(panel, { renderConceptCheck }) {
         const i = y * map.width + x;
         const cell = document.createElement('div');
         cell.setAttribute('role', 'gridcell');
+        cell.style.setProperty('--astar-col', String((x % 5) + 1));
+        cell.style.setProperty('--astar-row', String(y + 2 + Math.floor(x / 5) * (map.height + 1)));
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.tabIndex = i === selected ? 0 : -1;

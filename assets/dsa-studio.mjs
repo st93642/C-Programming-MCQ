@@ -1397,12 +1397,17 @@ function initDsaStudio() {
     }
 
     function draw() {
-      const W = 560;
-      const H = 300;
-      const padL = 48;
-      const padR = 24;
+      const parent = svgEl.parentElement;
+      const available = parent ? parent.clientWidth : 0;
+      const W = available > 0 ? Math.min(560, available) : 560;
+      const compact = W < 560;
+      const H = compact ? Math.round(Math.max(240, W * 0.72)) : 300;
+      const padL = compact ? 36 : 48;
+      const padR = compact ? 16 : 24;
       const padT = 22;
       const padB = 34;
+      const axisSize = compact ? 12 : 18;
+      svgEl.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       const plotW = W - padL - padR;
       const plotH = H - padT - padB;
       const maxY = 500;
@@ -1420,7 +1425,7 @@ function initDsaStudio() {
         const yv = Math.round((maxY / 4) * g);
         const y = yOf(yv);
         svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${gridColor}" stroke-dasharray="3 4" />`;
-        svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="18" fill="${txtColor}" font-family="'JetBrains Mono', ui-monospace, monospace">${yv}</text>`;
+        svg += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="${axisSize}" fill="${txtColor}" font-family="'JetBrains Mono', ui-monospace, monospace">${yv}</text>`;
       }
       // Axes
       svg += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="${gridColor}" stroke-width="1.5" />`;
@@ -1441,7 +1446,7 @@ function initDsaStudio() {
       const curX = xOf(currentN);
       const metrics = evaluateComplexityCurves(currentN);
       svg += `<line x1="${curX.toFixed(1)}" y1="${padT}" x2="${curX.toFixed(1)}" y2="${H - padB}" stroke="${txtColor}" stroke-width="1.2" stroke-dasharray="4 3" />`;
-      svg += `<text x="${curX.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="18" font-weight="700" fill="${txtColor}" font-family="'JetBrains Mono', ui-monospace, monospace">n=${currentN}</text>`;
+      svg += `<text x="${Math.max(padL + 8, Math.min(W - padR - 8, curX)).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="${axisSize}" font-weight="700" fill="${txtColor}" font-family="'JetBrains Mono', ui-monospace, monospace">n=${currentN}</text>`;
 
       for (const c of curves) {
         const val = metrics[c.key];
@@ -1463,6 +1468,17 @@ function initDsaStudio() {
           '</div>'
         );
       }).join('');
+    }
+
+    if (typeof ResizeObserver === 'function') {
+      let previousWidth = svgEl.parentElement.clientWidth;
+      new ResizeObserver(() => {
+        const width = svgEl.parentElement.clientWidth;
+        if (width && width !== previousWidth) {
+          previousWidth = width;
+          draw();
+        }
+      }).observe(svgEl.parentElement);
     }
 
     sliderEl.addEventListener('input', () => {

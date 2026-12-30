@@ -296,7 +296,7 @@
     }
 
     .table-container table {
-      min-width: 28rem;
+      min-width: 0;
       background-color: var(--surface);
     }
 
@@ -631,3 +631,19 @@
   border-radius: var(--radius-control);
 }
 .soc-case-progress { font-weight: 700; }
+
+@media (max-width: 600px) {
+  .soc-code-wrap {
+    padding-top: 52px;
+  }
+  .soc-code-wrap > .query-box,
+  .soc-code-wrap > .code-block {
+    padding-right: 1rem;
+  }
+  .soc-copy-btn {
+    top: 0;
+    right: 0;
+    min-height: 44px;
+    min-width: 44px;
+  }
+}

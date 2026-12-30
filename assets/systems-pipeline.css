@@ -29,7 +29,7 @@
 .pipeline-table-wrap table { border-collapse: collapse; width: max-content; min-width: 100%; }
 .pipeline-table-wrap caption { text-align: left; padding: 0.75rem; font-weight: 600; }
 .pipeline-table-wrap th, .pipeline-table-wrap td {
-  padding: 0.5rem 0.6rem;
+  padding: 0.5rem 0.75rem;
   text-align: center;
   border: 1px solid var(--border);
   font-variant-numeric: tabular-nums;

@@ -1017,8 +1017,8 @@ html[data-motion="reduce"] .kmp-track .dsa-mem-cell { transition: none; }
 }
 
 .dsa-bigo-svg {
-  width: 560px;
-  max-width: none;
+  width: 100%;
+  max-width: 560px;
   height: auto;
   display: block;
 }
@@ -1038,6 +1038,9 @@ html[data-motion="reduce"] .kmp-track .dsa-mem-cell { transition: none; }
 }
 
 .dsa-bigo-metric {
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
   padding: 0.75rem;
   border-radius: var(--radius-control);
   border: 1px solid var(--border);

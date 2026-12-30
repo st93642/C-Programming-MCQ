@@ -106,12 +106,11 @@ export function initAllocatorLab(panel, { renderConceptCheck }) {
       const segment = document.createElement('div');
       segment.className = 'allocator-segment' + (active?.highlight === block.start ? ' is-highlight' : '');
       segment.style.flexGrow = block.size;
+      segment.style.flexBasis = '10rem';
       const header = document.createElement('span');
       header.className = 'allocator-header'; header.textContent = 'H';
-      header.style.flexGrow = HEADER;
       const payload = document.createElement('span');
       payload.className = block.id ? 'allocator-used' : 'allocator-free';
-      payload.style.flexGrow = block.size - HEADER;
       payload.textContent = block.id || 'Free';
       segment.title = block.id
         ? 'Block ' + block.id + ' at offset ' + block.start + ' (' + block.requested + ' B requested, ' + block.size + ' B total)'
